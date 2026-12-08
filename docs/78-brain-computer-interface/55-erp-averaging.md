@@ -57,7 +57,7 @@ exits:
 
 $$x_i(t) = s(t) + n_i(t) + b_i(t)$$
 
-$s(t)$ 是锁时 ERP，$n_i(t)$ 是零均值随机噪声，$b_i(t)$ 是慢漂移与直流偏置。**基线校正**先估计每个试次自己的偏置并减掉：
+$s(t)$ 是锁时 ERP，$n_i(t)$ 是零均值随机噪声，$b_i(t)$ 是慢漂移与直流偏置（下面先把它当成每试次一个常数偏置）。**基线校正**先估计每个试次自己的偏置并减掉：
 
 $$\tilde{x}_i(t) = x_i(t) - \frac{1}{|B|}\sum_{\tau \in B} x_i(\tau)$$
 
@@ -65,9 +65,13 @@ $B$ 是刺激前的基线窗口（常见 200 ms 或 100 ms），$|B|$ 是窗口�
 
 $$\bar{x}(t) = \frac{1}{N}\sum_{i=1}^{N}\tilde{x}_i(t) = s(t) + \frac{1}{N}\sum_{i=1}^{N}\tilde{n}_i(t)$$
 
+这里 $b_i$ 被完全减掉了——前提是它在基线窗内是常数。真实的慢漂移在窗内并非常数，基线校正只能去掉窗口均值，残余漂移要靠高通滤波或去趋势处理。
+
 若各试次噪声独立、方差同为 $\sigma^2$，平均后的方差与标准差是
 
 $$\operatorname{Var}\left[\bar{x}(t)\right] = \frac{\sigma^2}{N}, \qquad \operatorname{std}\left[\bar{x}(t)\right] = \frac{\sigma}{\sqrt{N}}$$
+
+严格说，$\tilde n_i(t)$ 不是方差为 $\sigma^2$ 的独立噪声：基线校正减掉的是同一试次的基线均值，两者相关。白噪声下有 $\operatorname{Var}[\tilde n_i(t)] = \sigma^2(1+1/|B|)$（$t \notin B$），平均后是 $\frac{\sigma^2}{N}(1+1/|B|)$。$|B| = 50$ 时只差 2%，本节其余推导忽略这一项；基线窗很短时才不可忽略。
 
 **幅值信噪比**（amplitude SNR）定义为 ERP 幅值除以平均后噪声的标准差：
 
@@ -91,7 +95,7 @@ $$N = \left(\frac{\mathrm{SNR}_{\text{目标}}\,\sigma}{A_{\mathrm{ERP}}}\right)
 
 ## 4. 分步例题
 
-**例**：单试次噪声 $\sigma = 10$ µV，真实 P300 峰幅 $A = 2$ µV。
+**例**：单试次噪声 $\sigma = 10$ µV，真实 P300 峰幅 $A = 2$ µV（比场景里的 5 µV 更保守，便于心算）。
 
 1. **单个试次**：$\mathrm{SNR} = 2/10 = 0.2$——峰被噪声埋住，肉眼几乎看不见。
 2. **叠加 10 次**：噪声降到 $10/\sqrt{10} = 3.16$ µV，$\mathrm{SNR} = 2/3.16 = 0.63$。
@@ -216,7 +220,7 @@ $$\operatorname{Var}\left[\frac{1}{N}\sum_{i=1}^{N}n_i\right] = \frac{1}{N^2}\su
 
 交叉项因为不相关而全部为零。**这一步是唯一的魔法，也唯一依赖「独立」。**
 
-**相关情形**。若任意两试次之间相关系数为 $\rho$，
+**相关情形**。若两两试次之间的相关系数都为 $\rho$（等相关，compound symmetry），
 
 $$\operatorname{Var}\left[\bar{x}\right] = \frac{\sigma^2}{N}\left(1 + (N-1)\rho\right) \xrightarrow{N\to\infty} \rho\sigma^2$$
 
