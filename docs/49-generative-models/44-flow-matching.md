@@ -188,8 +188,8 @@ for steps in [1, 2, 4, 8, 16]:
 
 ```quiz
 Flow Matching 与扩散模型最本质的分岔在哪一步？
-- Flow Matching 的采样过程不需要任何随机噪声注入，同一起点每次结果相同
-- Flow Matching 完全不需要 ODE 求解器 [*]
+- Flow Matching 的采样过程不需要任何随机噪声注入，同一起点每次结果相同 [*]
+- Flow Matching 完全不需要 ODE 求解器
 - Flow Matching 只适用于一维数据
 ? 扩散的反向过程每步都要从高斯里采样（所以有随机性、有方差要处理），Flow Matching 学的是一个确定的常微分方程，采样就是解 ODE；但它仍然需要数值求解器来离散积分。
 ```
