@@ -72,7 +72,7 @@ kept = coords[0] * coords[0] + coords[1] * coords[1]     # 只算前两个坐标
 total = kept + coords[2] * coords[2]                     # 三个坐标全算
 print("kept=", kept)      # 25.0：丢掉第三个坐标时的"记账"
 print("total=", total)    # 25.0：这一例第三个坐标恰好是 0，两项三项同值
-# 把 coords[2] 改成非零（比如 2.0）就能看出差别：kept 仍是 25.0，total 变成 29.0
+# 另取 coords2，把第三个坐标换成非零（2.0）：kept 仍是 25.0，total2 变成 29.0
 coords2 = [3.0, -4.0, 2.0]
 total2 = sum(c * c for c in coords2)
 print("total2=", total2)  # 29.0：真正的模方，漏掉任何一项都对不上
