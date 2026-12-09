@@ -79,7 +79,7 @@ $$u_n(x,t)=\sin\frac{n\pi x}{L}\;e^{-k\left(\frac{n\pi}{L}\right)^2t}.$$
 
 **例 1**：$L=1$、$k=0.1$，写出前两个模态并比较它们的"寿命"。
 
-1. $n=1$：$\lambda_1=\pi^2\approx9.870$，衰减率 $k\lambda_1\approx0.987$，半衰期 $\dfrac{\ln 2}{0.987}\approx0.702$；
+1. $n=1$：$\lambda_1=\pi^2\approx9.870$，衰减率 $k\lambda_1\approx0.987$，半衰期 $\dfrac{\ln 2}{0.987}\approx0.7023$；
 2. $n=2$：$\lambda_2=(2\pi)^2\approx39.478$，衰减率 $\approx3.948$，半衰期 $\dfrac{0.6931}{3.948}\approx0.1756$；
 3. 结论：模态编号翻倍，半衰期缩到约四分之一——因为 $\lambda_n$ 按 $n^2$ 增长。
 
