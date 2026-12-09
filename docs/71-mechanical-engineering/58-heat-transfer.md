@@ -9,6 +9,21 @@ track:
   - scientific-computing
 stage: university-core
 difficulty: 3
+introduces_math: []
+introduces_builtin: []
+introduces_import: []
+introduces_concepts:
+  - thermal-conduction
+  - convection
+  - thermal-radiation
+  - thermal-resistance
+  - stefan-boltzmann
+applications:
+  - heat-sink
+  - insulation
+  - thermal-management
+exits:
+  - engineering
 ---
 
 # 热传递：导热、对流与辐射三条路
@@ -91,7 +106,7 @@ $$\rho c V\frac{dT}{dt} = -hA(T - T_\infty)$$
 **例 3（辐射为什么高温才主导）**：一块 $A=1\ \text{m}^2$、$\varepsilon=0.9$ 的板，分别计算在 $27°C$（300 K）与 $927°C$（1200 K）时的辐射功率（对 $0$ K 环境）。
 
 - 300 K：$q = 0.9\times5.67\times10^{-8}\times(300^4 - 0) \approx 413$ W；
-- 1200 K：$q = 0.9\times5.67\times10^{-8}\times 1200^4 \approx 105\,700$ W。
+- 1200 K：$q = 0.9\times5.67\times10^{-8}\times 1200^4 \approx 105\,800$ W。
 
 **温度涨 4 倍，辐射涨 $4^4 = 256$ 倍**。所以常温设备散热主要靠对流，而炉子、发动机排气管的红热部分主要靠辐射——**工程上要按温度区间选主导机理**。
 
