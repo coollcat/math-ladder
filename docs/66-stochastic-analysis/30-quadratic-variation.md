@@ -83,7 +83,7 @@ $$[X]_T=\lim_{\lVert\Pi\rVert\to 0}\sum_{k}\bigl(X_{t_{k+1}}-X_{t_k}\bigr)^2 .$$
   "type": "stochastic-ledger",
   "title": "同一路径上的普通账、平方账与左右端点账",
   "focus": "variation",
-  "level": 7
+  "level": 4
 }
 ```
 
