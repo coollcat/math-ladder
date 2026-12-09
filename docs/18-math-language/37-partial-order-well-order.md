@@ -125,6 +125,8 @@ plt.tight_layout()
 ```python title="随机取自然数子集，验证一定有最小元"
 import random
 
+random.seed(0)   # 固定随机种子：每次运行都抽到同一组子集，输出可复现
+
 for trial in range(5):
     subset = set(random.sample(range(1, 100), k=random.randint(3, 8)))
     # set()：集合；random.sample：无重复随机抽取

@@ -166,7 +166,7 @@ plt.xlabel("n")
 {
   "type": "plot",
   "title": "数列的 limsup 与 liminf",
-  "expr": "(-1)^floor(x) * (1 + a/floor(x+1))",
+  "expr": "(-1)^floor(x) * (1 + a/floor(x))",
   "xmin": 1,
   "xmax": 30,
   "ymin": -2.5,
@@ -216,9 +216,11 @@ liminf_a = min(a_seq[-10:])
 print(f"(a) limsup = {limsup_a}, liminf = {liminf_a}")   # f-string：花括号里的变量打印时换成当前值
 
 # (b) 1 + (-1)^n / n
-b_seq = [1 + ((-1)**n) / n for n in range(1, 30)]   # 从 n=1 起：n 当分母，取 0 会除零
-limsup_b = max(b_seq[-10:])
-liminf_b = min(b_seq[-10:])
+# 偶子列 → 1 + 1/n，奇子列 → 1 - 1/n，两条都趋于 1；
+# 用前 100 项的最后 10 项近似，保留 1 位小数读数就是 1.0 / 1.0（真值也正是 1）
+b_seq = [1 + ((-1)**n) / n for n in range(1, 101)]   # 从 n=1 起：n 当分母，取 0 会除零
+limsup_b = round(max(b_seq[-10:]), 1)
+liminf_b = round(min(b_seq[-10:]), 1)
 print(f"(b) limsup = {limsup_b}, liminf = {liminf_b}")
 ```
 
