@@ -15,7 +15,7 @@ difficulty: 4
 
 欧几里得的直线和平面只是特例；真正一般的空间允许每一点有自己的方向和自己的尺子。本章把多元微积分搬到曲面上，回答三个问题：如何描述弯曲、如何在弯的地方求导、什么是最直的路径。
 
-这一章九门课全部上线，按下述路线推进：
+这一章十一门课全部上线，按下述路线推进：
 
 1. [参数曲线：速度与弧长](./10-param-curve-arc-length.md)——过山车轨道有一段是竖直回环：小车从底部冲上去，翻个圈再下来；
 2. [曲面参数化与切空间](./20-surface-tangent-space.md)——一只蚂蚁生活在篮球表面；
@@ -134,7 +134,7 @@ print(f"{total:.1f}")
 
 :::note[生产状态]
 
-本章九门正式课全部齐线收官（第二基本形式为 2026-08-28 插缝回填）：
+本章十一门正式课全部齐线收官（第二基本形式为 2026-08-28 插缝回填）：
 
 - [参数曲线：速度与弧长](./10-param-curve-arc-length.md)
 - [曲面参数化与切空间](./20-surface-tangent-space.md)
@@ -142,7 +142,9 @@ print(f"{total:.1f}")
 - [球面三角与球面几何选讲](./35-spherical-trig.md)
 - [Gauss 曲率与绝好定理直觉](./40-gauss-curvature-egregium.md)
 - [第二基本形式：法向的高度账](./42-second-fundamental-form.md)
+- [联络与协变导数：怎么在曲面上求导](./45-connection-covariant-derivative.md)
 - [测地线：曲面上的最直路径](./50-geodesic-path.md)
+- [微分形式与外微分：积分学的高级语言](./55-differential-forms.md)
 - [Riemann 度量与流形直觉](./60-riemann-metric-manifold.md)
 - [应用展望：广义相对论语言、嵌入空间与最优传输接口](./70-application-outlook.md)
 
