@@ -74,7 +74,7 @@ Goursat 的关键贡献是证明：这里不需要先假设 $f'$ 连续。只要
 ### 实验 2（python）：数值验证 z³ 的零积分
 
 ```python title="数值计算 z^3 沿单位圆一周"
-import math
+import math                     # 标准库 math：cos / sin / pi
 
 N = 1000
 total_re = 0.0

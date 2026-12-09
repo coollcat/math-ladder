@@ -87,7 +87,7 @@ $$\oint_{|z|=3}\frac{3}{z-1}\,dz+\oint_{|z|=3}\frac{5}{z+2}\,dz.$$
 ### 实验 2（python）：数值验证总留数
 
 ```python title="绕半径 3 的圆积分 3/(z-1)+5/(z+2)"
-import math
+import math                     # 标准库 math：cos / sin / pi
 
 N = 20000
 R = 3                    # 围道半径必须大于 1，否则 z=1 会落在路径上
@@ -103,7 +103,7 @@ print(round(residue_sum.real, 3))
 print(round(residue_sum.imag, 3))
 ```
 
-输出接近 `8 0`，说明总留数确实是 8。
+输出 `8.0` 与 `0.001`（虚部是离散化误差），说明总留数的实部确实是 8。
 
 ### 实验 3（python）：一阶极点公式抽查
 
@@ -174,4 +174,4 @@ $$\oint z^n\,dz=\int_0^{2\pi}ie^{i(n+1)t}\,dt.$$
 
 留数定理要你先找到极点。可五次以上的方程根本写不出求根公式——能不能不解方程就数出零点个数？下一课把「零点个数」翻译成「绕原点转了几圈」，再用一次模的比较把它变成一句不等式：[Rouché 定理与辐角原理](./85-rouche-argument.md)。等这套工具齐了，再回手去算那些看似棘手的实积分，路就在 [定积分计算应用](./90-real-integrals.md)。
 
-→ [定积分计算应用](./90-real-integrals.md)
+→ [Rouché 定理与辐角原理](./85-rouche-argument.md)
