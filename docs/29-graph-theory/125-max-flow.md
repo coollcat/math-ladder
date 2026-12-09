@@ -125,13 +125,16 @@ def find_path(residual):          # def 定义函数；residual 是“剩余容�
                 hop = parent[hop]
             path.append("s")
             return path[::-1]     # [::-1] 把列表整个倒序
-        for (u, v) in caps:
-            if u == current and residual[(u, v)] > 0 and v not in parent:
+        for (u, v), room in residual.items():   # 正向边和反向边都遍历
+            if u == current and room > 0 and v not in parent:
                 parent[v] = current
                 queue.append(v)
     return None
 
-residual = dict(caps)             # dict(x)：复制一份字典，别改坏原始容量
+residual = {}                     # 残量网络：每条原边配一条反向边
+for (u, v) in caps:
+    residual[(u, v)] = caps[(u, v)]
+    residual[(v, u)] = 0           # 反向边初始余量为 0，推过水之后才有“退水”额度
 total_flow = 0
 for round_no in range(10):        # 有界循环：最多 10 轮，整数容量下一定够用
     path = find_path(residual)
@@ -143,7 +146,8 @@ for round_no in range(10):        # 有界循环：最多 10 轮，整数容量�
     total_flow = total_flow + push
     for i in range(len(path) - 1):
         e = (path[i], path[i + 1])
-        residual[e] = residual[e] - push
+        residual[e] = residual[e] - push                                  # 正向：用掉余量
+        residual[(path[i + 1], path[i])] = residual[(path[i + 1], path[i])] + push   # 反向：记下可退的水
 
 print("max_flow =", total_flow)
 

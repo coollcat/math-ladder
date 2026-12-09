@@ -64,7 +64,7 @@ exits:
 def recommend(directed,weighted,target):   # def 定义可复用函数
     if target=="order":
         return "topological-sort"
-    if target=="match":
+    if target in ("match", "assign"):   # 分配问题就是二分图匹配
         return "bipartite-matching"
     if weighted:
         return "dijkstra-or-mst"
