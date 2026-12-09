@@ -1,0 +1,50 @@
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      loose:
+        description: '死链降级为警告（课文补写期间用）'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure `python` alias (mechanical-audit calls `python`)
+        run: command -v python || sudo ln -s "$(command -v python3)" /usr/local/bin/python
+
+      - name: Build
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          URL: https://math.deeplab.icu
+          ML_ON_BROKEN_LINKS: ${{ inputs.loose && 'warn' || 'throw' }}
+        run: npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: math-ladder-build
+          path: build/
+          retention-days: 3
+          compression-level: 9
