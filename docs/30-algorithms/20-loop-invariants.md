@@ -116,10 +116,10 @@ plt.axhline(0, color="gray", linestyle="--")   # 零线：不变式健康线
 plt.xlabel("round k")
 plt.ylabel("acc - prefix_sum")
 plt.title("invariant health check")
-plt.ylim(-1, 1)
+plt.ylim(-9, 1)                  # 视野留够：残差最小约 -8，别让折线跑出画面
 ```
 
-把 `acc = acc + nums[step]` 改成 `acc = acc + step` 再跑一次——折线立刻离开零线，不变式被破坏的瞬间一目了然。
+把 `acc = acc + nums[step]` 改成 `acc = acc + step` 再跑一次——残差变成累计下标和减前缀和（约 -3 到 -8），折线立刻离开零线，不变式被破坏的瞬间一目了然。
 
 ### 实验 3：插入排序内圈的不变式
 

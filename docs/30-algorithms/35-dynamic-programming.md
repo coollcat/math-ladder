@@ -170,7 +170,7 @@ print(table[1:])                     # 切片 [1:]：取下标 1 到末尾的整
 prev, curr = 1, 2                    # 空间压缩：转移只看最近两格，那就只留最近两格
 for k in range(3, 51):               # 滚动 48 次，直取 50 级台阶的答案
     prev, curr = curr, prev + curr   # 双变量整体右移一格：旧 curr 顶替 prev，新和进 curr
-print(curr)                          # 50 级台阶的走法数——朴素递归要 400 多亿次调用
+print(curr)                          # 50 级台阶的走法数——朴素递归要约 251 亿次调用
 ```
 
 ### 快问快答

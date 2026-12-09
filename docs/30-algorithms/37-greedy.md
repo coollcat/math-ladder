@@ -118,7 +118,7 @@ def best_change(amount, coins):
 
 for m in [6, 8, 17, 28]:
     print(f"面额 1/5/10 凑 {m} 元：贪心 {greedy_change(m, [10, 5, 1])} 枚，最优 {best_change(m, [10, 5, 1])} 枚")
-for m in [6, 8, 11]:
+for m in [6, 8, 10]:
     print(f"面额 1/3/4 凑 {m} 元：贪心 {greedy_change(m, [4, 3, 1])} 枚，最优 {best_change(m, [4, 3, 1])} 枚")
 ```
 
