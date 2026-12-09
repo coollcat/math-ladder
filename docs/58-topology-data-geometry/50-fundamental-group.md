@@ -28,13 +28,13 @@ exits:
 
 ## 2. 直觉解释
 
-取一个基点，考虑从它出发又回到它的所有连续回路。两条回路等价，当且仅当一条能连续变形为另一条。
+取一个基点，考虑从它出发又回到它的所有连续回路。两条回路等价，当且仅当一条能在保持基点不动的前提下连续变形为另一条。
 
 圆周上的回路可按绕圈数分类：顺时针两圈、逆时针一圈、不动，都是不同类。平面上的所有回路都能收缩，所以只有一类。
 
 ## 3. 正式定义
 
-设 $X$ 道路连通，$p\in X$。以 $p$ 为端点的回路是连续映射 $\gamma:[0,1]\to X$ 且 $\gamma(0)=\gamma(1)=p$。同伦等价类构成一个群，称为基本群：
+设 $X$ 道路连通，$p\in X$。以 $p$ 为端点的回路是连续映射 $\gamma:[0,1]\to X$ 且 $\gamma(0)=\gamma(1)=p$。保持端点的同伦等价类构成一个群，称为基本群：
 
 $$\pi_1(X,p)$$
 
@@ -53,18 +53,19 @@ $$\pi_1(X,p)$$
 ```viz
 {
   "type": "plot",
-  "title": "绕数采样：角度随时间增长",
+  "title": "绕数采样：x、y 分量随角度振荡",
   "expr": "sin(w * x)",
   "expr2": "cos(w * x)",
   "xmin": 0,
-  "xmax": 6.28,
+  "xmax": 6.283185307179586,
+  "piAxis": true,
   "sliders": [
     { "name": "w", "min": -3, "max": 3, "step": 1, "value": 1 }
   ]
 }
 ```
 
-这不是完整的基本群计算器，但滑杆 `w` 表示有符号圈数：正数逆时针，负数顺时针，0 是可收缩回路。
+这不是完整的基本群计算器：实线 $\sin(wx)$ 是回路的纵坐标、虚线 $\cos(wx)$ 是横坐标，两条合起来才是一条回路。滑杆 `w` 是角频率，也就是有符号圈数：正数逆时针，负数顺时针，0 停在原地。
 
 ```python title="用角度增量近似绕数"
 import math  # math 提供反三角函数 atan2 和圆周率 pi
@@ -76,7 +77,7 @@ for k in range(1, len(loop)):
     previous = loop[k - 1]
     current = loop[k]
     raw_turn = math.atan2(current[1], current[0]) - math.atan2(previous[1], previous[0])
-    # % 把相邻转角规范到 (-pi, pi]，避免跨越正负分界时误判方向
+    # % 把相邻转角规范到 [-pi, pi)，避免跨越正负分界时误判方向
     turn = (raw_turn + math.pi) % (2 * math.pi) - math.pi
     angle_sum += turn
 
@@ -132,7 +133,7 @@ for points in loops:
     for k in range(1, len(points)):
         x1, y1 = points[k - 1]
         x2, y2 = points[k]
-        # % 先折回周期区间，再把转角规范到 (-pi, pi]，避免绕圈时跳变
+        # % 先折回周期区间，再把转角规范到 [-pi, pi)，避免绕圈时跳变
         turn = math.atan2(y2, x2) - math.atan2(y1, x1)
         turn = (turn + math.pi) % (2 * math.pi) - math.pi
         total += turn
