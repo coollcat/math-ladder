@@ -10,6 +10,9 @@ track:
   - scientific-computing
 stage: university-core
 difficulty: 4
+introduces_math: []
+introduces_builtin: []
+introduces_import: []
 introduces_concepts:
   - convex-hull
   - delaunay-triangulation
@@ -77,7 +80,7 @@ $$V_i=\bigl\lbrace q \mid \lVert q-p_i\rVert\le \lVert q-p_j\rVert\ \ \forall j\
 
 1. 先按 $x$ 再按 $y$ 排序，得 $(0,0),(0,3),(1,2),(2,4),(3,3),(4,1),(5,2)$；
 2. 从左往右扫，维护一个栈，只保留"左转"的点：$(0,0)\to(0,3)$ 左转？$\mathrm{cross}((0,0),(0,3),(1,2))=(0)(2)-(3)(1)=-3<0$，**右转，弹掉 $(0,3)$**；
-3. 继续：栈里 $(0,0),(2,4),(3,3)$，遇 $(4,1)$ 时 $\mathrm{cross}=-9<0$，弹 $(3,3)$；遇 $(5,2)$ 时 $\mathrm{cross}((0,0),(4,1),(5,2))=3>0$，**留下**；
+3. 继续：处理 $(3,3)$ 时 $\mathrm{cross}((0,0),(2,4),(3,3))=-6<0$，弹掉 $(2,4)$，栈变 $(0,0),(3,3)$；遇 $(4,1)$ 时 $\mathrm{cross}=-9<0$，再弹 $(3,3)$；遇 $(5,2)$ 时 $\mathrm{cross}((0,0),(4,1),(5,2))=3>0$，**留下**；
 4. 下壳得 $(0,0),(4,1),(5,2)$；反向再扫一遍得上壳 $(5,2),(2,4),(0,3),(0,0)$；
 5. 拼起来去重：凸包 = $(0,0),(4,1),(5,2),(2,4),(0,3)$，共 **5 个顶点**——$(1,2)$ 与 $(3,3)$ 被包在里面。
 
@@ -152,9 +155,12 @@ def in_circle(a, b, c, d):
     bd = (b[0] - d[0], b[1] - d[1])
     cd = (c[0] - d[0], c[1] - d[1])
     # in-circle 行列式：三行分别是 (位移, 位移的平方长度)
-    det = (ad[0] * (bd[1] * (cd[0] ** 2 + cd[1] ** 2) - (cd[1] * (bd[0] ** 2 + bd[1] ** 2)))
-           - bd[0] * (ad[1] * (cd[0] ** 2 + cd[1] ** 2) - (cd[1] * (ad[0] ** 2 + ad[1] ** 2)))
-           + (ad[0] ** 2 + ad[1] ** 2) * (bd[1] * cd[0] - bd[0] * cd[1]))   # 沿第一行展开
+    ad2 = ad[0] ** 2 + ad[1] ** 2
+    bd2 = bd[0] ** 2 + bd[1] ** 2
+    cd2 = cd[0] ** 2 + cd[1] ** 2
+    det = (ad[0] * (bd[1] * cd2 - cd[1] * bd2)      # 沿第一行展开
+           - ad[1] * (bd[0] * cd2 - cd[0] * bd2)
+           + ad2 * (bd[0] * cd[1] - bd[1] * cd[0]))
     return det > 0
 
 print(in_circle(A, B, C, (1.0, 1.0)))    # 圆内的点

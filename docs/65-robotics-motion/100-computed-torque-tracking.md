@@ -78,7 +78,7 @@ $$\tau=M(q)\left(\ddot q_d+K_d\dot e+K_p e\right)+C(q,\dot q)\dot q+g(q),\qquad 
 2. 临界阻尼的误差解形如 $e(t)=(1+\omega_n t)\,e^{-\omega_n t}$（重根的标配解）；
 3. 令 $(1+5t)e^{-5t}=0.1$：试 $t=0.46$，$(1+2.3)\times e^{-2.3}=3.3\times0.1003\approx0.331$，还太大；
 4. 再试 $t=0.92$：$(1+4.6)\times e^{-4.6}=5.6\times0.01005\approx0.056<0.1$，已越过；
-5. 夹出答案约 $t\approx0.85$ 秒——半秒清零是工业焊缝跟踪的日常节奏。
+5. 夹出答案约 $t\approx0.78$ 秒（$t=0.75$ 时 0.112、$t=0.80$ 时 0.092，二分几步就收口）——亚秒级清零是工业焊缝跟踪的日常节奏。
 
 ## 5. 动手实验
 
@@ -87,7 +87,7 @@ $$\tau=M(q)\left(\ddot q_d+K_d\dot e+K_p e\right)+C(q,\dot q)\dot q+g(q),\qquad 
 ```viz
 {
   "type": "plot",
-  "title": "临界阻尼误差包络 (1+5t)·exp(-5t)：0.85 秒左右过 0.1 线",
+  "title": "临界阻尼误差包络 (1+5t)·exp(-5t)：0.78 秒左右过 0.1 线",
   "expr": "(1+5*x)*exp(-5*x)",
   "xmin": 0,
   "xmax": 1
