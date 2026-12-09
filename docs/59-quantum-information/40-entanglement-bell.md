@@ -48,7 +48,7 @@ $$\lvert\Phi^+\rangle=\frac{1}{\sqrt2}\bigl(\lvert00\rangle+\lvert11\rangle\bigr
 
 **张量积**（速写）：两个单比特状态 $\begin{pmatrix}a\\b\end{pmatrix}$ 与 $\begin{pmatrix}c\\d\end{pmatrix}$ 拼联合状态的办法是把所有分量交叉相乘，得四维向量 $(ac,ad,bc,bd)^T$——维数从 2 变 $2\times2=4$，这就是量子计算存储威力与模拟困难的共同根源。
 
-**纠缠态**：不能写成任何乘积态 $\lvert\psi\rangle_A\otimes\lvert\phi\rangle_B$ 的双比特状态。贝尔态 $\lvert\Phi^+\rangle$ 是最纯的样本。
+**纠缠态**：不能写成任何乘积态 $\lvert\psi\rangle_A\otimes\lvert\phi\rangle_B$ 的双比特状态。贝尔态 $\lvert\Phi^+\rangle$ 是最典型的样本。
 
 **关联函数与 CHSH 组合**：两地各选测量方向（角度）$a,a'$ 与 $b,b'$，记 $E(a,b)$ 为两地结果乘积的平均值（同号 +1、异号 −1 的平均）。定义
 
@@ -72,7 +72,7 @@ $$S=\bigl|E(a,b)-E(a,b')\bigr|+\bigl|E(a',b)+E(a',b')\bigr|$$
 
 **例 2（经典阵营的极限表演）**：假设每个光子对出厂时就带一份密约 λ（均匀随机的偏振角），两地测量各自返回"λ 是否过检偏器"的 ±1 判定。可以推出关联是斜线：
 
-$$E_{cl}(\Delta)=1-\frac{2\Delta}{\pi}\qquad(\Delta\ \text{为两地角度差，弧度})$$
+$$E_{cl}(\Delta)=1-\frac{2\lvert\Delta\rvert}{\pi}\qquad(\Delta\ \text{为两地角度差，弧度}，\lvert\Delta\rvert\le\pi)$$
 
 代入精心挑选的四角度 $a=0^\circ,\ a'=45^\circ,\ b=22.5^\circ,\ b'=67.5^\circ$：
 
@@ -147,7 +147,7 @@ print(f"经典 S = {round(s_value(E_cl), 4)}")
 print(f"量子 S = {round(s_value(E_q), 4)}   （上限 2 被突破！）")
 ```
 
-量子阵营交出约 **2.389 > 2**：只要实验测出这样的 S，"事前约定"世界观当场出局。真实物理实验（如 1982 年阿斯佩等人及 2015 年后的无漏洞实验）正是这么裁决的，贝尔、克劳泽、阿斯佩、蔡林格因此获 2022 年诺贝尔物理学奖。
+量子阵营交出约 **2.389 > 2**：只要实验测出这样的 S，"事前约定"世界观当场出局。真实物理实验（如 1982 年阿斯佩等人及 2015 年后的无漏洞实验）正是这么裁决的，克劳泽、阿斯佩、蔡林格因此获 2022 年诺贝尔物理学奖（贝尔已于 1990 年去世）。
 
 ### 快问快答
 
@@ -227,17 +227,17 @@ $$S_q=\lvert\cos45^\circ-\cos135^\circ\rvert+\lvert\cos(-45^\circ)+\cos(-45^\cir
 ## 7. 选读：为什么最简隐变量模型是斜线
 
 <details>
-<summary>选读 · 三角形面积论证</summary>
+<summary>选读 · 弧长/区间论证</summary>
 
 沿用例 2 中“按出厂偏振角过检偏器”的阈值判定，两地结果是 ±1 值，密约 λ 均匀随机。关联
 
-$$E(\Delta)=\frac{2}{\pi}\int_0^{\pi} A(\lambda)B(\lambda-\Delta)\,d\lambda$$
+$$E(\Delta)=\frac{1}{\pi}\int_0^{\pi} A(\lambda)B(\lambda-\Delta)\,d\lambda$$
 
 关键观察：对固定的 λ，把 B 平移 Δ 相当于在圆上挪动分割点，**符号翻转的区间总长恰为 2Δ**（两段各 Δ），而圆周全长 $2\pi$。于是异号概率 $P_{异}=\frac{2\Delta}{2\pi}=\frac{\Delta}{\pi}$，同号概率 $P_{同}=1-\frac{\Delta}{\pi}$，代入定义：
 
 $$E=P_{同}-P_{异}=1-\frac{2\Delta}{\pi}$$
 
-一条由三角形围出的斜线。而贝尔的天才在于证明：不管合法的 ±1 隐变量判定函数长什么样，CHSH 组合恒不超过 2；这里算的是最能展示几何直觉的代表模型。量子余弦在 $\Delta=\pm\frac{\pi}{8}$ 处的斜率比这条经典斜线更陡，硬是从它的包围圈里探出头去。
+一条斜线。而贝尔的天才在于证明：不管合法的 ±1 隐变量判定函数长什么样，CHSH 组合恒不超过 2；这里算的是最能展示几何直觉的代表模型。量子余弦在 $\Delta=\pm\frac{\pi}{8}$ 处的值比这条经典斜线更高（$0.9239$ 对 $0.75$）——$\cos$ 在 $[0,\pi/2]$ 上是凹函数，图像从两端点连线的上方探出头去。
 
 </details>
 

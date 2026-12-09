@@ -120,7 +120,7 @@ print("归一化重合度 =", overlap_sq)
 
 **误区二**："你以为内积是个实数。" 复内积一般带虚部——虚部编码的是两条路径之间的**相位差账目**。真正直接当概率用的永远是它的模平方。
 
-**误区三**："你以为 braket 只是换个写法好看。" 它是把'变换、对偶、投影'统一成代数的坐标纸：门作用写成 $U\lvert\psi\rangle$，期望值写成 $\langle\psi\rvert U^\dagger U\lvert\psi\rangle$，酉性 $U^\dagger U=I$ 当场变成一句'总长不变'的自检口令。
+**误区三**："你以为 braket 只是换个写法好看。" 它是把'变换、对偶、投影'统一成代数的坐标纸：门作用写成 $U\lvert\psi\rangle$，长度自检写成 $\langle\psi\rvert U^\dagger U\lvert\psi\rangle$（可观测量的期望值则是 $\langle A\rangle=\langle\psi\rvert A\lvert\psi\rangle$），酉性 $U^\dagger U=I$ 当场变成一句'总长不变'的自检口令。
 
 :::
 
