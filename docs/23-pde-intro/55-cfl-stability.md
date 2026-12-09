@@ -130,7 +130,7 @@ dt = 0.06                    # 时间步长
 dx = 0.1                     # 空间步长
 
 r = dx / dt                  # ← 公式反了：CFL 数应是 c·dt/dx
-growth = 2 * r - 1           # 迎风格式放大系数的实部形式（r 修正后才有意义）
+growth = abs(1 - 2 * r)      # 最坏相位 π 处的放大倍数 |G|（r 修正后才有意义）
 stable = r <= 1              # 迎风格式的稳定区间：0 <= r <= 1
 print(round(r, 3))           # 第一行与 @check 对位
 print(round(growth, 3))      # 第二行与 @check 对位
@@ -148,7 +148,7 @@ dt = 0.06        # 时间步长
 dx = 0.1         # 空间步长
 
 r = c * dt / dx  # 修正后：CFL 数是 c·dt/dx
-growth = 2 * r - 1   # 迎风格式放大系数的一个极值
+growth = abs(1 - 2 * r)   # 最坏相位 π 处的 |G|
 stable = r <= 1      # 0 <= r <= 1 才稳
 print(round(r, 3))      # 1.2
 print(round(growth, 3)) # 1.4
