@@ -75,15 +75,15 @@ $$L_{fs}\text{(dB)} = 32.44 + 20\log_{10} f_{\text{MHz}} + 20\log_{10} d_{\text{
 
 ## 4. 分步例题
 
-**例**：家用路由器 EIRP 上限 20 dBm（中国 ISM 规定），收发各配 2 dBi 天线，工作在 2450 MHz，直线距离 10 米。求接收功率与对 −70 dBm 灵敏度的余量。
+**例**：家用路由器 EIRP 上限 20 dBm（中国 ISM 规定；EIRP 已含发射天线增益），接收端配 2 dBi 天线，工作在 2450 MHz，直线距离 10 米。求接收功率与对 −70 dBm 灵敏度的余量。
 
 1. 算频率项：$\log_{10} 2450 \approx 3.39 \Rightarrow 20\times3.39 = 67.8$；
 2. 算距离项：$d = 0.01$ km，$\log_{10} 0.01 = -2 \Rightarrow 20\times(-2) = -40$；
 3. 合并 FSPL：$32.44 + 67.8 - 40 = 60.2$ dB；
-4. 列账单：$P_r = 20 + 2 + 2 - 60.2 = -36.2$ dBm；
-5. 余量：$-36.2 - (-70) = 33.8$ dB——家底非常厚，这就是为什么 10 米内 Wi-Fi 从不因为自由空间损耗而掉线。
+4. 列账单：$P_r = 20 + 2 - 60.2 = -38.2$ dBm；
+5. 余量：$-38.2 - (-70) = 31.8$ dB——家底非常厚，这就是为什么 10 米内 Wi-Fi 从不因为自由空间损耗而掉线。
 
-检查量级：−36 dBm 属于"信号极强"区间（手机 Wi-Fi 图标满格通常在 −40 dBm 以上），账单自洽。
+检查量级：−38 dBm 属于"信号极强"区间（手机 Wi-Fi 图标满格通常在 −40 dBm 以上），账单自洽。
 
 ## 5. 动手实验
 
@@ -113,14 +113,13 @@ import math
 # sliders: distance_m=10 [1:100:1]
 
 f_mhz = 2450          # 工作频率（MHz）
-pt = 20               # 发射功率（dBm），中国 ISM 上限
-gt = 2                # 发射天线增益（dBi）
+eirp = 20             # 等效全向辐射功率（dBm），中国 ISM 上限（已含发射天线增益）
 gr = 2                # 接收天线增益（dBi）
 sens = -70            # 接收机灵敏度（dBm）
 
 d_km = distance_m / 1000
 loss = 32.44 + 20 * math.log10(f_mhz) + 20 * math.log10(d_km)   # FSPL 速算公式
-pr = pt + gt + gr - loss                                        # 链路预算加法
+pr = eirp + gr - loss                                          # 链路预算加法
 margin = pr - sens
 print(f"d={distance_m}m FSPL={round(loss, 1)} dB")
 print(f"Pr={round(pr, 1)} dBm, margin={round(margin, 1)} dB")
@@ -131,7 +130,7 @@ else:
     print("链路可用")
 ```
 
-怎么玩：从 1 米拖到 100 米，余量从约 54 dB 一路被啃到约 14 dB——正好每十年距离赔 20 dB，每翻一倍距离 FSPL 恰好涨 6 dB。这还只是自由空间的账：任何一堵墙再吃走十几 dB，余量立刻告急（墙的账单见本章挑战题）。
+怎么玩：从 1 米拖到 100 米，余量从约 52 dB 一路被啃到约 12 dB——正好每十年距离赔 20 dB，每翻一倍距离 FSPL 恰好涨 6 dB。这还只是自由空间的账：任何一堵墙再吃走十几 dB，余量立刻告急（墙的账单见本章挑战题）。
 
 ### 实验 3（python）：画出发射功率的"生存地图"
 
@@ -139,7 +138,7 @@ else:
 import math
 import matplotlib.pyplot as plt
 
-pt, gt, gr, sens = 20, 2, 2, -70    # 同实验 2 的参数打包赋值
+eirp, gr, sens = 20, 2, -70    # 同实验 2 的参数打包赋值
 f_mhz = 2450
 
 ds = []
@@ -148,7 +147,7 @@ for i in range(1, 200):              # 距离 1 到 199 米
     d = float(i)
     loss = 32.44 + 20 * math.log10(f_mhz) + 20 * math.log10(d / 1000)
     ds.append(d)
-    prs.append(pt + gt + gr - loss)
+    prs.append(eirp + gr - loss)
 
 plt.plot(ds, prs, label="Pr(dBm)")
 plt.axhline(sens, color="tomato", linestyle="--")   # 灵敏度生死线
@@ -159,7 +158,7 @@ plt.legend()
 plt.grid(True)
 ```
 
-纯几何上，曲线要到约 490 米才碰到红色虚线——自由空间里的 Wi-Fi 其实"跑得非常远"；但现实中几堵墙就能把这 400 多米的家底挥霍殆尽，这就是室内覆盖必须按墙计账的原因。
+纯几何上，曲线要到约 390 米才碰到红色虚线——自由空间里的 Wi-Fi 其实"跑得非常远"；但现实中几堵墙就能把这近 400 米的家底挥霍殆尽，这就是室内覆盖必须按墙计账的原因。
 
 ### 快问快答
 
