@@ -105,7 +105,10 @@ plt.scatter(xs_flash, ys_flash, s=80)     # s 控制点的大小
 plt.title("每隔 0.16 秒闪一次灯的篮球轨迹")
 plt.grid(True)
 
-print(f"起点 {(xs_flash[0], ys_flash[0])}，终点 {(round(xs_flash[-1],1), round(ys_flash[-1],1))}")
+y_end = ys_flash[-1]                 # 终点纵坐标
+if abs(y_end) < 1e-9:                # abs 取绝对值；浮点误差让 -1.8e-15 显示成 -0.0，先归零
+    y_end = 0
+print(f"起点 {(xs_flash[0], ys_flash[0])}，终点 {(round(xs_flash[-1],1), round(y_end,1))}")
 print("看疏密：出发段拉得开、临顶段挤作一团？调转方向验证你的猜想")
 ```
 
