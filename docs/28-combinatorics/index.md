@@ -16,17 +16,6 @@ difficulty: 3
 
 ## 学习路线
 
-1. [加法原理与乘法原理进阶](./10-count-principles.md)：串联相乘、并联相加、补集救场；
-2. [排列、组合与多重集](./20-permutations-combinations.md)：挑人与排座次的分账公式，重复字母的"外观不变税"；
-3. [容斥原理](./30-inclusion-exclusion.md)：重叠区域的多退少补，加减交替的会计制度；
-4. [鸽笼原理](./40-pigeonhole.md)：不看过程、只数容器的存在性重炮；
-5. [递推与特征方程](./50-recurrence-characteristic.md)：从滚雪球到一步到位的通项公式；
-6. [普通生成函数入门](./55-generating-functions.md)：把数列压进多项式胶囊——斐波那契变代数题，卷积当场演示乘法。
-7. [Catalan 数与 Stirling 数](./57-catalan-stirling.md)：两类会数数的数列——括号嵌套、二叉轮廓、三角剖分、Dyck 路径数出来的是同一个 Catalan；分堆与排圈则分属两类 Stirling 数。
-8. [二项式系数与杨辉三角](./60-binomial-pascal.md)：展开式的选择地图，行和 2 的幂；
-
-这一章按下面的路线图推进（八个模块现已全部上线）：
-
 1. [加法原理与乘法原理进阶](./10-count-principles.md)——你要从家到新学校报到，行李很多，只能坐车；
 2. [排列、组合与多重集](./20-permutations-combinations.md)——班上选三人参加数学竞赛；
 3. [容斥原理](./30-inclusion-exclusion.md)——班主任做统计："报数学社的举手"——45 只手；

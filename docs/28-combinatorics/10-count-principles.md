@@ -116,10 +116,9 @@ print(ratio > 25)            # 验证“多一位≈翻 26 倍”
 import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(7, 4))
-ax.plot([0, 1], [0, 1.5], color="gray")          # plot 两点连线：根→地铁分支
-ax.plot([0, 1], [0, -1.5], color="gray")
 for m in range(4):                                # 地铁 M1~M4
     y_m = 1.5 - m * 1.0
+    ax.plot([0, 1], [0, y_m], color="gray")       # plot 两点连线：根→地铁分支
     ax.text(1, y_m, "M" + str(m + 1), fontsize=11)
     for b in range(2):                            # 接驳校巴 B1/B2
         ax.plot([1.15, 2.15], [y_m, y_m + 0.35 if b == 0 else y_m - 0.35], color="#3b74d6", alpha=0.6)
