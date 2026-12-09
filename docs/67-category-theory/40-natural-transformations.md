@@ -176,7 +176,7 @@ print(verdict == [True, True])
 <details>
 <summary>点开查看逐步解答</summary>
 
-设两个函子作用在小集合范畴的两个对象 $A,B$ 上，$K$ 让 $K(A)=K(B)=T$。要从 $Id\Rightarrow K$，须对每个对象配箭头 $\alpha_X:C(X)\to T$，且方形对每支 $f:A\to B$ 要求 $id_T\circ\alpha_A=\alpha_B\circ C(f)$……当 $C(f)$ 只是 $id_T$ 时条款退化为 $\alpha_A=\alpha_A$，恒真——所以"塌向一点"的方向畅通无阻（比如每个元素全都指向那个唯一据点 $T$ 的常值函数族）。反向 $K\Rightarrow Id$ 则需要 $T$ 能朝每个 $C(A)$ 各发一支合适的箭：除非这些回程都有定义（例如全体同为单点集），否则寸步难行。结论记一条就行：**塌缩方向天生自然，还原方向要碰运气**——信息不对称正是这组概念的日常表情。
+设两个函子作用在小集合范畴的两个对象 $A,B$ 上，$K$ 让 $K(A)=K(B)=T$。要从 $Id\Rightarrow K$，须对每个对象配箭头 $\alpha_X:X\to T$，且方形对每支 $f:A\to B$ 要求 $id_T\circ\alpha_A=\alpha_B\circ f$。取 $\alpha_X\equiv T$（每个元素都指向唯一点）时，两边都是常值映射，条款对任意 $f$ 自动成立——"塌向一点"的方向畅通无阻。反向 $K\Rightarrow Id$ 则需要 $T$ 能朝每个对象 $X$ 各发一支 $\beta_X:T\to X$，自然性又要求 $\beta_B=f\circ\beta_A$ 对**所有** $f:A\to B$ 同时成立：一个点要在每支箭头下同时落到各自指定的位置，除非范畴退化（例如全体同为单点集），否则寸步难行。结论记一条就行：**塌缩方向天生自然，还原方向要碰运气**——信息不对称正是这组概念的日常表情。
 </details>
 
 ## 7. 选读：Eilenberg–Mac Lane 的初心
