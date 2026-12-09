@@ -114,7 +114,7 @@ ax = fig.add_subplot(projection="3d")                   # 首现参数：project
 ax.plot_wireframe(np.array(X), np.array(Y), np.array(Z),
                  color="lightgray", linewidth=0.5)          # 线框图：只画网格线
 
-phi0, lam0 = math.pi / 3, math.pi / 4                   # 考察点：北纬 60°、东经 45°
+phi0, lam0 = math.pi / 3, math.pi / 4                   # 考察点：北纬 30°、东经 45°（极角 60°）
 p0 = [math.sin(phi0) * math.cos(lam0),
       math.sin(phi0) * math.sin(lam0),
       math.cos(phi0)]

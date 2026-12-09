@@ -46,7 +46,7 @@ exits:
 
 $$\text{cut}(\mathcal C)=\lbrace(u,v)\in E:c(u)\ne c(v)\rbrace.$$
 
-Ratio cut 把切边数量除以各组大小乘积：
+Ratio cut 把切边数量除以各组大小、再对各组求和：
 
 $$\text{RatioCut}=\sum_{k}\frac{\text{cut}(C_k,V\setminus C_k)}{|C_k|}.$$
 
