@@ -124,7 +124,7 @@ for i in range(4):
         x = (c1 * b2 - c2 * b1) / det          # 克莱姆法则解交点
         y = (a1 * c2 - a2 * c1) / det
         if is_feasible(x, y):
-            verts.append((round(x, 6), round(y, 6)))
+            verts.append((round(x, 6) + 0.0, round(y, 6) + 0.0))   # +0.0 把 -0.0 归成 0.0
 
 best_z = -1
 for vx, vy in verts:                           # 只在顶点上比目标值
