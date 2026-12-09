@@ -30,7 +30,7 @@ exits:
 
 ## 1. 从一个场景开始
 
-样机摆在工作台上：电机偶尔嗡一声不转，位置读数偶尔跳一下，串口偶尔出半个乱码，客户现场还会偶发复位。16 门课学完了，工具箱塞满了：电机模型、PWM、编码器、PID、采样、调度、状态机、总线、去耦、EMC、闭环……
+样机摆在工作台上：电机偶尔嗡一声不转，位置读数偶尔跳一下，串口偶尔出半个乱码，客户现场还会偶发复位。17 门课学完了，工具箱塞满了：电机模型、PWM、编码器、PID、采样、调度、状态机、总线、去耦、EMC、闭环……
 
 可现在的问题是：**先翻哪一课？**
 
@@ -182,7 +182,7 @@ print("  CISPR 限值 40/47 dBµV/m        单味 EMC 药 8~20 dB")
 # @check: power-integrity
 # @check: stepper
 # @check: control-timing
-# @hint: 复位级（丢数据、会伤机）永远排在动力级之前：把 brownout 这一分支提到 motor_stall 前面
+# @hint: 复位级（丢数据、会伤机）永远排最前：brownout 提到最前面；丢步（stepper）也比振铃更靠底层，motor_stall 要排在 control_jitter 之前
 def triage(brownout, motor_stall, control_jitter):
     if control_jitter:
         return "control-timing"
