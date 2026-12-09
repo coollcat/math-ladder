@@ -52,9 +52,10 @@ exits:
 | --- | --- | --- |
 | 零空集 | $\mu(\varnothing)=0$ | 空无一物长度为零 |
 | 可数可加 | 两两不交的 $A_1,A_2,\dots$ 满足 $\mu\bigl(\bigcup_n A_n\bigr)=\sum_n \mu(A_n)$ | 不相交就逐个加，无穷列也一样 |
-| 区间基准 | 在数轴上 $\mu([a,b])=b-a$ | 长度与常识一致 |
 
 满足这些规则的 $\mu$ 叫**测度**；能被 $\mu$ 赋值的集合叫**可测集**（哪一些子集有资格拿到值，下一课细讲）。
+
+Lebesgue 测度的归一化是单独一条：数轴上的长度还要求 $\lambda([a,b])=b-a$。它**不是**测度公理——计数测度、点测度 $\delta_0$、概率测度都不满足它。
 
 两条立刻能推出的结论：
 
@@ -69,7 +70,7 @@ $$\mu(\lbrace x\rbrace)=\lim_{n\to\infty}\mu\Bigl(\Bigl[x-\tfrac{1}{n},\,x+\tfra
 1. 各自长度：$3$ 与 $3$；
 2. 直接相加得 6——但重叠段 $[2,3]$ 被数了两次；
 3. 重叠段长度为 1，扣掉一次：$6-1=5$；
-4. 验证：$A\cup B=[0,5]$，长度恰为 5 ✓。测度论里这叫容斥：$\mu(A\cup B)=\mu(A)+\mu(B)-\mu(A\cap B)$；一般地总有 $\mu(A\cup B)\le\mu(A)+\mu(B)$，相等当且仅当几乎不重叠。
+4. 验证：$A\cup B=[0,5]$，长度恰为 5 ✓。测度论里这叫容斥：$\mu(A\cup B)=\mu(A)+\mu(B)-\mu(A\cap B)$；一般地总有次可加性 $\mu(A\cup B)\le\mu(A)+\mu(B)$，当 $\mu(A\cup B)<\infty$ 时等号成立当且仅当 $\mu(A\cap B)=0$。
 
 **例 2**：点集 $\lbrace1,\tfrac12,\tfrac13,\dots\rbrace$ 加上 0，总长度是多少？
 
@@ -90,8 +91,8 @@ $$\mu(\lbrace x\rbrace)=\lim_{n\to\infty}\mu\Bigl(\Bigl[x-\tfrac{1}{n},\,x+\tfra
   "max": 12,
   "op": "+",
   "sliders": [
-    { "name": "a", "min": 0, "max": 9, "step": 1, "value": 3 },
-    { "name": "b", "min": 0, "max": 9, "step": 1, "value": 4 }
+    { "name": "a", "min": 0, "max": 6, "step": 1, "value": 3 },
+    { "name": "b", "min": 0, "max": 6, "step": 1, "value": 4 }
   ]
 }
 ```

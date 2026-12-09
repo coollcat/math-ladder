@@ -22,7 +22,7 @@ Riemann 积分切开横轴，Lebesgue 积分先测量纵轴上的水平层。这
 3. [康托集与外测度](./20-cantor-outer-measure.md)——拿一根 $[0,1]$ 长的铁丝，从正中间剪掉开区间 $(\tfrac13,\tfrac23)$，再把每段的中三分之一无穷剪下去：最后剩下的铁丝有多长？；
 4. [可测函数](./30-measurable-functions.md)——上一章的 [Riemann 积分的严格定义](../19-real-analysis/50-riemann-upper-lower.md)见识过数学史上著名的恶棍：Dirichlet 函数——有理数处取 1、无理数处取 0，Riemann 当场拒收；换个问法它却可能变乖；
 5. [勒贝格积分思想](./40-lebesgue-integral.md)——数一罐硬币有两种方式；
-6. [Radon-Nikodym 定理：密度的正式护照](./45-radon-nikodym.md)——"密度"这个词在初等概率里是直觉，在测度论里要靠绝对连续与 RN 导数才站得住；条件期望由此获得严格身份；
+6. [Radon-Nikodym 定理：密度的出生证](./45-radon-nikodym.md)——"密度"这个词在初等概率里是直觉，在测度论里要靠绝对连续与 RN 导数才站得住；条件期望由此获得严格身份；
 7. [收敛定理](./50-convergence-theorems.md)——严格分析里还有一张老通行证叫一致收敛：它要求函数列全员齐步走；
 8. [乘积测度与 Fubini：交换积分次序的资格](./55-product-fubini.md)——有限表格按行加、按列加当然一样；无穷世界里这份“显然”要重新考试；
 9. [概率论的测度论视角](./60-probability-as-measure.md)——掷一次硬币，正面概率 $\tfrac12$——小学就会。

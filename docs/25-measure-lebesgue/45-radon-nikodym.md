@@ -89,9 +89,9 @@ RN 导数：$f(1) = 2/1 = 2$，$f(2) = 0$，$f(3) = 5$。**离散世界里"密�
 
 **例 2（连续情形：正态分布对长度测度的密度）**：
 
-$$\mu(A) = \int_A \frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu_0)^2/(2\sigma^2)}\,dx$$
+$$\mu(A) = \int_A \frac{1}{\sqrt{2\pi}\sigma}e^{-(x-m)^2/(2\sigma^2)}\,dx$$
 
-对照定义，$\dfrac{d\mu}{d\lambda}(x) = \dfrac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu_0)^2/(2\sigma^2)}$，其中 $\lambda$ 是 Lebesgue 测度。
+对照定义，$\dfrac{d\mu}{d\lambda}(x) = \dfrac{1}{\sqrt{2\pi}\sigma}e^{-(x-m)^2/(2\sigma^2)}$，其中 $\lambda$ 是 Lebesgue 测度，$m$ 是正态分布的均值（这里不用 $\mu$，免得和测度撞名）。
 
 **这就是概率密度函数存在的理由**——它是概率测度对 Lebesgue 测度的 RN 导数。
 
@@ -178,8 +178,8 @@ for key in nu:
 ```python title="连续情形：数值积分验证 RN 导数"
 import math
 
-def normal_pdf(x, mu0, sigma):        # 标准正态密度：它就是 RN 导数
-    return math.exp(-((x - mu0) ** 2) / (2 * sigma ** 2)) / (math.sqrt(2 * math.pi) * sigma)
+def normal_pdf(x, m, sigma):        # 正态密度：它就是 RN 导数
+    return math.exp(-((x - m) ** 2) / (2 * sigma ** 2)) / (math.sqrt(2 * math.pi) * sigma)
 
 # 用矩形法在 [-8, 8] 上积分（第 14 章数值积分的思路）
 N = 20000
