@@ -32,9 +32,9 @@ exits:
 
 $$x+y=2,\qquad x+(1+\varepsilon)y=2+\varepsilon\qquad(\varepsilon=10^{-10})$$
 
-显然原本设计的答案是 $x=y=1$（把 $\varepsilon$ 当作设计余量补进去后方程完全一致）。可是传感器有一个刻度的读数偏差：第二个方程右端被记成了 $2+1.00000007\times10^{-7}$——改动只有**亿分之一量级**。解出来的立柱受力却变成 $y=1000$、$x=-998$：不但数值翻了三个数量级，方向都反了。
+显然原本设计的答案是 $x=y=1$（把 $\varepsilon$ 当作设计余量补进去后方程完全一致）。可是传感器有一个刻度的读数偏差：第二个方程右端被记成了 $2+1.00000007\times10^{-7}$——相对改动只有**亿分之几**。解出来的立柱受力却变成 $y=1000$、$x=-998$：不但数值翻了三个数量级，方向都反了。
 
-误差没有引人注目的来源：输入只抖了 $10^{-10}$，输出却翻了 $10^{3}$ 倍。这一课要回答的问题很根本——**有些题目天生自带放大镜**。这口锅不该算法背。
+误差没有引人注目的来源：输入只抖了 $10^{-7}$ 量级（相对约 $10^{-8}$），输出却翻了 $10^{3}$ 倍。这一课要回答的问题很根本——**有些题目天生自带放大镜**。这口锅不该算法背。
 
 ## 2. 直觉解释
 
@@ -61,7 +61,7 @@ $$x+y=2,\qquad x+(1+\varepsilon)y=2+\varepsilon\qquad(\varepsilon=10^{-10})$$
 }
 ```
 
-横轴就是扰动 $\varepsilon$ 本身（越靠左越小）、纵轴是解被推走的位置：曲线在左端疯狂上扬——**微小分母除出巨大结果**，与引子里"亿分之一进、千倍出"是同一张图的两种画法。
+横轴就是扰动 $\varepsilon$ 本身（越靠左越小）、纵轴是解被推走的位置：曲线在左端疯狂上扬——**微小分母除出巨大结果**，与引子里"亿分之几进、千倍出"是同一张图的两种画法。
 
 ## 3. 正式定义
 
@@ -92,7 +92,7 @@ $$\frac{\lVert \delta x\rVert}{\lVert x\rVert}\;\le\;\kappa(A)\cdot\frac{\lVert 
 2. 求逆：$\det A=\varepsilon$，$A^{-1}=\dfrac{1}{\varepsilon}\begin{pmatrix} 1+\varepsilon & -1 \\ -1 & 1 \end{pmatrix}$；
 3. 逆的行范数：两行分别是 $(2+\varepsilon)/\varepsilon$ 与 $2/\varepsilon$，取大者 $\lVert A^{-1}\rVert_\infty=(2+\varepsilon)/\varepsilon$；
 4. 相乘得条件数 $\kappa=\dfrac{(2+\varepsilon)^2}{\varepsilon}\approx\dfrac{4}{\varepsilon}$：$\varepsilon=10^{-10}$ 时 $\kappa\approx4\times10^{10}$；
-5. 验证预言：右端第二分量偏移 $\delta=2^{-6}=0.015625$，相对输入误差约 $\delta/\lVert b\rVert_\infty=0.015625/2\approx0.8\%$；而解的第二分量从 $0$ 直接跳到 $\delta/\varepsilon\approx1.56\times10^{8}$——输入动了不到 $1\%$，输出却放大了约 $2\times10^{10}$ 倍，恰好是 $\kappa\approx4\times10^{10}$ 的一半，方向一致：**$\kappa$ 是上界，实际放大再大也翻不过它**。
+5. 验证预言：右端第二分量偏移 $\delta=2^{-6}=0.015625$，相对输入误差 $\lVert\delta b\rVert_\infty/\lVert b\rVert_\infty\approx0.015625/2.02\approx0.78\%$；解的第二分量 $y$ 从 $1$ 跳到 $1+\delta/\varepsilon\approx1.5625\times10^{8}$，以真解 $\lVert x\rVert_\infty=1$ 归一，解的相对误差约 $1.56\times10^{8}$。两者之比约 $2\times10^{10}$，是 $\kappa\approx4\times10^{10}$ 的一半（若改用扰动后解的范数 $\lVert x+\delta x\rVert_\infty$ 归一，这个比值只有约 $128$）。方向一致：**$\kappa$ 是上界，实际放大再大也翻不过它**。
 
 顺带留意第 2 步：逆矩阵的分母是 $\det A=\varepsilon$——行列式趋于零（奇异）的过程中条件数必然爆炸，这两个概念是同一枚硬币的两面。
 
