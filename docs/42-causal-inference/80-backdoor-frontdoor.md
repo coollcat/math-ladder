@@ -119,7 +119,9 @@ for uv in (0, 1):
     e_off = avg(pick(lambda r: r[0] == uv and r[7] == 0))
     backdoor += w_u * (e_on - e_off)
 
-px = len(pick(lambda r: r[7] == 1)) / len(rows)   # P(X=1)，此模型里恰为一半
+px = {}                                     # P(X=x′)：此模型里报名与否各半
+for xv in (0, 1):
+    px[xv] = len(pick(lambda r: r[7] == xv)) / len(rows)
 frontdoor = {"on": 0.0, "off": 0.0}
 for forced in ("on", "off"):
     xv = 1 if forced == "on" else 0
@@ -129,7 +131,7 @@ for forced in ("on", "off"):
         inner = 0.0
         for xp in (0, 1):
             cell = pick(lambda r: r[8] == mv and r[7] == xp)
-            inner += (len(cell) / len(rows)) * avg(cell)
+            inner += px[xp] * avg(cell)      # 内层权重：P(X=x′)，不是联合概率
         frontdoor[forced] += pm_x * inner
 
 print("天真:", naive_gap, "| 真实:", god_gap)
@@ -138,7 +140,7 @@ print("前门:", frontdoor["on"], "-", frontdoor["off"],
       "=", frontdoor["on"] - frontdoor["off"])
 ```
 
-输出 `天真: 0.5`、`后门: 0.25`、`前门: 0.875 - 0.625 = 0.25`。注意三处纪律：`backdoor` 循环里的分层权重用全体占比 $P(U)$；`frontdoor` 内层把每个 $(m,x')$ 格的人数摊回总人口；全部判定只用 $(x,m,y,u)$ 计数，未碰过那五枚噪声硬币的真身。
+输出 `天真: 0.5`、`后门: 0.25`、`前门: 0.875 - 0.625 = 0.25`。注意三处纪律：`backdoor` 循环里的分层权重用全体占比 $P(U)$；`frontdoor` 内层用人群占比 $P(X{=}x')$ 给每个 $(m,x')$ 格加权（不是联合概率 $P(m,x')$）；全部判定只用 $(x,m,y,u)$ 计数，未碰过那五枚噪声硬币的真身。
 
 ### 快问快答
 
