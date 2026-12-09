@@ -140,7 +140,7 @@ for trial in range(40):          # 叠画 40 段随机双比特波形
     ys = []
     for i in range(2 * pts):
         base = s1 if i < pts else s2        # 前后半各是一个符号
-        x = (i - pts / 2) / pts             # 时间轴：两比特的中点跳变对齐 0
+        x = (i - pts / 2) / pts             # 时间轴：单位是比特，x=0 约在第一个符号的眼心，跳变在 x≈0.47
         xs.append(x)
         ys.append(base + random.gauss(0, noise))
     plt.plot(xs, ys, color="steelblue", linewidth=0.6, alpha=0.5)   # alpha：透明度
