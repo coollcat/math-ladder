@@ -88,9 +88,9 @@ $$y^* \mid y,X,x^* \sim N\left(x^{*T}\mu_n,\ \sigma^2 + x^{*T}\Sigma_n x^*\right
 1. $X=\begin{pmatrix}1&1\\1&2\\1&3\end{pmatrix}$,$y=(3.1,5.2,6.8)^T$;
 2. $\Sigma_n^{-1}=\Sigma_0^{-1}+\frac{1}{\sigma^2}X^TX\approx\begin{pmatrix}12.01&24\\24&56.01\end{pmatrix}$;
 3. $\Sigma_n\approx\begin{pmatrix}0.579&-0.248\\-0.248&0.124\end{pmatrix}$;
-4. $\mu_n=\Sigma_n\cdot\frac{1}{\sigma^2}X^Ty\approx(0.004, 2.57)^T$。
+4. $\mu_n=\Sigma_n\cdot\frac{1}{\sigma^2}X^Ty\approx(1.33, 1.85)^T$(其中 $\frac{1}{\sigma^2}X^Ty=(60.4, 135.6)^T$)。
 
-后验斜率约 2.57(真实值 2),截距约 0(真实值 1)--数据量少时先验仍有影响。
+后验截距约 1.33(真实值 1)、斜率约 1.85(真实值 2)。弱先验下它几乎就是最小二乘解(OLS 为 $(1.333, 1.85)$)--先验只把估计轻轻拉向 0;真正体现贝叶斯的地方是 $\Sigma_n$:它同时给出了参数的联合不确定范围。
 
 ## 5. 动手实验
 
