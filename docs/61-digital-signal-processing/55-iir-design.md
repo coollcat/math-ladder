@@ -11,6 +11,19 @@ track:
   - scientific-computing
 stage: university-core
 difficulty: 4
+introduces_math: []
+introduces_builtin: []
+introduces_import: []
+introduces_concepts:
+  - bilinear-transform
+  - butterworth-response
+  - iir-pole-placement
+  - jury-stability-criterion
+applications:
+  - audio-filtering
+  - biosignal-noise-removal
+exits:
+  - engineering
 ---
 
 # IIR 滤波器设计：用反馈换陡峭
@@ -146,28 +159,37 @@ for alpha in [0.3, 0.8, 0.95]:
 再看 FIR 与 IIR 在同等"陡峭度"下的成本差：
 
 ```python title="同样陡度，FIR 要多少抽头？"
+import math
+
 def fir_lowpass_ideal(cutoff, taps):
     """理想低通（sinc）加矩形窗：抽头越多越接近理想"""
     h = []
     center = (taps - 1) / 2
     for n in range(taps):
         x = n - center
-        if abs(x) < 1e-9:
+        if abs(x) < 1e-9:                 # 中心点：sinc 的极限值是 1
             h.append(2 * cutoff)
         else:
-            h.append((2 * cutoff) * (__import__("math").sin(2 * 3.141592653589793 * cutoff * x) / (2 * 3.141592653589793 * cutoff * x)) * 2 * cutoff)
+            h.append(2 * cutoff * math.sin(2 * math.pi * cutoff * x) / (2 * math.pi * cutoff * x))
     return h
 
-import math
+def magnitude(h, f):
+    """零相位幅频响应 |H(f)|；f 以「周期/样本」为单位"""
+    re = sum(h[n] * math.cos(2 * math.pi * f * n) for n in range(len(h)))
+    im = sum(h[n] * math.sin(2 * math.pi * f * n) for n in range(len(h)))
+    return math.hypot(re, im)             # hypot：直角三角形的斜边 = 复数的模
+
 for taps in [7, 31, 127]:
     h = fir_lowpass_ideal(0.2, taps)
-    # 用第一个零点之后的旁瓣高度粗略衡量"陡不陡"
-    peak = max(abs(v) for v in h[:taps // 2])
-    print(f"FIR 抽头 {taps:>3}：主瓣峰值 {peak:.4f}")
+    # 过渡带宽度：|H| 从 0.9 掉到 0.1 的频率跨度，直接衡量「陡不陡」
+    grid = [i / 1000 for i in range(501)]
+    f_pass = max(f for f in grid if f < 0.2 and magnitude(h, f) >= 0.9)
+    f_stop = min(f for f in grid if f > 0.2 and magnitude(h, f) <= 0.1)
+    print(f"FIR 抽头 {taps:>3}：过渡带宽度 {f_stop - f_pass:.3f}")
 print("而同样指标下 IIR 常只需 5~8 阶 —— 反馈把系数换成了计算量")
 ```
 
-FIR 要靠增加抽头数才能靠近理想响应，IIR 用几个反馈系数就达到了——**代价是相位非线性**（各频率的延迟不同，波形会变形）。选谁，取决于你更在乎"省算力"还是"波形不变形"。
+过渡带宽度大致与抽头数成反比：抽头从 7 加到 127（约 18 倍），过渡带从 0.141 收到 0.008（约 18 倍）。FIR 要靠增加抽头数才能靠近理想响应，IIR 用几个反馈系数就达到了——**代价是相位非线性**（各频率的延迟不同，波形会变形）。选谁，取决于你更在乎"省算力"还是"波形不变形"。
 
 ### 快问快答
 

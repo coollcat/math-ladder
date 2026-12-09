@@ -105,13 +105,15 @@ $$X[k]=E+W\cdot O,\qquad X[k+N/2]=E-W\cdot O$$
 n = n_samples                          # 一帧采样的个数
 
 direct = n * n                         # 直接 DFT：每个桶都扫一遍全部样本
-levels = n.bit_length() - 1            # bit_length：二进制位数，恰为 log2 的整数部分
-fast = (n // 2) * levels               # 分治：每层 N/2 只蝴蝶 × 共 log2 N 层
-
-print("N =", n)
-print("直接法乘法:", direct)
-print("分治法乘法:", fast)
-print("省了", round(direct / fast), "倍")
+if n & (n - 1):                        # 按位与：不是 2 的幂时结果不为 0
+    print("N =", n, "不是 2 的幂：分治 FFT 需要混合基或补零，下面的对比不成立")
+else:
+    levels = n.bit_length() - 1        # bit_length：二进制位数，恰为 log2 的整数部分
+    fast = (n // 2) * levels           # 分治：每层 N/2 只蝴蝶 × 共 log2 N 层
+    print("N =", n)
+    print("直接法乘法:", direct)
+    print("分治法乘法:", fast)
+    print("省了", round(direct / fast), "倍")
 ```
 
 几档锚点帮你定位手感：$N=256$ 时省 64 倍，$N=1024$ 省 205 倍，$N=4096$ 已经拉开 683 倍。实时频谱分析正是踩着这条曲线才成立的。
@@ -131,7 +133,7 @@ def dft_direct(sig):                   # 定义式硬算：返回 (实部, 虚�
         for t in range(n):
             ang = -2 * math.pi * k * t / n
             re = re + sig[t] * math.cos(ang)
-            im = im - sig[t] * math.sin(ang)
+            im = im + sig[t] * math.sin(ang)
         out.append((re, im))           # 圆括号打包一对复数的实虚部
     return out
 

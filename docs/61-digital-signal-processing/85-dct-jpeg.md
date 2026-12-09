@@ -137,7 +137,7 @@ for m, val, u, v in keep:
     for r in range(8):
         for c in range(8):
             # 重建只叠加保留下来的系数——被丢掉的条纹不再出现，这就是 JPEG 的损失来源
-            rec[r][c] = rec[r][c] + val \
+            rec[r][c] = rec[r][c] + alpha(u) * alpha(v) * val \
                 * math.cos((2 * r + 1) * u * math.pi / 16) \
                 * math.cos((2 * c + 1) * v * math.pi / 16)
 
