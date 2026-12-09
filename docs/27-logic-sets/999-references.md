@@ -18,10 +18,10 @@ difficulty: 3
 ```paper
 # @title: Georg Cantor 与集合论诞生
 # @authors: Georg Cantor（康托尔）
-# @year: 1874
+# @year: 1895
 # @venue: 超穷数理论
 # @tag: 原著
-# @desc: 对角线证明实数不可数：无穷也有大小之分。
+# @desc: 集合论与超穷数的奠基之作：实数不可数（1874 年首证，1891 年又给对角线证明），无穷也有大小之分。
 # @page: https://en.wikipedia.org/wiki/Georg_Cantor
 # @pdf64: aHR0cHM6Ly9hcmNoaXZlLm9yZy9kb3dubG9hZC9jb250cmlidXRpb25zdG9mMDBjYW50cmljaC9jb250cmlidXRpb25zdG9mMDBjYW50cmljaC5wZGY=
 ```

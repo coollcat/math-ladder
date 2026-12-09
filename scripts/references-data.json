@@ -184,12 +184,12 @@
   ],
   "08-sequences": [
     {
-      "t": "Liber Quadratorum 与斐波那契数列",
+      "t": "Liber Quadratorum（平方数之书）",
       "a": "Fibonacci（斐波那契）",
       "y": 1225,
       "v": "数列与递推的经典案例",
       "g": "原著",
-      "d": "兔子问题留下的数列，成为递推与归纳法最好的入门教材。",
+      "d": "平方数与勾股数的数论专著，书中的归纳论证正好接上本章的递推与归纳法。",
       "p": "https://en.wikipedia.org/wiki/Fibonacci",
       "f": "https://archive.org/download/jstor-2974039/2974039.pdf"
     },
@@ -690,10 +690,10 @@
     {
       "t": "Georg Cantor 与集合论诞生",
       "a": "Georg Cantor（康托尔）",
-      "y": 1874,
+      "y": 1895,
       "v": "超穷数理论",
       "g": "原著",
-      "d": "对角线证明实数不可数：无穷也有大小之分。",
+      "d": "集合论与超穷数的奠基之作：实数不可数（1874 年首证，1891 年又给对角线证明），无穷也有大小之分。",
       "p": "https://en.wikipedia.org/wiki/Georg_Cantor",
       "f": "https://archive.org/download/contributionstof00cantrich/contributionstof00cantrich.pdf"
     },
