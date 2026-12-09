@@ -11,6 +11,20 @@ track:
   - optimization-control
 stage: university-core
 difficulty: 3
+introduces_math: []
+introduces_builtin: []
+introduces_import: []
+introduces_concepts:
+  - continuity-equation
+  - bernoulli-equation
+  - reynolds-number
+  - viscosity
+applications:
+  - pipe-flow
+  - aerodynamics
+  - hydraulics
+exits:
+  - engineering
 ---
 
 # 流体基础：连续性、伯努利与雷诺数
