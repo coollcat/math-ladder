@@ -35,7 +35,7 @@ exits:
 
 ## 3. 正式定义
 
-设顶点集 $V=\lbrace v_0,\ldots,v_n\rbrace$。一个 $k$ 维单纯形是 $k+1$ 个仿射无关顶点的凸包：
+设顶点集 $V=\lbrace v_0,\ldots,v_n\rbrace$。一个 $k$ 维单纯形是 $k+1$ 个仿射无关（affinely independent，即不退化：两点不重合、三点不共线、四点不共面）顶点的凸包：
 
 $$[v_0,\ldots,v_k]$$
 
