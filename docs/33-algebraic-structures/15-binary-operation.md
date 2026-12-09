@@ -110,7 +110,7 @@ for candidate_index in range(len(names)):   # len 取元素个数；逐个下标
         identity = names[candidate_index]   # 记下这个合格候选
 
 print("closed:", closed)     # 逗号分隔打印
-print("identity:", identity)   # 应得 1
+print("identity:", identity)   # 应得 e：灯开关表 [[e,r],[r,e]] 的单位元是 e，不是乘法例子的 1
 ```
 
 第一个双重循环查封闭性；第二个循环轮流假设某个元素是单位元，并从行、列两侧验证。
