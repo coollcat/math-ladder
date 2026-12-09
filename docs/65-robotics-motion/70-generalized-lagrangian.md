@@ -72,15 +72,15 @@ $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot q_i}\right)-\frac{\partial L
 
 ## 4. 分步例题
 
-**例**：单摆，摆长 $L$、质量 $m$，取广义坐标 $q=\theta$（偏离竖直方向的角度）。推出运动方程。
+**例**：单摆，摆长 $\ell$、质量 $m$，取广义坐标 $q=\theta$（偏离竖直方向的角度）。推出运动方程。
 
-1. 质心速率 $v=L\dot\theta$，动能 $T=\frac12 mL^2\dot\theta^2$；
-2. 以最低点为基准，升高 $h=L(1-\cos\theta)$，势能 $V=mgL(1-\cos\theta)$；
-3. 拉格朗日量 $L=T-V=\frac12 mL^2\dot\theta^2-mgL(1-\cos\theta)$；
-4. 逐项读：$\partial L/\partial\dot\theta=mL^2\dot\theta$，对 $t$ 取全导数得 $mL^2\ddot\theta$；$\partial L/\partial\theta=-mgL\sin\theta$；
-5. 代入方程（右边 $Q=0$）：$mL^2\ddot\theta+mgL\sin\theta=0$，约掉 $mL^2$——
+1. 质心速率 $v=\ell\dot\theta$，动能 $T=\frac12 m\ell^2\dot\theta^2$；
+2. 以最低点为基准，升高 $h=\ell(1-\cos\theta)$，势能 $V=mg\ell(1-\cos\theta)$；
+3. 拉格朗日量 $L=T-V=\frac12 m\ell^2\dot\theta^2-mg\ell(1-\cos\theta)$；
+4. 逐项读：$\partial L/\partial\dot\theta=m\ell^2\dot\theta$，对 $t$ 取全导数得 $m\ell^2\ddot\theta$；$\partial L/\partial\theta=-mg\ell\sin\theta$；
+5. 代入方程（右边 $Q=0$）：$m\ell^2\ddot\theta+mg\ell\sin\theta=0$，约掉 $m\ell^2$——
 
-$$\ddot\theta=-\frac{g}{L}\sin\theta$$
+$$\ddot\theta=-\frac{g}{\ell}\sin\theta$$
 
 注意两处福利：杆的张力（约束力）全程没露面；$\theta$ 从竖直方向量起而不是从水平方向，几何本来就简单。选好广义坐标，方程已经赢了一半。
 
