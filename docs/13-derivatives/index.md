@@ -103,9 +103,9 @@ def dS(r):
 r_best = 5.0                          # 手算结果：r³ = V/(2π) = 125
 h_best = V / (math.pi * r_best ** 2)  # 由容积约束反解出的高
 
-print(round(r_best, 1), round(h_best, 1))   # 5.0 10.0 —— 高恰好等于直径
-print(round(S(r_best), 2))                  # 471.24：最小表面积
-print(abs(dS(r_best)) < 1e-9)               # True：谷底处导数确实为零
+print(round(r_best, 1))    # 5.0：最优半径
+print(round(S(r_best), 2)) # 471.24：最小表面积
+print(round(h_best, 1))    # 10.0：此时的高恰好等于直径
 ```
 
 （顺带一提：$r^3=125$ 这种凑好的数字是教材惯例，真实容积照样同法炮制，只是立方根不再整数。）
@@ -139,6 +139,11 @@ print(round(slope))
 差商的定义是函数值之差**除以**自变量的差：
 
 ```py
+# 接着上面的练习：f(x) = x*x，x = 3，h = 0.0001
+def f(x):
+    return x * x
+x, h = 3, 0.0001
+
 slope = (f(x + h) - f(x)) / h   # 差分 ÷ 步长 = 平均变化率
 print(round(slope))             # 6
 ```
