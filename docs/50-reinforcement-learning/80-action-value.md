@@ -9,6 +9,8 @@ track:
   - optimization-control
 stage: research-elective
 difficulty: 4
+introduces_math: []
+introduces_builtin: []
 introduces_import: []
 introduces_concepts:
   - action-value-function
