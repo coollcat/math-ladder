@@ -49,19 +49,19 @@ $$\text{地砖质量}(A\times B)=\mu(A)\cdot\nu(B),$$
 
 ## 3. 正式定义
 
-**定义（乘积测度）**：设 $(X,\mu)$ 与 $(Y,\nu)$ 是两个测度空间。在 $X\times Y$ 上由矩形 $A\times B$ 生成的 sigma 代数里，乘积测度满足
+**定义（乘积测度）**：设 $(X,\mu)$ 与 $(Y,\nu)$ 是两个 **σ-有限**测度空间。在 $X\times Y$ 上由矩形 $A\times B$ 生成的 sigma 代数里，乘积测度满足
 
 $$\mu\times\nu\,(A\times B)=\mu(A)\,\nu(B),$$
 
 并可数可加地扩张到一切可测集——这正是第 10 课"先定地砖、再定全盘"的老套路在二维重演。
 
-**定理（Tonelli，非负版）**：若 $f\ge 0$ 可测，则三个积分
+**定理（Tonelli，非负版）**：设 $X$、$Y$ 都 σ-有限。若 $f\ge 0$ 可测，则三个积分
 
 $$\int\Bigl(\int f\,d\mu\Bigr)d\nu,\qquad \int\Bigl(\int f\,d\nu\Bigr)d\mu,\qquad \iint f\,d(\mu\times\nu)$$
 
 恒相等，允许同时为 $+\infty$。
 
-**定理（Fubini，可积版）**：若 $\iint|f|\,d(\mu\times\nu)<\infty$，则 $f$ 的两个累次积分与二重积分都有限且相等。
+**定理（Fubini，可积版）**：设 $X$、$Y$ 都 σ-有限。若 $\iint|f|\,d(\mu\times\nu)<\infty$，则 $f$ 的两个累次积分与二重积分都有限且相等。
 
 资格判据一句话：**非负直接放行，变号先验总账**。总账验不过，次序就不是口味问题，而是答案问题。
 
