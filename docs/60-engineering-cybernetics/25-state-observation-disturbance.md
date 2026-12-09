@@ -86,8 +86,8 @@ end_time = 12.0          # 时间终点：只仿真 12 个周期
 max_steps = int(end_time / h)
 
 for step in range(max_steps):
-    process_error = noise * ((step % 7) - 3) / 3   # 有界伪噪声，不用随机循环
-    measured = x_true + process_error              # 带噪声的观测
+    measurement_noise = noise * ((step % 7) - 3) / 3   # 有界伪噪声：只加在观测上，不用随机循环
+    measured = x_true + measurement_noise              # 带噪声的观测
     innovation = measured - x_hat                  # 新息：测量和预测的差
     x_hat = a * x_hat + l * innovation             # 校正观测器更新
     x_true = a * x_true + disturbance              # 真实系统受持续小扰动
@@ -104,11 +104,11 @@ print(f"绝对误差={abs(x_true-x_hat):.2f}")
 
 ```exercise
 # @title: 练习：从位置序列恢复平均速度
-# @check: 2.00
-# @check: -1.00
+# @check: 4.00
+# @check: -2.00
 # @hint: 位移差除以时间差得到平均速度；最后一段位移是负数。
 positions = [0, 2, 4, 3]
-h = 1
+h = 0.5
 speed_ab = positions[1] - positions[0]            # 错：位移差有了，但忘了除以时间
 speed_cd = (positions[-1] + positions[2]) / h     # 错：掉头段应该用减号
 print(f"{speed_ab:.2f}")
@@ -118,7 +118,7 @@ print(f"{speed_cd:.2f}")
 <details>
 <summary>点开查看逐步解答</summary>
 
-A 到 B 的速度是 $(2-0)/1=2$；C 到 D 的速度是 $(3-4)/1=-1$。初始代码第一行忘了除以时间步长，第二行把掉头段的减号写成了加号。位置只是观测，差分后才能得到速度这类派生状态。
+A 到 B 的速度是 $(2-0)/0.5=4$；C 到 D 的速度是 $(3-4)/0.5=-2$。初始代码第一行忘了除以时间步长，第二行把掉头段的减号写成了加号。位置只是观测，差分后才能得到速度这类派生状态。
 
 </details>
 

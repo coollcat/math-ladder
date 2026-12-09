@@ -65,7 +65,7 @@ $$|S|=\frac{1}{\text{dist}(L,-1)}.$$
 
 ```python title="一阶回路的有限频率扫描"
 # sliders: K=2.0 [0.5:6.0:0.1]
-frequencies = [0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 5.00] # 频率终点只取到 5
+frequencies = [0.05, 0.10, 0.20, 0.50, 1.00, 2.00, 5.00] # 固定的一组频率采样点，逐个代入扫描
 sensitivities = []
 for omega in frequencies:
     re = K / (1 + omega * omega)      # 例题回路的实部

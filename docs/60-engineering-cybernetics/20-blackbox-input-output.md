@@ -84,11 +84,13 @@ $\Delta$ 是探测步长，$\varepsilon$ 是测量误差。若 $G$ 随 $u$ 变�
 def blackbox(u):
     return 6.0 * u / (1.0 + u)
 
-up = blackbox(center + delta)     # 向右探测一次
-down = blackbox(center - delta)   # 向左探测一次
-gain = (up - down) / (2 * delta)
+u_right = center + delta          # 右端点
+u_left = max(0.0, center - delta) # 阀门开度不能为负：左端点截在 0
+up = blackbox(u_right)           # 向右探测一次
+down = blackbox(u_left)          # 向左探测一次
+gain = (up - down) / (u_right - u_left)   # 用真实跨度，截断后区间不再对称
 
-print(f"探测区间=[{center-delta:.2f}, {center+delta:.2f}]")
+print(f"探测区间=[{u_left:.2f}, {u_right:.2f}]")
 print(f"平均输出增益={gain:.3f}")
 print(f"中心输出={blackbox(center):.3f}")
 ```

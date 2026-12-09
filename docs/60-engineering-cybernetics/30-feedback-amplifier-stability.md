@@ -94,10 +94,17 @@ for step in range(max_steps):
 print(f"终点时间={max_steps*h:.0f}步")
 print(f"闭环极点={a-gain:.2f}")
 print(f"最大幅值={largest_abs:.4f}")
-print("判定=" + ("stable" if abs(a-gain)<1 else "unstable"))
+margin = abs(a - gain)      # 极点到原点的距离
+if margin < 1 - 1e-9:
+    verdict = "stable"     # 严格在单位圆内：幅值衰减
+elif margin <= 1 + 1e-9:
+    verdict = "marginal"   # 恰在单位圆上：等幅振荡
+else:
+    verdict = "unstable"   # 已经出圈：幅值增长
+print("判定=" + verdict)
 ```
 
-把增益拖过 1.9，最大幅值从衰减转为增长。这个玩具模型只有一阶滞后；连续系统还会有多个相位滞后叠在一起。
+把增益拖过 1.9，最大幅值从衰减转为增长；恰好 1.9 时极点在 $-1$，判定为 marginal（等幅振荡）。这个玩具模型只有一阶滞后；连续系统还会有多个相位滞后叠在一起。
 
 ## 6. 练习
 
