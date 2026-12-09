@@ -57,7 +57,7 @@ $$VR_\varepsilon(P)=\lbrace \sigma\subset P\mid d(p,q)\le\varepsilon\ \text{对�
 | 1.5 | 01,12 | 无 | 1 |
 | 2.0 | 01,12,02 | 三角形 | 1 |
 
-注意最后一步虽然三点不在同一位置，Rips 仍按规则填入三角形。
+注意最后一步：0 与 2 的距离正好等于上限 2，按「≤」判据仍连边；三条边齐全，Rips 就按团规则补上三角形。
 
 ## 5. 动手实验
 
@@ -71,7 +71,7 @@ $$VR_\varepsilon(P)=\lbrace \sigma\subset P\mid d(p,q)\le\varepsilon\ \text{对�
 拖动十个点构造一个环、两个团或噪声尾巴。未来 Rips 过滤盘会提供横轴双轴拖拽和实时连线；当前先手工观察哪些点应该被阈值连上。
 
 ```python title="按上限生成 Rips 边"
-points = [[0, 0], [1, 0], [0.5, 0.85]]  # 四个共线点：间距 1、1.2、2.8，阈值一变边集就跟着变
+points = [[0, 0], [1, 0], [0.5, 0.85]]  # 三个点：两两距离 1、约 0.99、约 0.99；ε=1 时三边齐全，按团规则补一个面
 epsilon = 1.0  # ε 是 Vietoris–Rips 的过滤参数：距离 ≤ ε 就连一条边
 edges = []  # edges 存点对编号，顺序固定为 i < j
 
@@ -164,7 +164,7 @@ Vietoris-Rips 复形的二维三角形什么时候加入？
 <details>
 <summary>选读 · 尺度夹逼</summary>
 
-对单位球背景中的有限点集，常有：
+对任意度量空间中的有限点集，都有：
 
 $$\check C_\varepsilon(P)\subset VR_{2\varepsilon}(P)$$
 
