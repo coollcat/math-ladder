@@ -44,9 +44,9 @@ difficulty: 4
 以下专属状态图组件尚未实现，需求集中在 `UNIT_GUIDES/31-automata.md`：
 
 - 状态机编辑器；
-- 字符串喂入动画；
-- NFA 转 DFA 可视化；
-- 接受路径高亮。
+- 字符串喂入动画。
+
+NFA 转 DFA 可视化与接受路径高亮已由 `aut-subset-build`（45 课）、`aut-nfa-guess`（40 课）落地。
 
 :::note[生产状态]
 
@@ -160,7 +160,7 @@ print(state)
 
 "奇偶"是两状态自动机的经典：遇 1 翻转，遇 0 不动：
 
-```py
+```text
 if ch == "1":
     state = 1 - state   # 0 变 1、1 变 0
 print(state)            # 1

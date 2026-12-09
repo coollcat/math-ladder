@@ -207,8 +207,6 @@ plt.legend()
   "expr": "(b^a / gamma(a)) * x^(a-1) * exp(-b*x)",
   "xmin": 0.01,
   "xmax": 15,
-  "ymin": 0,
-  "ymax": 1,
   "sliders": [
     {"name": "a", "min": 0.5, "max": 10, "step": 0.5, "value": 2},
     {"name": "b", "min": 0.5, "max": 5, "step": 0.5, "value": 1}

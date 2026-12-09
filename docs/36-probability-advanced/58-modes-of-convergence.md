@@ -42,8 +42,8 @@ difficulty: 4
 
 | 收敛方式 | 记号 | 定义 | 强度 |
 | --- | --- | --- | :---: |
-| 几乎处处收敛 | $X_n \xrightarrow{a.s.} X$ | $P\!\left(\lim_{n\to\infty} X_n = X\right) = 1$ | 最强① |
-| $L^p$ 收敛 | $X_n \xrightarrow{L^p} X$ | $E|X_n - X|^p \to 0$ | 强② |
+| 几乎处处收敛 | $X_n \xrightarrow{a.s.} X$ | $P\!\left(\lim_{n\to\infty} X_n = X\right) = 1$ | 强（与 $L^p$ 不可比） |
+| $L^p$ 收敛 | $X_n \xrightarrow{L^p} X$ | $E|X_n - X|^p \to 0$ | 强（与 a.s. 不可比） |
 | 依概率收敛 | $X_n \xrightarrow{P} X$ | $\forall \varepsilon>0:\ P(|X_n - X| > \varepsilon) \to 0$ | 中 |
 | 依分布收敛 | $X_n \xrightarrow{d} X$ | $F_{X_n}(x) \to F_X(x)$ 在 $F_X$ 的连续点处 | 最弱 |
 
