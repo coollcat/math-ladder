@@ -112,6 +112,7 @@ plt.ylim(0, 0.45)
 ### 实验 2（python）：单样本 t 检验
 
 ```python title="检验样本均值是否等于 70"
+import numpy as np
 from scipy.stats import ttest_1samp
 
 np.random.seed(42)
@@ -128,6 +129,7 @@ print(f"在 α=0.05 下 {'拒绝' if p_value < 0.05 else '不拒绝'} H0")
 ### 实验 3（python）：双样本 t 检验
 
 ```python title="比较两组学生的成绩"
+import numpy as np
 from scipy.stats import ttest_ind
 
 np.random.seed(42)
@@ -144,6 +146,7 @@ print(f"p 值: {p_value:.4f}")
 ### 实验 4（python）：配对 t 检验
 
 ```python title="同一组学生培训前后对比"
+import numpy as np
 from scipy.stats import ttest_rel
 
 np.random.seed(42)
@@ -190,8 +193,8 @@ print(f"p 值: {p_value:.4f}")
 
 ```exercise
 # @title: 练习：计算单样本 t 统计量
-# @check: t statistic: 3.162
-# @check: p value: 0.0039
+# @check: t statistic: 8.340
+# @check: p value: 0.0000
 # @hint: t = (X_bar - mu0) / (s / sqrt(n))，然后用 scipy.stats.t.sf 或 ttest_1samp
 import numpy as np
 from scipy.stats import ttest_1samp
@@ -201,7 +204,7 @@ data = [23, 25, 28, 24, 27, 26, 29, 22, 25, 28,
         24, 26, 27, 23, 25, 28, 26, 24, 27, 25]
 
 # 检验 H0: mu = 22
-t_stat, p_val = ttest_1samp(data, popmean=22)
+t_stat, p_val = ttest_1samp(data, popmean=25)  # ← 问题在这：零假设值写错了
 
 print(f"t statistic: {t_stat:.3f}")
 print(f"p value: {p_val:.4f}")
