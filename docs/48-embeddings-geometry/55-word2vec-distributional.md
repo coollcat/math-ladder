@@ -60,7 +60,7 @@ $$C_{ij} = \sum_{t} \; [\text{中心词}_t = i] \times [j \text{ 出现在位置
 
 **word2vec 的负采样目标**：对真实搭配（中心词 $w$，上下文词 $c$），拉高它们共存的机会、压低随机假搭配的机会：
 
-$$\max \; \log\sigma(\vec v_c \cdot \vec u_w) \;+\; k \cdot \log\sigma(-\vec v_{c'} \cdot \vec u_w), \quad c' \text{ 按噪声分布抽取}$$
+$$\max \; \log\sigma(\vec v_c \cdot \vec u_w) \;+\; \sum_{k}\log\sigma(-\vec v_{c_k'} \cdot \vec u_w), \quad c_k' \text{ 按噪声分布抽取}$$
 
 $\vec u$ 与 $\vec v$ 是同一词的两套角色向量（中心 / 上下文），训练结束通常取一套当最终词向量。假搭配的抽样分布常取词频的 $\frac{3}{4}$ 次幂——略微提拔生僻词，免得全是"的、了、是"陪跑。
 

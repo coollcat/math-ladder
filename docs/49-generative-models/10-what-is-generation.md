@@ -108,7 +108,7 @@ for h in heights:          # 先算均值，给直方图立个参照
 mean = total / len(heights)
 print(f"平均身高 {round(mean, 1)} cm")
 
-plt.hist(heights, bins=[150, 156, 162, 168, 174, 180], edgecolor="black")
+plt.hist(heights, bins=[150, 156, 162, 168, 174, 186], edgecolor="black")
 # bins 直接给出分组边界：每一根柱子是一个"概率桶"
 plt.axvline(mean, color="tomato", linestyle="--")   # 均值参考线
 plt.xlabel("height (cm)")

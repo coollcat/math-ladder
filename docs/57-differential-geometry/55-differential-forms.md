@@ -168,20 +168,16 @@ print("注意第三个分量 = ∂Q/∂x - ∂P/∂y = 2x - 2x = 0 —— 这正
 
 再看那个 $-1$ 是从哪来的——**反对称性是全部秘密**：
 
-```python title="楔积的反对称：符号翻转换了什么"
+```python title="楔积的反对称：交换一次，符号翻转"
 def wedge(a, b):
-    """两个 1-形式 dx、dy 的楔积，用 (系数, 是否翻转) 表示"""
-    return (a[0] * b[0], a[1] + b[1])     # 系数相乘，翻转次数相加
+    """两个 1-形式 (系数, 基向量下标) 的楔积 → (系数, 有序基对)"""
+    (ca, ia), (cb, ib) = a, b
+    sign = 1 if ia < ib else -1          # 基向量顺序被交换，就要付一个负号
+    return (ca * cb * sign, tuple(sorted((ia, ib))))
 
-# dx ∧ dy 与 dy ∧ dx 的关系：翻转次数的奇偶决定符号
-dx = (1, 0)
-dy = (1, 0)
-ab = wedge(dx, dy)
-ba = wedge(dy, dx)
-sign_ab = 1 if ab[1] % 2 == 0 else -1
-# 交换后翻转次数 +1（奇偶性相反），所以符号相反
-print(f"dx∧dy 的系数 {ab[0]}，翻转 {ab[1]} 次 → 符号 {sign_ab}")
-print(f"dy∧dx 的系数 {ba[0]}，交换一次 → 符号 {-sign_ab}")
+dx, dy = (1, 0), (1, 1)                  # dx 是 0 号基，dy 是 1 号基
+print("dx∧dy =", wedge(dx, dy))         # 系数 1，基对 (0,1)
+print("dy∧dx =", wedge(dy, dx))         # 系数 −1，基对还是 (0,1)
 print("结论：dx∧dy = -dy∧dx —— 交换两条边，面元定向翻转")
 ```
 

@@ -158,6 +158,8 @@ for row in feat:               # for 直接遍历列表：逐行亮出特征图
 
 ### 实验 2：跑通后三段——池化、展平、打分、判决
 
+先跑实验 1：本块要用它算出的特征图 `feat`。
+
 ```python title="最大池化 + 展平 + 全连接 + argmax 判决"
 def maxpool2d(feat):           # 2×2 最大池化，步长 2
     h = len(feat)              # 特征图的高
