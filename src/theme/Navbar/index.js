@@ -3,6 +3,8 @@ import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
 import SearchBar from '@theme/SearchBar';
 import { useColorMode } from '@docusaurus/theme-common';
+import { useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
+import NavbarMobileSidebar from '@theme/Navbar/MobileSidebar';
 import { Icon } from '@site/src/components/icons';
 import { AUTH_EVENT, clearAuth, getAuth, loginUrlFor } from '@site/src/auth';
 import DataMenu, { OPEN_DATA_EVENT } from './DataMenu';
@@ -60,6 +62,10 @@ export default function Navbar() {
      桌面端这个容器用 display:contents 摊平（见 nav.css），视觉上与原来一模一样；
      窄屏才收成一个钮 + 面板。 */
   const [more, setMore] = useState(false);
+  /* Docusaurus 自带的移动端侧栏：桌面端不渲染（shouldRender=false）。
+     我们整体接管了 Navbar，但只接管第一层；文档章节树仍由它渲染，
+     否则 ≤996px 时 DocSidebar 注册的二级菜单没有任何容器接住。 */
+  const mobileSidebar = useNavbarMobileSidebar();
   const acctRef = useRef(null);
   const moreRef = useRef(null);
 
@@ -244,7 +250,10 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="navbar navbar--fixed-top ml-nav" aria-label="主导航">
+    <nav
+      className={'navbar navbar--fixed-top ml-nav' + (mobileSidebar.shown ? ' navbar-sidebar--show' : '')}
+      aria-label="主导航"
+    >
       <div className="ml-nav__inner">
         <Link to="/" className="ml-nav__brand" aria-label="数学阶梯 · 回到首页">
           <span className="ml-nav__seal" aria-hidden="true">
@@ -357,6 +366,19 @@ export default function Navbar() {
       {drawer && (
         <div className="ml-nav__drawer">
           {linkList(true)}
+          {!mobileSidebar.disabled && (
+            <button
+              type="button"
+              className="ml-nav__drawer-btn ml-nav__drawer-docnav"
+              onClick={() => {
+                setDrawer(false);
+                mobileSidebar.toggle();
+              }}
+            >
+              <Icon name="book" size={15} />
+              章节目录
+            </button>
+          )}
           <div className="ml-nav__drawer-modes">
             <span className="ml-nav__drawer-modelabel">外观</span>
             {modeButton(true)}
@@ -391,6 +413,12 @@ export default function Navbar() {
           </div>
         </div>
       )}
+      <div
+        role="presentation"
+        className="navbar-sidebar__backdrop"
+        onClick={mobileSidebar.toggle}
+      />
+      <NavbarMobileSidebar />
     </nav>
   );
 }

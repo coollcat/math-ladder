@@ -60,7 +60,10 @@ print('CHECKED %d' % len(data))
 
 function runPythonCompileBatch(blocks) {
   if (!blocks.length) return;
-  const res = spawnSync('python', ['-I', '-X', 'utf8', '-c', PY_BATCH_DRIVER], {
+  /* Windows 上通常只有 python，Linux/macOS 只保证 python3。
+     CI 靠软链造 python；本机没这个别名时不要静默跳过体检。 */
+  const pyBin = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  const res = spawnSync(pyBin, ['-I', '-X', 'utf8', '-c', PY_BATCH_DRIVER], {
     input: JSON.stringify(blocks),
     encoding: 'utf8',
   });

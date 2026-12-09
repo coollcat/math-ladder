@@ -273,6 +273,12 @@ function saveStore(user, storeDir, at, data) {
   const tmp = path.join(storeDir, `.${user}.${process.pid}.${randHex(4)}.tmp`);
   fs.writeFileSync(tmp, JSON.stringify({ at, data }) + '\n', 'utf8');
   fs.renameSync(tmp, file);
+  /* 学习数据里有笔记本与代码，别按 umask 落成 644。Windows 上 chmod 无意义，忽略。 */
+  try {
+    fs.chmodSync(file, 0o600);
+  } catch {
+    /* 非 POSIX 平台忽略 */
+  }
 }
 
 /* ---------------- 账号管理（子命令，走完直接退出） ---------------- */

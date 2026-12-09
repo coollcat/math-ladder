@@ -723,6 +723,15 @@ html[data-theme-choice='system'] .ml-nav__modeicon[data-mode='auto'] {
   cursor: pointer;
 }
 
+/* 抽屉里的「章节目录」：整行按钮，点开 Docusaurus 自带的移动端侧栏
+   （≤996px 时 DocSidebar 的二级菜单只有它能接住）。 */
+.ml-nav__drawer-docnav {
+  display: flex;
+  width: 100%;
+  margin: 0.45rem 0 0.1rem;
+  justify-content: center;
+}
+
 @keyframes ml-nav-drop {
   from {
     opacity: 0;
