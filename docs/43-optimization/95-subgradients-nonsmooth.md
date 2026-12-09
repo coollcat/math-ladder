@@ -104,7 +104,7 @@ $$f(y)\;\ge\; f(x) + g\,(y-x) \quad \text{对所有 } y \text{ 成立}$$
 ### 实验 1（python）：尖点上的一筒指南针
 
 ```python title="拖动 x0 和斜率 g，看支撑线是否始终躺在 |x| 下方"
-# sliders: x0=0 [-3:3:0.25], gg=-0.75 [-1:1:0.25]
+# sliders: x0=0 [-3:3:0.25], gg=-0.75 [-2:2:0.25]
 import matplotlib.pyplot as plt
 
 xs = []
