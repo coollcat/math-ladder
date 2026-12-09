@@ -103,23 +103,20 @@ $$S\to aSb\mid\varepsilon$$
 
 ```python title="展开 S -> aSb"
 def derive(n):                 # n 表示嵌套层数
-    result = ""
-    for i in range(n):         # 每层先放一个 a
-        result = result + f"a({i}) "
-    result = result + "S"
-    for i in range(n - 1, -1, -1):   # 倒序补上 b，展示包裹顺序
-        result = result + f" b({i})"
+    result = "S"
+    for _ in range(n):         # 每层都用 a…b 把已有结果包起来
+        result = "a(" + result + ")b"
     return result
 
 for n in [0, 1, 2]:
     print(f"n={n}: {derive(n)}")
 ```
 
-这不是正式解析器，而是把“外层规则包住内层结果”的过程摊开。数字编号帮助你看出哪一对 `a,b` 来自同一层。
+这不是正式解析器，而是把“外层规则包住内层结果”的过程摊开。括号让你看出哪一对 `a,b` 来自同一层。
 
-### 实验 2（python）：递归检查平衡括号
+### 实验 2（python）：迭代检查平衡括号
 
-```python title="文法思想的递归版"
+```python title="括号计数的迭代版"
 def balanced(text):
     if len(text) == 0:                 # S -> epsilon
         return True

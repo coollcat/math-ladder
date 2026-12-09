@@ -45,8 +45,8 @@ $$\check C_\varepsilon(P)=\lbrace \sigma\subset P\mid \bigcap_{p\in\sigma}\overl
 
 在直线上取中心 $0,1,2$，半径 0.8：
 
-1. 球 0 与球 1 相交于区间 $(0.2,0.8)$；
-2. 球 1 与球 2 相交于 $(1.2,1.8)$；
+1. 球 0 与球 1 相交于闭区间 $[0.2,0.8]$；
+2. 球 1 与球 2 相交于闭区间 $[1.2,1.8]$；
 3. 球 0 与球 2 不相交，因为距离 2 超过半径和 1.6；
 4. 因此只有两条边，没有三角形；
 5. 复形是一条折线，$\chi=3-2=1$。
@@ -134,7 +134,7 @@ for points, radius in triangles:  # for points, radius in triangles 拆开元组
     print(can_fill)
 ```
 
-三组分别得到最小包围半径约 0.56、大于 1、1，因此输出 `True,False,False`。
+三组分别得到最小包围半径约 0.56、1、1，因此输出 `True,False,False`（后两组的判定半径只有 0.7 和 0.5，所以都填不上面）。
 
 </details>
 

@@ -89,7 +89,7 @@ $$E[X]=\frac{a}{a+b},\quad \text{Var}(X)=\frac{ab}{(a+b)^2(a+b+1)}$$
 
 1. $E[Y]=a/(a+b)=2/7\approx0.286$；
 2. $\text{Var}(Y)=(2\times5)/(7^2\times8)=10/392\approx0.0255$；
-3. 分布左偏：众数 $=(a-1)/(a+b-2)=1/5=0.2$，小于均值。
+3. 分布右偏（正偏）：众数 $=(a-1)/(a+b-2)=1/5=0.2$，小于均值 $2/7\approx0.286$，右尾更长。
 
 ## 5. 动手实验
 
@@ -207,8 +207,6 @@ plt.legend()
   "expr": "(b^a / gamma(a)) * x^(a-1) * exp(-b*x)",
   "xmin": 0.01,
   "xmax": 15,
-  "ymin": 0,
-  "ymax": 1,
   "sliders": [
     {"name": "a", "min": 0.5, "max": 10, "step": 0.5, "value": 2},
     {"name": "b", "min": 0.5, "max": 5, "step": 0.5, "value": 1}

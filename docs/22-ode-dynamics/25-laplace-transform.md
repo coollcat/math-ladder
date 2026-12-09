@@ -34,7 +34,7 @@ exits:
 Laplace 变换就像一把"翻译器"：
 
 - **时域**（原来的微分方程）：$y'' + 3y' + 2y = f(t)$，涉及导数，难解。
-- **频域**（变换后的代数方程）：$s^2Y + 3sY + 2Y = F(s)$，只有乘法和加法，容易解。
+- **频域**（变换后的代数方程，初值自动进入）：$(s^2+3s+2)Y - (s+3)y(0) - y'(0) = F(s)$，只有乘法和加法，容易解。
 
 翻译的关键规则：$y'(t) \to sY(s) - y(0)$，$y''(t) \to s^2Y(s) - sy(0) - y'(0)$。
 
@@ -176,7 +176,7 @@ plt.grid(True)
 }
 ```
 
-拖动参数 a，观察时域函数 e^{-at} 的变化。a>0 时指数衰减（Laplace 变换为 1/(s-a)），a<0 时指数增长。a=0 时退化为常数 1（变换为 1/s）。这就是 Laplace 变换表中最基本的变换对。
+拖动参数 a，观察时域函数 e^{-at} 的变化。a>0 时指数衰减（Laplace 变换为 1/(s+a)，极点 s=-a），a<0 时指数增长（极点 s=-a>0）。a=0 时退化为常数 1（变换为 1/s）。这就是 Laplace 变换表中最基本的变换对。
 
 ## 6. 练习
 
@@ -200,19 +200,19 @@ Laplace 变换把微分方程中的 y'(t) 变成什么？
 
 ```exercise
 # @title: 一阶方程的 Laplace 变换
-# @check: y(0) = 1.0
-# @check: y(1) = 2.0
-# @check: y(5) = 2.0
+# @check: y(0) = 1.00
+# @check: y(1) = 1.86
+# @check: y(5) = 2.00
 # @hint: sY - 1 + 2Y = 4/s → Y = (4/s + 1)/(s+2)
 import numpy as np
 
 # 用 Laplace 变换得到的解析解
 def y(t):
-    return 2 - np.exp(-2 * t)   # ← 改成正确的解（提示：平衡解是 2）
+    return 2 + np.exp(-2 * t)   # ← 初值 y(0)=1：2 该加还是该减 e^{-2t}？
 
-print(f"y(0) = {y(0)}")
-print(f"y(1) = {y(1)}")
-print(f"y(5) = {y(5)}")
+print(f"y(0) = {y(0):.2f}")
+print(f"y(1) = {y(1):.2f}")
+print(f"y(5) = {y(5):.2f}")
 ```
 
 **练习 2**：求 $\mathcal{L}\lbrace t \sin(2t)\rbrace$。

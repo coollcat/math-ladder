@@ -88,7 +88,7 @@ $$f(\theta x+(1-\theta)y)\;\le\;\theta f(x)+(1-\theta)f(y)$$
 }
 ```
 
-把 $c$ 从 $0.5$ 往大拖（$2\sqrt{ab}=2$ 就是分界）：$4ab-c^2$ 一路减小，绿色"local minimum"在 $c=2$ 处正好退成临界态（"degenerate"）；把 $a$ 或 $b$ 拖成负数（$4ab-c^2<0$）才会翻成红色的"saddle"——这条由正转负的线，正是凸与不凸的分界。
+把 $c$ 从 $0.5$ 往大拖（$2\sqrt{ab}=2$ 就是分界）：$4ab-c^2$ 一路减小，绿色"local minimum"在 $c=2$ 处正好退成临界态（"degenerate"）；把 $a$、$b$ 拖成一正一负（或让 $4ab-c^2<0$）才会翻成红色的"saddle"——这条由正转负的线，正是凸与不凸的分界。注意 $a,b$ 同为负且 $4ab-c^2>0$ 时是倒扣的碗（local maximum），不是 saddle。
 
 ### 实验 2：一维对比——碗与丘陵
 
@@ -111,6 +111,7 @@ $$f(\theta x+(1-\theta)y)\;\le\;\theta f(x)+(1-\theta)f(y)$$
 
 ```python title="随机抽查一万对点的弦不等式"
 import random
+random.seed(0)                  # 固定种子：抽查结果可复现
 
 def f(x):                       # 换成你想检验的函数
     return x * x

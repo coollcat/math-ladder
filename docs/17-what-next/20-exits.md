@@ -64,6 +64,23 @@ $$36 \to 38 \to 40 \to 43 \to 45 \to 46 \to 47 \to 48 \to 49 \to 50$$
 「出口定了就一条道走到黑」——恰恰相反，出口是用来**起步**的。走到半路换方向极其正常：很多人在 38 章统计推断才发现自己喜欢理论，也有人在 25 章测度论发现工程更香。路线图服务你，不是你服务路线图。
 :::
 
+### 一个叠加的例子：newton-neural
+
+[newton-neural](https://github.com/newton-physics/newton-neural) 是 Newton 物理引擎上的「学习动力学」库：先用参考求解器并行录轨迹，训练一个接触感知的流式 Transformer 来预测下一步状态，最后把模型当求解器推进上千个世界。它正好踩在「工程计算 × 数据与 AI」的交叉口上，可以当一张装备清单用：
+
+| 仓库里的数学 | 本站这一站 |
+| --- | --- |
+| 向量、矩阵乘、张量视图与批处理 | [线性代数](../11-linear-algebra/index.md)、[线性代数进阶](../21-linear-algebra-advanced/index.md) |
+| 刚体运动学、位姿变换、四元数与旋转向量 | [机器人运动数学](../65-robotics-motion/index.md) |
+| 梯度、反向传播、AdamW 与 Muon | [优化](../43-optimization/index.md)、[深度学习](../46-deep-learning/index.md) |
+| 浮点精度、TF32/FP16/BF16 与 Newton–Schulz 迭代 | [数值分析](../44-numerical-analysis/index.md) |
+| 滑窗因果注意力、KV 缓存与 SwiGLU | [Transformer 数学](../47-transformer/index.md) |
+| 轨迹采样、高斯扰动、归一化与误差分位数 | [概率进阶](../36-probability-advanced/index.md)、[统计推断](../38-statistical-inference/index.md) |
+| PPO 训练闭环与仿真到现实 | [强化学习](../50-reinforcement-learning/index.md)、[控制与反馈](../52-control/index.md) |
+| 替代模型、可微仿真（规划中）与参数辨识 | [科学计算与神经算子](../55-scientific-ml/index.md) |
+
+如果这条交叉口对你有吸引力，顺着表里的链接补齐，再回头读它的文档会顺得多。
+
 ## 4. 小测验
 
 ```quiz

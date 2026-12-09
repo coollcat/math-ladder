@@ -130,6 +130,7 @@ print("完整输出:", ys)
 import math                      # 用 pi 和 sin
 import random                    # 随机数库（卷一已引入）
 import matplotlib.pyplot as plt
+random.seed(0)                   # 固定随机种子：人人跑出同一张图
 
 N = 120                          # 信号长度
 clean = []                       # 干净真信号：两个正弦的叠加

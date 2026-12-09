@@ -4,6 +4,7 @@ lesson_id: quantum-information/grover-shor
 prereqs:
   - quantum-information/bloch-sphere
   - quantum-information/interference-hadamard
+  - quantum-information/qft-phase-estimation
 volume: 5
 layer: L11
 track:
@@ -17,7 +18,6 @@ introduces_import: []
 introduces_concepts:
   - amplitude-amplification
   - grover-search
-  - quantum-fourier-transform
   - shor-period-finding
 applications:
   - quantum-computing
@@ -89,7 +89,7 @@ $$\lvert j\rangle\ \longmapsto\ \frac{1}{\sqrt N}\sum_k \exp\left(\frac{2\pi i\,
 
 ## 5. 动手实验
 
-横轴是 Grover 轮数 x，纵轴是目标态概率 $\sin^2((2k+1)\theta)$。滑块 a 就是 Grover 角 θ（由 N 决定）：默认 0.52 弧度 $\approx30^\circ$ 正是 N=4——曲线在 x=1 处顶到 1，一轮即中：
+横轴是 Grover 轮数 x，纵轴是目标态概率 $\sin^2((2k+1)\theta)$。滑块 a 就是 Grover 角 θ（由 N 决定）：默认 0.5236 弧度（$\pi/6$）$\approx30^\circ$ 正是 N=4——曲线在 x=1 处顶到 1，一轮即中：
 
 ```viz
 {
@@ -99,7 +99,7 @@ $$\lvert j\rangle\ \longmapsto\ \frac{1}{\sqrt N}\sum_k \exp\left(\frac{2\pi i\,
   "xmin": 0,
   "xmax": 12,
   "sliders": [
-    { "name": "a", "min": 0.05, "max": 0.6, "step": 0.01, "value": 0.52 }
+    { "name": "a", "min": 0.05, "max": 0.6, "step": 0.001, "value": 0.5236 }
   ]
 }
 ```
@@ -246,7 +246,7 @@ $N=16$ 时 $\theta=\arcsin\frac14\approx14.48^\circ$。第 4 轮的概率是 $\s
 <details>
 <summary>选读 · QFT 的一页直觉</summary>
 
-设寄存器装满 $a^x \bmod N$ 的循环节（周期 r）。对它做 QFT，相当于让每个基矢轮流当"转速探针"：周期 r 的成分与转速 $\frac{N}{r}$ 的轮盘**同频**，各探针的振幅在该频率处同相叠加——干涉把峰立起来；转速差半拍的探针则互相绞杀（第 70 课的三段式在此完整重演）。测量一次，就以高概率读到一个接近 $\frac{N}{r}$ 的整数，再用连分数（数论小工具）锁定 $r$。整套动作与卷四的离散傅里叶变换是同一枚硬币：[离散傅里叶变换](../16-fourier/65-dft.md)在经典世界里把信号拆成频率，QFT 在量子世界里把振幅里的周期拆成可测的峰——区别只在于，$2^n$ 维的变换在量子机上只花多项式个门。至于"求 $a^x\bmod N$ 的周期"为什么等价于"求分解"，例 2 的三步归约就是全部骨架；工程化的完整版还要配上相位估计与误差纠正，那是下一程的门票。
+设寄存器装满 $a^x \bmod N$ 的循环节（周期 r）。对它做 QFT，相当于让每个基矢轮流当"转速探针"：周期 r 的成分与转速 $\frac{N}{r}$ 的轮盘**同频**，各探针的振幅在该频率处同相叠加——干涉把峰立起来；转速差半拍的探针则互相绞杀（第 70 课的三段式在此完整重演）。测量一次，就以高概率读到一个接近 $\frac{N}{r}$ 的整数，再用连分数（数论小工具）锁定 $r$。整套动作与卷一的离散傅里叶变换是同一枚硬币：[离散傅里叶变换](../16-fourier/65-dft.md)在经典世界里把信号拆成频率，QFT 在量子世界里把振幅里的周期拆成可测的峰——区别只在于，$2^n$ 维的变换在量子机上只花多项式个门。至于"求 $a^x\bmod N$ 的周期"为什么等价于"求分解"，例 2 的三步归约就是全部骨架；工程化的完整版还要配上相位估计与误差纠正，那是下一程的门票。
 
 </details>
 

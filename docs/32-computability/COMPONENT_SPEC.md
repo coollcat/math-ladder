@@ -15,7 +15,7 @@ introduces_import: []
 
 # 第 32 章 · 未来可视化组件规格
 
-> 本文件只登记未来组件规格，不声明实现状态。正文当前只引用 `plot`、`truth-table`、`proof-trail` 和浮窗 Python。实现前不得把下列类型写入正式课程。
+> 本文件只登记未来组件规格，不声明实现状态。正文当前只引用 `plot`、`truth-table`、`proof-trail`、`dfa-runner` 和浮窗 Python。实现前不得把下列类型写入正式课程。
 
 ## 全局硬性约定
 

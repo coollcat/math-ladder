@@ -3,7 +3,9 @@ title: 欧拉公式
 lesson_id: complex/euler
 prereqs:
   - complex/polar
-introduces_math: []
+introduces_math:
+  - math.e
+  - math.exp
 introduces_builtin: []
 introduces_import: []
 ---

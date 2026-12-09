@@ -37,7 +37,7 @@ $$\text{面积} \approx \sum_{\text{层}} \text{层高}\times\text{地盘大小}
 
 这就是"分层蛋糕"公式的前奏：
 
-$$\int_0^1 f(x)\,dx=\int_0^{\infty}\bigl|\lbrace x:f(x)>y\rbrace\bigr|\,dy$$
+$$\int_\Omega f\,d\mu=\int_0^{\infty}\mu\bigl(\lbrace x:f(x)>y\rbrace\bigr)\,dy\qquad(f\ge 0)$$
 
 右边读作：把阈值 $y$ 从 0 抬到顶，把"高于阈值的土地面积"随高度积一遍。第 30 课你亲手量过抛物线在阈值以下的切片长度 $2\sqrt{t}$；蛋糕公式要的却是"高于阈值"的地盘，也就是定义域全长 $4$ 减去它：$4-2\sqrt{t}$。把它从 $0$ 积到 $4$，正好等于 $\int_{-2}^{2}x^2\,dx=\tfrac{16}{3}$。切片视角与面积视角，此刻合二为一。
 

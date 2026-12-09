@@ -95,7 +95,7 @@ nfa = {                        # 每个 (状态, 符号) 对应可能落点列�
 def move(states, ch):          # states 用字符串缩写表示当前子集
     result = ""
     for state in states:
-        targets = nfa[(state, ch)]
+        targets = nfa.get((state, ch), [])   # 缺键当作没有转移，空列表
         for target in targets:
             if target not in result:   # 只在名单里没有时追加
                 result = result + target

@@ -1,5 +1,5 @@
 /* 欧姆定律：V = I·R。
-   一张图同时给出三件事——V-I 特性是一条过原点的直线、斜率是 1/R（电导）、
+   一张图同时给出三件事——V-I 特性是一条过原点的直线、斜率是 R（电阻）、
    工作点与坐标轴围出的矩形面积就是功率 P = V·I = V²/R。
    电流由 circuit.dc 真解（电压源支路电流），不是套公式。 */
 import {
@@ -107,10 +107,10 @@ export default function render(host, spec) {
     ctx.beginPath();
     ctx.moveTo(gx, gy - gh); ctx.lineTo(gx, gy); ctx.lineTo(gx + gw, gy);
     ctx.stroke();
-    label(ctx, 'V (V)', gx + gw / 2, gy + 16, C.fg, { align: 'center', size: 10 });
-    label(ctx, 'I (mA)', gx - 6, gy - gh + 4, C.fg, { align: 'right', size: 10 });
+    label(ctx, 'I (mA)', gx + gw / 2, gy + 16, C.fg, { align: 'center', size: 10 });
+    label(ctx, 'V (V)', gx - 6, gy - gh + 4, C.fg, { align: 'right', size: 10 });
     label(ctx, '12', gx - 4, gy - gh + 10, C.fg, { align: 'right', size: 9 });
-    label(ctx, fmt(iMax, 0), gx - 4, gy + 3, C.fg, { align: 'right', size: 9 });
+    label(ctx, fmt(iMax, 0), gx + gw, gy + 13, C.fg, { align: 'right', size: 9 });
 
     const X = (ii) => gx + (clamp(ii, 0, iMax) / iMax) * gw;
     const Y = (vv) => gy - (clamp(vv, 0, vMax) / vMax) * gh;
@@ -135,12 +135,12 @@ export default function render(host, spec) {
     ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
     ctx.fill();
     label(ctx, 'P = V·I（面积）', gx + 8, cy - 6, C.named('purple'), { size: 10 });
-    label(ctx, '斜率 1/R', X((vMax / s.R) * 1000 * 0.62) + 6, Y(vMax * 0.62) - 6, C.accent, { size: 10 });
+    label(ctx, '斜率 R', X((vMax / s.R) * 1000 * 0.62) + 6, Y(vMax * 0.62) - 6, C.accent, { size: 10 });
 
     ro.set('电流 I', fmt(I * 1000, 2) + ' mA（' + fmt(s.V, 2) + ' V ÷ ' + fmt(s.R, 0) + ' Ω）');
-    ro.set('电阻 R', fmt(s.R, 0) + ' Ω，斜率 1/R = ' + fmt(1 / s.R * 1000, 2) + ' mS');
+    ro.set('电阻 R', fmt(s.R, 0) + ' Ω，斜率 R = ' + fmt(s.R / 1000, 3) + ' V/mA');
     ro.set('功率 P', fmt(P * 1000, 1) + ' mW' + (over ? '　⚠ 超过 1/4 W 额定，电阻会烧' : '　（1/4 W 以内）'));
-    ro.set('电导 G', fmt(1 / s.R, 5) + ' S　（R 翻倍 → I 减半，直线变平）');
+    ro.set('电导 G', fmt(1 / s.R, 5) + ' S　（R 翻倍 → 斜率翻倍，直线变陡；同 V 下 I 减半）');
   }
 
   const controls = anim(host, {

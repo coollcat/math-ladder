@@ -193,7 +193,8 @@ print(recommend('两个小区为什么互相打架'))
 
 修正版：
 
-```python  # 把三条最常用的分诊规则写成完整函数，返回方法名字符串
+```python
+# 把三条最常用的分诊规则写成完整函数，返回方法名字符串
 def recommend(task):  # 参数 task 是用户原话，函数内部逐条匹配关键词
     if '打架' in task or '同频' in task or '频率' in task:  # 先具体后一般：频率打架排在最前，避免被后面的通用词抢走
         return 'reuse-plan'

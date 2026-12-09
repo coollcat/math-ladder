@@ -103,18 +103,29 @@ ma = np.zeros(n)
 for t in range(1, n):
     ma[t] = noise[t] + 0.8 * noise[t-1]
 
+# PACF：偏自相关函数，扣掉中间各阶的间接影响后 x_t 与 x_{t-k} 的"纯"相关
+def pacf(series, nlags):
+    vals = [1.0]                                # lag 0 恒为 1
+    for k in range(1, nlags):
+        y = series[k:]                          # 目标 x_t
+        # 回归量按列排：x_{t-1}, x_{t-2}, …, x_{t-k}
+        X = np.column_stack([series[k-j-1:len(series)-j-1] for j in range(k)])
+        coef = np.linalg.lstsq(X, y, rcond=None)[0]   # 最小二乘拟合 AR(k)；rcond=None 用机器精度判秩
+        vals.append(coef[-1])                   # x_{t-k} 的系数就是 lag=k 的 PACF
+    return vals
+
 fig, axes = plt.subplots(2, 2, figsize=(10, 6))
 for i, (series, name) in enumerate([(ar, "AR(1)"), (ma, "MA(1)")]):
     # ACF：自相关函数，计算 k 步延迟的相关性
     lags = 30
     # np.corrcoef(a, b)：返回 2×2 相关系数矩阵，[0,1] 才是我们要的那一个相关系数
     acf_vals = [np.corrcoef(series[:n-k], series[k:])[0,1] for k in range(lags)]
-    # PACF：偏自相关函数，去除中间项后的纯相关
+    pacf_vals = pacf(series, lags)               # 真算 PACF，而不是拿 ACF 顶替
     axes[i,0].bar(range(lags), acf_vals, color="steelblue")
     axes[i,0].set_title(f"{name} - ACF")
     axes[i,0].set_ylim(-1, 1)
-    axes[i,1].bar(range(lags), acf_vals, color="coral")  # 简化 PACF 用 ACF 近似展示
-    axes[i,1].set_title(f"{name} - PACF (approx)")
+    axes[i,1].bar(range(lags), pacf_vals, color="coral")
+    axes[i,1].set_title(f"{name} - PACF")
     axes[i,1].set_ylim(-1, 1)
 
 plt.tight_layout()

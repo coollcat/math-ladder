@@ -52,7 +52,7 @@ $$|f(z) - g(z)| < |f(z)|$$
 
 则 $f$ 和 $g$ 在 $\gamma$ 内部有相同个数的零点（计重数）。
 
-**等价条件**：$|f(z) - g(z)| < |f(z)|$ 可替换为 $|f(z) - g(z)| < |g(z)|$（两条不等式等价，因为 $|f-g| < |f|$ 且 $|f-g| < |g|$ 不能同时否定）。
+**另一个常用写法**：$|f(z) - g(z)| < |g(z)|$。它与上一版在 $f \leftrightarrow g$ 互换下是同一个定理，所以两种写法都可放心使用；但两条不等式本身并不等价（例如常函数 $f=10$、$g=1$：$|f-g|=9<10=|f|$，而 $9>1=|g|$），各自都能单独作为 Rouché 条件。
 
 ## 4. 分步例题
 
@@ -81,8 +81,8 @@ $$|f(z) - g(z)| < |f(z)|$$
 ### 实验 1：辐角变化可视化
 
 ```python title="f(z) 绕原点的圈数 = 零点个数"
-import numpy as np
-import matplotlib.pyplot as plt
+import numpy as np               # NumPy：数值数组与向量化运算
+import matplotlib.pyplot as plt  # matplotlib 绘图：plt.subplots / ax.plot
 
 # f(z) = z^3 - 1，3 个零点在单位圆上
 theta = np.linspace(0, 2*np.pi, 1000)
@@ -159,20 +159,22 @@ for R in [0.5, 1.0, 1.5, 2.0]:
 
 ```viz
 {
-  "type": "plot",
+  "type": "contour-map",
   "title": "Rouché 定理：零点计数可视化",
-  "expr": "cos(a*x) + sin(x)",
-  "xmin": -3,
-  "xmax": 3,
+  "expr": "sqrt((x^5 - 10*x^3*y^2 + 5*x*y^4 + 3*x + a)^2 + (5*x^4*y - 10*x^2*y^3 + y^5 + 3*y)^2)",
+  "xmin": -2,
+  "xmax": 2,
   "ymin": -2,
   "ymax": 2,
   "sliders": [
-    {"name": "a", "min": 0.5, "max": 5, "step": 0.5, "value": 2}
+    {"name": "a", "min": -2, "max": 2, "step": 0.5, "value": 1}
   ]
 }
 ```
 
-图中展示 f(z)=z^5+3z+1 类函数在复平面上的模等高线。拖动滑块 a 改变主导项的系数，观察零点个数如何变化——当高次项主导时，零点个数等于次数。
+这张图画的是 $|f(z)|=|z^5+3z+a|$：颜色代表模的大小，白线是等模线，颜色最深、等高线最密的谷底就是零点。拖动滑块 $a$ 改变常数项，五个谷底会一起移动，但**个数始终是 5**（代数基本定理）——Rouché 定理保证的正是「个数相同」，而不是「位置相同」。
+
+## 6. 常见误区
 
 :::warning[常见误区]
 
@@ -184,7 +186,7 @@ for R in [0.5, 1.0, 1.5, 2.0]:
 
 :::
 
-## 6. 练习
+## 7. 练习
 
 ```quiz
 Rouché 定理的条件是什么？
@@ -206,7 +208,7 @@ z^5 + 3z + 1 在 |z|<2 内有几个零点？
 
 ```exercise
 # @title: Rouché 定理的数值验证
-# @check: max|g-f| = 2.0
+# @check: max|g-f| = 1.0
 # @check: min|f|   = 8.0
 # @check: 条件满足: True
 # @hint: 直接在 |z|=2 上密采样算模，别用三角不等式估。比较的是 max|g−f| 与 **min**|f|——取哪个界？
@@ -216,8 +218,8 @@ R = 2
 theta = np.linspace(0, 2*np.pi, 400000, endpoint=False)   # 在 |z|=2 上均匀密采样
 z = R * np.exp(1j * theta)                                # exp：复数指数，落在半径为 R 的圆上
 
-f = z**4 + 2*z**2          # 主项：在 |z|=2 上模长至少 8
-g = f + 0.5*z + 1          # 扰动项 0.5z + 1，模长最多 2
+f = z**4 + z**3           # 主项：在 |z|=2 上 |f| = |z|³·|z+1| 至少 8
+g = f + 1                 # 扰动项 1，模长最多 1
 
 print(f"max|g-f| = {np.abs(g-f).max():.1f}")
 print(f"min|f|   = {np.abs(f).max():.1f}")   # ← 问题在这：要的是模的下界还是上界？
@@ -241,7 +243,7 @@ $-4z$ 在 $|z| < 1$ 内有 1 个零点。结论：$e^z = 4z$ 在 $|z| < 1$ 内�
 
 </details>
 
-## 7. 选读：Rouché 定理的证明
+## 8. 选读：Rouché 定理的证明
 
 <details>
 <summary>选读 · 从辐角原理到 Rouché</summary>
@@ -258,8 +260,8 @@ $F(\gamma)$ 不绕原点，所以卷绕数为 0。即 $g$ 的零点数 - $f$ 的
 
 </details>
 
-## 8. 下一站
+## 9. 下一站
 
 会数零点了，第 1 课那类「看起来无从下手」的实积分就成了待宰的羔羊：把积分路径补成闭合围道，让上半平面的极点替你把答案算出来。下一课集中处理这一族套路，[定积分计算应用](./90-real-integrals.md) 会给出三角积分、有理函数与半圆围道的标准配方。想先看这套工具在测度论一侧的回响，也可以直接跳到 [σ-代数与 Borel 集](../25-measure-lebesgue/15-sigma-algebra.md)。
 
-→ [σ-代数与 Borel 集](../25-measure-lebesgue/15-sigma-algebra.md)
+→ [定积分计算应用](./90-real-integrals.md)

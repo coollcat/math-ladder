@@ -84,7 +84,7 @@ while frontier:
 print(len(reached), len(points))
 ```
 
-`len(reached)==len(points)` 时，所有点在同一条接力链里。把 `threshold` 改小到 1.0，最后一点会被隔离。
+`len(reached)==len(points)` 时，所有点在同一条接力链里。这里 6 号点离得太远，输出 `3 4`；把 `threshold` 降到 0.5，连 0 和 1 也会断开，只剩起点一个。
 
 ## 6. 练习
 
@@ -127,7 +127,7 @@ while frontier:
         if dist <= threshold and other not in reached:  # other not in reached 用集合做「已访问」判重，比列表快
             reached.add(other)  # add 首现：往集合里塞一个元素，重复塞同一个值不报错也不增长
             frontier.append(other)
-connected = len(reached) == len(points)  # 连通 ⇔ 可达点数等于总点数；这里写出的是错误判据，留给练习去修
+connected = len(reached) == len(points)  # 连通 ⇔ 可达点数等于总点数
 print(connected)
 ```
 

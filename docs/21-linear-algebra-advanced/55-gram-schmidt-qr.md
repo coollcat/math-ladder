@@ -138,9 +138,10 @@ def cgs(V):
     n = V.shape[1]                  # 列数
     Q = np.zeros_like(V, dtype=float)   # 同形状零矩阵
     for k in range(n):
-        u = V[:, k].copy()          # 取第 k 列
+        a = V[:, k].copy()          # 原始第 k 列：CGS 的所有投影都拿它算
+        u = a.copy()                # 待正交化的残差
         for j in range(k):
-            u -= np.dot(Q[:, j], u) * Q[:, j]   # -= 是"就地减"：等价于 u = u - …，但写起来更短
+            u -= np.dot(Q[:, j], a) * Q[:, j]   # 投影系数用原始 a，不是刚更新过的 u
         Q[:, k] = u / np.linalg.norm(u)   # 归一化
     return Q
 
@@ -171,20 +172,14 @@ print(f"修正 GS 正交性误差: {np.max(np.abs(Q_mgs.T @ Q_mgs - np.eye(n))):
 
 ```viz
 {
-  "type": "plot",
-  "title": "Gram-Schmidt 正交化示意",
-  "expr": "a*sin(x)",
-  "xmin": -1,
-  "xmax": 5,
-  "ymin": -2,
-  "ymax": 2,
-  "sliders": [
-    {"name": "a", "min": 0.2, "max": 3, "step": 0.1, "value": 1}
-  ]
+  "type": "projection",
+  "title": "Gram-Schmidt 的一步：投影、减去、剩下正交分量",
+  "u": [1, 2],
+  "v": [2, 0.5]
 }
 ```
 
-图中展示原始向量（蓝色箭头）逐步投影、减去分量、得到正交向量（红色箭头）的过程。拖动滑块 a 改变原始向量的夹角，观察正交化如何调整方向。
+图中蓝色是待处理的向量 $u$，绿色是已有的正交方向 $v$；橙色粗段是 $u$ 在 $v$ 上的投影，红色虚线是减掉投影后剩下的部分。拖动 $u$ 或 $v$：红虚线始终垂直于 $v$，它就是 Gram-Schmidt 交出的新方向。
 
 ## 6. 练习
 
@@ -265,7 +260,7 @@ Gram-Schmidt 的中间产物 $\mathbf{u}_k$ 只保证两两垂直，长度还不
 
 修正 Gram-Schmidt 的关键区别：在构造 $\mathbf{e}_k$ 后，立刻用它去**更新**所有后续向量 $\mathbf{a}_{k+1}, \ldots, \mathbf{a}_n$。这样每个后续向量在进入下一步之前，已经去除了 $\mathbf{e}_k$ 方向上的分量。
 
-数学上两者等价（精确算术下结果相同），但浮点算术下，修正版的正交性误差从 $O(\kappa \varepsilon)$ 降到 $O(\kappa^2 \varepsilon^2)$（$\kappa$ 是条件数，$\varepsilon$ 是机器精度）。对于病态矩阵，这个差距是天壤之别。
+数学上两者等价（精确算术下结果相同），但浮点算术下，修正版的正交性误差从 $O(\kappa^2 \varepsilon)$ 降到 $O(\kappa \varepsilon)$（$\kappa$ 是条件数，$\varepsilon$ 是机器精度）。对于病态矩阵，这个差距是天壤之别。
 
 实际工程中，Householder 变换（另一种 QR 分解方法）比两种 Gram-Schmidt 都更稳定——它直接用反射变换逐步消元，不需要显式计算投影。
 

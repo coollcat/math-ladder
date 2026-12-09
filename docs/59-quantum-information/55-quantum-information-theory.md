@@ -11,6 +11,16 @@ track:
   - scientific-computing
 stage: research-elective
 difficulty: 5
+introduces_math: []
+introduces_builtin: []
+introduces_import: []
+introduces_concepts:
+  - von-neumann-entropy
+  - holevo-bound
+applications:
+  - quantum-computing
+exits:
+  - quantum-information/bloch-sphere
 ---
 
 # 量子信息论：von Neumann 熵与被限定的信道
@@ -318,8 +328,8 @@ def entropy_2x2(rho):  # 复用同一个 2×2 熵函数：特征值由迹与行�
             S -= lam * math.log2(lam)  # -= 首现：S = S - … 的原位简写，语义完全等价
     return S
 
-print("平均态熵 =", round(entropy_2x2([[0.5, 1/6], [1/6, 0.5]]), 6))  # 平均态 ρ = (|0><0| + |+><+|)/2 的对角元 1/2、非对角 1/6
-print("需要的比特数 =", round(math.log2(3), 6))  # 经典最优只能做到 log2(3) 比特，量子这边用熵给出下界
+print("平均态熵 =", round(entropy_2x2([[0.5, 1/6], [1/6, 0.5]]), 6))  # 平均态 ρ = (|0><0| + |1><1| + |+><+|)/3 的对角元 1/2、非对角 1/6
+print("需要的比特数 =", round(math.log2(3), 6))  # 经典最优需要 log2(3) 比特；量子这边 χ 是可提取信息的上界
 print("缺口 =", f"{(1 - 0.9183/math.log2(3))*100:.1f}%")  # :.1f 首现：格式化浮点为 1 位小数，再拼进百分号
 ```
 
@@ -341,7 +351,7 @@ print("缺口 =", f"{(1 - 0.9183/math.log2(3))*100:.1f}%")  # :.1f 首现：格�
 
 - **经典容量** $\chi$（Holevo 容量）——只用来传经典比特时的可达速率；
 - **量子容量** $Q$——用来传量子态时，可能**小于**经典容量，也可能**大于**（LSD 定理给出"超加性"：两条信道合起来比分开用更强）；
-- **纠缠辅助容量** $C_E$——双方有无限纠缠共享时，等于 $\log d + S(\rho)$。
+- **纠缠辅助容量** $C_E$——双方有无限纠缠共享时，等于信道的量子互信息在输入态上的最大值 $C_E=\max_\rho I(\rho,\mathcal N)$（$\rho$ 是输入态）。
 
 **最反直觉的一条**：有些量子信道**完全不能传量子信息**（$Q=0$），却能传经典信息（$\chi>0$）——这叫"纠缠破坏信道"。**"能传什么"不再是一个数就能说清的事**，这正是量子信息论比香农理论复杂得多的原因。
 

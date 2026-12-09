@@ -91,10 +91,10 @@ $$F=\frac{\text{SSB}/(k-1)}{\text{SSW}/(N-k)}=\frac{\text{MSB}}{\text{MSW}}\sim 
 2. 总均值：$\bar{X}=(13+19+14.6)/3=15.533$；
 3. $\text{SSB}=5(13-15.533)^2+5(19-15.533)^2+5(14.6-15.533)^2$
 4. $=5(6.418+12.018+0.871)=5\times19.307=96.533$；
-5. $\text{SSW}=\sum$ 各组内部离差平方和 $=(1+4+0+1+0)+(4+1+4+1+4)+(0+4+1+4+1)=6+14+10=30$；
-6. $\text{MSB}=96.533/2=48.267$，$\text{MSW}=30/12=2.5$；
-7. $F=48.267/2.5=19.307$；
-8. $F(2,12)$ 的临界值（$\alpha=0.05$）约为 3.89，$19.31\gg3.89$，拒绝 $H_0$。
+5. $\text{SSW}=\sum$ 各组内部离差平方和 $=(1+4+4+1+0)+(1+1+4+0+4)+(0.36+1.96+0.16+2.56+0.16)=10+10+5.2=25.2$；
+6. $\text{MSB}=96.533/2=48.267$，$\text{MSW}=25.2/12=2.1$；
+7. $F=48.267/2.1=22.984$；
+8. $F(2,12)$ 的临界值（$\alpha=0.05$）约为 3.89，$22.98\gg3.89$，拒绝 $H_0$。
 
 ## 5. 动手实验
 
@@ -138,6 +138,10 @@ print(f"F = {f_stat:.3f}")
 ```python title="scipy 一键 ANOVA"
 from scipy.stats import f_oneway
 
+city_a = [12, 15, 11, 14, 13]
+city_b = [18, 20, 17, 19, 21]
+city_c = [14, 16, 15, 13, 15]
+
 f_stat, p_value = f_oneway(city_a, city_b, city_c)  # f_oneway：单因素 ANOVA
 print(f"F = {f_stat:.3f}")
 print(f"p 值 = {p_value:.4f}")
@@ -149,7 +153,14 @@ print(f"结论: {'拒绝 H0' if p_value < 0.05 else '不拒绝 H0'}")
 ### 实验 3（python）：可视化组间与组内变异
 
 ```python title="箱线图：一眼看组间差异"
+import numpy as np
 import matplotlib.pyplot as plt
+
+city_a = [12, 15, 11, 14, 13]
+city_b = [18, 20, 17, 19, 21]
+city_c = [14, 16, 15, 13, 15]
+groups = [city_a, city_b, city_c]
+grand_mean = np.mean([x for g in groups for x in g])
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))
 
@@ -204,8 +215,8 @@ plt.tight_layout()
 
 ```exercise
 # @title: 练习：计算 F 统计量
-# @check: F statistic: 19.307
-# @check: p value: 0.0002
+# @check: F statistic: 22.984
+# @check: p value: 0.0001
 # @hint: 用 f_oneway 函数，传入三个组的数据
 from scipy.stats import f_oneway
 
@@ -213,7 +224,7 @@ group1 = [12, 15, 11, 14, 13]
 group2 = [18, 20, 17, 19, 21]
 group3 = [14, 16, 15, 13, 15]
 
-f_stat, p_value = f_oneway(group1, group2, group3)
+f_stat, p_value = f_oneway(group1, group2)  # ← 问题在这：少传了一个组
 
 print(f"F statistic: {f_stat:.3f}")
 print(f"p value: {p_value:.4f}")

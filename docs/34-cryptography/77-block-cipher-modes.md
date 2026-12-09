@@ -172,7 +172,7 @@ GCM 比 CTR 多了什么能力？
 <details>
 <summary>点开查看逐步解答</summary>
 
-CBC 加密：$C_1=E_K(P_1\oplus\text{IV})=E_K(5\oplus4)=E_K(1)=1\times3=3$；$C_2=E_K(P_2\oplus C_1)=E_K(6\oplus3)=E_K(5)=5\times3=15$。密文 = $(3,15)$。验证解密：$D_K(3)=3/3=1$，$P_1=1\oplus4=5$ ✓；$D_K(15)=15/3=5$，$P_2=5\oplus3=6$ ✓。
+CBC 加密：$C_1=E_K(P_1\oplus\text{IV})=E_K(5\oplus4)=E_K(1)=1\times3=3$；$C_2=E_K(P_2\oplus C_1)=E_K(6\oplus3)=E_K(5)=5\times3=15$。密文 = $(3,15)$。验证解密：在模 32 的环里没有普通除法，$E_K$ 的逆是乘模逆 $3^{-1}\equiv11$（$3\times11=33\equiv1$），即 $D_K(y)=11y\bmod32$。于是 $D_K(3)=33\equiv1$，$P_1=1\oplus4=5$ ✓；$D_K(15)=165\equiv5$，$P_2=5\oplus3=6$ ✓。（本例两个数恰好也被 3 整除，才碰巧等于 $3/3$、$15/3$。）
 </details>
 
 **练习 2**：补全 CBC 解密逻辑——代码能跑但结果不对：

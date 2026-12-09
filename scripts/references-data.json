@@ -45,7 +45,7 @@
       "v": "欧洲算术革命的起点",
       "g": "原著",
       "d": "把印度-阿拉伯数码与分数记法带进欧洲，四则运算从此摆脱算盘。",
-      "p": "https://en.wikipedia.org/wiki/Liber_Abacci"
+      "p": "https://en.wikipedia.org/wiki/Liber_Abaci"
     }
   ],
   "02-fractions": [
@@ -184,12 +184,12 @@
   ],
   "08-sequences": [
     {
-      "t": "Liber Quadratorum 与斐波那契数列",
+      "t": "Liber Quadratorum（平方数之书）",
       "a": "Fibonacci（斐波那契）",
       "y": 1225,
       "v": "数列与递推的经典案例",
       "g": "原著",
-      "d": "兔子问题留下的数列，成为递推与归纳法最好的入门教材。",
+      "d": "平方数与勾股数的数论专著，书中的归纳论证正好接上本章的递推与归纳法。",
       "p": "https://en.wikipedia.org/wiki/Fibonacci",
       "f": "https://archive.org/download/jstor-2974039/2974039.pdf"
     },
@@ -690,10 +690,10 @@
     {
       "t": "Georg Cantor 与集合论诞生",
       "a": "Georg Cantor（康托尔）",
-      "y": 1874,
+      "y": 1895,
       "v": "超穷数理论",
       "g": "原著",
-      "d": "对角线证明实数不可数：无穷也有大小之分。",
+      "d": "集合论与超穷数的奠基之作：实数不可数（1874 年首证，1891 年又给对角线证明），无穷也有大小之分。",
       "p": "https://en.wikipedia.org/wiki/Georg_Cantor",
       "f": "https://archive.org/download/contributionstof00cantrich/contributionstof00cantrich.pdf"
     },
@@ -1273,11 +1273,11 @@
       "t": "Deep Residual Learning（ResNet）",
       "a": "Kaiming He 等（微软亚洲研究院）",
       "y": 2015,
-      "v": "arXiv:1511.06434 (CVPR 2016)",
+      "v": "arXiv:1512.03385 (CVPR 2016)",
       "g": "论文",
       "d": "「学残差比学映射容易」：跳线让百层网络成为可能。",
-      "p": "https://arxiv.org/abs/1511.06434",
-      "f": "https://arxiv.org/pdf/1511.06434"
+      "p": "https://arxiv.org/abs/1512.03385",
+      "f": "https://arxiv.org/pdf/1512.03385"
     },
     {
       "t": "Batch Normalization",
@@ -2890,7 +2890,7 @@
       "y": "持续更新",
       "v": "Wikipedia",
       "g": "资源",
-      "d": "神经数据的隐私、知情同意与增强边界——80 课选读里那份「绕不开的问题清单」。",
+      "d": "神经数据的隐私、知情同意与增强边界。",
       "p": "https://en.wikipedia.org/wiki/Neuroethics"
     }
   ]

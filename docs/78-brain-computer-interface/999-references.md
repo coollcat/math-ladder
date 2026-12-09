@@ -92,6 +92,6 @@ difficulty: 4
 # @year: 持续更新
 # @venue: Wikipedia
 # @tag: 资源
-# @desc: 神经数据的隐私、知情同意与增强边界——80 课选读里那份「绕不开的问题清单」。
+# @desc: 神经数据的隐私、知情同意与增强边界。
 # @page: https://en.wikipedia.org/wiki/Neuroethics
 ```

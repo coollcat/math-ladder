@@ -29,11 +29,11 @@ difficulty: 4
 # @title: Deep Residual Learning（ResNet）
 # @authors: Kaiming He 等（微软亚洲研究院）
 # @year: 2015
-# @venue: arXiv:1511.06434 (CVPR 2016)
+# @venue: arXiv:1512.03385 (CVPR 2016)
 # @tag: 论文
 # @desc: 「学残差比学映射容易」：跳线让百层网络成为可能。
-# @page: https://arxiv.org/abs/1511.06434
-# @pdf64: aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzE1MTEuMDY0MzQ=
+# @page: https://arxiv.org/abs/1512.03385
+# @pdf64: aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzE1MTIuMDMzODU=
 ```
 
 ```paper

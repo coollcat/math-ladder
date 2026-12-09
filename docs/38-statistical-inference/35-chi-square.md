@@ -133,6 +133,7 @@ print(f"期望频数:\n{expected}")
 ### 实验 3（python）：模拟卡方统计量的分布
 
 ```python title="多次模拟生成卡方分布"
+import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import chi2
 
@@ -192,8 +193,8 @@ plt.legend()
 
 ```exercise
 # @title: 练习：拟合优度检验
-# @check: chi2 statistic: 3.500
-# @check: p value: 0.3212
+# @check: chi2 statistic: 1.000
+# @check: p value: 0.8013
 # @hint: 期望比例为均匀分布 [0.25, 0.25, 0.25, 0.25]，用 chisquare 函数
 from scipy.stats import chisquare
 
@@ -204,7 +205,7 @@ expected_ratio = [0.25, 0.25, 0.25, 0.25]
 total = sum(observed)
 expected = [r * total for r in expected_ratio]
 
-chi2_stat, p_value = chisquare(observed, f_exp=expected)
+chi2_stat, p_value = chisquare(observed, f_exp=expected, ddof=1)  # ← 问题在这：ddof 多减了一个自由度
 print(f"chi2 statistic: {chi2_stat:.3f}")
 print(f"p value: {p_value:.4f}")
 ```

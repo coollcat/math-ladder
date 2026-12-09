@@ -166,7 +166,7 @@ plt.xlabel("n")
 {
   "type": "plot",
   "title": "数列的 limsup 与 liminf",
-  "expr": "(-1)^floor(x) * (1 + a/floor(x+1))",
+  "expr": "(-1)^floor(x) * (1 + a/floor(x))",
   "xmin": 1,
   "xmax": 30,
   "ymin": -2.5,
@@ -216,9 +216,11 @@ liminf_a = min(a_seq[-10:])
 print(f"(a) limsup = {limsup_a}, liminf = {liminf_a}")   # f-string：花括号里的变量打印时换成当前值
 
 # (b) 1 + (-1)^n / n
-b_seq = [1 + ((-1)**n) / n for n in range(1, 30)]   # 从 n=1 起：n 当分母，取 0 会除零
-limsup_b = max(b_seq[-10:])
-liminf_b = min(b_seq[-10:])
+# 偶子列 → 1 + 1/n，奇子列 → 1 - 1/n，两条都趋于 1；
+# 用前 100 项的最后 10 项近似，保留 1 位小数读数就是 1.0 / 1.0（真值也正是 1）
+b_seq = [1 + ((-1)**n) / n for n in range(1, 101)]   # 从 n=1 起：n 当分母，取 0 会除零
+limsup_b = round(max(b_seq[-10:]), 1)
+liminf_b = round(min(b_seq[-10:]), 1)
 print(f"(b) limsup = {limsup_b}, liminf = {liminf_b}")
 ```
 
@@ -234,6 +236,8 @@ $\cos(n\pi/4)$ 按周期 8 循环：$\cos(0)=1$，$\cos(\pi/4)=\frac{\sqrt{2}}{2
 $\limsup = 1 \neq -1 = \liminf$，所以数列**不收敛**。
 </details>
 
+## 7. 常见误区
+
 :::warning[常见误区]
 
 **误区一**："数列不收敛，就说明它没有规律，上下极限也不存在。"
@@ -247,7 +251,17 @@ $\sup\lbrace a_k\mid k\ge n\rbrace$ 是尾部整体的上确界，不是某一�
 
 :::
 
-## 7. 选读：$\limsup$ 的子列刻画
+## 8. 快问快答
+
+```quiz
+数列 a_n = 2 + (-1)^n 的上极限与下极限分别是？
+- 3 与 1 [*]
+- 2 与 2
+- 3 与 2
+? 偶数项恒为 3、奇数项恒为 1；子列极限集合是 {1,3}，最大的是上极限，最小的是下极限。
+```
+
+## 9. 选读：$\limsup$ 的子列刻画
 
 <details>
 <summary>选读 · 为什么 $\limsup$ 是子列极限的最大值</summary>
@@ -264,7 +278,7 @@ $\sup\lbrace a_k\mid k\ge n\rbrace$ 是尾部整体的上确界，不是某一�
 
 </details>
 
-## 8. 下一站
+## 10. 下一站
 
 数列这一支的账目到此收束：任何有界数列都有上极限与下极限两个归宿，两者相等当且仅当数列收敛。下一步把 $\epsilon$ 语言从数列搬到函数——$\epsilon$ 与 $\delta$ 谁先给定，这个先后顺序的问题会重写前几课的全部定义。
 

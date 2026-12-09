@@ -89,7 +89,7 @@ $$\operatorname{Res}_{z=i}f=\frac{1}{2i};$$
 ### 实验 2（python）：数值逼近实积分
 
 ```python title="用压缩映射估算全实轴积分"
-import math
+import math                     # 标准库 math：exp / pi
 
 N = 100000
 total = 0.0
@@ -126,6 +126,8 @@ print(round(contour_value.imag, 6))
 ? 围道只包住上半平面，所以只加上半平面内部极点的留数。
 ```
 
+## 6. 常见误区
+
 :::warning[常见误区]
 
 **误区一**：你以为任何有理函数都能用半圆法。分母衰减不够时，大弧贡献不会消失。
@@ -136,7 +138,7 @@ print(round(contour_value.imag, 6))
 
 :::
 
-## 6. 练习
+## 7. 练习
 
 ```exercise
 # @title: 练习：计算 1/(x^2+4) 的全实轴积分
@@ -161,7 +163,7 @@ $$\lim_{z\to2i}\frac1{z+2i}=\frac1{4i}.$$
 $$I=2\pi i\cdot\frac1{4i}=\frac{\pi}{2}\approx1.571.$$
 </details>
 
-## 7. 选读：Jordan 引理在说什么
+## 8. 选读：Jordan 引理在说什么
 
 <details>
 <summary>选读 · 让指数帮忙压住大弧</summary>
@@ -173,7 +175,7 @@ $$|e^{ia(R\cos t+iR\sin t)}|=e^{-aR\sin t}$$
 衰减。即使弧长随 $R$ 增长，$\sin t$ 提供的指数压制仍能把弧积分推向零。这个引理是把 Fourier 型积分交给留数定理的关键通行证。
 </details>
 
-## 8. 下一站
+## 9. 下一站
 
 复积分已经能算实积分；接下来把同一套复指数语言转向系统响应。Laplace 变换会把微分方程变成 $s$ 平面上的代数问题。
 

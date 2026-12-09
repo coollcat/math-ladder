@@ -9,6 +9,21 @@ track:
   - scientific-computing
 stage: university-core
 difficulty: 3
+introduces_math: []
+introduces_builtin: []
+introduces_import: []
+introduces_concepts:
+  - thermal-conduction
+  - convection
+  - thermal-radiation
+  - thermal-resistance
+  - stefan-boltzmann
+applications:
+  - heat-sink
+  - insulation
+  - thermal-management
+exits:
+  - engineering
 ---
 
 # 热传递：导热、对流与辐射三条路
@@ -91,7 +106,7 @@ $$\rho c V\frac{dT}{dt} = -hA(T - T_\infty)$$
 **例 3（辐射为什么高温才主导）**：一块 $A=1\ \text{m}^2$、$\varepsilon=0.9$ 的板，分别计算在 $27°C$（300 K）与 $927°C$（1200 K）时的辐射功率（对 $0$ K 环境）。
 
 - 300 K：$q = 0.9\times5.67\times10^{-8}\times(300^4 - 0) \approx 413$ W；
-- 1200 K：$q = 0.9\times5.67\times10^{-8}\times 1200^4 \approx 105\,700$ W。
+- 1200 K：$q = 0.9\times5.67\times10^{-8}\times 1200^4 \approx 105\,800$ W。
 
 **温度涨 4 倍，辐射涨 $4^4 = 256$ 倍**。所以常温设备散热主要靠对流，而炉子、发动机排气管的红热部分主要靠辐射——**工程上要按温度区间选主导机理**。
 
@@ -244,9 +259,9 @@ print(f"总热阻 {R_total:.4f} K/W，热流 {q:.2f} W")
 print(f"对比单层 6666.67 W，降幅 {(1 - q/6666.67)*100:.2f}%")  # 与单层钢板的热流对比，算出加保温后降了多少百分比
 ```
 
-空气层热阻 $R = 0.012/(0.026\times2) = 0.2308$ K/W，远大于两片玻璃之和（$0.00375$）。总热阻约 $0.2383$，热流约 $104.9$ W。
+空气层热阻 $R = 0.012/(0.026\times2) = 0.2308$ K/W，远大于两片玻璃之和（$0.00375$）。总热阻约 $0.2345$ K/W，热流约 $106.6$ W。
 
-**从 6667 W 降到约 105 W，降幅约 98%**——中间那 12 mm 的空气干了几乎所有活。这就是双层玻璃与保温材料（本质都是"困住不流动的空气"）的原理。
+**从 6667 W 降到约 106.6 W，降幅约 98.4%**——中间那 12 mm 的空气干了几乎所有活。这就是双层玻璃与保温材料（本质都是"困住不流动的空气"）的原理。
 </details>
 
 ## 7. 选读：为什么对流系数这么难算

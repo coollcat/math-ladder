@@ -64,24 +64,25 @@ $$J(a)=C_{repair}P_{fault}+C_{downtime}P_{false}+C_{delay}P_{miss}.$$
 
 ```python title="有限阈值集合中的最小代价"
 # sliders: repair_cost=10 [2:30:1], fault_loss=100 [20:200:5]
-thresholds = [0.05, 0.10, 0.15, 0.20] # 阈值列表固定终点
-false_rate = [0.20, 0.12, 0.07, 0.04]
-miss_rate = [0.08, 0.06, 0.04, 0.03]
+thresholds = [0.05, 0.10, 0.15, 0.20]  # 候选报警阈值：越严越靠后
+false_rate = [0.30, 0.20, 0.12, 0.06]  # 无故障却报警的比例：阈值越严越低
+miss_rate = [0.02, 0.04, 0.08, 0.15]   # 真故障却漏报的比例：阈值越严越高
+prior_fault = 0.15                    # 先验故障概率：由历史数据给定，与阈值无关
 best_cost = None
 best_index = -1
 
 for i in range(len(thresholds)):
-    p_fault = thresholds[i]
-    cost = repair_cost + fault_loss * (p_fault * miss_rate[i] + (1-p_fault) * false_rate[i])
+    alarm_rate = prior_fault * (1 - miss_rate[i]) + (1 - prior_fault) * false_rate[i]
+    cost = repair_cost * alarm_rate + fault_loss * prior_fault * miss_rate[i]
     if best_cost is None or cost < best_cost:
         best_cost = cost
         best_index = i
 
 print(f"最佳阈值={thresholds[best_index]:.2f}")
-print(f"最小相对代价={best_cost:.2f}")
+print(f"最小期望代价={best_cost:.2f}")
 ```
 
-提高事故损失滑块，最佳阈值通常会前移：宁可早修，也不冒高损失风险。
+事故损失越高，最佳阈值越前移（宁可早修，也不冒高损失风险）；维修成本越高，最佳阈值越后移（别为小概率白跑一趟）。
 
 ## 6. 练习
 

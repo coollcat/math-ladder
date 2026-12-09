@@ -28,7 +28,7 @@ introduces_import: []
 | 乘法结合律 | $(a\times b)\times c=a\times(b\times c)$ |
 | 分配律 | $a\times(b+c)=a\times b+a\times c$ |
 | 减法与除法 | 不满足交换律和结合律 |
-| 运算优先级 | 括号 → 乘方/开方 → 乘除 → 加减；同级从左到右 |
+| 运算优先级 | 括号 → 乘方/开方 → 乘除 → 加减；同级从左到右（幂除外，从右往左：$2^{3^2}=2^9$） |
 
 ## 分数与小数
 
@@ -54,7 +54,7 @@ introduces_import: []
 | 负指数 | $a^{-n}=\dfrac{1}{a^n}$ |
 | 分数指数 | $a^{m/n}=\sqrt[n]{a^m}$ |
 | 根式的乘积 | $\sqrt{ab}=\sqrt{a}\times\sqrt{b}$（$a,b\ge0$） |
-| 根式的商 | $\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$（$a,b>0$） |
+| 根式的商 | $\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$（$a\ge0,\ b>0$） |
 | 对数的加法 | $\log_a(xy)=\log_a x+\log_a y$ |
 | 对数的减法 | $\log_a(x/y)=\log_a x-\log_a y$ |
 | 指数提出去 | $\log_a x^k=k\log_a x$ |

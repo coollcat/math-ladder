@@ -64,14 +64,14 @@ $$U^\dagger U = I$$
 1. 写出状态向量：$\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix}$；
 2. 第一行乘向量：$\frac{1}{\sqrt2}(1\cdot1+1\cdot0)=\frac{1}{\sqrt2}$；
 3. 第二行乘向量：$\frac{1}{\sqrt2}(1\cdot1+(-1)\cdot0)=\frac{1}{\sqrt2}$；
-4. 结果 $\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$：两个振幅等大——下一课将看到它测出 0/1 各半。
+4. 结果 $\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$：两个振幅等大——上一课（测量与玻恩规则）已给出它测出 0/1 各半。
 
 **例 2**：手算门链 $Z \cdot H \lvert0\rangle$（先 H 后 Z）。
 
 1. 例 1 已算出中间态 $\frac{1}{\sqrt2}(1,\ 1)^T$；
 2. Z 门给第二个振幅乘 $-1$：得 $\frac{1}{\sqrt2}(1,\ -1)^T$；
 3. 读结果：振幅一正一负、模平方仍各半——**概率与上一例相同，相位相反**。这个差别现在隐形，干涉时显形；
-4. 顺带验算矩阵版：$ZH=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$，左乘 $\lvert0\rangle$ 得同一列向量 ✓。
+4. 顺带验算矩阵版：$ZH=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}$；左乘 $\lvert1\rangle$ 得 $\frac{1}{\sqrt2}(1,\ 1)^T$，与手算 $Z(H\lvert1\rangle)=Z\frac{1}{\sqrt2}(1,-1)^T$ 一致 ✓（用 $\lvert0\rangle$ 验算两矩阵恰好同列，查不出错）。
 
 ## 5. 动手实验
 
@@ -94,7 +94,7 @@ X 门在平面上的动作一目了然：小房子被沿对角线镜像，$(1,0)
 import math
 
 # 复数向量用 Python 列表装复数表示；矩阵用"列表的列表"按行存放
-def mat_vec(M, v):                     # def 定义函数（出生证明在第 8 章）
+def mat_vec(M, v):                     # def 定义函数（出生证明在第 0 章 Python 工具箱）
     out = []
     for row in M:                      # 逐行取出矩阵的行
         s = 0 + 0j                     # 累加器从复数零起步
@@ -178,7 +178,7 @@ print("X   =", X)
 # @title: 练习：修复 H 门对 |1> 的作用
 # @check: 0.7071
 # @check: -0.7071
-# @hint: 矩阵乘向量的每一行都要完整地"行乘列"：第二行应累加 H[1][0]*ket0[1] 与 H[1][1]*ket0[1] 两项；负号藏在第二列。
+# @hint: 矩阵乘向量的每一行都要完整地"行乘列"：第二行应累加 H[1][0]*ket1[0] 与 H[1][1]*ket1[1] 两项；负号藏在第二列。
 import math
 
 H = [[1 / math.sqrt(2), 1 / math.sqrt(2)],
@@ -221,8 +221,11 @@ $$ZZ=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}=
 用代码验一遍：
 
 ```python
-print([[1, 0], [0, -1]][0])  # 内联字面量直接取下标：[[1,0],[0,-1]][0] 就是第一行 [1, 0]
-print([0 * 1 + (-1) * 0, 0 * 0 + (-1) * (-1)])  # 手写的 2×2 乘 2×1 展开：第 0 分量 = 第 0 行的两个乘积之和，第 1 分量同理
+Z = [[1, 0], [0, -1]]
+# 2×2 矩阵乘法：结果的 (i,j) 元 = Z 的第 i 行与 Z 的第 j 列点积
+ZZ = [[Z[0][0] * Z[0][0] + Z[0][1] * Z[1][0], Z[0][0] * Z[0][1] + Z[0][1] * Z[1][1]],
+      [Z[1][0] * Z[0][0] + Z[1][1] * Z[1][0], Z[1][0] * Z[0][1] + Z[1][1] * Z[1][1]]]
+print(ZZ)  # [[1, 0], [0, 1]]，正是单位矩阵 I
 ```
 </details>
 

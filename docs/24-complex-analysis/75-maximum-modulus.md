@@ -30,7 +30,7 @@ exits:
 
 ## 2. 直觉解释
 
-解析函数满足 Cauchy-Riemann 方程，这意味着 $|f(z)|$ 是**次调和函数**——它没有局部最大值（就像二维热传导的温度分布，没有内部热源时温度不会在内部最高）。
+解析函数满足 Cauchy-Riemann 方程，这意味着 $|f(z)|$ 是**次调和函数**（每点的值不超过它周围圆周上的平均值）——它没有局部最大值（就像二维热传导的温度分布，没有内部热源时温度不会在内部最高）。
 
 更直觉地说：$f(z)$ 是解析的意味着它在每点都"忠实地"执行旋转+缩放。如果 $|f|$ 在某内部点最大，那么 $f$ 在该点附近的值都更小——但解析性要求 $f$ 在该点附近的行为由幂级数决定，而幂级数不可能只在一点取最大值（除非它是常数）。
 
@@ -40,7 +40,7 @@ exits:
 
 $$\max_{z \in \overline{D}} |f(z)| = \max_{z \in \partial D} |f(z)|$$
 
-**推论**（最小模原理）：若 $f$ 在 $D$ 内无零点，则 $|f(z)|$ 的最小值也在边界取到。
+**推论**（最小模原理）：若 $f$ 在 $D$ 内无零点且不是常数，则 $|f(z)|$ 的最小值也在边界取到。
 
 **Schwarz 引理**：设 $f$ 在单位圆盘 $\mathbb{D}$ 上解析，$f(0) = 0$，$|f(z)| \leq 1$。则：
 
@@ -75,13 +75,13 @@ $$\max_{z \in \overline{D}} |f(z)| = \max_{z \in \partial D} |f(z)|$$
 { "type": "contour-map", "xmin": -2, "xmax": 2, "ymin": -2, "ymax": 2, "expr": "sqrt((x^2-y^2+1)^2 + (2*x*y)^2)", "point": [2, 0] }
 ```
 
-这里画的是 $|z^2+1|$ 在圆盘上的**模**（用 $x,y$ 写开：$z^2+1=(x^2-y^2+1)+2xy\,i$，所以模是 $\sqrt{(x^2-y^2+1)^2+(2xy)^2}$）。紫点默认在边界 $(2,0)$，读数 5；把它往圆心拖，读数一路降到 0 附近——**内部只有下坡，没有鼓包**。这正是最大模原理说的：$|f|$ 在内部取不到最大值，山顶一定落在圆盘边上。
+这里画的是 $|z^2+1|$ 在圆盘上的**模**（用 $x,y$ 写开：$z^2+1=(x^2-y^2+1)+2xy\,i$，所以模是 $\sqrt{(x^2-y^2+1)^2+(2xy)^2}$）。紫点默认在边界 $(2,0)$，读数 5；拖到圆心 $z=0$ 读数是 1，拖到 $z=\pm i$ 才降到 0。**内部只有谷底、没有鼓包**：这正是最大模原理说的，$|f|$ 在内部取不到最大值，山顶一定落在圆盘边上。
 
 ### 实验 2：$|f(z)|$ 在边界取最大值
 
 ```python title="z^2 + 1 的模：内部 vs 边界"
-import numpy as np
-import matplotlib.pyplot as plt
+import numpy as np               # NumPy：数值数组与向量化运算
+import matplotlib.pyplot as plt  # matplotlib 绘图：plt.contourf / plt.colorbar
 
 x = np.linspace(-2, 2, 300)
 y = np.linspace(-2, 2, 300)
@@ -107,11 +107,7 @@ plt.axis("equal")
 import numpy as np
 import matplotlib.pyplot as plt
 
-# f(z) = (z - 0.3)/(1 - 0.3z) 是自同构，f(0) = -0.3 ≠ 0
-# 改用 f(z) = z(z-0.5)/(1-0.5z)，使 f(0)=0
-# 更简单：直接用 g(z) = f(z)/z
-
-# 选一个满足条件的函数
+# 取 f(z) = 0.8z：它满足 f(0)=0、|f|≤1，于是 |f(z)/z| = 0.8 处处成立
 def f(z):
     return 0.8 * z              # 简单的例子
 
@@ -122,7 +118,8 @@ Z = X + 1j * Y
 mask = np.abs(Z) < 0.99
 
 # |f(z)/z| = |0.8| = 0.8 处处成立
-ratio = np.where(mask & (np.abs(Z) > 0.01), np.abs(f(Z) / Z), np.nan)
+safe_Z = np.where(mask & (np.abs(Z) > 0.01), Z, 1)   # 掩掉 z≈0，避免 0/0
+ratio = np.where(mask & (np.abs(Z) > 0.01), np.abs(f(safe_Z) / safe_Z), np.nan)
 
 plt.contourf(X, Y, ratio, levels=20, cmap="RdYlGn")
 plt.colorbar(label="|f(z)/z|")
@@ -153,6 +150,8 @@ plt.xlabel("Re(z)")
 plt.ylabel("Im(z)")
 ```
 
+## 6. 常见误区
+
 :::warning[常见误区]
 
 **误区一**：你以为「边界最大」意味着边界上每一点都比内部大。反例就在例 1 里：边界点 $z=2i$ 给出 $|f|=3$，内部点 $z=1.8$ 却给出 $|f|=|3.24+1|=4.24$——**内部点确实可以比某些边界点大**。定理说的是「最大值在边界取到」，不是「边界处处大于内部」。
@@ -163,7 +162,7 @@ plt.ylabel("Im(z)")
 
 :::
 
-## 6. 练习
+## 7. 练习
 
 ```quiz
 最大模原理说解析函数的模在哪里取最大值？
@@ -186,17 +185,18 @@ Schwarz 引理中，若 f:D→D 解析，f(0)=0，且 |f(1/2)|=1/2，那么 f �
 ```exercise
 # @title: 最大模练习
 # @check: 最大模 = 14.0
-# @check: 在 θ = 1.57 处取到
+# @check: 在 θ = 1.57 处取到（R = 2.0）
 # @hint: 在边界 |z|=2 上，z = 2e^{iθ}，检查 |f| 的最大值。最大点落在 θ=π/2，也就是 z=2i（它的相反数 -2i 同样取到）
 import numpy as np
 
 theta = np.linspace(0, 2*np.pi, 1000)
-z = 1.5 * np.exp(1j * theta)   # ← 半径取错了：题目要的是 |z| ≤ 2
+R = 1.5                       # ← 半径取错了：题目要的是 |z| ≤ 2
+z = R * np.exp(1j * theta)
 f = z**3 - 3*z
 max_mod = np.max(np.abs(f))
 max_theta = theta[np.argmax(np.abs(f))]
 print(f"最大模 = {max_mod:.1f}")
-print(f"在 θ = {max_theta:.2f} 处取到")   # θ=π/2 对应 z=2i
+print(f"在 θ = {max_theta:.2f} 处取到（R = {R:.1f}）")   # θ=π/2 对应 z=2i
 ```
 
 **练习 2**：用最大模原理证明：若 $f$ 在整个复平面解析且有界，则 $f$ 是常数（这是 Liouville 定理的另一种证法）。
@@ -206,15 +206,23 @@ print(f"在 θ = {max_theta:.2f} 处取到")   # θ=π/2 对应 z=2i
 
 对任意 $z_0 \in \mathbb{C}$ 和任意 $R > 0$，$|f(z_0)| \leq \max_{|z-z_0|=R} |f(z)| \leq M$。
 
-但这个不等式对所有 $R$ 成立，不能直接推出 $f$ 是常数——最大模原理只适用于有界区域。
+但只对 $f$ 本身用这个不等式确实推不出常数：它只给出 $|f(z_0)| \le M$，没有新信息。要看的是 $f$ 在 $z_0$ 附近**变化得多快**。
 
-正确的做法：对 $g(z) = f(z) - f(z_0)$ 应用最大模原理。在 $|z| \leq R$ 上，$|g(z_0)| \leq \max_{|z|=R} |g(z)|$。令 $R \to \infty$，右边趋向 $\max |f - f(z_0)| \leq 2M$。这还不够。
+固定 $z_0$，令
 
-完整证法需要 Cauchy 积分公式或 Liouville 的原始方法（Cauchy 估计）。最大模原理是 Liouville 定理的一个推论，反过来用它证 Liouville 需要额外工具。
+$$g(z) = \frac{f(z) - f(z_0)}{z - z_0}\quad(z \ne z_0),\qquad g(z_0) = f'(z_0).$$
+
+$z_0$ 是可去奇点，所以 $g$ 在 $|z - z_0| \leq R$ 上解析。在边界 $|z-z_0| = R$ 上，
+
+$$|g(z)| \leq \frac{|f(z)| + |f(z_0)|}{R} \leq \frac{2M}{R}.$$
+
+由最大模原理，内部点 $z_0$ 也满足 $|g(z_0)| \leq \dfrac{2M}{R}$，即 $|f'(z_0)| \leq \dfrac{2M}{R}$。让 $R \to \infty$，得 $f'(z_0) = 0$。$z_0$ 任意，所以 $f' \equiv 0$，$f$ 是常数。
+
+（这正是 Schwarz 引理的套路：把差商补成解析函数，再用最大模原理压住。）
 
 </details>
 
-## 7. 选读：Schwarz 引理的推广
+## 8. 选读：Schwarz 引理的推广
 
 <details>
 <summary>选读 · Schwarz-Pick 定理</summary>
@@ -231,8 +239,8 @@ $$\left|\frac{f(z_1) - f(z_2)}{1 - \overline{f(z_1)}f(z_2)}\right| \leq \left|\f
 
 </details>
 
-## 8. 下一站
+## 9. 下一站
 
 最大模原理管住了模的最高点，却没说内部那些小洞怎么办——函数在奇点附近可以野得没有边。下一课把注意力挪到奇点周围那一圈：绕一圈积分，绝大部分项自己归零，只剩一个系数留下，于是圈画多大都算得出来，这就是 [留数定理](./80-residue-theorem.md)。再往后，同一套模的比较还能用来数零点：[Rouché 定理与辐角原理](./85-rouche-argument.md)。
 
-→ [Rouché 定理与辐角原理](./85-rouche-argument.md)
+→ [留数定理](./80-residue-theorem.md)

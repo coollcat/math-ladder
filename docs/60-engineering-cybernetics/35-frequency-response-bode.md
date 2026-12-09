@@ -77,7 +77,7 @@ $$|G(j\omega)|=\frac{K}{\sqrt{1+(\omega\tau)^2}},\qquad \phi=-\arctan(\omega\tau
 import math                     # 数学库：用 sqrt、atan 和 log10
 import matplotlib.pyplot as plt # 绘图库：画两条曲线
 
-frequencies = [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0] # 时间终点不是时间而是频率上限
+frequencies = [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0] # 固定的一组频率采样点，逐个代入扫描
 magnitudes = []
 dbs = []
 phases = []

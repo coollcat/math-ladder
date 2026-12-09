@@ -131,7 +131,7 @@ print("is_clean  =", all(v == 0 for v in remainder))   # all：所有元素都�
 # @check: remainder=[0, 0]
 # @check: is_clean=True
 # @check: remainder_bad=[0, 1]
-# @check: is_dirty=False
+# @check: bad_is_clean=False
 # @hint: 长除法从**最高次**开始：只要当前最高位是 1，就拿整个 generator 去异或掉它，然后往下挪一位；一直做到剩余次数低于 generator 的次数，剩下的尾巴就是余数。
 # generator = 1 + x + x^2（系数从低到高）
 received   = [1, 1, 0, 1, 1]     # 1 + x + x^3 + x^4：它是 g 的倍数，应当整除
@@ -153,18 +153,18 @@ is_clean = False                                # ← 请按"余数是否全零"
 # 再来一个被污染的例子：把最低位翻掉，余数就不再为零
 received_bad  = [1, 1, 0, 1, 0]
 remainder_bad = poly_mod(received_bad, generator)
-is_dirty = remainder_bad == [0, 0]
+bad_is_clean = remainder_bad == [0, 0]   # 名字如实：余数全零才「干净」
 
 print(f"remainder={remainder}")
 print(f"is_clean={is_clean}")
 print(f"remainder_bad={remainder_bad}")
-print(f"is_dirty={is_dirty}")
+print(f"bad_is_clean={bad_is_clean}")
 ```
 
 <details>
 <summary>点开查看逐步解答</summary>
 
-长除法从**最高次**开始消。$1+x+x^3+x^4$ 的次数是 4，$g=1+x+x^2$ 的次数是 2，第一步拿 $x^2g=x^2+x^3+x^4$ 去减（$\mathbb F_2$ 里减就是加），最高三项一起清掉，剩下 $1+x$；次数 1 已经低于 2，停手。余数按 $\deg g-1=2$ 位存，就是 $[1,1]$ —— 但这是第一次消完的中间结果，接着还要再消一轮（下面代码才是对的）。
+长除法从**最高次**开始消。$1+x+x^3+x^4$ 的次数是 4，$g=1+x+x^2$ 的次数是 2，第一步拿 $x^2g=x^2+x^3+x^4$ 去减（$\mathbb F_2$ 里减就是加），最高三项一起清掉，剩下 $x^2+x+1$；次数还是 2，不低于 2，不能停：再拿 $1\cdot g$ 消一次，得 0。余数按 $\deg g=2$ 位存，就是 $[0,0]$。
 
 口算时最容易在这里把「位数」和「次数」搞混，所以**直接跑代码最稳**：
 
@@ -172,12 +172,12 @@ print(f"is_dirty={is_dirty}")
 remainder=[0, 0]
 is_clean=True
 remainder_bad=[0, 1]
-is_dirty=False
+bad_is_clean=False
 ```
 
-关键点：**「前两位异或」不是多项式除法**。$[1,1]$ 与 $[1,1]$ 逐位异或确实得 $[0,0]$，但那只是两个等长向量对消，恰好与「$1+x$ 除以 $1+x$」撞了个巧。真正的整除要拿**整个生成多项式**去消**当前最高次项**，再一位一位往下挪；次数不等的例子（比如上面那个 5 位码字）立刻就能看出差别。
+关键点：**「前两位异或」不是多项式除法**。$[1,1]$ 与 $[1,1]$ 逐位异或确实得 $[0,0]$，恰好与上面正确的余数撞了个巧，但那只是两个等长向量对消，并不说明整段能被 $g$ 整除。真正的整除要拿**整个生成多项式**去消**当前最高次项**，再一位一位往下挪；次数不等的例子（比如上面那个 5 位码字）立刻就能看出差别。
 
-再看 `received_bad`：最低位从 1 翻成 0，长除剩下的尾巴是 $[0,1]$，非零，`is_dirty=False` 正确地判了「不是合法码字」。
+再看 `received_bad`：最低位从 1 翻成 0，长除剩下的尾巴是 $[0,1]$，非零，`bad_is_clean=False` 正确地判了「不是合法码字」。
 </details>
 
 ## 8. 快问快答

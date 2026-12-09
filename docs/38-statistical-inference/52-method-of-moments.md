@@ -142,6 +142,7 @@ print(f"|MLE - 真实| = {abs(theta_mle - true_theta):.3f}")
 ### 实验 3（python）：矩估计的渐近性质
 
 ```python title="增大样本量，矩估计收敛"
+import numpy as np
 import matplotlib.pyplot as plt  # matplotlib 首现：之后所有绘图都走 plt 这套接口，浮窗里会自动关掉弹窗
 
 np.random.seed(42)  # 固定随机种子：同一种子每次采样相同，输出的估计值才可复现
@@ -166,6 +167,7 @@ plt.legend()
 ### 实验 4（python）：Gamma 分布的矩估计
 
 ```python title="Gamma 分布：两个参数，两个矩"
+import numpy as np
 from scipy.stats import gamma
 
 np.random.seed(42)
@@ -226,8 +228,8 @@ print(f"矩估计 α={alpha_hat:.3f}, β={beta_hat:.3f}")
 
 ```exercise
 # @title: 练习：泊松分布的矩估计
-# @check: sample mean: 4.850
-# @check: lambda estimate: 4.850
+# @check: sample mean: 4.940
+# @check: lambda estimate: 4.940
 # @hint: 泊松分布的 E[X]=λ，所以矩估计就是样本均值
 import numpy as np
 
@@ -236,7 +238,7 @@ np.random.seed(42)
 sample = np.random.poisson(5, 100)  # 泊松采样：参数 5，100 个样本
 
 # 矩估计
-lambda_hat = np.mean(sample)  # ← 矩估计公式
+lambda_hat = np.median(sample)  # ← 问题在这：矩估计该用样本均值，不是中位数
 
 print(f"sample mean: {np.mean(sample):.3f}")
 print(f"lambda estimate: {lambda_hat:.3f}")

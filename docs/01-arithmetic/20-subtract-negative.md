@@ -94,7 +94,7 @@ print(f"{a} + {b}    = {a + b}")
 ```python title="用负数记录温差并画图"
 import matplotlib.pyplot as plt  # matplotlib 画图库；只取 pyplot 并改名 plt，后面写 plt.xxx 就是这个模块
 
-temps = [3, -2, -6, -4, 1, 5, 2]  # 列表：方括号内按位置排列，正数表示比前一天暖、负数表示冷
+temps = [3, -2, -6, -4, 1, 5, 2]  # 列表：方括号内按位置排列，是各天绝对气温（℃），正数零上、负数零下
 days = list(range(1, 8))  # range(1, 8) 是 1…7（右端不含 8）；list 把它摊开成真正的列表好画图
 
 diffs = []  # 累加用的空列表，等下 append 逐个补温差
@@ -117,7 +117,7 @@ plt.legend()  # legend：把各条线自报的 label 画成图例，没这句 la
 先不用装任何东西，在网页组件里直接拖（零等待）：
 
 ```viz
-{ "type": "numberline", "title": "a - b 的落点", "min": -10, "max": 10, "op": "-",
+{ "type": "numberline", "title": "a - b 的落点", "min": -18, "max": 18, "op": "-",
   "sliders": [
     { "name": "a", "min": -9, "max": 9, "step": 1, "value": 3 },
     { "name": "b", "min": -9, "max": 9, "step": 1, "value": 8 }
@@ -131,13 +131,13 @@ plt.legend()  # legend：把各条线自报的 label 画成图例，没这句 la
 import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(7, 2))   # subplots：建一块画布，ax 是画笔；figsize 是宽高（英寸）
-ax.axvspan(-10, 0, color="mistyrose")    # axvspan：给一段横轴区间刷底色——负数区刷粉
-ax.axvspan(0, 10, color="honeydew")
+ax.axvspan(-18, 0, color="mistyrose")    # axvspan：给一段横轴区间刷底色——负数区刷粉
+ax.axvspan(0, 18, color="honeydew")
 ax.annotate("", xy=(a - b, 0), xytext=(a, 0),   # annotate：画一支从 a 指向 a-b 的箭头
             arrowprops=dict(arrowstyle="->", color="darkorange", lw=2.5))
 ax.scatter([a, a - b], [0, 0], s=80, zorder=3)   # s：点的大小；zorder：图层顺序，越大越靠上
 ax.set_title(f"{a} - {b} = {a - b}", fontsize=11)
-ax.set_xlim(-10, 10)  # set_xlim：手动定横轴范围
+ax.set_xlim(-18, 18)  # set_xlim：手动定横轴范围（a、b 在 −9..9，a−b 最远到 ±18）
 ax.set_yticks([])
 ```
 

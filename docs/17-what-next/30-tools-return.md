@@ -35,7 +35,7 @@ introduces_import: []
 | 泰勒展开（15 章） | [生成模型](../49-generative-models/index.md)、[优化](../43-optimization/index.md) | 展开的局部眼光长成 score 与二阶方法 |
 | 傅里叶（16 章） | [图与网络](../53-graphs-networks/index.md)、[DSP](../61-digital-signal-processing/index.md) | 频谱思想搬上图结构：谱图理论、小波、时频分析 |
 
-这张表值得收藏：后四卷每学一门新课，回来打一个勾——「重逢」次数越多，你的知识网越结实。
+这张表值得收藏：后面几卷每学一门新课，回来打一个勾——「重逢」次数越多，你的知识网越结实。
 
 ## 3. 重逢时的提醒
 

@@ -145,7 +145,7 @@ peak_l = x0 + a * t    # ← 有错二：左行凸包应往 x 减小方向跑
 print(round(peak_r, 3))
 print(round(peak_l, 3))
 
-gap = peak_l - peak_r  # ← 有错三：两个波峰的距离要用大减小
+gap = peak_l - peak_r  # ← 有错三：两个波峰的距离要用大减小（前两行修好后这里会变成 −6.0）
 print(round(gap, 3))
 
 tension = 4.0          # 弦的张力 T

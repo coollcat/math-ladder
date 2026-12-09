@@ -234,7 +234,7 @@ print(round(a_success / 400 - c_success / 400, 2))  # 裸频率只算点估计�
 
 </details>
 
-下面的网格法把两个参数区域扫一遍：只要抽样到的 $p_{\text{new}}>p_{\text{old}}$，就把联合未归一化密度记入分子。结果显示新版更好的后验概率约为 **97.2%**。
+下面的网格法把两个参数区域扫一遍：只要抽样到的 $p_{\text{new}}>p_{\text{old}}$，就把联合未归一化密度记入分子。结果显示新版更好的后验概率约为 **96.9%**。
 
 ```python title="A/B 后验：P(新版转化率更高)"
 n_grid = 400                    # 每个方向的网格数；400×400 已足够给出三位小数
@@ -246,7 +246,7 @@ for i in range(n_grid):
     for j in range(n_grid):
         p_old = (j + 0.5) / n_grid
         w_new = p_new ** 120 * (1 - p_new) ** 280   # Beta(121,281) 形状部分
-        w_old = p_old ** 95 * (1 - p_old) ** 303    # Beta(97,305) 形状部分
+        w_old = p_old ** 96 * (1 - p_old) ** 304    # Beta(97,305) 形状部分
         weight = w_new * w_old                      # 独立后验的联合权重
         denominator = denominator + weight
         if p_new > p_old:

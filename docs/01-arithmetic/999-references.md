@@ -27,5 +27,5 @@ volume: 1
 # @venue: 欧洲算术革命的起点
 # @tag: 原著
 # @desc: 把印度-阿拉伯数码与分数记法带进欧洲，四则运算从此摆脱算盘。
-# @page: https://en.wikipedia.org/wiki/Liber_Abacci
+# @page: https://en.wikipedia.org/wiki/Liber_Abaci
 ```

@@ -95,6 +95,8 @@ $$r = s + n, \qquad n \sim \mathcal{N}(0, \sigma^2)$$
 import random                    # 随机数库（卷一已引入）
 import matplotlib.pyplot as plt
 
+random.seed(42)                  # 固定随机种子：每次运行同一批噪声
+
 N = 400                          # 试验次数
 errors = 0                       # 误码计数
 rx = []                          # 接收值
@@ -125,6 +127,8 @@ plt.yticks([-1, 1])
 import random                    # 随机数库
 import matplotlib.pyplot as plt
 
+random.seed(42)                  # 固定随机种子：40 段波形每次相同
+
 pts = 16                         # 每比特的采样点数
 noise = 0.35                     # 固定噪声强度便于对比
 plt.figure(figsize=(7, 3))
@@ -136,7 +140,7 @@ for trial in range(40):          # 叠画 40 段随机双比特波形
     ys = []
     for i in range(2 * pts):
         base = s1 if i < pts else s2        # 前后半各是一个符号
-        x = i / pts - 0.5                   # 时间轴以中点跳变为 0
+        x = (i - pts / 2) / pts             # 时间轴：单位是比特，x=0 约在第一个符号的眼心，跳变在 x≈0.47
         xs.append(x)
         ys.append(base + random.gauss(0, noise))
     plt.plot(xs, ys, color="steelblue", linewidth=0.6, alpha=0.5)   # alpha：透明度

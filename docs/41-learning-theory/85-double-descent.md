@@ -220,7 +220,7 @@ print(round(mse_a, 2))
 c2_coef = (y_list[0] + y_list[2] - 2 * y_list[1]) / 2   # 二阶差分一半：已示范
 c1_coef = 0                               # ← 占位：用 x=1 与 x=0 两条方程相减求一次项
 c0_coef = y_list[0]                       # 截距即 x=0 处的标签：免费送你
-print(round(c2_coef))                     # ← 有 bug：应当打印的是……想一想哪一格对应 @check
+print(round(c2_coef))                     # 已示范：二阶差分一半就是二次项系数
 
 norm_sq_b = c0_coef ** 2                  # ← 有 bug：三位权重都要计入范数平方
 print(round(norm_sq_b, 2))

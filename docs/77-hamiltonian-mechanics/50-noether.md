@@ -120,7 +120,7 @@ $$\lbrace L_z, H\rbrace = x\lbrace p_y,H\rbrace + p_y\lbrace x,H\rbrace - y\lbra
 
 - $\varepsilon = 0$：角动量 $L = xp_y - yp_x$ 是一条**水平线**，波动那一栏是 0；
 - 把 $\varepsilon$ 拖到 0.3：曲线开始上下晃——对称一破，守恒量就没了；
-- 切到"平移对称"：势场 $V = \tfrac12x^2 + gy$ 不含 $y$，于是 **$p_y$ 守恒**；把 $g$ 拖离 0，$p_y$ 开始匀速下滑，斜率恰好 $-g$（因为 $\dot p_y = -\partial V/\partial y = -g$）。
+- 切到"平移对称"：$g = 0$ 时 $V = \tfrac12x^2$ 不含 $y$，于是 **$p_y$ 守恒**；把 $g$ 拖离 0，$V$ 里多了显含 $y$ 的 $gy$，平移对称被破坏，$p_y$ 匀速下滑，斜率恰好 $-g$（因为 $\dot p_y = -\partial V/\partial y = -g$）。
 
 ### 实验 2（python）：数值盯住角动量
 

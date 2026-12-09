@@ -104,7 +104,7 @@ print("area=", epsilon * height)
 ```exercise
 # @title: 练习：计算窄矩形的面积
 # @check: area=1.0
-# @hint: 冲激近似要求高度乘宽度不变。
+# @hint: 冲激近似要求高度乘宽度 = 1：宽度取 0.2，高度就得取 1/宽度。
 # 冲激的窄矩形近似：宽度压小、高度顶高，但两者的乘积必须保持为 1
 width = 0.2
 height = 10.0

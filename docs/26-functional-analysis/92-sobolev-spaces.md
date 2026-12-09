@@ -106,6 +106,7 @@ $$\lVert f\rVert_{H^1}=\Big(\lVert f\rVert_{L^2}^2+\lVert f'\rVert_{L^2}^2\Big)^
   "type": "plot",
   "title": "折点搬到 c：弱导数跟着在 c 处跳变",
   "expr": "a*abs(x - c)",
+  "expr2": "a*(x - c)/abs(x - c)",
   "xmin": -2.5,
   "xmax": 2.5,
   "sliders": [
