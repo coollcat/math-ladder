@@ -102,8 +102,7 @@ def layer_norm_last(vals, gamma, beta):
     n = len(vals)
     mu = sum(vals) / n                       # 均值
     var = sum((v - mu) ** 2 for v in vals) / n   # 有偏方差：除以 n
-    std = var ** 0.5
-    return [(v - mu) / (std + 1e-5) * gamma + beta for v in vals]
+    return [(v - mu) / ((var + 1e-5) ** 0.5) * gamma + beta for v in vals]
 
 raw = [2.0, 4.0, 6.0]
 print(round(layer_norm_last(raw, 1.0, 0.0)[0], 4))    # 标准化后第一个分量
