@@ -103,12 +103,17 @@ def generate(symbol, grammar, depth=0):
         result += generate(ch, grammar, depth + 1)
     return result
 
-# 并运算：新起始符 S -> S1 | S2
-print("L1 样本:", generate("S", grammar1))
-print("L2 样本:", generate("S", grammar2))
+# 并运算：新起始符 S -> S1 | S2（两个旧起始符重命名后接进来）
+grammar_union = {
+    "S": ["S1", "S2"],
+    "S1": ["AB"], "A": ["aAb", ""], "B": ["cB", ""],
+    "S2": ["CD"], "C": ["aC", ""], "D": ["bDc", ""]
+}
+print("并文法走 S→S1:", generate("S1", grammar_union))
+print("并文法走 S→S2:", generate("S2", grammar_union, depth=5))   # 限深 5 层，样本更短
 ```
 
-两个文法独立生成各自的样本。并运算只需一个新起始符做选择。
+并运算只需一个新起始符做选择：$S$ 选 $S_1$ 就生成 $L_1$ 的串，选 $S_2$ 就生成 $L_2$ 的串。
 
 ### 实验 2（python）：验证交集反例
 
@@ -138,7 +143,6 @@ $a^nb^nc^n$ 的成员可以枚举验证，但关键事实是：没有任何 CFG 
 ```viz
 {
   "type": "proof-trail",
-  "title": "CFL 封闭性一览",
   "steps": [
     { "id": "union", "text": "并: 封闭 ✓" },
     { "id": "concat", "text": "连接: 封闭 ✓" },

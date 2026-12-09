@@ -148,8 +148,6 @@ print(f"全部泵坏? {broken == total}")
   "expr": "sin(pi*x/p)",
   "xmin": 0,
   "xmax": 15,
-  "ymin": -1.5,
-  "ymax": 1.5,
   "sliders": [
     {"name": "p", "min": 2, "max": 8, "step": 1, "value": 3}
   ]
@@ -172,7 +170,7 @@ print(f"全部泵坏? {broken == total}")
 
 ```exercise
 # @title: 练习：检查 a^n b^n 是否是 CFL
-# @check: 能永远泵在 a^n b^n 里的拆法数: 3
+# @check: 抽样（i=0..4）能泵在 a^n b^n 里的拆法数: 3
 # @check: 泵引理能证伪 a^n b^n 吗? False
 # @hint: 坑在循环里那句「v 和 y 必须同一种符号」——泵引理只要求 |vxy| <= p 和 |vy| >= 1，v 可以待在 a 区、y 待在 b 区（v="a"、y="b" 就合法）。删掉那个想当然的条件再数一遍。
 # 枚举 w = a^3 b^3 的所有合法拆法，看泵引理能不能证伪 a^n b^n
@@ -185,8 +183,8 @@ def in_anbn(s):
     nb = s.count("b")
     return s == "a" * na + "b" * nb and na == nb
 
-def can_pump_forever(u, v, x, y, z):
-    for i in range(5):                  # i = 0..4 都试一遍
+def can_pump_samples(u, v, x, y, z):
+    for i in range(5):                  # 抽样 i = 0..4，不是对所有 i 的证明
         s = u + v * i + x + y * i + z   # v^i 和 y^i 同步泵动
         if not in_anbn(s):
             return False
@@ -207,10 +205,10 @@ for vx_start in range(len(w)):
                     continue
                 if v_s and y_s and v_s[0] != y_s[0]:       # ← 想当然：v 和 y 得是同一种符号？
                     continue
-                if can_pump_forever(u_s, v_s, x_s, y_s, z_s):
+                if can_pump_samples(u_s, v_s, x_s, y_s, z_s):
                     good += 1
 
-print(f"能永远泵在 a^n b^n 里的拆法数: {good}")
+print(f"抽样（i=0..4）能泵在 a^n b^n 里的拆法数: {good}")
 print(f"泵引理能证伪 a^n b^n 吗? {good == 0}")
 ```
 
