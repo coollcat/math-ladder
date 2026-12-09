@@ -133,13 +133,14 @@ for block_start in range(0, 4, 2):  # 每块 2 个元素
     m = m_new
 
 # 最终 softmax（只算分母，用于验证）
+# l 是「按运行最大值 m 归一」的分母，比较对象也必须归一到同一基准
 exp_online = np.exp(scores - m)
 print(f"Online softmax 分母: {l:.6f}")
-print(f"标准分母: {exp_all.sum():.6f}")
-print(f"差值: {abs(l - exp_all.sum()):.2e}")  # e：科学记数法
+print(f"标准分母（同基准 exp(s-m).sum）: {exp_online.sum():.6f}")
+print(f"差值: {abs(l - exp_online.sum()):.2e}")  # e：科学记数法
 ```
 
-两种方法得到的分母应该完全一致（在浮点精度内）。
+两种方法得到的分母应该完全一致（同一个 $\exp(s-m)$ 基准，在浮点精度内）。
 
 当 $n=8192$ 时，标准方法需要约 256 MB 存注意力矩阵，Flash 只需约 0.03 MB——差距近万倍。
 
