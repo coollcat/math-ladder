@@ -183,7 +183,7 @@ $x_{k+1} = Ax_k$ 与 $\dot{x}=Ax$ 的稳定性条件不同（一个是 $|\lambda
 <details>
 <summary>点开查看逐步解答</summary>
 
-稳态方程：$x_2^\star = 4$ 代入第二行得 $x_1^\star = (0.2 \times 4)/0.3 = 8/3 \approx 2.67$；第一行反解泵量 $u = (x_1^\star - 0.7x_1^\star)/0.2 = 4$。闭环把 B 箱精确送到目标，代价是 A 箱停在 2.67——反馈重新分配了整个系统的落点。
+联立不动点方程：$u = k_p(4-x_2)$、$x_1^\star = \tfrac{2}{3}u$（由第一行 $x_1 = 0.7x_1 + 0.2u$）、$x_2^\star = 1.5x_1^\star = u$（由第二行 $x_2 = 0.3x_1 + 0.8x_2$），于是 $u = 2(4-u)$ → $u = x_2^\star = 8/3 \approx 2.67$、$x_1^\star = 16/9 \approx 1.78$。2000 步仿真实跑 $x=[1.7778, 2.6667]$、$u=2.6667$：B 箱**并没有**到达 4，纯 P 闭环同样留着稳态误差（想把 B 箱顶到 4，得加积分项或把增益开到无穷大）。
 </details>
 
 **练习 3**：判断：若把 A 改成 $\begin{bmatrix}0.7 & 0\\ 0 & 0.8\end{bmatrix}$（切断 0.3 那条管道），B 箱还能被泵影响吗？
@@ -203,7 +203,7 @@ $x_{k+1} = Ax_k$ 与 $\dot{x}=Ax$ 的稳定性条件不同（一个是 $|\lambda
 
 $$x_{k+1} = (I + \Delta t\,A_c)\,x_k + \Delta t\,B_c\,u_k$$
 
-于是 $A = I + \Delta t A_c$、$B = \Delta t B_c$。更精确的做法有矩阵指数 $e^{A_c \Delta t}$（第 22 章 ODE 与数值方法课的常客）。要点是：**离散与连续之间隔着一张转换表，别拿错**。第 60 课 ode/euler-runge-kutta 讲过的步长陷阱在这里原样生效。
+于是 $A = I + \Delta t A_c$、$B = \Delta t B_c$。更精确的做法有矩阵指数 $e^{A_c \Delta t}$（第 22 章 ODE 与数值方法课的常客）。要点是：**离散与连续之间隔着一张转换表，别拿错**。第 22 章 · Euler 法与 Runge-Kutta（`ode/euler-runge-kutta`）讲过的步长陷阱在这里原样生效。
 
 </details>
 
