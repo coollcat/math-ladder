@@ -141,7 +141,7 @@ for k in range(N):
     ialpha = 2 / 3 * (ia - ib / 2 - ic / 2)      # Clarke：三相 → α
     ibeta = (ib - ic) / math.sqrt(3)             # Clarke：三相 → β
     # 关键：让 Park 的旋转角对齐转子实际电角度，于是 dq 电流变成直流
-    th_e = th + math.pi                          # 转子磁场与电流矢量反相 180°（i_d=0 的工况）
+    th_e = th + math.pi                          # 电流矢量超前 d 轴 90°（i_d=0 的最大转矩工况）
     idq_d = ialpha * math.cos(th_e) + ibeta * math.sin(th_e)   # Park 的 d 分量
     idq_q = -ialpha * math.sin(th_e) + ibeta * math.cos(th_e)  # Park 的 q 分量
     ts.append(t * 1000)          # 换算成毫秒
