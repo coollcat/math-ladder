@@ -83,6 +83,7 @@ $$\underbrace{x}_{3x} + \underbrace{2}_{6}\;\bigg\rbrace \; 3$$
 
 ```python title="随机抽查：(2x+3)+(5x-1) == 7x + 2 吗"
 import random   # 随机数库，第 0 章介绍过
+random.seed(0)  # 固定种子：每次运行抽到同一串随机数，结果可复现
 
 ok_count = 0
 for trial in range(10000):
