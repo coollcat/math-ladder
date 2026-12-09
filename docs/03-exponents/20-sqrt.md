@@ -6,8 +6,6 @@ prereqs:
   - arithmetic/division
 introduces_math:
   - math.sqrt
-  - math.e
-  - math.exp
 introduces_import:
   - math
 ---
