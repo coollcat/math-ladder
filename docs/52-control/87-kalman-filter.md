@@ -52,10 +52,15 @@ exits:
 ```viz
 {
   "type": "plot",
-  "title": "预测 vs 观测 vs 融合",
-  "expr": "x",
-  "xmin": 0, "xmax": 10,
-  "sliders": []
+  "title": "融合：估计 = 预测 + K·(观测 − 预测)，K = 2/(2+R)",
+  "expr": "1 + 2/(2+r)*(x-1)",
+  "expr2": "1",
+  "label": "融合估计",
+  "label2": "只信预测",
+  "xmin": 0, "xmax": 4,
+  "sliders": [
+    { "name": "r", "min": 0.2, "max": 10, "step": 0.2, "value": 1 }
+  ]
 }
 ```
 
@@ -203,7 +208,7 @@ $K = P_{\text{pred}} H^T (HP_{\text{pred}}H^T + R)^{-1} \to 0$（当 $R \to \inf
 
 ```exercise
 # @title: 卡尔曼滤波更新
-# @check: estimated position: 1.82
+# @check: estimated position: 2.02
 # @hint: K = P_pred @ H.T @ inv(S)
 import numpy as np
 

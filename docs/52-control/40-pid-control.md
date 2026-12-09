@@ -105,7 +105,7 @@ prev_e = r    # 上一拍的误差（用于 D 项）
 integ = 0.0   # 积分累加器
 trace = []
 
-for step in range(400):
+for step in range(2000):
     e = r - v
     integ = integ + e * dt                 # I：误差随时间累加
     deriv = (e - prev_e) / dt              # D：误差的变化快慢
