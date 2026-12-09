@@ -10,6 +10,9 @@ track:
   - scientific-computing
 stage: university-core
 difficulty: 4
+introduces_math: []
+introduces_builtin: []
+introduces_import: []
 introduces_concepts:
   - convex-hull
   - delaunay-triangulation
@@ -77,7 +80,7 @@ $$V_i=\bigl\lbrace q \mid \lVert q-p_i\rVert\le \lVert q-p_j\rVert\ \ \forall j\
 
 1. 先按 $x$ 再按 $y$ 排序，得 $(0,0),(0,3),(1,2),(2,4),(3,3),(4,1),(5,2)$；
 2. 从左往右扫，维护一个栈，只保留"左转"的点：$(0,0)\to(0,3)$ 左转？$\mathrm{cross}((0,0),(0,3),(1,2))=(0)(2)-(3)(1)=-3<0$，**右转，弹掉 $(0,3)$**；
-3. 继续：栈里 $(0,0),(2,4),(3,3)$，遇 $(4,1)$ 时 $\mathrm{cross}=-9<0$，弹 $(3,3)$；遇 $(5,2)$ 时 $\mathrm{cross}((0,0),(4,1),(5,2))=3>0$，**留下**；
+3. 继续：处理 $(3,3)$ 时 $\mathrm{cross}((0,0),(2,4),(3,3))=-6<0$，弹掉 $(2,4)$，栈变 $(0,0),(3,3)$；遇 $(4,1)$ 时 $\mathrm{cross}=-9<0$，再弹 $(3,3)$；遇 $(5,2)$ 时 $\mathrm{cross}((0,0),(4,1),(5,2))=3>0$，**留下**；
 4. 下壳得 $(0,0),(4,1),(5,2)$；反向再扫一遍得上壳 $(5,2),(2,4),(0,3),(0,0)$；
 5. 拼起来去重：凸包 = $(0,0),(4,1),(5,2),(2,4),(0,3)$，共 **5 个顶点**——$(1,2)$ 与 $(3,3)$ 被包在里面。
 

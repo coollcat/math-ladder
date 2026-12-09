@@ -21,7 +21,7 @@ applications:
   - game-shading
   - product-rendering
 exits:
-  - graphics/ray-tracing-preview
+  - graphics/ray-intersection-pathtrace
 ---
 
 # Phong 光照直觉
@@ -57,7 +57,7 @@ $$I = k_a + k_d\,\max(0,\ N\cdot L) + k_s\,\max(0,\ R\cdot V)^{\alpha}$$
 | $V$ | 视线方向（单位向量） | 表面指向眼睛 |
 | $R$ | 反射方向 | $R = 2(N\cdot L)N - L$ |
 
-三个 max(0, ·) 是防呆设计：光在背面时点积为负，物理上不该有照明，取零截断。
+两个 max(0, ·) 是防呆设计（最后再对总亮度截到 1）：光在背面时点积为负，物理上不该有照明，取零截断。
 
 ## 4. 分步例题
 
