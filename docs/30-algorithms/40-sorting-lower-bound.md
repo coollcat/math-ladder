@@ -62,7 +62,7 @@ $$2^h \ge n! \quad\Longrightarrow\quad h \ge \lceil \log_2 (n!) \rceil$$
 1. 可能的排列共 $3! = 6$ 种；
 2. 决策树需要至少 6 片叶子；高度为 2 的树最多 $4$ 片——不够；
 3. 高度 3 的树最多 $8 \ge 6$ 片——够用；
-4. 所以 $h \ge \lceil\log_2 6\rceil = 3$。策略确实存在：先比 $a,b$，胜者再比 $c$……三次必定位次齐全 ✓。
+4. 所以 $h \ge \lceil\log_2 6\rceil = 3$。策略确实存在：先比 $a,b$；若 $a \le b$，再比 $b,c$：$b \le c$ 时已序，否则比 $a,c$；若 $a > b$，则比 $a,c$：$a \le c$ 得 $b,a,c$，否则比 $b,c$ 分出 $b,c,a$ 或 $c,b,a$。最坏三次必定位次齐全 ✓。
 5. 结论：$n=3$ 时天花板恰好被贴住；$n$ 越大，$\lceil\log_2 n!\rceil$ 与归并排序的实际表现越接近。
 
 注意第 2 步的推理方式：不构造算法也能断言极限——这是**下界证明**与上界分析的分水岭。
@@ -77,8 +77,8 @@ $$2^h \ge n! \quad\Longrightarrow\quad h \ge \lceil \log_2 (n!) \rceil$$
 {
   "type": "plot",
   "title": "log2(n!) 的上下夹逼：上界与下界",
-  "expr": "x * log(x)",
-  "expr2": "(x / 2) * (log(x) - 1)",
+  "expr": "x * log(x) / log(2)",
+  "expr2": "(x / 2) * (log(x) - 1) / log(2)",
   "xmin": 2,
   "xmax": 30,
   "sliders": []
@@ -191,7 +191,7 @@ print(height_bound)
 <details>
 <summary>选读 · 斯特林近似速览</summary>
 
-对 $n!$ 取对数：$\log_2 n! = \sum_{k=1}^{n} \log_2 k$。每一项 $\log_2 k \le \log_2 n$ 给出上界 $n \log_2 n$；另一方面一半的项 $\ge \log_2 (n/2) = \log_2 n - 1$，给出下界约 $\frac{n}{2}(\log_2 n - 1)$——上下界同阶，故 $\log_2 n! = \Theta(n \log n)$。更精细的斯特林公式 $n! \approx \sqrt{2\pi n}\,(n/e)^n$ 还能算出差常数项 $n \log_2 e \approx 1.44 n$，解释了为什么归并排序的比较次数略低于 $\log_2 n!$ 也能成立。
+对 $n!$ 取对数：$\log_2 n! = \sum_{k=1}^{n} \log_2 k$。每一项 $\log_2 k \le \log_2 n$ 给出上界 $n \log_2 n$；另一方面一半的项 $\ge \log_2 (n/2) = \log_2 n - 1$，给出下界约 $\frac{n}{2}(\log_2 n - 1)$——上下界同阶，故 $\log_2 n! = \Theta(n \log n)$。更精细的斯特林公式 $n! \approx \sqrt{2\pi n}\,(n/e)^n$ 还能算出差常数项：$\log_2 n! \approx n\log_2 n - n\log_2 e \approx n\log_2 n - 1.44n$。归并排序最坏只用 $n\log_2 n - n + 1$ 次比较——比 $n\log_2 n$ 少约 $n$，但仍高于 $\log_2 n!$ 这条下界。
 
 </details>
 

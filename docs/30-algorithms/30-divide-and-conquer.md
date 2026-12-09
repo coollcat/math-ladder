@@ -148,6 +148,7 @@ def bubble_count(arr):              # 冒泡排序：相邻比较、逐轮冒泡
                 arr[j], arr[j + 1] = arr[j + 1], arr[j]   # 多变量赋值交换两个元素
     return arr, comps
 
+random.seed(0)                                        # 固定随机种子：每次运行都得到同一批数据
 data = [random.randint(0, 999) for _ in range(64)]   # 列表推导式批量造 64 个随机数
 
 _, m_comps = merge_sort_count(data)

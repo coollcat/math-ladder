@@ -116,10 +116,10 @@ plt.axhline(0, color="gray", linestyle="--")   # 零线：不变式健康线
 plt.xlabel("round k")
 plt.ylabel("acc - prefix_sum")
 plt.title("invariant health check")
-plt.ylim(-1, 1)
+plt.ylim(-9, 1)                  # 视野留够：残差最小约 -8，别让折线跑出画面
 ```
 
-把 `acc = acc + nums[step]` 改成 `acc = acc + step` 再跑一次——折线立刻离开零线，不变式被破坏的瞬间一目了然。
+把 `acc = acc + nums[step]` 改成 `acc = acc + step` 再跑一次——残差变成累计下标和减前缀和（约 -3 到 -8），折线立刻离开零线，不变式被破坏的瞬间一目了然。
 
 ### 实验 3：插入排序内圈的不变式
 
@@ -167,7 +167,7 @@ for i in range(1, len(cards)):
 <details>
 <summary>点开查看逐步解答</summary>
 
-不变式："第 $i$ 圈后，cards 的前 $i$ 个元素构成有序序列（原集合相同的元素重排而已）。"第 0 圈前前缀只有 1 个元素，单个元素天然有序——基础步白送。
+不变式："第 $i$ 圈后，cards 的前 $i+1$ 个元素构成有序序列（原集合相同的元素重排而已）。"第 0 圈前前缀只有 1 个元素，单个元素天然有序——基础步白送。
 </details>
 
 **练习 2**：下面的累加器有两处破坏不变式的 bug（起点错、漏加元素），修到两条输出命中为止：
