@@ -1273,11 +1273,11 @@
       "t": "Deep Residual Learning（ResNet）",
       "a": "Kaiming He 等（微软亚洲研究院）",
       "y": 2015,
-      "v": "arXiv:1511.06434 (CVPR 2016)",
+      "v": "arXiv:1512.03385 (CVPR 2016)",
       "g": "论文",
       "d": "「学残差比学映射容易」：跳线让百层网络成为可能。",
-      "p": "https://arxiv.org/abs/1511.06434",
-      "f": "https://arxiv.org/pdf/1511.06434"
+      "p": "https://arxiv.org/abs/1512.03385",
+      "f": "https://arxiv.org/pdf/1512.03385"
     },
     {
       "t": "Batch Normalization",
