@@ -99,7 +99,7 @@ $$\int_{-C}f\,dz=-\int_C f\,dz.$$
 ### 实验 3（python）：数值验证单位圆上的零积分
 
 ```python title="数值计算 z^2 沿单位圆一周"
-import math
+import math                     # 标准库 math：cos / sin / pi
 
 N = 1000
 total_re = 0.0

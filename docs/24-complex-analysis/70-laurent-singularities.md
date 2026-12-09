@@ -105,7 +105,7 @@ for n in range(1, 6):
 
 `regular` 越来越接近 1；`wild` 以惊人的速度冲大。这就是可去奇点与本性奇点的直观差别。
 
-### 实验 3（python）：用代数找极点阶数
+### 实验 3（python）：用数值验证一阶极点
 
 ```python title="检查 1/(z*(z-1)^2) 的负幂结构"
 # 在 z=0 附近，(z-1)^(-2)=1+2z+3z^2+...
@@ -114,7 +114,7 @@ principal_at_zero = 1 / z * (1 + 2 * z + 3 * z * z)
 actual = 1 / (z * ((z - 1) ** 2))
 print(round(principal_at_zero, 6))
 print(round(actual, 6))
-print("pole order at zero = 1")
+print(f"z·f(z) 在 z={z} 处 = {z * actual:.6f}（有限非零 ⇒ 一阶极点）")
 ```
 
 在 0 处主部只有 $z^{-1}$ 倍的解析因子，所以是一阶极点；在 1 处则是二阶极点。
@@ -166,4 +166,4 @@ for kind in order:
 
 主部里除了 $a_{-1}$，还有一串越来越高的负幂。它们看似只是「越来越乱」的注脚，实际决定了奇点有多野：可去奇点的主部一片空白，极点只留有限几项，本性奇点一项都不肯罢休。下一课先看一个惊人的收网结论——有界整函数只能是常数——[Liouville 定理](./72-liouville.md) 顺手把代数基本定理一起证了。而主部里那一项 $a_{-1}(z-z_0)^{-1}$ 到底能干什么，等到了 [留数定理](./80-residue-theorem.md) 再揭晓。
 
-→ [留数定理](./80-residue-theorem.md)
+→ [Liouville 定理](./72-liouville.md)

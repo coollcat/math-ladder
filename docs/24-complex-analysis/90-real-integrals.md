@@ -89,7 +89,7 @@ $$\operatorname{Res}_{z=i}f=\frac{1}{2i};$$
 ### 实验 2（python）：数值逼近实积分
 
 ```python title="用压缩映射估算全实轴积分"
-import math
+import math                     # 标准库 math：exp / pi
 
 N = 100000
 total = 0.0
