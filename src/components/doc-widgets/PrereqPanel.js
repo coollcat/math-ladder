@@ -38,7 +38,14 @@ export default function PrereqPanel({ prereqs: propPrereqs, variant = 'inline' }
   let prereqs = propPrereqs;
   try {
     const { metadata, frontMatter } = useDoc();
-    docId = (metadata && metadata.id) || '';
+    /* 静态 JSON 按 front matter 的 lesson_id 命名（gen-graph 的口径），
+       而 metadata.id 是路由 id：两者在 13 章之后大量不同
+       （例如路由 derivatives/derivative ↔ lesson_id calculus/derivative）。
+       用 lesson_id 才能命中文件；缺 front matter 时才退回路由 id。 */
+    const lessonId = frontMatter && typeof frontMatter.lesson_id === 'string'
+      ? frontMatter.lesson_id.trim()
+      : '';
+    docId = lessonId || (metadata && metadata.id) || '';
     if (!prereqs && Array.isArray(frontMatter && frontMatter.prereqs)) {
       prereqs = frontMatter.prereqs;
     }
@@ -48,8 +55,12 @@ export default function PrereqPanel({ prereqs: propPrereqs, variant = 'inline' }
   const count = Array.isArray(prereqs) ? prereqs.length : 0;
   /* useBaseUrl(url) 返回的是**解析后的 URL 字符串**（不是「返回函数的钩子」），
      所以要把拼好的路径直接交给它；无条件调用以保持钩子顺序稳定。 */
+  /* 逐段编码：lesson_id 里的 "/" 是目录分隔符，整体 encodeURIComponent 会变成 %2F 而 404。 */
+  const prereqPath = docId
+    ? docId.split('/').map((seg) => encodeURIComponent(seg)).join('/')
+    : '';
   const prereqUrl = useBaseUrl(
-    count && docId ? `prereqs/${encodeURIComponent(docId)}.json` : '',
+    count && prereqPath ? `prereqs/${prereqPath}.json` : '',
   );
 
   useEffect(() => {
