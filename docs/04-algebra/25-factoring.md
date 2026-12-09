@@ -138,7 +138,7 @@ for p in range(-12, 13):          # range 生成 -12 到 12 的整数
     if p != 0 and p * q == c and p + q == b:
         answers.append((p, q))    # append：把一对答案加到列表末尾
 
-print(f"{b}x² + {c} 的整数分解辅助解：{answers}")
+print(f"x² + {b}x + {c} 的整数分解辅助解：{answers}")
 ```
 
 穷举不是最优雅的方法，但它暴露了本质：因式分解是一场受两个条件约束的搜索。

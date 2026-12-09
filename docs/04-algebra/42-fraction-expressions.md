@@ -110,13 +110,16 @@ print(left == right)                   # 比较运算给出 True 或 False
 
 ```python title="滑块实验：(x^2+5x+6)/(x+2) 与 x+3"
 # sliders: x=4 [-6:6:1]
-left = (x*x + 5*x + 6) / (x + 2)   # 约分前：分式在 x 处的值
-right = x + 3                       # 约分后：x + 3 在 x 处的值
-print(f"x={x}: 分式 {left} | 化简式 {right}")
-print(left == right)                # x 不等于 -2 时恒为 True
+if x == -2:                        # 分母 x + 2 归零：滑块拖到这里时先拦下，别让它崩
+    print("x = -2：分母为零，分式无意义")
+else:
+    left = (x*x + 5*x + 6) / (x + 2)   # 约分前：分式在 x 处的值
+    right = x + 3                       # 约分后：x + 3 在 x 处的值
+    print(f"x={x}: 分式 {left} | 化简式 {right}")
+    print(left == right)                # x 不等于 -2 时恒为 True
 ```
 
-拖动试探点 $x$（别停在 $-2$），最后一行始终 True：约分没改变分式的值，只是换了个更清爽的写法。
+拖动试探点 $x$：除 $x=-2$（分母归零，程序会提示无意义）外，最后一行始终 True：约分没改变分式的值，只是换了个更清爽的写法。
 
 ### 快问快答
 

@@ -115,7 +115,7 @@ def f(x):                          # def 定义自己的函数：给一段公式
     return x**3 + 2*x**2 - 13*x + 10   # return 把算出的值递回去
 
 roots = []                         # 建一个空列表，准备收容所有根
-for n in range(-10, 11):           # range 从 -10 数到 10（右端点不含）
+for n in range(-10, 11):           # range(-10, 11) 取 -10 到 10，不含 11
     if f(n) == 0:                  # 只留能使函数恰好归零的候选者
         roots.append(n)            # append：把 n 加进列表末尾
 
