@@ -64,13 +64,13 @@ exits:
 **例 1**：$X = \lbrace 1, 2, 3\rbrace$ 上有哪些 σ-代数？
 
 1. 最小的：$\lbrace \emptyset, X\rbrace$（只有空集和全集）。
-2. 若包含 $\lbrace 1\rbrace$，则必含 $\lbrace 2,3\rbrace$（补集），进一步必含 $\lbrace 1,2\rbrace$, $\lbrace 3\rbrace$, $\lbrace 2\rbrace$, $\lbrace 1,3\rbrace$, $\emptyset$, $X$——整个幂集 $\mathcal{P}(X)$。
+2. 若包含 $\lbrace 1\rbrace$，则必含补集 $\lbrace 2,3\rbrace$；再取并/交只在 $\lbrace \emptyset, \lbrace 1\rbrace, \lbrace 2,3\rbrace, X\rbrace$ 里打转，闭包到此为止（4 个成员）。想生成整个幂集 $\mathcal{P}(X)$，生成元必须把每个点分开，例如同时给 $\lbrace 1\rbrace$ 与 $\lbrace 2\rbrace$。
 3. 有限集上的 σ-代数**一定有限**——理由不是「可数并退化为有限并」（那讲的是并的运算次数），而是 σ-代数是 $\mathcal{P}(X)$ 的子集，而 $\mathcal{P}(X)$ 只有 $2^{\lvert X\rvert}$ 个成员，子集不可能比它更大。$\lvert X\rvert=3$ 时上限是 $2^3=8$ 个集合。
 
 **例 2**：$[0,1]$ 中的 Borel 集有哪些？
 
 1. 所有开区间 $(a,b)$ 是 Borel 集。
-2. 所有闭区间 $[a,b]$ 是 Borel 集（$[a,b] = (a,b)^c \cap \ldots$ 用开集的可数交表示）。
+2. 所有闭区间 $[a,b]$ 是 Borel 集（$[a,b] = \bigcap_{n=1}^\infty (a-1/n, b+1/n)$，即可数个开集的交）。
 3. 所有单点集 $\lbrace x\rbrace$ 是 Borel 集（$\lbrace x\rbrace = \bigcap_{n=1}^\infty (x-1/n, x+1/n)$）。
 4. $\mathbb{Q}$ 是 Borel 集（可数集 = 可数个单点集的并）。
 5. 但存在不是 Borel 的集合（虽然很难构造）。
@@ -139,45 +139,34 @@ for i, sa in enumerate(sigma_algebras):
 ```python title="从开区间出发，逐步生成 Borel 集"
 import matplotlib.pyplot as plt
 import numpy as np
-
-# 可视化：从开区间出发，通过补集、并集、交集生成越来越复杂的集合
-fig, axes = plt.subplots(2, 3, figsize=(12, 6))
-
+fig, axes = plt.subplots(2, 3, figsize=(12, 6))   # 可视化：从开区间出发，通过补集、并集、交集生成越来越复杂的集合
 # 层 0：开区间
 ax = axes[0, 0]
 for a, b in [(0.2, 0.5), (0.6, 0.9)]:
     ax.fill_between([a, b], 0, 1, alpha=0.5, color="blue")
 ax.set_title("层 0：开区间")
-ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-
 # 层 1：补集（闭区间和无穷区间）
 ax = axes[0, 1]
 ax.fill_between([0, 0.2], 0, 1, alpha=0.5, color="red")
 ax.fill_between([0.5, 0.6], 0, 1, alpha=0.5, color="red")
 ax.fill_between([0.9, 1], 0, 1, alpha=0.5, color="red")
 ax.set_title("层 1：补集（闭区间）")
-
 # 层 2：可数并（Fσ 集）
 ax = axes[0, 2]
 for n in range(1, 8):
-    a = 1/(n+1)
-    b = 1/n
+    a, b = 1/(n+1), 1/n
     ax.fill_between([a, b], 0, 1, alpha=0.4, color="green")
 ax.set_title("层 2：Fσ（可数个闭区间的并）")
-
 # 层 3：可数交（Gδ 集）
 ax = axes[1, 0]
 for n in range(1, 8):
-    a = -1/n
-    b = 1 + 1/n
+    a, b = -1/n, 1 + 1/n
     ax.fill_between([max(a,0), min(b,1)], 0, 1, alpha=0.15, color="purple")
 ax.set_title("层 3：Gδ（可数个开集的交）")
-
 # 层 4：单点集 = Gδ
 ax = axes[1, 1]
 ax.fill_between([0.5, 0.501], 0, 1, alpha=0.8, color="orange")
 ax.set_title("单点集 {0.5}（Gδ 集）")
-
 # 层 5：Q ∩ [0,1]
 ax = axes[1, 2]
 rationals = []
@@ -189,12 +178,9 @@ for d in range(1, 10):
 for x in set(rationals):
     ax.plot([x, x], [0, 1], "r-", linewidth=0.5)
 ax.set_title("Q ∩ [0,1]（可数集 = Fσ）")
-
 for ax in axes.flat:
     ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.set_xticks([])
-
+    ax.set_ylim(0, 1); ax.set_xticks([])
 plt.tight_layout()
 ```
 
@@ -289,7 +275,7 @@ print("可数并封闭:", all((A | B) in family for A in family for B in family)
 
 三个原子：$(0,1)$，$(2,3)$，$(-\infty,0] \cup [1,2] \cup [3,\infty)$。σ-代数是这三个原子的所有并集，共 $2^3 = 8$ 个。
 
-为什么只有三个不是四个：$A$ 与 $B$ **不相交**，$A$ 与 $B$ 的隶属关系只有三种组合（属于 $A$、属于 $B$、两个都不属于），没有"既在 $A$ 又在 $B$"的那一格。一般地，由 $k$ 个两两不交的非空集合生成的 σ-代数有 $2^k$ 个成员、$k$ 个原子；只要其中两个有交，原子数就会涨上去。
+为什么只有三个不是四个：$A$ 与 $B$ **不相交**，$A$ 与 $B$ 的隶属关系只有三种组合（属于 $A$、属于 $B$、两个都不属于），没有"既在 $A$ 又在 $B$"的那一格。一般地，$k$ 个两两不交的非空集合若并起来等于 $X$，生成 $2^k$ 个成员、$k$ 个原子；若并不等于 $X$，补集那块还要算作第 $k+1$ 个原子，成员数是 $2^{k+1}$（上面 $k=2$ 正是 8 个）。这些集合一旦有交，原子就按"每个点落在哪些集合里"的组合重新切分，数目一般还会更多。
 
 </details>
 
