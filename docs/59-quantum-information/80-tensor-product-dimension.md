@@ -141,8 +141,8 @@ print(f"n={n_qubits:2d}  维数={dims:>12d}  内存={total_bytes / (2 ** 20):>10
 # @hint: n 个比特的状态是 2**n 维复向量；作用在全态上的门矩阵每条边都要这么长，元素个数是维数的平方。
 n = 10
 
-amplitudes = n * 2          # ← 错在这：维数随位数翻倍，不是加倍
-matrix_entries = amplitudes * 64   # ← 错在这：矩阵元素个数 = 边长的平方
+amplitudes = n * 2          # ← 错在这：维数比这长得快得多
+matrix_entries = amplitudes * 64   # ← 错在这：矩阵元素个数不是边长的线性倍
 
 print(amplitudes)
 print(matrix_entries)
