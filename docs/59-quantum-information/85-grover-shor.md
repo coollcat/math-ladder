@@ -18,7 +18,6 @@ introduces_import: []
 introduces_concepts:
   - amplitude-amplification
   - grover-search
-  - quantum-fourier-transform
   - shor-period-finding
 applications:
   - quantum-computing

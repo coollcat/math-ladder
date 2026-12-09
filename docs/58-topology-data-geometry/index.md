@@ -49,7 +49,7 @@ difficulty: 4
 
 ## 生产状态
 
-17 门正式课草案已完成。已有交互形态包括可拖拽散点、函数图像和浮窗 Python 实验；未实现的橡皮变形实验室、开集画板、亏格探索器、Rips 过滤盘、持久图盘和 mapper 盘统一登记在 `COMPONENT_SPEC.md`，本轮不冒充已上线。
+18 门正式课草案已完成。已有交互形态包括可拖拽散点、函数图像和浮窗 Python 实验；未实现的橡皮变形实验室、开集画板、亏格探索器、Rips 过滤盘、持久图盘和 mapper 盘统一登记在 `COMPONENT_SPEC.md`，本轮不冒充已上线。
 
 ## 实战挑战 · EEG α 节律的环形流形体检
 
@@ -95,21 +95,21 @@ points = [[1, 0], [0, 1], [-1, 0], [0, -1]]
 threshold = 1.5
 death = 2.0
 
-birth = None
+min_edge = None   # 本例是四点正方形，最短边 √2 恰好也是 H1 的出生阈值；一般点集两者不同
 edge_count = 0
 for i in range(len(points)):
     for j in range(i + 1, len(points)):
         dx = points[i][0] - points[j][0]
         dy = points[i][1] - points[j][1]
         distance = (dx * dx + dy * dy) ** 0.5   # **0.5 表示开平方
-        if birth is None or distance < birth:
-            birth = distance
+        if min_edge is None or distance < min_edge:
+            min_edge = distance
         if distance <= threshold:
             edge_count += 1
 
 verdict = "cycle" if edge_count == len(points) else "noise"
-persistence = death - birth
-print(f"{birth:.2f}")
+persistence = death - min_edge
+print(f"{min_edge:.2f}")
 print(edge_count)
 print(verdict)
 print(f"{persistence:.2f}")

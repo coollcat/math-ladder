@@ -16,7 +16,6 @@ introduces_builtin: []
 introduces_import: []
 introduces_concepts:
   - no-cloning-theorem
-  - repetition-code
   - syndrome-measurement
   - logical-operator
   - shor-code
@@ -238,7 +237,7 @@ print(f"逻辑态: ({round(amps2[0], 2)}, {round(amps2[1], 2)}) = (α, −β)，
 # @check: 0.028
 # @hint: 多数表决失败意味着三位里有两位或三位同时翻转：3p²(1−p)+p³ = 3p² − 2p³。第二项之前的 p 补上平方。
 p = 0.1
-p_fail = 3 * p - 2 * p ** 3      # ← 错在这：3p 应该是 3p²
+p_fail = 3 * p - 2 * p ** 3      # ← 错在这：一阶项漏了 p 的一次方
 print(round(p_fail, 3))
 ```
 
