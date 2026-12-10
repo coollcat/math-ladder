@@ -14,6 +14,120 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "狭义相对论与时空几何 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "狭义相对论与时空几何",
+    "children": [
+      {
+        "text": "公设与同时性",
+        "children": [
+          {
+            "text": "光速不变"
+          },
+          {
+            "text": "同时的相对性"
+          }
+        ]
+      },
+      {
+        "text": "洛伦兹变换",
+        "children": [
+          {
+            "text": "线性变换"
+          },
+          {
+            "text": "时空网格剪切"
+          },
+          {
+            "text": "洛伦兹因子"
+          }
+        ]
+      },
+      {
+        "text": "时间与长度",
+        "children": [
+          {
+            "text": "固有时"
+          },
+          {
+            "text": "坐标时"
+          },
+          {
+            "text": "长度收缩"
+          },
+          {
+            "text": "μ 子寿命"
+          }
+        ]
+      },
+      {
+        "text": "速度与快度",
+        "children": [
+          {
+            "text": "速度合成"
+          },
+          {
+            "text": "快度可加"
+          },
+          {
+            "text": "光速渐近线"
+          }
+        ]
+      },
+      {
+        "text": "时空几何与引力",
+        "children": [
+          {
+            "text": "时空间隔"
+          },
+          {
+            "text": "度规符号差"
+          },
+          {
+            "text": "因果结构"
+          },
+          {
+            "text": "等效原理"
+          },
+          {
+            "text": "引力红移"
+          },
+          {
+            "text": "GPS 钟差"
+          }
+        ]
+      },
+      {
+        "text": "四维动力学",
+        "children": [
+          {
+            "text": "四维动量"
+          },
+          {
+            "text": "质能关系"
+          },
+          {
+            "text": "纵向多普勒"
+          },
+          {
+            "text": "横向多普勒"
+          },
+          {
+            "text": "光行差"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -84,4 +198,14 @@ difficulty: 4
 # @tag: 资源
 # @desc: 高度差直接改变钟速：等效原理最省力的可检验后果——80 课的定量公式与 Pound–Rebka 实验背景。
 # @page: https://en.wikipedia.org/wiki/Gravitational_redshift
+```
+
+```paper
+# @title: Spacetime Physics
+# @authors: Edwin F. Taylor、John A. Wheeler
+# @year: 1963
+# @venue: 狭义相对论经典教材
+# @tag: 教材
+# @desc: 与「光速不变：为什么同时是相对的」「洛伦兹变换」「时间膨胀与长度收缩」相关。
+# @page: https://eftaylor.com/spacetimephysics/
 ```

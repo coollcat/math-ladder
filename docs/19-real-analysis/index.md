@@ -16,6 +16,193 @@ difficulty: 4
 
 本章你会学到：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "实分析 · 全章导图",
+  "root": {
+    "text": "实分析",
+    "children": [
+      {
+        "text": "实数完备性与上确界",
+        "children": [
+          {
+            "text": "最大值",
+            "children": []
+          },
+          {
+            "text": "二分嵌套区间",
+            "children": []
+          },
+          {
+            "text": "尾部逼近预告",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数列极限与 Cauchy 判据",
+        "children": [
+          {
+            "text": "尾部与 epsilon 带",
+            "children": []
+          },
+          {
+            "text": "完备性对照",
+            "children": []
+          },
+          {
+            "text": "Python 计算 n>N 的尾部最大差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "单调有界必收敛与 Bolzano-Weierstrass",
+        "children": [
+          {
+            "text": "子列",
+            "children": []
+          },
+          {
+            "text": "单调有界定理",
+            "children": []
+          },
+          {
+            "text": "单调递减贴住地板",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "上极限与下极限",
+        "children": [
+          {
+            "text": "最大值",
+            "children": []
+          },
+          {
+            "text": "尾部上确界",
+            "children": []
+          },
+          {
+            "text": "核心定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "函数极限与连续性",
+        "children": [
+          {
+            "text": "epsilon-delta 探针",
+            "children": []
+          },
+          {
+            "text": "图像对照",
+            "children": []
+          },
+          {
+            "text": "Python 检查 delta",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "一致连续：ε 不许看位置",
+        "children": [
+          {
+            "text": "先给定",
+            "children": []
+          },
+          {
+            "text": "后寻找",
+            "children": []
+          },
+          {
+            "text": "失败形态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "中值定理与洛必达法则",
+        "children": [
+          {
+            "text": "拉格朗日中值定理",
+            "children": []
+          },
+          {
+            "text": "柯西中值定理",
+            "children": []
+          },
+          {
+            "text": "罗尔定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "一致收敛与交换次序",
+        "children": [
+          {
+            "text": "全域误差缩放",
+            "children": []
+          },
+          {
+            "text": "图像对照",
+            "children": []
+          },
+          {
+            "text": "Python 比较两种误差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Riemann 积分的严格定义",
+        "children": [
+          {
+            "text": "上和与下和夹逼",
+            "children": []
+          },
+          {
+            "text": "中点黎曼和对照",
+            "children": []
+          },
+          {
+            "text": "Python 计算上下和",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Fourier 级数的分析视角",
+        "children": [
+          {
+            "text": "跳点与过冲",
+            "children": []
+          },
+          {
+            "text": "谐波叠加对照",
+            "children": []
+          },
+          {
+            "text": "Python 测跳点与峰值",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [实数完备性与上确界](./10-completeness-supremum.md)——有理数里可以不断列出平方小于 2 的数：1，1.4，1.41，1.414……它们有上界，却没有最大值；
 2. [数列极限与 Cauchy 判据](./20-cauchy-sequences.md)——有时你不知道数列要去哪儿，只能看它后面的项是否彼此靠近；
 3. [单调有界必收敛与 Bolzano-Weierstrass](./25-monotone-bw.md)——方向单一、涨不出界的数列必收敛；哪怕上蹿下跳，有界数列也能抽出收敛子列；

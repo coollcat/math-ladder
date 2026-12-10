@@ -17,6 +17,287 @@ difficulty: 4
 
 ## 课程地图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "代数结构 · 全章导图",
+  "root": {
+    "text": "代数结构",
+    "children": [
+      {
+        "text": "运算律与结构预告",
+        "children": [
+          {
+            "text": "集合",
+            "children": []
+          },
+          {
+            "text": "规则",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二元运算与单位元",
+        "children": [
+          {
+            "text": "一个集合上的二元运算最基本的要求是什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "群的定义与非群反例",
+        "children": [
+          {
+            "text": "结合律",
+            "children": []
+          },
+          {
+            "text": "单位元",
+            "children": []
+          },
+          {
+            "text": "逆元",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "循环群与生成元",
+        "children": [
+          {
+            "text": "练习：找出模 10 加法的小生成元",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "子群与阶",
+        "children": [
+          {
+            "text": "有限群里，一个非空封闭子集为什么自动是子群？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Lagrange 定理选读",
+        "children": [
+          {
+            "text": "正式定义与结论",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正规子群与商群",
+        "children": [
+          {
+            "text": "自然同态",
+            "children": []
+          },
+          {
+            "text": "构造商群",
+            "children": []
+          },
+          {
+            "text": "验证正规性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Sylow 定理：有限群的骨架由素数幂决定",
+        "children": [
+          {
+            "text": "-部分",
+            "children": []
+          },
+          {
+            "text": "Sylow 计数",
+            "children": []
+          },
+          {
+            "text": "正规化子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "同构：结构相同的不同外壳",
+        "children": [
+          {
+            "text": "群同构除了双射，还必须保证什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "同态与核",
+        "children": [
+          {
+            "text": "群同态的核是什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "群同态基本定理",
+        "children": [
+          {
+            "text": "第一同构定理",
+            "children": []
+          },
+          {
+            "text": "验证映射是同构",
+            "children": []
+          },
+          {
+            "text": "同态的分解图",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "环与域",
+        "children": [
+          {
+            "text": "零因子",
+            "children": []
+          },
+          {
+            "text": "单位",
+            "children": []
+          },
+          {
+            "text": "交换幺环",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多项式环",
+        "children": [
+          {
+            "text": "练习：修复三次以下多项式乘法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "模运算中的环和域",
+        "children": [
+          {
+            "text": "Z_n 成为域的核心条件是什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "有限域入门",
+        "children": [
+          {
+            "text": "下列哪个数可以作为有限域的元素个数？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "有限域 F_{p^m} 构造",
+        "children": [
+          {
+            "text": "不可约多项式",
+            "children": []
+          },
+          {
+            "text": "本原元素",
+            "children": []
+          },
+          {
+            "text": "构造 F_{p^m}",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "置换群与对称",
+        "children": [
+          {
+            "text": "n 元置换",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "群作用与计数选讲",
+        "children": [
+          {
+            "text": "Burnside 计数法最后要对什么取平均？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "代数结构方法地图",
+        "children": [
+          {
+            "text": "结构速查表",
+            "children": []
+          },
+          {
+            "text": "诊断流程",
+            "children": []
+          },
+          {
+            "text": "幺半群",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "伽罗瓦理论选讲：对称决定可解性",
+        "children": [
+          {
+            "text": "K-自同构",
+            "children": []
+          },
+          {
+            "text": "Galois 群",
+            "children": []
+          },
+          {
+            "text": "可解群",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "表示论初步：把群变成矩阵",
+        "children": [
+          {
+            "text": "表示空间",
+            "children": []
+          },
+          {
+            "text": "元素的像",
+            "children": []
+          },
+          {
+            "text": "一个关键事实",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 - [运算律与结构预告](./10-operation-laws.md)——洗牌时先左转再右转总会回到原地，钟表上加 9 小时再加 5 小时落到下午 2 点：对象完全不同，动作却像同一家人；配套 distributive 分配律实验；
 - [二元运算与单位元](./15-binary-operation.md)——遥控器的静音键再按一次恢复原声：“按按钮”也是运算，可这套操作里有没有“什么都不做”的特殊元素？配套 operation-table 运算表；
 - [群的定义与非群反例](./20-groups.md)——魔方的每一串转动都有一串反向步骤能把棋子送回起点：动作可接龙、可分组、可撤销，这就是群的日常版本；配套 operation-table 对照非群反例；

@@ -16,6 +16,169 @@ difficulty: 3
 
 ## 课程模块
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "数学语言与证明 · 全章导图",
+  "root": {
+    "text": "数学语言与证明",
+    "children": [
+      {
+        "text": "命题与联结词",
+        "children": [
+          {
+            "text": "否定",
+            "children": []
+          },
+          {
+            "text": "合取",
+            "children": []
+          },
+          {
+            "text": "析取",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "谓词与量词",
+        "children": [
+          {
+            "text": "量词猎手",
+            "children": []
+          },
+          {
+            "text": "小论域暴力检查",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "集合、关系与函数",
+        "children": [
+          {
+            "text": "练习：关系、函数与双射",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "等价关系与等价类",
+        "children": [
+          {
+            "text": "自反性",
+            "children": []
+          },
+          {
+            "text": "对称性",
+            "children": []
+          },
+          {
+            "text": "传递性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "偏序关系与良序",
+        "children": [
+          {
+            "text": "自反性",
+            "children": []
+          },
+          {
+            "text": "反对称性",
+            "children": []
+          },
+          {
+            "text": "传递性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "直接证明",
+        "children": [
+          {
+            "text": "把证明接成依赖链",
+            "children": []
+          },
+          {
+            "text": "用余数分类",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反证与反例",
+        "children": [
+          {
+            "text": "找反例",
+            "children": []
+          },
+          {
+            "text": "反证链",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "归纳法进阶",
+        "children": [
+          {
+            "text": "强归纳依赖链",
+            "children": []
+          },
+          {
+            "text": "找出较小的分解件",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可数与不可数",
+        "children": [
+          {
+            "text": "关键事实",
+            "children": []
+          },
+          {
+            "text": "可数无穷集",
+            "children": []
+          },
+          {
+            "text": "可数的",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "证明写作自查清单",
+        "children": [
+          {
+            "text": "七问清单",
+            "children": []
+          },
+          {
+            "text": "诊断错误证明",
+            "children": []
+          },
+          {
+            "text": "机器化检查摘要",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [命题与联结词](./10-propositions-connectives.md)——把中文争论翻译成真假开关；
 2. [谓词与量词](./20-predicates-quantifiers.md)——钉住“所有”“存在”和论域边界；
 3. [集合、关系与函数](./30-sets-relations-functions.md)——用箭头纪律看清映射身份；

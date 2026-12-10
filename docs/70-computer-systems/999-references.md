@@ -13,6 +13,126 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "计算机系统 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "计算机系统",
+    "children": [
+      {
+        "text": "程序与进程",
+        "children": [
+          {
+            "text": "程序生命周期"
+          },
+          {
+            "text": "进程与线程"
+          },
+          {
+            "text": "调度算法"
+          },
+          {
+            "text": "同步与互斥"
+          },
+          {
+            "text": "死锁四条件"
+          }
+        ]
+      },
+      {
+        "text": "内存与存储",
+        "children": [
+          {
+            "text": "虚拟内存"
+          },
+          {
+            "text": "分页与 TLB"
+          },
+          {
+            "text": "文件系统"
+          },
+          {
+            "text": "持久化"
+          }
+        ]
+      },
+      {
+        "text": "编译与语言",
+        "children": [
+          {
+            "text": "词法分析"
+          },
+          {
+            "text": "语法分析"
+          },
+          {
+            "text": "中间表示"
+          },
+          {
+            "text": "编译优化"
+          }
+        ]
+      },
+      {
+        "text": "数据与事务",
+        "children": [
+          {
+            "text": "关系代数"
+          },
+          {
+            "text": "SQL 数学"
+          },
+          {
+            "text": "B 树索引"
+          },
+          {
+            "text": "事务与 ACID"
+          }
+        ]
+      },
+      {
+        "text": "网络与分布式",
+        "children": [
+          {
+            "text": "协议栈"
+          },
+          {
+            "text": "可靠传输"
+          },
+          {
+            "text": "拥塞控制"
+          },
+          {
+            "text": "路由与转发"
+          },
+          {
+            "text": "分布式一致性"
+          }
+        ]
+      },
+      {
+        "text": "方法地图",
+        "children": [
+          {
+            "text": "卡顿查调度"
+          },
+          {
+            "text": "变慢查内存"
+          },
+          {
+            "text": "不一致查共识"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -54,6 +174,7 @@ difficulty: 3
 # @tag: 论文
 # @desc: 文法分层的源头：为什么 3 + 4 × 5 是 23 而不是 35，答案写在文法的层级里，而不是运算符优先级表里。
 # @page: https://en.wikipedia.org/wiki/Chomsky_hierarchy
+# @pdf64: aHR0cHM6Ly9jaG9tc2t5LmluZm8vd3AtY29udGVudC91cGxvYWRzLzE5NTYwOS0ucGRm
 ```
 
 ```paper
@@ -109,4 +230,14 @@ difficulty: 3
 # @desc: 把 Paxos 的晦涩拆成选主、日志复制、安全性三块：五台机器坏两台，凭什么还能对真相达成一致。
 # @page: https://en.wikipedia.org/wiki/Raft_(algorithm)
 # @pdf64: aHR0cHM6Ly9yYWZ0LmdpdGh1Yi5pby9yYWZ0LnBkZg==
+```
+
+```paper
+# @title: Operating Systems: Three Easy Pieces
+# @authors: Remzi H. Arpaci-Dusseau、Andrea C. Arpaci-Dusseau
+# @year: 2018
+# @venue: 免费在线操作系统教材
+# @tag: 教材
+# @desc: 与「进程与线程」「虚拟内存与分页」「文件系统与持久化」相关。
+# @page: https://pages.cs.wisc.edu/~remzi/OSTEP/
 ```

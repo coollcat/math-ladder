@@ -16,6 +16,260 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "机器学习数学 · 全章导图",
+  "root": {
+    "text": "机器学习数学",
+    "children": [
+      {
+        "text": "损失函数与经验风险",
+        "children": [
+          {
+            "text": "平方损失（L2）",
+            "children": []
+          },
+          {
+            "text": "绝对损失（L1）",
+            "children": []
+          },
+          {
+            "text": "中位数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "线性回归：从数据到预测线",
+        "children": [
+          {
+            "text": "正规方程",
+            "children": []
+          },
+          {
+            "text": "拖点看线——损失地形的实时反馈",
+            "children": []
+          },
+          {
+            "text": "梯度下降训练闭环",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "逻辑回归与交叉熵",
+        "children": [
+          {
+            "text": "决策边界",
+            "children": []
+          },
+          {
+            "text": "交叉熵损失",
+            "children": []
+          },
+          {
+            "text": "模型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "过拟合、欠拟合与验证",
+        "children": [
+          {
+            "text": "健康区间",
+            "children": []
+          },
+          {
+            "text": "容量扫描——亲手找出最佳次数",
+            "children": []
+          },
+          {
+            "text": "两条曲线的岔路口",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数据、假设类与泛化目标",
+        "children": [
+          {
+            "text": "反馈循环",
+            "children": []
+          },
+          {
+            "text": "学习问题",
+            "children": []
+          },
+          {
+            "text": "时间漂移",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "L1、L2 正则化与稀疏性",
+        "children": [
+          {
+            "text": "L2（岭）",
+            "children": []
+          },
+          {
+            "text": "L1（套索）",
+            "children": []
+          },
+          {
+            "text": "一图流——软缩水对硬清零",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "朴素贝叶斯",
+        "children": [
+          {
+            "text": "先验概率",
+            "children": []
+          },
+          {
+            "text": "类条件概率 / 似然",
+            "children": []
+          },
+          {
+            "text": "朴素假设",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "K 近邻",
+        "children": [
+          {
+            "text": "近邻数",
+            "children": []
+          },
+          {
+            "text": "距离度量",
+            "children": []
+          },
+          {
+            "text": "KNN 的决策边界随 K 变化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "决策边界与概率校准",
+        "children": [
+          {
+            "text": "可靠性图",
+            "children": []
+          },
+          {
+            "text": "Brier 得分",
+            "children": []
+          },
+          {
+            "text": "关于这份分布",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "K-means 聚类",
+        "children": [
+          {
+            "text": "聚类数",
+            "children": []
+          },
+          {
+            "text": "簇中心",
+            "children": []
+          },
+          {
+            "text": "SSE 目标",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "决策树与集成：分段常数的投票",
+        "children": [
+          {
+            "text": "信息增益",
+            "children": []
+          },
+          {
+            "text": "基尼不纯度",
+            "children": []
+          },
+          {
+            "text": "剪枝",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "核技巧与 SVM 大间隔",
+        "children": [
+          {
+            "text": "支持向量",
+            "children": []
+          },
+          {
+            "text": "凸二次规划",
+            "children": []
+          },
+          {
+            "text": "走廊宽窄随手调",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "交叉验证与常见指标",
+        "children": [
+          {
+            "text": "精确率",
+            "children": []
+          },
+          {
+            "text": "召回率",
+            "children": []
+          },
+          {
+            "text": "准确率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "高斯过程：给函数本身先验",
+        "children": [
+          {
+            "text": "随机函数",
+            "children": []
+          },
+          {
+            "text": "均值函数",
+            "children": []
+          },
+          {
+            "text": "核函数（协方差）",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [损失函数与经验风险](./10-loss-function.md)——你造了个房价估价模型；
 2. [线性回归：从数据到预测线](./20-linear-regression.md)——中介手里有一摞成交记录：面积和总价；
 3. [逻辑回归与交叉熵](./30-logistic-regression.md)——广告系统要在 50 毫秒内决定给不给某位用户展示一条广告；

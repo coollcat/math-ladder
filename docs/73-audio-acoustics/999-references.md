@@ -14,6 +14,97 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "音频与声学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "音频与声学",
+    "children": [
+      {
+        "text": "声音与听觉",
+        "children": [
+          {
+            "text": "空气压强波"
+          },
+          {
+            "text": "八度 = 倍频"
+          },
+          {
+            "text": "dB 对数刻度"
+          },
+          {
+            "text": "phon 与等响补偿"
+          }
+        ]
+      },
+      {
+        "text": "音色与合成",
+        "children": [
+          {
+            "text": "频谱决定音色"
+          },
+          {
+            "text": "拍频 = 频差"
+          },
+          {
+            "text": "ADSR 包络"
+          },
+          {
+            "text": "正弦叠加合成"
+          }
+        ]
+      },
+      {
+        "text": "滤波与混响",
+        "children": [
+          {
+            "text": "biquad 三旋钮"
+          },
+          {
+            "text": "矩形房间驻波"
+          },
+          {
+            "text": "冲激响应卷积"
+          },
+          {
+            "text": "梳状滤波对偶"
+          }
+        ]
+      },
+      {
+        "text": "动态与立体声",
+        "children": [
+          {
+            "text": "压缩比与释放"
+          },
+          {
+            "text": "ITD 与 ILD"
+          }
+        ]
+      },
+      {
+        "text": "方法总览",
+        "children": [
+          {
+            "text": "音色查频谱"
+          },
+          {
+            "text": "房间嗡声查驻波"
+          },
+          {
+            "text": "动态查压缩"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -74,4 +165,14 @@ difficulty: 3
 # @tag: 资源
 # @desc: ITD 与 ILD 两种定位线索的人头录音实践——140 课声像实验的双耳版本。
 # @page: https://en.wikipedia.org/wiki/Binaural_recording
+```
+
+```paper
+# @title: The Theory of Sound
+# @authors: Lord Rayleigh（J. W. Strutt）
+# @year: 1877
+# @venue: 声学理论奠基之作
+# @tag: 专著
+# @desc: 与「声音是空气的压强波」「共振与房间模式」「谐波、音色与频谱」相关。
+# @page: https://www.cambridge.org/core/books/theory-of-sound/63A09A27C9F93C4ECD8C195544C14D57
 ```

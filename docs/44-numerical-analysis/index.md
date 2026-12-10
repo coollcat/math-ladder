@@ -17,6 +17,210 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "数值分析 · 全章导图",
+  "root": {
+    "text": "数值分析",
+    "children": [
+      {
+        "text": "浮点表示与机器精度",
+        "children": [
+          {
+            "text": "舍入",
+            "children": []
+          },
+          {
+            "text": "相对误差",
+            "children": []
+          },
+          {
+            "text": "亲手抓出机器精度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "舍入误差与算法稳定性",
+        "children": [
+          {
+            "text": "灾难性相消",
+            "children": []
+          },
+          {
+            "text": "数值稳定性",
+            "children": []
+          },
+          {
+            "text": "放大因子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "迭代法与收敛速度",
+        "children": [
+          {
+            "text": "单调滑入",
+            "children": []
+          },
+          {
+            "text": "震荡靠近",
+            "children": []
+          },
+          {
+            "text": "震荡跑飞",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "插值：用几个点造一条曲线",
+        "children": [
+          {
+            "text": "开关性",
+            "children": []
+          },
+          {
+            "text": "存在唯一性",
+            "children": []
+          },
+          {
+            "text": "插值 vs 拟合",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "条件数与敏感问题",
+        "children": [
+          {
+            "text": "范数",
+            "children": []
+          },
+          {
+            "text": "病态系统",
+            "children": []
+          },
+          {
+            "text": "误差放大定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "直接法：LU 分解与 Cholesky",
+        "children": [
+          {
+            "text": "单位下三角",
+            "children": []
+          },
+          {
+            "text": "正定",
+            "children": []
+          },
+          {
+            "text": "前代 / 回代",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正交化：QR 分解与最小二乘",
+        "children": [
+          {
+            "text": "正交性",
+            "children": []
+          },
+          {
+            "text": "Gram–Schmidt",
+            "children": []
+          },
+          {
+            "text": "的元素",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "迭代法与谱半径",
+        "children": [
+          {
+            "text": "Jacobi 迭代矩阵",
+            "children": []
+          },
+          {
+            "text": "Gauss-Seidel 迭代矩阵",
+            "children": []
+          },
+          {
+            "text": "严格对角占优",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "特征值的数值解法：幂法与 QR 迭代",
+        "children": [
+          {
+            "text": "收敛结果",
+            "children": []
+          },
+          {
+            "text": "收敛速率",
+            "children": []
+          },
+          {
+            "text": "正交相似变换",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数值微分与数值积分",
+        "children": [
+          {
+            "text": "向前差分",
+            "children": []
+          },
+          {
+            "text": "中心差分",
+            "children": []
+          },
+          {
+            "text": "舍入账",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "蒙特卡洛方法与方差缩减",
+        "children": [
+          {
+            "text": "对偶变量",
+            "children": []
+          },
+          {
+            "text": "控制变量",
+            "children": []
+          },
+          {
+            "text": "先用免费信息把随机性驯服一部分",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [浮点表示与机器精度](./10-floating-point.md)——打开任何一种编程语言，输入 0.1 + 0.2，再问它"等于 0.3 吗"，它会冷静地回答：不等于；
 2. [舍入误差与算法稳定性](./20-roundoff-stability.md)——会计对账时最怕的不是大额差错，而是"收入 1,000,001.33 元"对上"支出 1,000,00…；
 3. [迭代法与收敛速度](./30-fixed-point-iteration.md)——拿起计算器，输入随便一个数（比如 5），然后反复按 cos 键：5 → 0.2837 → 0.960…；

@@ -58,3 +58,12 @@ introduces_import: []
 | `matplotlib.pyplot` | 让数据变成图：折线、散点、直方…… | [matplotlib 入门](./20-matplotlib.md) |
 | `random` | 生成随机数，模拟"运气"的机器 | [matplotlib 入门](./20-matplotlib.md) |
 | `statistics` | 均值、方差、标准差等统计量一键计算 | [平均数、方差与标准差](../09-probability/30-mean-variance.md) |
+
+```quiz
+要算直角三角形的斜边 √(a²+b²)，索引里最该直接查哪个工具？
+- math.sqrt()
+- pow()
+- math.atan2()
+- math.hypot() [*]
+? math.hypot() 的注释就是"直角三角形斜边长 √(a²+b²)"，一步到位；math.sqrt() 只开平方，得自己先算 a²+b²，pow() 管乘方不管开方，math.atan2() 是由坐标反推角度。
+```

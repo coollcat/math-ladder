@@ -185,3 +185,12 @@ introduces_import: []
 | 傅里叶系数 aₙ | $a_n=\dfrac{2}{T}\displaystyle\int_0^T f(x)\cos\Big(\dfrac{2\pi n}{T}x\Big)dx$ |
 | 傅里叶系数 bₙ | $b_n=\dfrac{2}{T}\displaystyle\int_0^T f(x)\sin\Big(\dfrac{2\pi n}{T}x\Big)dx$ |
 | DFT 一行版 | $X[k]=\dfrac{1}{N}\displaystyle\sum_{n=0}^{N-1}x[n]\,e^{-2\pi i kn/N}$ |
+
+```quiz
+要从 n 个里挑 k 个、不排顺序，速查表里该用哪条公式？
+- P(n,k) = n! / (n−k)!
+- 等差数列求和 S_n = n(a_1 + a_n) / 2
+- C(n,k) = n! / (k! (n−k)!) [*]
+- 几何级数求和 1 / (1−r)
+? 组合只挑不排队，分母多除一个 k! 正是把 k 个元素的排队方式除掉；P(n,k) 是"选 k 个还排顺序"，两者差的就是 k!。
+```

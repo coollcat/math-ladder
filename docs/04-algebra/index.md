@@ -9,6 +9,278 @@ description: 让字母代替数：数对与图像、合并展开、竖式除法�
 
 前三章里，每个数都是具体的：3 就是 3。这一章我们先给数学装上一套**语法**（集合与逻辑用语），再迈出关键一步——让**字母**代替数，让式子先"活着"，再谈计算。等号和不等号也不再是"算出结果后填的符号"，而是**提问的方式**。这一章你会学到：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "代数：式子与方程 · 全章导图",
+  "root": {
+    "text": "代数：式子与方程",
+    "children": [
+      {
+        "text": "集合与逻辑用语：数学的第一套语法",
+        "children": [
+          {
+            "text": "列举法",
+            "children": []
+          },
+          {
+            "text": "描述法",
+            "children": []
+          },
+          {
+            "text": "子集",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "用字母代替数",
+        "children": [
+          {
+            "text": "代数式",
+            "children": []
+          },
+          {
+            "text": "变量",
+            "children": []
+          },
+          {
+            "text": "求值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "坐标纸速成：数对与图像",
+        "children": [
+          {
+            "text": "横轴与纵轴",
+            "children": []
+          },
+          {
+            "text": "描点",
+            "children": []
+          },
+          {
+            "text": "体温（°C）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "合并同类项与展开",
+        "children": [
+          {
+            "text": "负号进括号",
+            "children": []
+          },
+          {
+            "text": "常数项",
+            "children": []
+          },
+          {
+            "text": "系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "因式分解：反过来展开",
+        "children": [
+          {
+            "text": "左下大方块",
+            "children": []
+          },
+          {
+            "text": "右下长条",
+            "children": []
+          },
+          {
+            "text": "公因式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多项式除法：多项式的竖式",
+        "children": [
+          {
+            "text": "被除式",
+            "children": []
+          },
+          {
+            "text": "商式",
+            "children": []
+          },
+          {
+            "text": "严格低于",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "余数定理与因式定理",
+        "children": [
+          {
+            "text": "多项式",
+            "children": []
+          },
+          {
+            "text": "代入的数值",
+            "children": []
+          },
+          {
+            "text": "找根、验根",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "一元一次方程",
+        "children": [
+          {
+            "text": "移项法则",
+            "children": []
+          },
+          {
+            "text": "非零",
+            "children": []
+          },
+          {
+            "text": "拖动 b，看零点滑动",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二元一次方程组与消元",
+        "children": [
+          {
+            "text": "解集",
+            "children": []
+          },
+          {
+            "text": "回代",
+            "children": []
+          },
+          {
+            "text": "同一条真理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "不等式",
+        "children": [
+          {
+            "text": "方向不变",
+            "children": []
+          },
+          {
+            "text": "解集",
+            "children": []
+          },
+          {
+            "text": "跟一条水平线比高低",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分式运算：通分与约分",
+        "children": [
+          {
+            "text": "分式加减",
+            "children": []
+          },
+          {
+            "text": "公因式",
+            "children": []
+          },
+          {
+            "text": "最简分式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二次方程与求根公式",
+        "children": [
+          {
+            "text": "判别式",
+            "children": []
+          },
+          {
+            "text": "配方法几何剧",
+            "children": []
+          },
+          {
+            "text": "拖动滑块，看两个零点合成一个、再浮出水面",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二次不等式与符号表",
+        "children": [
+          {
+            "text": "1. 标准形",
+            "children": []
+          },
+          {
+            "text": "2. 求根",
+            "children": []
+          },
+          {
+            "text": "3. 符号表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "基本不等式：几何平均不超过算术平均",
+        "children": [
+          {
+            "text": "两个非负的数",
+            "children": []
+          },
+          {
+            "text": "几何平均，记作",
+            "children": []
+          },
+          {
+            "text": "算术平均，记作",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "柯西不等式：两组平方和的乘积",
+        "children": [
+          {
+            "text": "成比例",
+            "children": []
+          },
+          {
+            "text": "不要求非负",
+            "children": []
+          },
+          {
+            "text": "取等当且仅当",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [集合与逻辑用语：数学的第一套语法](./05-sets-logic-language.md)——先把"是什么东西"（集合：交并补）与"这话对不对"（逻辑：充分必要、量词与否定）说清楚，这是后面一切式子的公共语法；
 2. [用字母代替数](./10-letters.md)——给任意数留座位的艺术；
 3. [坐标纸速成：数对与图像](./12-coordinate-paper.md)——两个数钉死一个点：把体温单钉成折线图，给函数图像提前打个样；

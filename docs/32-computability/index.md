@@ -16,6 +16,322 @@ difficulty: 5
 
 本章你会学到：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "可计算性与复杂度 · 全章导图",
+  "root": {
+    "text": "可计算性与复杂度",
+    "children": [
+      {
+        "text": "计算模型与算法直觉",
+        "children": [
+          {
+            "text": "输入是什么？",
+            "children": []
+          },
+          {
+            "text": "允许哪些基本动作？",
+            "children": []
+          },
+          {
+            "text": "RAM 直觉",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图灵机",
+        "children": [
+          {
+            "text": "状态集",
+            "children": []
+          },
+          {
+            "text": "输入字母表",
+            "children": []
+          },
+          {
+            "text": "带字母表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可判定性与语言",
+        "children": [
+          {
+            "text": "递归可枚举语言",
+            "children": []
+          },
+          {
+            "text": "递归语言 / 可判定语言",
+            "children": []
+          },
+          {
+            "text": "补集可判定",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "通用图灵机",
+        "children": [
+          {
+            "text": "分隔符",
+            "children": []
+          },
+          {
+            "text": "工作区",
+            "children": []
+          },
+          {
+            "text": "看“描述也是数据”",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "停机问题",
+        "children": [
+          {
+            "text": "对角线翻转",
+            "children": []
+          },
+          {
+            "text": "只模拟有限对角表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "归约",
+        "children": [
+          {
+            "text": "验证一个小翻译器",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "不可判定问题族",
+        "children": [
+          {
+            "text": "正式定义与核心定理",
+            "children": []
+          },
+          {
+            "text": "程序是否包含字母 for",
+            "children": []
+          },
+          {
+            "text": "程序长度是否小于 100",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "P 与 NP",
+        "children": [
+          {
+            "text": "指数搜索空间",
+            "children": []
+          },
+          {
+            "text": "先验证，再谈搜索",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多项式归约",
+        "children": [
+          {
+            "text": "多项式流水线",
+            "children": []
+          },
+          {
+            "text": "给翻译器计时步数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "NP 完全性",
+        "children": [
+          {
+            "text": "NP 难",
+            "children": []
+          },
+          {
+            "text": "Cook-Levin 定理",
+            "children": []
+          },
+          {
+            "text": "困难传播塔",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "SAT 与 3-SAT",
+        "children": [
+          {
+            "text": "文字",
+            "children": []
+          },
+          {
+            "text": "子句",
+            "children": []
+          },
+          {
+            "text": "局部世界里的真假",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图着色、团与独立集",
+        "children": [
+          {
+            "text": "k 着色",
+            "children": []
+          },
+          {
+            "text": "三种视角的证明链",
+            "children": []
+          },
+          {
+            "text": "小图上的团与独立集体检",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "NP 完全经典案例",
+        "children": [
+          {
+            "text": "子集和（Subset Sum）",
+            "children": []
+          },
+          {
+            "text": "顶点覆盖（Vertex Cover）",
+            "children": []
+          },
+          {
+            "text": "Hamilton 路径",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "近似与启发式出口",
+        "children": [
+          {
+            "text": "精确搜索",
+            "children": []
+          },
+          {
+            "text": "近似算法",
+            "children": []
+          },
+          {
+            "text": "从证明到工程出口",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "复杂度类地图",
+        "children": [
+          {
+            "text": "NP",
+            "children": []
+          },
+          {
+            "text": "PSPACE",
+            "children": []
+          },
+          {
+            "text": "EXPTIME",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PSPACE 与指数时间",
+        "children": [
+          {
+            "text": "小草稿跑长链条",
+            "children": []
+          },
+          {
+            "text": "四颗石子的极小博弈树",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "方法地图",
+        "children": [
+          {
+            "text": "正式检查清单",
+            "children": []
+          },
+          {
+            "text": "这个任务原则上能不能做？",
+            "children": []
+          },
+          {
+            "text": "答案给出后好不好查？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "哥德尔不完备定理选讲",
+        "children": [
+          {
+            "text": "一致",
+            "children": []
+          },
+          {
+            "text": "足够强",
+            "children": []
+          },
+          {
+            "text": "哥德尔编码",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "随机化、计数与参数化：三张新的复杂度地图",
+        "children": [
+          {
+            "text": "RP",
+            "children": []
+          },
+          {
+            "text": "BPP",
+            "children": []
+          },
+          {
+            "text": "FPT（固定参数可解）",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [计算模型与算法直觉](./10-computational-models.md)——一个小朋友用手指算 $13+26$，另一个背过“个位相加、满十进一”，还有一个直接心算凑整；
 2. [图灵机](./15-turing-machine.md)——假如你只剩一条无限长的纸带、一个能看清当前格子的眼睛、一支能擦写的笔和一张有限规则表，还能完成加法、搜索甚至解释程序吗？；
 3. [可判定性与语言](./20-decidability-languages.md)——老师批卷有两种风格：一种保证每份卷子都给出“对”或“错”；

@@ -17,6 +17,226 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "表示与嵌入几何 · 全章导图",
+  "root": {
+    "text": "表示与嵌入几何",
+    "children": [
+      {
+        "text": "什么是嵌入",
+        "children": [
+          {
+            "text": "嵌入向量",
+            "children": []
+          },
+          {
+            "text": "维度",
+            "children": []
+          },
+          {
+            "text": "距离",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "余弦相似度",
+        "children": [
+          {
+            "text": "点积",
+            "children": []
+          },
+          {
+            "text": "模长",
+            "children": []
+          },
+          {
+            "text": "夹角余弦",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最近邻检索",
+        "children": [
+          {
+            "text": "距离函数",
+            "children": []
+          },
+          {
+            "text": "最小值的位置",
+            "children": []
+          },
+          {
+            "text": "近似最近邻",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "近似最近邻：十亿向量里毫秒级找邻居",
+        "children": [
+          {
+            "text": "库大小、维度",
+            "children": []
+          },
+          {
+            "text": "簇数、探测簇数",
+            "children": []
+          },
+          {
+            "text": "段数、每段码字位数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "高维空间反直觉",
+        "children": [
+          {
+            "text": "单轴偏移",
+            "children": []
+          },
+          {
+            "text": "平方距离",
+            "children": []
+          },
+          {
+            "text": "相对波动（变异系数）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "表示学习的目标与约束",
+        "children": [
+          {
+            "text": "语义近邻",
+            "children": []
+          },
+          {
+            "text": "组合结构",
+            "children": []
+          },
+          {
+            "text": "跨任务迁移",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "词嵌入与分布式语义",
+        "children": [
+          {
+            "text": "窗口半宽",
+            "children": []
+          },
+          {
+            "text": "共现计数",
+            "children": []
+          },
+          {
+            "text": "sigmoid 函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对比学习与 triplet 损失",
+        "children": [
+          {
+            "text": "距离函数",
+            "children": []
+          },
+          {
+            "text": "间隔 margin",
+            "children": []
+          },
+          {
+            "text": "铰链",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "潜在空间插值与向量算术",
+        "children": [
+          {
+            "text": "凸组合权重",
+            "children": []
+          },
+          {
+            "text": "差向量",
+            "children": []
+          },
+          {
+            "text": "弧上距离",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "流形假设与降维观察",
+        "children": [
+          {
+            "text": "环境维数",
+            "children": []
+          },
+          {
+            "text": "内在维数",
+            "children": []
+          },
+          {
+            "text": "投影/映射",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "CLIP 与多模态对齐：让图文住进同一个坐标系",
+        "children": [
+          {
+            "text": "图像嵌入",
+            "children": []
+          },
+          {
+            "text": "文本嵌入",
+            "children": []
+          },
+          {
+            "text": "相似度矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "RAG：先查资料再开口",
+        "children": [
+          {
+            "text": "1. 分块",
+            "children": []
+          },
+          {
+            "text": "2. 嵌入",
+            "children": []
+          },
+          {
+            "text": "3. 检索",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [什么是嵌入](./10-what-is-embedding.md)——购物 App 的首页写着"猜你喜欢"；
 2. [余弦相似度](./20-cosine-similarity.md)——流媒体网站要比较两位用户的口味；
 3. [最近邻检索](./30-nearest-neighbor.md)——你听完一首冷门爵士，App 立刻推来三首"气质相近"的歌；
@@ -43,7 +263,7 @@ difficulty: 4
 - 粗格检索的访问量衰减曲线（第 30 课，plot + 浮窗格子检索实验）；
 - ANN 漏报率随探测桶数指数衰减曲线 + PQ 量化误差统计与 IVF 召回率实验（第 35 课，plot + 两枚浮窗实验）；
 - 高维相对波动按 1/sqrt(d) 衰减的集中现象曲线（第 40 课，plot + 浮窗体温实验）；
-- 四课均配判题式练习与概念 quiz。
+- 五课均配判题式练习与概念 quiz。
 
 已落地（随第二批五课上线，现役组件 + 浮窗 Python 承载）：
 

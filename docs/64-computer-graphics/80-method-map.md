@@ -146,7 +146,7 @@ print(recommend('给 Logo 加光滑圆角'))  # 「光滑圆角」是轮廓生�
 print(recommend('镜面地板的倒影'))  # 「镜面倒影」要模拟光的反弹，落到光线追踪
 ```
 
-输出 `affine-transform`、`z-buffer`、`bezier`、`raytracing`。注意分诊顺序：遮挡与轮廓的关键词先查——它们比"运动"更具体，先匹配specific的再兜底通用的，是写分类器的通用次序。
+输出 `affine-transform`、`z-buffer`、`bezier`、`raytracing`。注意分诊顺序：遮挡与轮廓的关键词先查——它们比"运动"更具体，先匹配具体的再兜底通用的，是写分类器的通用次序。
 
 ### 实验 2：同一个场景，两条路线的成本账
 
@@ -261,6 +261,74 @@ print(recommend('给 Logo 加光滑圆角'))        # bezier
 图形学是"看得见的数学"：每学一章，屏幕上就多一种可玩的验证。往后你在任何地方遇到矩阵、插值、判别式，都可以回头想想它在屏幕上长什么样。
 
 </details>
+
+```lab
+{
+  "type": "mindmap",
+  "title": "图形学方法地图 · 结构导图",
+  "root": {
+    "text": "图形学方法地图",
+    "children": [
+      {
+        "text": "正式定义",
+        "children": [
+          {
+            "text": "物体要动/转/缩放",
+            "children": []
+          },
+          {
+            "text": "谁挡住谁",
+            "children": []
+          },
+          {
+            "text": "表面亮暗与高光",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "先分诊，再动手算",
+            "children": []
+          },
+          {
+            "text": "把分诊台写成代码",
+            "children": []
+          },
+          {
+            "text": "同一个场景，两条路线的成本账",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "拿到一个图形需求，第一个该问的分诊问题是什…",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "常见误区",
+        "children": [
+          {
+            "text": "矩阵乘法 + 插值 + 查表",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
 
 ## 10. 下一站
 

@@ -17,6 +17,294 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "计算机图形学 · 全章导图",
+  "root": {
+    "text": "计算机图形学",
+    "children": [
+      {
+        "text": "点、向量与屏幕坐标",
+        "children": [
+          {
+            "text": "y 轴向下",
+            "children": []
+          },
+          {
+            "text": "向下",
+            "children": []
+          },
+          {
+            "text": "屏幕坐标系",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "齐次坐标与仿射变换",
+        "children": [
+          {
+            "text": "平移 T",
+            "children": []
+          },
+          {
+            "text": "缩放 S",
+            "children": []
+          },
+          {
+            "text": "旋转 R(θ)",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "叉积与法向量",
+        "children": [
+          {
+            "text": "方向",
+            "children": []
+          },
+          {
+            "text": "模长",
+            "children": []
+          },
+          {
+            "text": "反交换",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相机视图与透视投影",
+        "children": [
+          {
+            "text": "焦距",
+            "children": []
+          },
+          {
+            "text": "深度",
+            "children": []
+          },
+          {
+            "text": "正交投影",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "四元数：三维旋转的省心写法",
+        "children": [
+          {
+            "text": "实部",
+            "children": []
+          },
+          {
+            "text": "向量部",
+            "children": []
+          },
+          {
+            "text": "共轭",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "三角形光栅化与重心坐标",
+        "children": [
+          {
+            "text": "归一化",
+            "children": []
+          },
+          {
+            "text": "顶点取值",
+            "children": []
+          },
+          {
+            "text": "外点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "计算几何：凸包、Delaunay 三角剖分与 Voronoi 图",
+        "children": [
+          {
+            "text": "叉积判向",
+            "children": []
+          },
+          {
+            "text": "外接圆内部不含 P 中其它点",
+            "children": []
+          },
+          {
+            "text": "左转",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Bezier 曲线与 de Casteljau 套娃",
+        "children": [
+          {
+            "text": "端点插值",
+            "children": []
+          },
+          {
+            "text": "凸包性",
+            "children": []
+          },
+          {
+            "text": "对称性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "曲面细分选讲：递归中点的威力",
+        "children": [
+          {
+            "text": "一层中点",
+            "children": []
+          },
+          {
+            "text": "二层中点",
+            "children": []
+          },
+          {
+            "text": "曲线点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Phong 光照直觉",
+        "children": [
+          {
+            "text": "环境光系数",
+            "children": []
+          },
+          {
+            "text": "漫反射系数",
+            "children": []
+          },
+          {
+            "text": "镜面反射系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "纹理采样、深度测试与混合",
+        "children": [
+          {
+            "text": "权重和",
+            "children": []
+          },
+          {
+            "text": "alpha 混合",
+            "children": []
+          },
+          {
+            "text": "UV 插值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "光线求交与路径追踪入门",
+        "children": [
+          {
+            "text": "光线与三角形求交",
+            "children": []
+          },
+          {
+            "text": "光线与球求交",
+            "children": []
+          },
+          {
+            "text": "光线方程",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图形学方法地图",
+        "children": [
+          {
+            "text": "物体要动/转/缩放",
+            "children": []
+          },
+          {
+            "text": "谁挡住谁",
+            "children": []
+          },
+          {
+            "text": "表面亮暗与高光",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可微分渲染：让画面倒过来教参数",
+        "children": [
+          {
+            "text": "场景参数",
+            "children": []
+          },
+          {
+            "text": "渲染像素",
+            "children": []
+          },
+          {
+            "text": "目标像素",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "NeRF 与体渲染：把场景装进一枚 MLP",
+        "children": [
+          {
+            "text": "密度",
+            "children": []
+          },
+          {
+            "text": "步长",
+            "children": []
+          },
+          {
+            "text": "不透明度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "3D 高斯泼溅：一团椭球拼出照片级场景",
+        "children": [
+          {
+            "text": "中心",
+            "children": []
+          },
+          {
+            "text": "协方差矩阵",
+            "children": []
+          },
+          {
+            "text": "旋转",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [点、向量与屏幕坐标](./05-points-vectors-coords.md)——屏幕上的小房子在文件里就是一串顶点数字；点和向量长得一样，语义却不同；
 2. [齐次坐标与仿射变换](./10-homogeneous-affine.md)——游戏引擎每秒要做上千万次这样的操作：把精灵平移到新位置，再旋转一个角度，顺便缩放一下；
 3. [叉积与法向量](./15-cross-product-normals.md)——同一盏灯，照正脸晃眼、照斜面温柔，差别全在那根"朝外的针"：右手定则、面积含义与分量式记忆卡；配套 det-area 有向面积盘与三维法线拖视角实验；
@@ -36,6 +324,13 @@ difficulty: 4
 
 ## 课程地图
 
+四条线各走各的，最后在方法地图汇合：
+
+- **几何与变换**：[点、向量与屏幕坐标](./05-points-vectors-coords.md) → [齐次坐标与仿射变换](./10-homogeneous-affine.md) → [叉积与法向量](./15-cross-product-normals.md) → [相机视图与透视投影](./20-perspective-projection.md) → [四元数](./25-rotation-quaternion.md)
+- **成像与着色**：[三角形光栅化与重心坐标](./30-rasterization-barycentric.md) → [Phong 光照直觉](./50-phong-lighting.md) → [纹理采样、深度测试与混合](./60-texture-depth-blend.md)
+- **曲线、网格与光线**：[计算几何](./35-computational-geometry.md) → [Bezier 曲线](./40-bezier-curves.md) → [曲面细分](./45-tessellation.md) → [光线求交与路径追踪入门](./70-ray-intersection-pathtrace.md)
+- **神经渲染**：[可微分渲染](./85-differentiable-rendering.md) → [NeRF 与体渲染](./90-nerf-volume-rendering.md) → [3D 高斯泼溅](./95-gaussian-splatting.md)
+- **汇合**：[图形学方法地图](./80-method-map.md)
 
 ## 方法主线
 
@@ -105,19 +400,9 @@ print(o[1])      # (b)-2 终点 y
 <details>
 <summary>点开查看逐步解答</summary>
 
-**(a)** 正确顺序从右往左：先 S、再 R、最后 T。分两步乘：
+一句话概括：正确顺序从右往左（先 S、再 R、最后 T），合成矩阵第一行为 $(0,\ -2,\ 10)$，作用于 $(2,1,1)$ 得终点 $(8, 9)$。装反时平移会被旋转、缩放甩到反方向，精灵直接飞出地图。
 
-$$R\cdot S=\begin{pmatrix}0&-2&0\\2&0&0\\0&0&1\end{pmatrix},\qquad M=T\cdot(R\cdot S)=\begin{pmatrix}0&-2&10\\2&0&5\\0&0&1\end{pmatrix}$$
-
-第一行为 $(0,\ -2,\ 10)$。装反时得到 $\begin{pmatrix}0&-2&-10\\2&0&20\\0&0&1\end{pmatrix}$——平移量被旋转甩到负方向、又被缩放翻倍，精灵直接传送到 $(-12, 24)$ 出了地图。
-
-**(b)** 用合成矩阵作用于 $(2,1,1)$：
-
-$$x = 0\times2+(-2)\times1+10 = 8,\qquad y = 2\times2+0\times1+5 = 9$$
-
-终点 $(8, 9)$。几何复核：点先放大到 $(4,2)$，转 90° 到 $(-2,4)$，再搬 $(10,5)$ 得 $(8,9)$ ✓——矩阵流水线与逐步动作完全一致。
-
-完整修正代码只需改前两次矩阵乘法的顺序：先算 `T·R`，再左乘 `S`。
+完整推导、几何复核与修正代码见 [齐次坐标与仿射变换](./10-homogeneous-affine.md) 的练习 2 解答。
 </details>
 
 相关课程：[齐次坐标与仿射变换](./10-homogeneous-affine.md)（组合规则的出生地）、[相机视图与透视投影](./20-perspective-projection.md)（w 分量的下一步使命）。

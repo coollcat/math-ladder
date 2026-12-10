@@ -20,6 +20,176 @@ description: 正交性、傅里叶系数、方波与吉布斯现象、频谱与 
 
 本站课程：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "傅里叶：让波形露出频率配方 · 全章导图",
+  "root": {
+    "text": "傅里叶：让波形露出频率配方",
+    "children": [
+      {
+        "text": "周期信号与正弦基",
+        "children": [
+          {
+            "text": "基频（角频率）",
+            "children": []
+          },
+          {
+            "text": "谐波编号",
+            "children": []
+          },
+          {
+            "text": "傅里叶的赌注（级数形式预览）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正交性：为什么能拆",
+        "children": [
+          {
+            "text": "离散正交关系",
+            "children": []
+          },
+          {
+            "text": "乘积曲线的正负面积",
+            "children": []
+          },
+          {
+            "text": "数值核对正交表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "傅里叶系数公式",
+        "children": [
+          {
+            "text": "余弦系数",
+            "children": []
+          },
+          {
+            "text": "正弦系数",
+            "children": []
+          },
+          {
+            "text": "直流分量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "方波合成与吉布斯现象",
+        "children": [
+          {
+            "text": "部分和",
+            "children": []
+          },
+          {
+            "text": "凸起面积",
+            "children": []
+          },
+          {
+            "text": "哪些 n 有份量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "从级数到变换",
+        "children": [
+          {
+            "text": "角频率",
+            "children": []
+          },
+          {
+            "text": "频谱（复值函数）",
+            "children": []
+          },
+          {
+            "text": "探测因子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "频谱：信号的成分表",
+        "children": [
+          {
+            "text": "复值频谱",
+            "children": []
+          },
+          {
+            "text": "幅度谱",
+            "children": []
+          },
+          {
+            "text": "相位谱",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "采样与 DFT：计算机怎么做傅里叶",
+        "children": [
+          {
+            "text": "窗口长度",
+            "children": []
+          },
+          {
+            "text": "频率桶编号",
+            "children": []
+          },
+          {
+            "text": "桶幅度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "球谐函数选讲：球面上的傅里叶",
+        "children": [
+          {
+            "text": "阶（degree）",
+            "children": []
+          },
+          {
+            "text": "次数（order）",
+            "children": []
+          },
+          {
+            "text": "勒让德多项式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卷一枢纽站：线性、时移与回望",
+        "children": [
+          {
+            "text": "把变换当一台机器",
+            "children": []
+          },
+          {
+            "text": "两条已验证的性质",
+            "children": []
+          },
+          {
+            "text": "相加",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [周期信号与正弦基](./10-periodic-signals.md)——傅里叶的赌注：信号是向量，频率是坐标轴；
 2. [正交性：为什么能拆](./20-orthogonality.md)——不同频率的正弦互相"点积为零"，互不干扰；
 3. [傅里叶系数公式](./30-coefficients.md)——把信号投影到每根频率轴上，读出它的坐标；

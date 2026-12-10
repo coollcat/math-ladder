@@ -243,6 +243,95 @@ print(second_u)
 
 </details>
 
+```lab
+{
+  "type": "mindmap",
+  "title": "Pontryagin 极大值原理：最优控制的另一半地图 · 结构导图",
+  "root": {
+    "text": "Pontryagin 极大值原理：最优控制的另一半地图",
+    "children": [
+      {
+        "text": "正式定义",
+        "children": [
+          {
+            "text": "状态",
+            "children": []
+          },
+          {
+            "text": "控制",
+            "children": []
+          },
+          {
+            "text": "协态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分步例题",
+        "children": [
+          {
+            "text": "写 H",
+            "children": []
+          },
+          {
+            "text": "协态方程",
+            "children": []
+          },
+          {
+            "text": "守恒律收网",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "协态系统是一张鞍点相图",
+            "children": []
+          },
+          {
+            "text": "bang-bang 轨迹跑一遍",
+            "children": []
+          },
+          {
+            "text": "旋轮线真的比直线快吗",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "常见误区",
+        "children": [
+          {
+            "text": "在允许集合里挑使 H 最大的那个",
+            "children": []
+          },
+          {
+            "text": "贴着边界跳",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "为什么控制带上限以后，令哈密顿函数对控制求…",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 9. 下一站
 
 把控制上限放开、把代价换成二次型，逐点最大化会退化成一条代数方程——协态 $\lambda$ 与状态成正比，比例因子就是 Riccati 方程的解。下一课读这张"特例速查表"：最优反馈 $u=-Kx$ 到底是怎么被算出来的。

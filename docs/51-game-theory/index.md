@@ -16,6 +16,175 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "博弈论与机制设计 · 全章导图",
+  "root": {
+    "text": "博弈论与机制设计",
+    "children": [
+      {
+        "text": "收益矩阵与占优策略",
+        "children": [
+          {
+            "text": "参与者",
+            "children": []
+          },
+          {
+            "text": "策略集",
+            "children": []
+          },
+          {
+            "text": "收益函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "纳什均衡",
+        "children": [
+          {
+            "text": "对方出\"左\"的概率",
+            "children": []
+          },
+          {
+            "text": "我出\"左\"的概率",
+            "children": []
+          },
+          {
+            "text": "求衡器的天平",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "混合策略：把\"随机\"当成一种策略",
+        "children": [
+          {
+            "text": "对手们的策略组合",
+            "children": []
+          },
+          {
+            "text": "期望收益",
+            "children": []
+          },
+          {
+            "text": "诚实",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "零和博弈与 minimax",
+        "children": [
+          {
+            "text": "maximin（保底）",
+            "children": []
+          },
+          {
+            "text": "minimax（封顶）",
+            "children": []
+          },
+          {
+            "text": "两者相等的格子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "重复博弈与合作",
+        "children": [
+          {
+            "text": "贴现因子",
+            "children": []
+          },
+          {
+            "text": "惩罚机制",
+            "children": []
+          },
+          {
+            "text": "长期账本",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "拍卖与机制设计初见",
+        "children": [
+          {
+            "text": "私人估值",
+            "children": []
+          },
+          {
+            "text": "报价",
+            "children": []
+          },
+          {
+            "text": "第二高价",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "合作博弈与 Shapley 值：功劳该怎么分",
+        "children": [
+          {
+            "text": "玩家集、人数",
+            "children": []
+          },
+          {
+            "text": "特征函数",
+            "children": []
+          },
+          {
+            "text": "边际贡献",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "不完全信息与信念更新",
+        "children": [
+          {
+            "text": "类型",
+            "children": []
+          },
+          {
+            "text": "先验",
+            "children": []
+          },
+          {
+            "text": "信号",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "在线学习与无悔算法",
+        "children": [
+          {
+            "text": "观察期",
+            "children": []
+          },
+          {
+            "text": "专家数",
+            "children": []
+          },
+          {
+            "text": "当日损失",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [收益矩阵与占优策略](./10-payoff-matrix.md)——学校门口两家奶茶店同日开业；
 2. [纳什均衡](./20-nash-equilibrium.md)——点球大战；
 3. [混合策略：把"随机"当成一种策略](./22-mixed-strategy.md)——税务局不可能查遍每一份申报，纳税人也不敢一直作假：骰子的配重能精确算出来；

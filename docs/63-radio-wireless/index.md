@@ -17,6 +17,226 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "无线电与无线信道 · 全章导图",
+  "root": {
+    "text": "无线电与无线信道",
+    "children": [
+      {
+        "text": "电波与频谱：看不见的高速公路",
+        "children": [
+          {
+            "text": "频率",
+            "children": []
+          },
+          {
+            "text": "波长",
+            "children": []
+          },
+          {
+            "text": "周期",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卫星导航与定位几何：伪距方程、钟差未知数、最小二乘解算与 DOP 精度因子",
+        "children": [
+          {
+            "text": "HDOP/VDOP",
+            "children": []
+          },
+          {
+            "text": "最小二乘一行解",
+            "children": []
+          },
+          {
+            "text": "指向卫星",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "天线方向图与增益",
+        "children": [
+          {
+            "text": "各向同性",
+            "children": []
+          },
+          {
+            "text": "半功率波束宽度",
+            "children": []
+          },
+          {
+            "text": "分贝换算",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Friis 公式与链路预算",
+        "children": [
+          {
+            "text": "灵敏度",
+            "children": []
+          },
+          {
+            "text": "链路余量",
+            "children": []
+          },
+          {
+            "text": "衰减指数决定曲线脾气",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多径与衰落：当电波学会走捷径和弯路",
+        "children": [
+          {
+            "text": "Doppler 频移",
+            "children": []
+          },
+          {
+            "text": "两径模型",
+            "children": []
+          },
+          {
+            "text": "平坦衰落",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "蜂窝频率复用：六边形棋盘上的频谱魔术",
+        "children": [
+          {
+            "text": "小区半径",
+            "children": []
+          },
+          {
+            "text": "复用距离",
+            "children": []
+          },
+          {
+            "text": "复用因子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "噪声系数与级联系统",
+        "children": [
+          {
+            "text": "Friis 级联公式",
+            "children": []
+          },
+          {
+            "text": "热噪声底",
+            "children": []
+          },
+          {
+            "text": "第一级增益是后级的\"减噪旋钮\"",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "大尺度路径损耗与阴影衰落",
+        "children": [
+          {
+            "text": "log-distance 路径损耗模型",
+            "children": []
+          },
+          {
+            "text": "与第 30 课的分工",
+            "children": []
+          },
+          {
+            "text": "确定底座",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多径、Doppler 与相干带宽",
+        "children": [
+          {
+            "text": "相干时间",
+            "children": []
+          },
+          {
+            "text": "Doppler 频移与扩展",
+            "children": []
+          },
+          {
+            "text": "多普勒扩展",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分集、均衡与 OFDM 直觉",
+        "children": [
+          {
+            "text": "宽带撞谷，窄带绕谷",
+            "children": []
+          },
+          {
+            "text": "分集把深谷降成传奇",
+            "children": []
+          },
+          {
+            "text": "均衡器的补丁与它的代价",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "MIMO：把空间也变成车道",
+        "children": [
+          {
+            "text": "收发天线数",
+            "children": []
+          },
+          {
+            "text": "空间自由度",
+            "children": []
+          },
+          {
+            "text": "左右旋转",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "无线系统方法地图",
+        "children": [
+          {
+            "text": "覆盖够不够、半径多远",
+            "children": []
+          },
+          {
+            "text": "平均信号随距离怎么掉",
+            "children": []
+          },
+          {
+            "text": "阴影导致的位置概率",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [电波与频谱：看不见的高速公路](./10-radio-wave.md)——按下汽车钥匙，隔着两排楼车门"咔哒"解锁了；
 2. [天线方向图与增益](./20-antenna-gain.md)——路由器厂商宣传"高增益天线，信号增强 5 倍"！；
 3. [Friis 公式与链路预算](./30-friis-budget.md)——路由器说明书上印着：发射功率 20 dBm，灵敏度 −70 dBm；

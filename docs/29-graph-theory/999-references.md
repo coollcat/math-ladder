@@ -14,6 +14,100 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "图论 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "图论",
+    "children": [
+      {
+        "text": "图的基本语言",
+        "children": [
+          {
+            "text": "图的定义与建模"
+          },
+          {
+            "text": "度与握手定理"
+          },
+          {
+            "text": "路径与连通性"
+          }
+        ]
+      },
+      {
+        "text": "树与路径遍历",
+        "children": [
+          {
+            "text": "树与森林"
+          },
+          {
+            "text": "最小生成树"
+          },
+          {
+            "text": "最短路径"
+          },
+          {
+            "text": "Dijkstra 算法"
+          },
+          {
+            "text": "拓扑排序与 DAG"
+          }
+        ]
+      },
+      {
+        "text": "匹配连通与着色",
+        "children": [
+          {
+            "text": "二分图与匹配"
+          },
+          {
+            "text": "欧拉图与哈密顿图"
+          },
+          {
+            "text": "强连通分量"
+          },
+          {
+            "text": "平面图初步"
+          },
+          {
+            "text": "图着色与色数"
+          }
+        ]
+      },
+      {
+        "text": "代数与随机游走",
+        "children": [
+          {
+            "text": "邻接矩阵与图代数"
+          },
+          {
+            "text": "随机游走预告"
+          }
+        ]
+      },
+      {
+        "text": "方法与进阶",
+        "children": [
+          {
+            "text": "图论方法地图"
+          },
+          {
+            "text": "网络流与最小割"
+          },
+          {
+            "text": "极图与 Ramsey"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -44,4 +138,15 @@ difficulty: 3
 # @tag: 论文
 # @desc: 随机连边的图何时突然「连通」：网络科学的先声。
 # @page: https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model
+# @pdf64: aHR0cHM6Ly93d3cucmVueWkuaHUvfnBfZXJkb3MvMTk1OS0xMS5wZGY=
+```
+
+```paper
+# @title: Graph Theory
+# @authors: Frank Harary
+# @year: 1969
+# @venue: Addison-Wesley 1969
+# @tag: 教材
+# @desc: 从图的定义到树、连通、着色、匹配与平面图，全章主干可对照。
+# @page: https://archive.org/details/graphtheory0000hara
 ```

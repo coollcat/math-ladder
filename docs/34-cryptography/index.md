@@ -16,6 +16,243 @@ difficulty: 4
 
 ## 学习路线
 
+```lab
+{
+  "type": "mindmap",
+  "title": "密码学 · 全章导图",
+  "root": {
+    "text": "密码学",
+    "children": [
+      {
+        "text": "Kerckhoffs 原则与威胁模型",
+        "children": [
+          {
+            "text": "攻击者的算力预算",
+            "children": []
+          },
+          {
+            "text": "给对手建档案",
+            "children": []
+          },
+          {
+            "text": "亲手感受穷举的成本",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "古典密码与频率攻击",
+        "children": [
+          {
+            "text": "移位密码",
+            "children": []
+          },
+          {
+            "text": "网页里的凯撒转盘",
+            "children": []
+          },
+          {
+            "text": "加密器与暴力破解",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "完美保密与一次一密",
+        "children": [
+          {
+            "text": "频谱对比——凯撒 vs 一次性钥匙",
+            "children": []
+          },
+          {
+            "text": "模拟验证\"密文均匀\"",
+            "children": []
+          },
+          {
+            "text": "钥匙复用的灾难现场",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "哈希与消息认证",
+        "children": [
+          {
+            "text": "消息认证码",
+            "children": []
+          },
+          {
+            "text": "篡改检测流程图",
+            "children": []
+          },
+          {
+            "text": "雪崩现场",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对称加密：从一次一密到 AES 的距离",
+        "children": [
+          {
+            "text": "分组长度",
+            "children": []
+          },
+          {
+            "text": "密钥",
+            "children": []
+          },
+          {
+            "text": "加密 / 解密",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Diffie-Hellman 密钥交换",
+        "children": [
+          {
+            "text": "离散对数问题",
+            "children": []
+          },
+          {
+            "text": "钟面上的加法环游",
+            "children": []
+          },
+          {
+            "text": "完整跑一遍交换",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "RSA 与模指数",
+        "children": [
+          {
+            "text": "RSA 密钥生成",
+            "children": []
+          },
+          {
+            "text": "加解密",
+            "children": []
+          },
+          {
+            "text": "数字签名",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "椭圆曲线密码选讲",
+        "children": [
+          {
+            "text": "直线斜率",
+            "children": []
+          },
+          {
+            "text": "沿 x 轴翻折",
+            "children": []
+          },
+          {
+            "text": "公开底数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数字签名",
+        "children": [
+          {
+            "text": "验证",
+            "children": []
+          },
+          {
+            "text": "RSA 签名方案",
+            "children": []
+          },
+          {
+            "text": "符号说明",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分组密码工作模式",
+        "children": [
+          {
+            "text": "ECB",
+            "children": []
+          },
+          {
+            "text": "CBC",
+            "children": []
+          },
+          {
+            "text": "CTR",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "零知识证明：不说出秘密，却让你确信",
+        "children": [
+          {
+            "text": "模数",
+            "children": []
+          },
+          {
+            "text": "生成元",
+            "children": []
+          },
+          {
+            "text": "协议三步（跑很多轮）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "后量子密码：当 Shor 的机器真的造出来",
+        "children": [
+          {
+            "text": "维度",
+            "children": []
+          },
+          {
+            "text": "模数",
+            "children": []
+          },
+          {
+            "text": "公开系数向量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "安全多方计算与同态加密：让密文自己算",
+        "children": [
+          {
+            "text": "模数",
+            "children": []
+          },
+          {
+            "text": "密文运算",
+            "children": []
+          },
+          {
+            "text": "谁持有数据",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [Kerckhoffs 原则与威胁模型](./10-kerckhoffs-threat-model.md)——安全只能押注在密钥上；
 2. [古典密码与频率攻击](./20-classical-ciphers.md)——凯撒转盘与字母的统计指纹；
 3. [完美保密与一次一密](./30-perfect-secrecy.md)——香农盖章的无条件不可破；

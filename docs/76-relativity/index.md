@@ -17,6 +17,158 @@ difficulty: 4
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "狭义相对论与时空几何 · 全章导图",
+  "root": {
+    "text": "狭义相对论与时空几何",
+    "children": [
+      {
+        "text": "光速不变：为什么\"同时\"是相对的",
+        "children": [
+          {
+            "text": "站台系的间隔",
+            "children": []
+          },
+          {
+            "text": "速度参数",
+            "children": []
+          },
+          {
+            "text": "洛伦兹因子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "洛伦兹变换：保光速的唯一线性变换",
+        "children": [
+          {
+            "text": "站台系坐标",
+            "children": []
+          },
+          {
+            "text": "列车系坐标",
+            "children": []
+          },
+          {
+            "text": "速度参数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "时间膨胀与长度收缩：μ 子为什么活得那么久",
+        "children": [
+          {
+            "text": "固有时",
+            "children": []
+          },
+          {
+            "text": "坐标时",
+            "children": []
+          },
+          {
+            "text": "固有长度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "速度合成与快度：为什么追不上光",
+        "children": [
+          {
+            "text": "两个速度参数",
+            "children": []
+          },
+          {
+            "text": "合成速度",
+            "children": []
+          },
+          {
+            "text": "低速回伽利略",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "闵可夫斯基时空：把时间装进度量",
+        "children": [
+          {
+            "text": "时空间隔的平方",
+            "children": []
+          },
+          {
+            "text": "度规张量",
+            "children": []
+          },
+          {
+            "text": "四维坐标差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "四维矢量与相对论动力学：E=mc² 的真身",
+        "children": [
+          {
+            "text": "四维动量",
+            "children": []
+          },
+          {
+            "text": "总能量",
+            "children": []
+          },
+          {
+            "text": "相对论动量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相对论多普勒与光行差",
+        "children": [
+          {
+            "text": "多普勒因子",
+            "children": []
+          },
+          {
+            "text": "视角",
+            "children": []
+          },
+          {
+            "text": "洛伦兹因子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "等效原理与引力红移：广义相对论的门槛",
+        "children": [
+          {
+            "text": "相对频移",
+            "children": []
+          },
+          {
+            "text": "引力势",
+            "children": []
+          },
+          {
+            "text": "重力加速度",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [光速不变：为什么"同时"是相对的](./10-light-speed-postulate.md)——两道闪电、一列火车：同时性的分裂，是整章唯一的"新物理"。
 2. [洛伦兹变换：保光速的唯一线性变换](./20-lorentz-transform.md)——线性 + 光速不变，两条件钉死一族变换；时空网格被剪切。
 3. [时间膨胀与长度收缩：μ 子为什么活得那么久](./30-time-dilation.md)——光钟的斜边就是 γ；2.2 微秒的 μ 子怎么穿过 10 公里大气。

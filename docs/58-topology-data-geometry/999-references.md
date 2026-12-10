@@ -14,6 +14,106 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "拓扑与数据几何 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "拓扑与数据几何",
+    "children": [
+      {
+        "text": "拓扑空间基础",
+        "children": [
+          {
+            "text": "形状不变性"
+          },
+          {
+            "text": "开集"
+          },
+          {
+            "text": "连通性"
+          },
+          {
+            "text": "紧致性"
+          },
+          {
+            "text": "Hausdorff"
+          },
+          {
+            "text": "同胚"
+          }
+        ]
+      },
+      {
+        "text": "拓扑不变量",
+        "children": [
+          {
+            "text": "Euler 示性数"
+          },
+          {
+            "text": "曲面分类"
+          },
+          {
+            "text": "基本群"
+          },
+          {
+            "text": "覆盖空间"
+          },
+          {
+            "text": "Betti 数"
+          }
+        ]
+      },
+      {
+        "text": "复形与覆盖",
+        "children": [
+          {
+            "text": "单纯复形"
+          },
+          {
+            "text": "Čech 复形"
+          },
+          {
+            "text": "Rips 复形"
+          }
+        ]
+      },
+      {
+        "text": "持久同调",
+        "children": [
+          {
+            "text": "持久图"
+          },
+          {
+            "text": "条形码"
+          },
+          {
+            "text": "持久度"
+          }
+        ]
+      },
+      {
+        "text": "TDA 实践",
+        "children": [
+          {
+            "text": "mapper 图"
+          },
+          {
+            "text": "TDA 应用"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper

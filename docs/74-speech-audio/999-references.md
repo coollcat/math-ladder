@@ -14,6 +14,100 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "语音与音频智能 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "语音与音频智能",
+    "children": [
+      {
+        "text": "发声与分帧",
+        "children": [
+          {
+            "text": "声门激励/声道滤波"
+          },
+          {
+            "text": "短时平稳分帧"
+          },
+          {
+            "text": "时频同框语谱图"
+          }
+        ]
+      },
+      {
+        "text": "特征提取",
+        "children": [
+          {
+            "text": "梅尔刻度非均匀"
+          },
+          {
+            "text": "梅尔/对数/DCT"
+          },
+          {
+            "text": "自相关寻峰"
+          },
+          {
+            "text": "清浊与端点检测"
+          },
+          {
+            "text": "LPC 声道极点"
+          },
+          {
+            "text": "基频与声道参数"
+          }
+        ]
+      },
+      {
+        "text": "感知与编码",
+        "children": [
+          {
+            "text": "强音掩弱音"
+          },
+          {
+            "text": "感知编码取舍"
+          }
+        ]
+      },
+      {
+        "text": "识别与合成",
+        "children": [
+          {
+            "text": "滑窗阈值权衡"
+          },
+          {
+            "text": "HMM 到端到端"
+          },
+          {
+            "text": "文本/声学/声码器"
+          },
+          {
+            "text": "谱减/维纳滤波"
+          }
+        ]
+      },
+      {
+        "text": "方法总览",
+        "children": [
+          {
+            "text": "特征提取路线"
+          },
+          {
+            "text": "唤醒与识别路线"
+          },
+          {
+            "text": "合成与声码器"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -74,4 +168,14 @@ difficulty: 3
 # @tag: 资源
 # @desc: 掩蔽、临界频带与绝对听阈的通用综述——100 课掩蔽实验背后的全部听觉现象。
 # @page: https://en.wikipedia.org/wiki/Psychoacoustics
+```
+
+```paper
+# @title: Digital Processing of Speech Signals
+# @authors: Lawrence R. Rabiner、Ronald W. Schafer
+# @year: 1978
+# @venue: 互联网档案馆馆藏
+# @tag: 教材
+# @desc: 与源-滤波器模型、LPC、MFCC、基频提取等课相关。
+# @page: https://archive.org/details/digitalprocessin00rabi_0
 ```

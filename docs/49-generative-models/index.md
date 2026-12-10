@@ -16,6 +16,243 @@ difficulty: 5
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "生成模型 · 全章导图",
+  "root": {
+    "text": "生成模型",
+    "children": [
+      {
+        "text": "什么是生成模型",
+        "children": [
+          {
+            "text": "真实分布",
+            "children": []
+          },
+          {
+            "text": "模型分布",
+            "children": []
+          },
+          {
+            "text": "参数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "从分布采样",
+        "children": [
+          {
+            "text": "标准均匀分布",
+            "children": []
+          },
+          {
+            "text": "累积概率",
+            "children": []
+          },
+          {
+            "text": "落点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "极大似然直觉",
+        "children": [
+          {
+            "text": "连乘结构",
+            "children": []
+          },
+          {
+            "text": "MLE",
+            "children": []
+          },
+          {
+            "text": "交叉熵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "扩散模型去噪直觉",
+        "children": [
+          {
+            "text": "噪声调度",
+            "children": []
+          },
+          {
+            "text": "标准高斯噪声",
+            "children": []
+          },
+          {
+            "text": "方差守恒",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "扩散模型的完整推导：加噪与去噪的账本",
+        "children": [
+          {
+            "text": "单步噪声强度",
+            "children": []
+          },
+          {
+            "text": "信号存留率",
+            "children": []
+          },
+          {
+            "text": "反向均值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Flow Matching：不掺噪声，直接搬",
+        "children": [
+          {
+            "text": "线性（条件最优传输）",
+            "children": []
+          },
+          {
+            "text": "方差保持（VP，即扩散路线）",
+            "children": []
+          },
+          {
+            "text": "噪声样本",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自回归模型与条件分解",
+        "children": [
+          {
+            "text": "前缀",
+            "children": []
+          },
+          {
+            "text": "条件分布",
+            "children": []
+          },
+          {
+            "text": "分解方式不唯一但事实无损",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "变分推断、ELBO 与 VAE",
+        "children": [
+          {
+            "text": "潜变量",
+            "children": []
+          },
+          {
+            "text": "先验",
+            "children": []
+          },
+          {
+            "text": "近似后验",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Normalizing Flow 与雅可比行列式",
+        "children": [
+          {
+            "text": "逆映射",
+            "children": []
+          },
+          {
+            "text": "雅可比矩阵",
+            "children": []
+          },
+          {
+            "text": "双向免费",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "GAN 的极小极大博弈",
+        "children": [
+          {
+            "text": "鉴别手置信度",
+            "children": []
+          },
+          {
+            "text": "生成器",
+            "children": []
+          },
+          {
+            "text": "博弈值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Score matching 直觉",
+        "children": [
+          {
+            "text": "score 场",
+            "children": []
+          },
+          {
+            "text": "步长",
+            "children": []
+          },
+          {
+            "text": "高斯抖动",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最优传输与分布匹配展望",
+        "children": [
+          {
+            "text": "搬运方案",
+            "children": []
+          },
+          {
+            "text": "单价表",
+            "children": []
+          },
+          {
+            "text": "挑方案",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "世界模型与视频生成：在脑内预演未来",
+        "children": [
+          {
+            "text": "潜在状态",
+            "children": []
+          },
+          {
+            "text": "动作",
+            "children": []
+          },
+          {
+            "text": "推演器（动力学）",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [什么是生成模型](./10-what-is-generation.md)——同一个 AI 实验室里住着两个模型；
 2. [从分布采样](./20-sampling.md)——抽卡游戏里金色装备概率 0.05、紫色 0.15，一枚公平骰子怎么捏弯成任意分布；
 3. [极大似然直觉](./30-maximum-likelihood.md)——一枚硬币抛十次，七正三反；

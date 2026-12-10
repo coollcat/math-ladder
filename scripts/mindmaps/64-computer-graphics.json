@@ -1,0 +1,102 @@
+{
+  "title": "计算机图形学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "计算机图形学",
+    "children": [
+      {
+        "text": "几何与变换",
+        "children": [
+          {
+            "text": "屏幕坐标"
+          },
+          {
+            "text": "齐次坐标"
+          },
+          {
+            "text": "仿射变换"
+          },
+          {
+            "text": "叉积与法向量"
+          },
+          {
+            "text": "四元数旋转"
+          }
+        ]
+      },
+      {
+        "text": "相机与光栅化",
+        "children": [
+          {
+            "text": "透视投影"
+          },
+          {
+            "text": "三角形光栅化"
+          },
+          {
+            "text": "重心坐标"
+          },
+          {
+            "text": "深度测试"
+          },
+          {
+            "text": "纹理采样与混合"
+          }
+        ]
+      },
+      {
+        "text": "曲线与计算几何",
+        "children": [
+          {
+            "text": "Bezier 曲线"
+          },
+          {
+            "text": "de Casteljau"
+          },
+          {
+            "text": "曲面细分"
+          },
+          {
+            "text": "凸包"
+          },
+          {
+            "text": "Voronoi 图"
+          }
+        ]
+      },
+      {
+        "text": "光照与渲染",
+        "children": [
+          {
+            "text": "Phong 光照"
+          },
+          {
+            "text": "光线求交"
+          },
+          {
+            "text": "路径追踪"
+          },
+          {
+            "text": "可微分渲染"
+          }
+        ]
+      },
+      {
+        "text": "现代重建",
+        "children": [
+          {
+            "text": "NeRF 体渲染"
+          },
+          {
+            "text": "3D 高斯泼溅"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}

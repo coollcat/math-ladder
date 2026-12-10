@@ -16,6 +16,158 @@ difficulty: 3
 
 ## 学习路线
 
+```lab
+{
+  "type": "mindmap",
+  "title": "组合数学 · 全章导图",
+  "root": {
+    "text": "组合数学",
+    "children": [
+      {
+        "text": "加法原理与乘法原理进阶",
+        "children": [
+          {
+            "text": "不重不漏",
+            "children": []
+          },
+          {
+            "text": "独立",
+            "children": []
+          },
+          {
+            "text": "先分清「或」与「且」，再动手算",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "排列、组合与多重集",
+        "children": [
+          {
+            "text": "全排列",
+            "children": []
+          },
+          {
+            "text": "排列与组合的分野现场",
+            "children": []
+          },
+          {
+            "text": "用阶乘批量生产组合数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "容斥原理",
+        "children": [
+          {
+            "text": "七块地皮，每块被数几次",
+            "children": []
+          },
+          {
+            "text": "让机器执行加减节奏",
+            "children": []
+          },
+          {
+            "text": "三个圈的会计现场",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "鸽笼原理",
+        "children": [
+          {
+            "text": "加强形式",
+            "children": []
+          },
+          {
+            "text": "存在性结论",
+            "children": []
+          },
+          {
+            "text": "简单形式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "递推与特征方程",
+        "children": [
+          {
+            "text": "二阶线性常系数递推",
+            "children": []
+          },
+          {
+            "text": "斐波那契长期看就是黄金比例的等比数列",
+            "children": []
+          },
+          {
+            "text": "相邻项比值悄悄靠向谁",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "普通生成函数入门",
+        "children": [
+          {
+            "text": "数列",
+            "children": []
+          },
+          {
+            "text": "系数",
+            "children": []
+          },
+          {
+            "text": "卷积",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Catalan 数与 Stirling 数：两类会数数的数列",
+        "children": [
+          {
+            "text": "第二类",
+            "children": []
+          },
+          {
+            "text": "第一类",
+            "children": []
+          },
+          {
+            "text": "中心二项式系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二项式系数与杨辉三角",
+        "children": [
+          {
+            "text": "对称性",
+            "children": []
+          },
+          {
+            "text": "行和",
+            "children": []
+          },
+          {
+            "text": "单峰性",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [加法原理与乘法原理进阶](./10-count-principles.md)——你要从家到新学校报到，行李很多，只能坐车；
 2. [排列、组合与多重集](./20-permutations-combinations.md)——班上选三人参加数学竞赛；
 3. [容斥原理](./30-inclusion-exclusion.md)——班主任做统计："报数学社的举手"——45 只手；

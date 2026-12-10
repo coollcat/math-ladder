@@ -14,6 +14,109 @@ difficulty: 5
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "量子信息 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "量子信息",
+    "children": [
+      {
+        "text": "量子比特与测量",
+        "children": [
+          {
+            "text": "叠加"
+          },
+          {
+            "text": "振幅"
+          },
+          {
+            "text": "玻恩规则"
+          },
+          {
+            "text": "测量投影"
+          }
+        ]
+      },
+      {
+        "text": "线性代数语言",
+        "children": [
+          {
+            "text": "单比特门"
+          },
+          {
+            "text": "酉矩阵"
+          },
+          {
+            "text": "Dirac 记号"
+          },
+          {
+            "text": "张量积"
+          }
+        ]
+      },
+      {
+        "text": "纠缠与混合态",
+        "children": [
+          {
+            "text": "纠缠"
+          },
+          {
+            "text": "贝尔不等式"
+          },
+          {
+            "text": "密度矩阵"
+          },
+          {
+            "text": "冯诺依曼熵"
+          },
+          {
+            "text": "Bloch 球"
+          },
+          {
+            "text": "干涉"
+          }
+        ]
+      },
+      {
+        "text": "量子算法",
+        "children": [
+          {
+            "text": "QFT"
+          },
+          {
+            "text": "相位估计"
+          },
+          {
+            "text": "Grover"
+          },
+          {
+            "text": "Shor"
+          }
+        ]
+      },
+      {
+        "text": "纠错与应用",
+        "children": [
+          {
+            "text": "量子纠错"
+          },
+          {
+            "text": "隐形传态"
+          },
+          {
+            "text": "量子机器学习"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -56,4 +159,14 @@ difficulty: 5
 # @tag: 教材
 # @desc: 量子信息领域的「圣经」：从量子比特到量子错误纠正的全景。
 # @page: https://en.wikipedia.org/wiki/Quantum_Computation_and_Quantum_Information
+```
+
+```paper
+# @title: Mathematische Grundlagen der Quantenmechanik
+# @authors: John von Neumann
+# @year: 1932
+# @venue: 量子力学数学公理化原著
+# @tag: 原著
+# @desc: 与「测量与玻恩规则」「密度矩阵：混合态的账本」「Dirac 记号」相关。
+# @page: https://en.wikipedia.org/wiki/Mathematische_Grundlagen_der_Quantenmechanik
 ```

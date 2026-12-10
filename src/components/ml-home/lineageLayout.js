@@ -17,7 +17,8 @@
  *   · 列内顺序：先按（章号, 目录序）初排，再做两轮重心消叉。
  *   · 列太长（> MAX_PER_COL）时只留优先的那些（先修看离焦点近、难度低；后续看
  *     难度低），其余收成列尾一张「还有 N 门」——浅层课的后续第 2 层能到 46 门。
- *   · 第 0 章（Python 工具箱）不参与数学先修链：焦点不在第 0 章时不往那里走。
+ *   · 第 0 章（Python 工具箱）不进家谱：搜索、?l= 直达、上次停留都不会落到它，
+ *     先修 / 后续也不往那里走。
  * ========================================================================= */
 import { NODES, DEPTH } from './full-graph-data.js';
 import { PRED, SUCC } from './learnState.js';
@@ -95,7 +96,7 @@ const byChapter = (a, b) => NODES[a].ch - NODES[b].ch || NODES[a].ord - NODES[b]
 export function buildLineage(focus, opts = {}) {
   const back = Math.max(0, opts.back ?? 3);
   const fwd = Math.max(0, opts.fwd ?? 2);
-  const skip = NODES[focus].ch === 0 ? () => false : (v) => NODES[v].ch === 0;
+  const skip = (v) => NODES[v].ch === 0;
 
   const ancDist = bfs(focus, PRED, back, skip);
   const descDist = bfs(focus, SUCC, fwd, skip);
@@ -278,6 +279,7 @@ export function searchLessons(q, limit = 8) {
   if (!s) return [];
   const hits = [];
   NODES.forEach((n, i) => {
+    if (n.ch === 0) return;
     const t = String(n.title).toLowerCase();
     const k = t.indexOf(s);
     if (k >= 0) hits.push({ i, k, len: t.length });

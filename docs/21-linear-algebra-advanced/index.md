@@ -17,6 +17,328 @@ difficulty: 4
 
 本章你会学到：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "线性代数进阶 · 全章导图",
+  "root": {
+    "text": "线性代数进阶",
+    "children": [
+      {
+        "text": "高斯消元与解空间",
+        "children": [
+          {
+            "text": "出现",
+            "children": []
+          },
+          {
+            "text": "每列都有主元",
+            "children": []
+          },
+          {
+            "text": "消元步骤机",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相似与对角化",
+        "children": [
+          {
+            "text": "可对角化",
+            "children": []
+          },
+          {
+            "text": "换基看网格",
+            "children": []
+          },
+          {
+            "text": "找不变方向",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Jordan 标准形：不可对角化时的第二套坐标",
+        "children": [
+          {
+            "text": "代数重数",
+            "children": []
+          },
+          {
+            "text": "几何重数",
+            "children": []
+          },
+          {
+            "text": "亏损矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "条件数与数值稳定性",
+        "children": [
+          {
+            "text": "误差椭圆",
+            "children": []
+          },
+          {
+            "text": "奇异轴与低秩倾向",
+            "children": []
+          },
+          {
+            "text": "Python 分类条件数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "矩阵幂与图传播",
+        "children": [
+          {
+            "text": "多步传播盘",
+            "children": []
+          },
+          {
+            "text": "一步矩阵的几何视角",
+            "children": []
+          },
+          {
+            "text": "Python 手算平方",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "张量与 einsum",
+        "children": [
+          {
+            "text": "求和指标",
+            "children": []
+          },
+          {
+            "text": "自由指标",
+            "children": []
+          },
+          {
+            "text": "内积",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "秩、零空间与维数",
+        "children": [
+          {
+            "text": "拖出秩的变化",
+            "children": []
+          },
+          {
+            "text": "从消元读自由度",
+            "children": []
+          },
+          {
+            "text": "Python 判秩与自由度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "LU 分解",
+        "children": [
+          {
+            "text": "前代",
+            "children": []
+          },
+          {
+            "text": "回代",
+            "children": []
+          },
+          {
+            "text": "PA = LU",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "行列式的几何意义",
+        "children": [
+          {
+            "text": "有向面积盘",
+            "children": []
+          },
+          {
+            "text": "同一件事的全平面视角",
+            "children": []
+          },
+          {
+            "text": "Python 算有向面积",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "特征值与不变方向",
+        "children": [
+          {
+            "text": "特征对",
+            "children": []
+          },
+          {
+            "text": "试探方向捕手",
+            "children": []
+          },
+          {
+            "text": "全平面对照",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Cayley-Hamilton 定理",
+        "children": [
+          {
+            "text": "推论 1",
+            "children": []
+          },
+          {
+            "text": "推论 2",
+            "children": []
+          },
+          {
+            "text": "先换到特征基，多项式就在每条轴上分别归零",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对称矩阵与谱定理：正交的特征方向",
+        "children": [
+          {
+            "text": "对称身份",
+            "children": []
+          },
+          {
+            "text": "正交矩阵",
+            "children": []
+          },
+          {
+            "text": "正交对角化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "SVD 与低秩近似",
+        "children": [
+          {
+            "text": "椭圆与奇异轴",
+            "children": []
+          },
+          {
+            "text": "面积与秩的对照",
+            "children": []
+          },
+          {
+            "text": "Python 算保留能量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Gram-Schmidt 正交化与 QR 分解",
+        "children": [
+          {
+            "text": "原始",
+            "children": []
+          },
+          {
+            "text": "手写 Gram-Schmidt",
+            "children": []
+          },
+          {
+            "text": "正交化过程向量图",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PCA 与高维压缩",
+        "children": [
+          {
+            "text": "转动方差盘",
+            "children": []
+          },
+          {
+            "text": "单点投影的老朋友",
+            "children": []
+          },
+          {
+            "text": "Python 中心化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正定二次型",
+        "children": [
+          {
+            "text": "顺序主子式",
+            "children": []
+          },
+          {
+            "text": "特征值",
+            "children": []
+          },
+          {
+            "text": "符号场与特征线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最小二乘与正规方程",
+        "children": [
+          {
+            "text": "拖点看线追着跑",
+            "children": []
+          },
+          {
+            "text": "投影视角",
+            "children": []
+          },
+          {
+            "text": "Python 正规方程",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "向量空间与线性映射",
+        "children": [
+          {
+            "text": "拖输入，看输出",
+            "children": []
+          },
+          {
+            "text": "核与像的秩",
+            "children": []
+          },
+          {
+            "text": "Python 验证加法保持",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [高斯消元与解空间](./10-gaussian-elimination.md)——两条直线相交，答案是一个点；
 2. [秩、零空间与维数](./20-rank-nullspace.md)——一个矩阵有多少“真正独立的信息”？；
 3. [LU 分解](./25-lu-decomposition.md)——对同一个 A 反复解方程太亏，先把 A 拆成 L 和 U 一劳永逸；

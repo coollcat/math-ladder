@@ -244,6 +244,107 @@ u_xx + u_yy  = 0：a=1,  b=0, c=1 → Δ = 0 − 4 = −4 < 0 → 椭圆型
 
 </details>
 
+```lab
+{
+  "type": "mindmap",
+  "title": "PDE 分类与方法地图 · 结构导图",
+  "root": {
+    "text": "PDE 分类与方法地图",
+    "children": [
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "拖动 a、b、c，看判别式把平面分成三家",
+            "children": []
+          },
+          {
+            "text": "给一张方程表自动定性",
+            "children": []
+          },
+          {
+            "text": "三类方程的信息传播体检",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "一个二阶 PDE 的判别式 b²−4ac …",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "判别式 Δ = b² − 4ac",
+        "children": [
+          {
+            "text": "Δ>0 双曲型",
+            "children": []
+          },
+          {
+            "text": "Δ=0 抛物型",
+            "children": []
+          },
+          {
+            "text": "Δ<0 椭圆型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "定解条件的正确搭配",
+        "children": [
+          {
+            "text": "初值 + 初速度 + 两端边界",
+            "children": []
+          },
+          {
+            "text": "初值 + 边界",
+            "children": []
+          },
+          {
+            "text": "只给边界（闭合一圈）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "五把钥匙与它们的锁",
+        "children": [
+          {
+            "text": "特征线法",
+            "children": []
+          },
+          {
+            "text": "分离变量 + 特征函数展开",
+            "children": []
+          },
+          {
+            "text": "变换法（Fourier / Laplace）",
+            "children": []
+          },
+          {
+            "text": "有限差分",
+            "children": []
+          },
+          {
+            "text": "松弛迭代",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 10. 下一站
 
 偏微分方程这条支线到此收束：从局部变化率出发，走过守恒律、初边值、分离变量、模态叠加、稳态松弛，最后在分类地图上把它们串成一张网。往下一程，这些工具会在更多场景里反复出现——比如第 66 章的随机分析会把热方程重新解释成概率的流动，第 55 章的物理信息神经网络则会把"解 PDE"变成"最小化残差"。你手里的这五把钥匙，到那时仍然管用。

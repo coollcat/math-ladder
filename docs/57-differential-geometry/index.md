@@ -17,15 +17,218 @@ difficulty: 4
 
 这一章十一门课全部上线，按下述路线推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "微分几何与流形入门 · 全章导图",
+  "root": {
+    "text": "微分几何与流形入门",
+    "children": [
+      {
+        "text": "参数曲线：速度与弧长",
+        "children": [
+          {
+            "text": "位置向量",
+            "children": []
+          },
+          {
+            "text": "速度向量",
+            "children": []
+          },
+          {
+            "text": "\\vec r\\,'(t)\\",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "曲面参数化与切空间",
+        "children": [
+          {
+            "text": "偏导向量",
+            "children": []
+          },
+          {
+            "text": "曲线穿过一点的切线必落在该点的切空间里",
+            "children": []
+          },
+          {
+            "text": "曲面片",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "第一基本形式：曲面上的量尺",
+        "children": [
+          {
+            "text": "弧长微元",
+            "children": []
+          },
+          {
+            "text": "度量系数",
+            "children": []
+          },
+          {
+            "text": "面积微元",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "球面三角与球面几何选讲",
+        "children": [
+          {
+            "text": "三条边（弧度制）",
+            "children": []
+          },
+          {
+            "text": "对应三个顶点的内角",
+            "children": []
+          },
+          {
+            "text": "球半径",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Gauss 曲率与绝好定理直觉",
+        "children": [
+          {
+            "text": "主曲率",
+            "children": []
+          },
+          {
+            "text": "高斯曲率",
+            "children": []
+          },
+          {
+            "text": "平均曲率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "第二基本形式：法向的高度账",
+        "children": [
+          {
+            "text": "第一基本形式",
+            "children": []
+          },
+          {
+            "text": "法曲率",
+            "children": []
+          },
+          {
+            "text": "Euler 公式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "联络与协变导数：在弯曲的纸上怎么求导",
+        "children": [
+          {
+            "text": "第二基本形式系数",
+            "children": []
+          },
+          {
+            "text": "协变导数分量",
+            "children": []
+          },
+          {
+            "text": "沿曲线的协变导数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "测地线：曲面上的最直路径",
+        "children": [
+          {
+            "text": "单位切向量",
+            "children": []
+          },
+          {
+            "text": "方向变化率",
+            "children": []
+          },
+          {
+            "text": "测地曲率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "微分形式与外微分：把积分定理装进一个公式",
+        "children": [
+          {
+            "text": "（0-形式）",
+            "children": []
+          },
+          {
+            "text": "1-形式",
+            "children": []
+          },
+          {
+            "text": "2-形式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Riemann 度量与流形直觉",
+        "children": [
+          {
+            "text": "Riemann 流形",
+            "children": []
+          },
+          {
+            "text": "一页地图",
+            "children": []
+          },
+          {
+            "text": "度量 = 印在每页上的比例尺备注",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "应用展望：广义相对论语言、嵌入空间与最优传输接口",
+        "children": [
+          {
+            "text": "类时间隔",
+            "children": []
+          },
+          {
+            "text": "类光间隔",
+            "children": []
+          },
+          {
+            "text": "类空间隔",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [参数曲线：速度与弧长](./10-param-curve-arc-length.md)——过山车轨道有一段是竖直回环：小车从底部冲上去，翻个圈再下来；
 2. [曲面参数化与切空间](./20-surface-tangent-space.md)——一只蚂蚁生活在篮球表面；
 3. [第一基本形式：曲面上的量尺](./30-first-fundamental-form.md)——在平面地图上量布料、裁铁皮，一把直尺走天下；
 4. [球面三角与球面几何选讲](./35-spherical-trig.md)——北京飞纽约的大圆航线绕进北冰洋：球面上的"直线"另有其人；
 5. [Gauss 曲率与绝好定理直觉](./40-gauss-curvature-egregium.md)——纸能卷成圆筒却包不出橘子；包出来的二维宇宙是直是弯，看内部就知道；
 6. [第二基本形式：法向的高度账](./42-second-fundamental-form.md)——主曲率的正式出生证明：法向高度账、形状算子与随方向转动的法曲率；
-7. [联络与协变导数：怎么在曲面上求导](./45-connection-covariant-derivative.md)——平直空间里"平移"是显然的，弯曲空间里要先把基准搬过去：Christoffel 符号与测地线方程在此接上
+7. [联络与协变导数：在弯曲的纸上怎么求导](./45-connection-covariant-derivative.md)——平直空间里"平移"是显然的，弯曲空间里要先把基准搬过去：Christoffel 符号与测地线方程在此接上
 8. [测地线：曲面上的最直路径](./50-geodesic-path.md)——绷紧的橡皮筋替飞机选航线；
-9. [微分形式与外微分：积分学的高级语言](./55-differential-forms.md)——把"被积表达式"本身变成对象，Stokes 定理从此只写一行：$\int_{\partial M}\omega = \int_M d\omega$；
+9. [微分形式与外微分：把积分定理装进一个公式](./55-differential-forms.md)——把"被积表达式"本身变成对象，Stokes 定理从此只写一行：$\int_{\partial M}\omega = \int_M d\omega$；
 10. [Riemann 度量与流形直觉](./60-riemann-metric-manifold.md)——每一点的尺子和量角器都不是同一副；
 11. [应用展望：广义相对论语言、嵌入空间与最优传输接口](./70-application-outlook.md)——当你把时空当成一张会变形的大地。
 
@@ -142,9 +345,9 @@ print(f"{total:.1f}")
 - [球面三角与球面几何选讲](./35-spherical-trig.md)
 - [Gauss 曲率与绝好定理直觉](./40-gauss-curvature-egregium.md)
 - [第二基本形式：法向的高度账](./42-second-fundamental-form.md)
-- [联络与协变导数：怎么在曲面上求导](./45-connection-covariant-derivative.md)
+- [联络与协变导数：在弯曲的纸上怎么求导](./45-connection-covariant-derivative.md)
 - [测地线：曲面上的最直路径](./50-geodesic-path.md)
-- [微分形式与外微分：积分学的高级语言](./55-differential-forms.md)
+- [微分形式与外微分：把积分定理装进一个公式](./55-differential-forms.md)
 - [Riemann 度量与流形直觉](./60-riemann-metric-manifold.md)
 - [应用展望：广义相对论语言、嵌入空间与最优传输接口](./70-application-outlook.md)
 

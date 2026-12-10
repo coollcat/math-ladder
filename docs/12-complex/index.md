@@ -19,6 +19,138 @@ description: 从 i 的出生到极坐标与欧拉公式：复数让代数闭合�
 
 这一章你会拿到七件工具：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "复数与欧拉公式——让代数闭合的最后一块拼图 · 全章导图",
+  "root": {
+    "text": "复数与欧拉公式——让代数闭合的最后一块拼图",
+    "children": [
+      {
+        "text": "虚数单位 i",
+        "children": [
+          {
+            "text": "复数",
+            "children": []
+          },
+          {
+            "text": "虚数直接能算",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "复平面与共轭",
+        "children": [
+          {
+            "text": "横轴",
+            "children": []
+          },
+          {
+            "text": "纵轴",
+            "children": []
+          },
+          {
+            "text": "共轭复数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "模、辐角与极形式",
+        "children": [
+          {
+            "text": "分不清象限",
+            "children": []
+          },
+          {
+            "text": "切到极形式读数",
+            "children": []
+          },
+          {
+            "text": "极 ↔ 直角往返机",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "欧拉公式",
+        "children": [
+          {
+            "text": "自然对数的底",
+            "children": []
+          },
+          {
+            "text": "虚指数幂",
+            "children": []
+          },
+          {
+            "text": "θ = π，见证最美公式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "复数乘法＝旋转＋伸缩",
+        "children": [
+          {
+            "text": "展开式",
+            "children": []
+          },
+          {
+            "text": "模长相乘",
+            "children": []
+          },
+          {
+            "text": "辐角相加",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "单位根：乘法的循环舞蹈",
+        "children": [
+          {
+            "text": "舞池上的 n 位舞者",
+            "children": []
+          },
+          {
+            "text": "三次单位根点名",
+            "children": []
+          },
+          {
+            "text": "舞者的编号",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相量法：交流电路的复数语言",
+        "children": [
+          {
+            "text": "同频正弦相加",
+            "children": []
+          },
+          {
+            "text": "相位提前",
+            "children": []
+          },
+          {
+            "text": "对时间求导",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [虚数单位 i](./10-i.md)——三百年"不可能的量"，其实是一把升维钥匙；
 2. [复平面与共轭](./20-plane.md)——数轴装不下，就铺一个平面；
 3. [模、辐角与极形式](./25-polar.md)——用"方向 + 距离"给每个点换一套门牌号；

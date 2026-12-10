@@ -16,6 +16,193 @@ AI 可以提出猜想、搜索证明、翻译成形式语言并检查每一步�
 
 这一章按下面的路线图推进：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "AI for Math · 全章导图",
+  "root": {
+    "text": "AI for Math",
+    "children": [
+      {
+        "text": "猜想、证明与可检验性",
+        "children": [
+          {
+            "text": "命题",
+            "children": []
+          },
+          {
+            "text": "反例",
+            "children": []
+          },
+          {
+            "text": "热身：先看见“素数零件”",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "形式化数学与证明助手",
+        "children": [
+          {
+            "text": "公理",
+            "children": []
+          },
+          {
+            "text": "推理规则",
+            "children": []
+          },
+          {
+            "text": "定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "搜索制导的证明：从穷举到神经引导",
+        "children": [
+          {
+            "text": "经验价值",
+            "children": []
+          },
+          {
+            "text": "探索奖励",
+            "children": []
+          },
+          {
+            "text": "探索系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "猜想生成机",
+        "children": [
+          {
+            "text": "连分数",
+            "children": []
+          },
+          {
+            "text": "渐近分式",
+            "children": []
+          },
+          {
+            "text": "反例搜索",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Lean 式证明助手工作流",
+        "children": [
+          {
+            "text": "目标态",
+            "children": []
+          },
+          {
+            "text": "证明完成",
+            "children": []
+          },
+          {
+            "text": "前向",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "符号计算与计算机代数",
+        "children": [
+          {
+            "text": "树表示",
+            "children": []
+          },
+          {
+            "text": "规则库",
+            "children": []
+          },
+          {
+            "text": "规范型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "LLM 的数学推理与幻觉边界",
+        "children": [
+          {
+            "text": "温度采样",
+            "children": []
+          },
+          {
+            "text": "best-of-n 配验证器",
+            "children": []
+          },
+          {
+            "text": "自洽性多数投票",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "蒙特卡洛树搜索与证明策略",
+        "children": [
+          {
+            "text": "访问数",
+            "children": []
+          },
+          {
+            "text": "回报和",
+            "children": []
+          },
+          {
+            "text": "平均价值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Autoformalization 与数学语料",
+        "children": [
+          {
+            "text": "命名空间",
+            "children": []
+          },
+          {
+            "text": "依赖闭包",
+            "children": []
+          },
+          {
+            "text": "全库重检",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "LLM Agent：会调用工具的推理循环",
+        "children": [
+          {
+            "text": "任务",
+            "children": []
+          },
+          {
+            "text": "动作",
+            "children": []
+          },
+          {
+            "text": "确定性",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [猜想、证明与可检验性](./10-conjecture-proof-checkable.md)——1742 年，哥德巴赫在给欧拉的信里猜：任何大于 2 的偶数都能写成两个素数之和；
 2. [形式化数学与证明助手](./20-formal-proof-assistant.md)——一篇论文的审稿人为什么可能看漏一步？；
 3. [搜索制导的证明：从穷举到神经引导](./30-search-guided-proving.md)——上一课的检查器能判断“这一步对不对”，但它不会告诉你该走哪一步；

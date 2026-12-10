@@ -29,6 +29,30 @@ const NB_KEY = 'ml-notebook';
 const MAX_BOOKS = 20;
 const MAX_CELLS = 300;
 
+/* 导图单元的默认内容：src 是 JSON 文本，字段与 lab 的 mindmap 组件一致
+   （见 src/pyrunner/lab/components/mindmap.js）。根 + 3 层，贴进去就能渲染。 */
+const MINDMAP_EXAMPLE = JSON.stringify({
+  type: 'mindmap',
+  title: '导数：从定义长出来的分支',
+  root: {
+    text: '导数',
+    children: [
+      { text: '定义', children: [{ text: '差商' }, { text: '极限 h→0' }] },
+      { text: '几何意义', children: [{ text: '切线斜率' }, { text: '局部线性化' }] },
+      {
+        text: '运算法则',
+        children: [
+          { text: '乘积法则' },
+          { text: '链式法则', children: [{ text: '复合函数' }] },
+        ],
+      },
+    ],
+  },
+  layout: 'radial',
+  height: 420,
+  note: '点节点折叠 / 展开；Ctrl + 滚轮缩放，拖动平移。',
+}, null, 2);
+
 /* 笔记本专用的小工具函数：跑在每个单元之前，注入共享命名空间 */
 const HELPER_PY = `
 def _ml_nb_latex(x):
@@ -344,6 +368,20 @@ let dataReadFailed = false;
 /* 当前活着的补全器（每单元一个）。renderCells 重建全部单元前必须逐个 destroy()，
    否则 window 上的 scroll 监听会越堆越多，且候选框会画到已丢弃的 textarea 上。 */
 const completers = [];
+/* 当前活着的导图实例（每单元一个）。同理，重建前必须 destroy()：
+   每个实例都挂着 ResizeObserver、主题重绘与指针监听。 */
+const mindmaps = [];
+let mindmapModule = null;
+
+function getMindmap() {
+  if (!mindmapModule) {
+    mindmapModule = import('./lab/components/mindmap.js').catch((e) => {
+      mindmapModule = null; /* 加载失败允许下次重试 */
+      throw e;
+    });
+  }
+  return mindmapModule;
+}
 
 function uid(p) {
   return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -603,6 +641,121 @@ function autoGrow(ta) {
   ta.style.height = Math.min(ta.scrollHeight + 4, 520) + 'px';
 }
 
+/* ---------- 导图单元 ---------- */
+
+/** 解析导图 JSON。返回 { ok, spec, error, empty }；src 本身绝不被改写。 */
+function parseMindmap(src) {
+  const text = String(src == null ? '' : src);
+  if (!text.trim()) return { ok: false, empty: true, error: '' };
+  let spec;
+  try {
+    spec = JSON.parse(text);
+  } catch (e) {
+    return { ok: false, error: String((e && e.message) || e) };
+  }
+  if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
+    return { ok: false, error: '顶层必须是一个对象，例如 { "root": { "text": "根" } }' };
+  }
+  return { ok: true, spec };
+}
+
+function destroyMindmap(wrap) {
+  const inst = wrap && wrap.__mm;
+  if (!inst) return;
+  wrap.__mm = null;
+  const i = mindmaps.indexOf(inst);
+  if (i >= 0) mindmaps.splice(i, 1);
+  try {
+    if (typeof inst.destroy === 'function') inst.destroy();
+  } catch {
+    /* 单个实例拆失败不该挡住重绘 */
+  }
+}
+
+function mmError(wrap, text) {
+  const box = wrap.__err;
+  if (!box) return;
+  box.textContent = text;
+  box.style.display = '';
+}
+
+function mmClearError(wrap) {
+  const box = wrap.__err;
+  if (!box) return;
+  box.textContent = '';
+  box.style.display = 'none';
+}
+
+async function paintMindmap(wrap, cell) {
+  const view = wrap.__view;
+  if (!view) return;
+  destroyMindmap(wrap);
+  view.innerHTML = '';
+  const text = String(cell.src == null ? '' : cell.src);
+  if (!text.trim()) {
+    view.appendChild(el('p', 'ml-nb__dim', '（空导图，点「编辑」写 JSON）'));
+    return;
+  }
+  const r = parseMindmap(text);
+  if (!r.ok) {
+    view.appendChild(el('p', 'ml-nb__mmerr', '导图 JSON 解析失败：' + r.error));
+    view.appendChild(el('pre', 'ml-nb__mmraw', text));
+    view.appendChild(el('p', 'ml-nb__dim', '内容没有被改动——点「编辑」继续修改。'));
+    return;
+  }
+  const host = el('div', 'ml-nb__mm');
+  if (r.spec.title) host.appendChild(el('div', 'ml-nb__mmtitle', String(r.spec.title)));
+  view.appendChild(host);
+  const token = (wrap.__mmToken || 0) + 1;
+  wrap.__mmToken = token;
+  try {
+    const mod = await getMindmap();
+    /* 等 import 期间单元可能已被重建、或切回了编辑态：只画还活着的那一份 */
+    if (wrap.__mmToken !== token || wrap.__view !== view || !document.contains(view)) return;
+    wrap.__mm = mod.default(host, r.spec);
+    mindmaps.push(wrap.__mm);
+  } catch (e) {
+    if (wrap.__mmToken !== token || wrap.__view !== view) return;
+    view.innerHTML = '';
+    view.appendChild(el('p', 'ml-nb__mmerr', '导图组件加载失败：' + String((e && e.message) || e)));
+    view.appendChild(el('pre', 'ml-nb__mmraw', text));
+  }
+}
+
+function setEditingMm(wrap, on) {
+  const ta = wrap.__ta;
+  const view = wrap.__view;
+  if (!ta || !view) return;
+  wrap.__mmEditing = on;
+  ta.style.display = on ? '' : 'none';
+  view.style.display = on ? 'none' : '';
+  if (wrap.__editBtn) {
+    wrap.__editBtn.textContent = on ? '完成' : '编辑';
+    wrap.__editBtn.title = on ? '完成编辑并渲染导图' : '编辑导图 JSON';
+  }
+  if (on) {
+    /* 编辑期间画布反正看不见：先拆掉实例，省下 ResizeObserver / 主题重绘 */
+    destroyMindmap(wrap);
+    autoGrow(ta);
+    ta.focus();
+  } else {
+    mmClearError(wrap);
+    paintMindmap(wrap, wrap.__cell);
+  }
+}
+
+function finishMmEdit(wrap) {
+  const ta = wrap.__ta;
+  if (!ta) return;
+  const r = parseMindmap(ta.value);
+  if (!r.ok) {
+    /* 非法 JSON：留在编辑态，输入一个字都不丢（textarea 与 cell.src 都还在） */
+    mmError(wrap, r.empty ? '内容还是空的：写一段 JSON 再点「完成」。' : '导图 JSON 解析失败：' + r.error);
+    return;
+  }
+  setEditingMm(wrap, false);
+}
+
 /* ---------- 单元 ---------- */
 
 function setStatus(s) {
@@ -725,8 +878,11 @@ function buildCellEl(cell) {
   wrap.dataset.id = cell.id;
 
   const bar = el('div', 'ml-nb__cellbar');
-  const kind = el('span', 'ml-nb__kind', cell.kind === 'code' ? '代码' : '笔记');
-  kind.classList.add(cell.kind === 'code' ? 'ml-nb__kind--code' : 'ml-nb__kind--md');
+  const kindLabel = cell.kind === 'code' ? '代码' : cell.kind === 'mindmap' ? '导图' : '笔记';
+  const kind = el('span', 'ml-nb__kind', kindLabel);
+  kind.classList.add(
+    cell.kind === 'code' ? 'ml-nb__kind--code' : cell.kind === 'mindmap' ? 'ml-nb__kind--mm' : 'ml-nb__kind--md',
+  );
   bar.appendChild(kind);
 
   const mk = (label, title, fn) => {
@@ -808,6 +964,63 @@ function buildCellEl(cell) {
 
     const out = el('div', 'ml-nb__out');
     wrap.append(bar, ta, out);
+    return wrap;
+  }
+
+  /* ---- 导图单元：渲染态显示导图，点「编辑」改 JSON，失焦 / 完成后再渲染 ---- */
+  if (cell.kind === 'mindmap') {
+    const btnEdit = mk('编辑', '编辑导图 JSON', () => {
+      if (wrap.__mmEditing) finishMmEdit(wrap);
+      else setEditingMm(wrap, true);
+    });
+    /* 点「完成」时先别让 textarea 失焦：blur 也会走 finish，两边一起跑会把
+       按钮状态来回切（失焦已经回到渲染态，click 又当成「进入编辑」）。 */
+    btnEdit.addEventListener('mousedown', (ev) => {
+      if (wrap.__mmEditing) ev.preventDefault();
+    });
+    bar.appendChild(btnEdit);
+
+    const view = el('div', 'ml-nb__mmview');
+    const ta = document.createElement('textarea');
+    ta.className = 'ml-nb__mmjson';
+    ta.spellcheck = false;
+    ta.value = cell.src;
+    ta.placeholder = '导图 JSON：{ "root": { "text": "根", "children": [...] }, "layout": "radial" }';
+    ta.style.display = 'none';
+    requestAnimationFrame(() => autoGrow(ta));
+
+    const err = el('div', 'ml-nb__mmerr');
+    err.style.display = 'none';
+
+    ta.addEventListener('input', () => {
+      cell.src = ta.value;
+      autoGrow(ta);
+      scheduleSave();
+      /* 已经报过错就跟着改：改对了立刻收起，别让旧错误挂在那儿 */
+      if (err.style.display !== 'none') {
+        const r = parseMindmap(ta.value);
+        if (r.ok) mmClearError(wrap);
+        else if (!r.empty) mmError(wrap, '导图 JSON 解析失败：' + r.error);
+      }
+    });
+    ta.addEventListener('blur', () => {
+      if (wrap.__mmEditing) finishMmEdit(wrap);
+    });
+    ta.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        ev.stopPropagation(); /* 只退出编辑，别把整个笔记本关掉 */
+        ta.blur();
+      }
+    });
+
+    wrap.append(bar, view, ta, err);
+    wrap.__view = view;
+    wrap.__ta = ta;
+    wrap.__err = err;
+    wrap.__editBtn = btnEdit;
+    wrap.__cell = cell;
+    paintMindmap(wrap, cell);
     return wrap;
   }
 
@@ -894,10 +1107,18 @@ function renderCells() {
     }
   });
   completers.length = 0;
+  /* 导图实例同样必须拆：每个都挂着 ResizeObserver / 主题重绘 / 指针监听 */
+  mindmaps.splice(0).forEach((inst) => {
+    try {
+      if (inst && typeof inst.destroy === 'function') inst.destroy();
+    } catch {
+      /* 同上 */
+    }
+  });
   const b = activeBook();
   els.body.innerHTML = '';
   if (!b.cells.length) {
-    els.body.appendChild(el('p', 'ml-nb__empty', '这个笔记本是空的。点上面的「＋ 代码」或「＋ 笔记」开始。'));
+    els.body.appendChild(el('p', 'ml-nb__empty', '这个笔记本是空的。点上面的「＋ 代码」「＋ 笔记」或「＋ 导图」开始。'));
   }
   b.cells.forEach((c) => els.body.appendChild(buildCellEl(c)));
   setStatus('');
@@ -959,6 +1180,9 @@ function build() {
   };
   const btnCode = mkBtn('＋ 代码', '', '在末尾加一个代码单元', () => addCell('code', ''));
   const btnMd = mkBtn('＋ 笔记', 'py-runner__btn--ghost', '在末尾加一个笔记单元', () => addCell('md', ''));
+  const btnMm = mkBtn('＋ 导图', 'py-runner__btn--ghost', '在末尾加一个思维导图单元（JSON 编辑，自动渲染）', () =>
+    addCell('mindmap', MINDMAP_EXAMPLE),
+  );
   const btnRunAll = mkBtn('▶ 全部运行', '', '从上到下依次运行所有代码单元', runAll);
   const btnClearOut = mkBtn('清空输出', 'py-runner__btn--ghost', '清掉所有单元的 outputs', () => {
     renderCells();
@@ -1010,7 +1234,7 @@ function build() {
     addCell('code', t.code);
     setStatus('已插入模板：' + t.label);
   });
-  bar.append(btnCode, btnMd, btnRunAll, btnClearOut, btnFromConsole, btnFx, tpl);
+  bar.append(btnCode, btnMd, btnMm, btnRunAll, btnClearOut, btnFromConsole, btnFx, tpl);
 
   const body = el('div', 'ml-notebook__body');
   const foot = el('div', 'ml-notebook__foot', '');

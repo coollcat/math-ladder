@@ -17,6 +17,211 @@ difficulty: 3
 
 ## 学习路线
 
+```lab
+{
+  "type": "mindmap",
+  "title": "图论 · 全章导图",
+  "root": {
+    "text": "图论",
+    "children": [
+      {
+        "text": "图的定义与现实建模",
+        "children": [
+          {
+            "text": "图建造台——V 与 E 随手搭",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平面图初步",
+        "children": [
+          {
+            "text": "连通平面嵌入的 V,E,F 满足什么公式？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图着色与色数",
+        "children": [
+          {
+            "text": "上色、回溯、探色数",
+            "children": []
+          },
+          {
+            "text": "贪心着色一个小图",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "邻接矩阵与图代数",
+        "children": [
+          {
+            "text": "(A^3)_ij 的图论含义是什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图上的随机游走预告",
+        "children": [
+          {
+            "text": "无向图均匀随机游走的平稳分布与什么成正比？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图论方法地图",
+        "children": [
+          {
+            "text": "三个开关，把工具表压缩成一条决策链",
+            "children": []
+          },
+          {
+            "text": "根据特征推荐图论方法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "网络流与最大流最小割定理",
+        "children": [
+          {
+            "text": "边界与本课不做什么",
+            "children": []
+          },
+          {
+            "text": "容量限制",
+            "children": []
+          },
+          {
+            "text": "流量守恒",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "极图与 Ramsey：最少多少边逼出团，最多多少点必同色",
+        "children": [
+          {
+            "text": "极图数 / Turán 数",
+            "children": []
+          },
+          {
+            "text": "Turán 图",
+            "children": []
+          },
+          {
+            "text": "Ramsey 数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "度、握手定理与序列",
+        "children": [
+          {
+            "text": "度徽标与奇度配对，随手拖",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "路径、回路与连通性",
+        "children": [
+          {
+            "text": "BFS 一层一层铺开，顺便数清有几个岛",
+            "children": []
+          },
+          {
+            "text": "用队列做广度优先可达检查",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "树与森林",
+        "children": [
+          {
+            "text": "边一开一关，看它是不是树",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "生成树与最小生成树",
+        "children": [
+          {
+            "text": "每加一条边都问一次「会不会成环」",
+            "children": []
+          },
+          {
+            "text": "Kruskal——排序后贪心选不成环的边",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最短路径与 Dijkstra",
+        "children": [
+          {
+            "text": "Dijkstra 要求边权满足什么条件？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "拓扑排序与 DAG",
+        "children": [
+          {
+            "text": "入度清零才能开工",
+            "children": []
+          },
+          {
+            "text": "Kahn 算法反复移除入度为零的点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二分图与匹配",
+        "children": [
+          {
+            "text": "二分图的边应该怎样连接？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Euler 图与 Hamilton 问题",
+        "children": [
+          {
+            "text": "修正奇度诊断",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "强连通分量：有向图的抱团地图",
+        "children": [
+          {
+            "text": "两遍 DFS 之后，把每一团收缩成一个点",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [图的定义与现实建模](./10-graph-definition.md)：从关系表到邻接表。
 2. [度、握手定理与序列](./20-degree-handshake.md)：给网络做局部体检。
 3. [路径、回路与连通性](./30-paths-connectivity.md)：判断能否抵达。

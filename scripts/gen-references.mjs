@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.join(scriptDir, '..', 'docs');
 const dataFile = path.join(scriptDir, 'references-data.json');
+const mindmapDir = path.join(scriptDir, 'mindmaps');
 const checkMode = process.argv.includes('--check');
 
 const data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
@@ -114,6 +115,21 @@ function paperFence(entry) {
   return '```paper\n' + lines.join('\n') + '\n```';
 }
 
+/* 参考资料页的「知识点导图」：scripts/mindmaps/<章目录名>.json，没有就不生成。
+   JSON 里的 type 由生成器补，文件本身不写。 */
+function mindmapFence(dir) {
+  const file = path.join(mindmapDir, dir + '.json');
+  if (!fs.existsSync(file)) return '';
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (err) {
+    throw new Error(`导图 JSON 解析失败：scripts/mindmaps/${dir}.json（${err.message}）`);
+  }
+  const payload = { type: 'mindmap', ...parsed };
+  return '```lab\n' + JSON.stringify(payload, null, 2) + '\n```';
+}
+
 const chapterDirs = fs
   .readdirSync(docsRoot, { withFileTypes: true })
   .filter((d) => d.isDirectory() && /^\d+/.test(d.name))
@@ -147,6 +163,7 @@ for (const dir of chapterDirs) {
   }
 
   const chTitle = plainChapterTitle(indexFm, dir);
+  const mindmap = mindmapFence(dir);
   const body = [
     '---',
     `title: ${chTitle} · 参考资料`,
@@ -158,6 +175,7 @@ for (const dir of chapterDirs) {
     '',
     '本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。',
     '',
+    ...(mindmap ? [mindmap, ''] : []),
     '文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。',
     '',
     entries.map(paperFence).join('\n\n'),

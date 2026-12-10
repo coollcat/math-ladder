@@ -102,7 +102,6 @@ async function createConfig() {
       },
       footer: {
         style: 'dark',
-        copyright: '数学阶梯 · 从数感到前沿 · 每个工具都先讲清它从哪来',
       },
       prism: {
         theme: prismThemes.github,

@@ -13,13 +13,182 @@ introduces_math:
 
 上一章你会算 $a \times b$ 了。这一章研究一个更猛的动作：**把同一个数连乘 n 次**。围绕它有三问：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "幂、根与对数：乘方的三副面孔 · 全章导图",
+  "root": {
+    "text": "幂、根与对数：乘方的三副面孔",
+    "children": [
+      {
+        "text": "乘方：连乘的记号",
+        "children": [
+          {
+            "text": "底数",
+            "children": []
+          },
+          {
+            "text": "指数",
+            "children": []
+          },
+          {
+            "text": "观察：先看一眼 y = x²",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "负整数指数幂：倒数换座位",
+        "children": [
+          {
+            "text": "底数非零",
+            "children": []
+          },
+          {
+            "text": "换座位可逆",
+            "children": []
+          },
+          {
+            "text": "必然后果",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平方根：已知面积求边长",
+        "children": [
+          {
+            "text": "根号 a",
+            "children": []
+          },
+          {
+            "text": "被开方数",
+            "children": []
+          },
+          {
+            "text": "一对",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分数指数：开一般次方",
+        "children": [
+          {
+            "text": "唯一性",
+            "children": []
+          },
+          {
+            "text": "拖滑块，看指数连续变形",
+            "children": []
+          },
+          {
+            "text": "与 math.sqrt 对照验收",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "幂函数族：指数固定，底数在动",
+        "children": [
+          {
+            "text": "底数（自变量）",
+            "children": []
+          },
+          {
+            "text": "指数（常数）",
+            "children": []
+          },
+          {
+            "text": "幂值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对数：指数的反问句",
+        "children": [
+          {
+            "text": "底数",
+            "children": []
+          },
+          {
+            "text": "真数",
+            "children": []
+          },
+          {
+            "text": "对数值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "指数函数与对数函数：一对镜像曲线",
+        "children": [
+          {
+            "text": "底数",
+            "children": []
+          },
+          {
+            "text": "自变量",
+            "children": []
+          },
+          {
+            "text": "函数值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "科学计数法：给数字分级",
+        "children": [
+          {
+            "text": "尾数",
+            "children": []
+          },
+          {
+            "text": "阶码",
+            "children": []
+          },
+          {
+            "text": "10 的幂",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "三条曲线：谁长得快",
+        "children": [
+          {
+            "text": "从某处起永远领先且差距拉大",
+            "children": []
+          },
+          {
+            "text": "机制",
+            "children": []
+          },
+          {
+            "text": "同尺度赛跑与关键点探查",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [乘方：连乘的记号](./10-power.md)——$2^{10}$ 是什么？`pow()` 在这里诞生；
 2. [负整数指数幂：倒数换座位](./15-negative-exponent.md)——指数减到负数怎么办？换座位到分母：$a^{-n}=\frac{1}{a^n}$；
 3. [平方根：已知面积求边长](./20-sqrt.md)——谁的平方是 144？反向提问催生 `math.sqrt`；
 4. [分数指数：开一般次方](./30-fractional-exponent.md)——指数律逼出 $x^{0.5}=\sqrt{x}$；
 5. [幂函数族：指数固定，底数在动](./35-power-function.md)——把指数钉死，看 $x^a$ 随底数变化连成一族曲线：五条典型形状、随 $a$ 变化的定义域、第一象限里的两段比大小；
 6. [对数：指数的反问句](./40-log.md)——"2 的几次方等于 8？"对数就是这句反问，`math.log` 在此诞生；
-7. [指数函数与对数函数：互为反函数的孪生兄妹](./45-exp-log-functions.md)——把"指数增长"从离散的逐次相乘升级成连续曲线，对数则是它的镜像；$e$ 的雏形在此登场，欧拉公式（第 12 章）正式接住；
+7. [指数函数与对数函数：一对镜像曲线](./45-exp-log-functions.md)——把"指数增长"从离散的逐次相乘升级成连续曲线，对数则是它的镜像；$e$ 的雏形在此登场，欧拉公式（第 12 章）正式接住；
 8. [科学计数法：给数字分级](./50-sci-notation.md)——用 10 的幂驯服天文数字，建立数量级直觉；
 9. [三条曲线：谁长得快](./60-three-curves.md)——$x^2$、$\sqrt{x}$、$2^x$ 赛跑：指数终将碾压一切。
 

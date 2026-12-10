@@ -14,6 +14,100 @@ difficulty: 5
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "随机分析 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "随机分析",
+    "children": [
+      {
+        "text": "布朗运动",
+        "children": [
+          {
+            "text": "随机游走缩放"
+          },
+          {
+            "text": "布朗运动性质"
+          },
+          {
+            "text": "连续不可微"
+          }
+        ]
+      },
+      {
+        "text": "二次变差与积分",
+        "children": [
+          {
+            "text": "二次变差"
+          },
+          {
+            "text": "链式法则失效"
+          },
+          {
+            "text": "Itō 积分"
+          }
+        ]
+      },
+      {
+        "text": "Itō 引理与 SDE",
+        "children": [
+          {
+            "text": "Itō 引理"
+          },
+          {
+            "text": "几何布朗运动"
+          },
+          {
+            "text": "SDE 表述"
+          },
+          {
+            "text": "Euler 格式"
+          }
+        ]
+      },
+      {
+        "text": "收敛与密度",
+        "children": [
+          {
+            "text": "强收敛"
+          },
+          {
+            "text": "弱收敛"
+          },
+          {
+            "text": "密度演化"
+          }
+        ]
+      },
+      {
+        "text": "应用专题",
+        "children": [
+          {
+            "text": "OU 过程"
+          },
+          {
+            "text": "均值回归"
+          },
+          {
+            "text": "测度变换"
+          },
+          {
+            "text": "鞅表示"
+          },
+          {
+            "text": "期权定价"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -34,6 +128,7 @@ difficulty: 5
 # @tag: 论文
 # @desc: 花粉的无规则运动被原子论解释：维纳过程的物理出身。
 # @page: https://en.wikipedia.org/wiki/Brownian_motion
+# @pdf64: aHR0cDovL3d3dy5waHlzaWsudW5pLWF1Z3NidXJnLmRlL2FubmFsZW4vaGlzdG9yeS9laW5zdGVpbi1wYXBlcnMvMTkwNV8xN181NDktNTYwLnBkZg==
 ```
 
 ```paper
@@ -65,4 +160,14 @@ difficulty: 5
 # @tag: 论文
 # @desc: 给随机微分方程配一个「欧拉法」：随机模拟的第一课。
 # @page: https://en.wikipedia.org/wiki/Euler%E2%80%93Maruyama_method
+```
+
+```paper
+# @title: Stochastic Differential Equations: An Introduction with Applications
+# @authors: Bernt Øksendal
+# @year: 2003
+# @venue: Springer 随机微分方程标准教材
+# @tag: 教材
+# @desc: 与「Itō 积分直觉」「Itō 引理与几何布朗运动」「SDE 与 Euler-Maruyama 数值格式」相关。
+# @page: https://link.springer.com/book/10.1007/978-3-642-14394-6
 ```

@@ -11,6 +11,142 @@ description: 分数、小数与百分数：把整数之间的数轴缝隙填满�
 
 **第一站 · 补全算术**
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "分数与小数：把数轴的缝隙填满 · 全章导图",
+  "root": {
+    "text": "分数与小数：把数轴的缝隙填满",
+    "children": [
+      {
+        "text": "负数的乘除",
+        "children": [
+          {
+            "text": "同号（正×正、负×负）",
+            "children": []
+          },
+          {
+            "text": "异号（正×负、负×正）",
+            "children": []
+          },
+          {
+            "text": "有因数是 0",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "运算优先级实战",
+        "children": [
+          {
+            "text": "规则清单（复习卡）",
+            "children": []
+          },
+          {
+            "text": "热身定位",
+            "children": []
+          },
+          {
+            "text": "让中间结果显形",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分数是除法的另一种写法",
+        "children": [
+          {
+            "text": "分子",
+            "children": []
+          },
+          {
+            "text": "分母",
+            "children": []
+          },
+          {
+            "text": "分数线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "比、比率与正比例",
+        "children": [
+          {
+            "text": "是一条直线",
+            "children": []
+          },
+          {
+            "text": "比与比值",
+            "children": []
+          },
+          {
+            "text": "比例系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分数四则运算",
+        "children": [
+          {
+            "text": "加减",
+            "children": []
+          },
+          {
+            "text": "倒数",
+            "children": []
+          },
+          {
+            "text": "在圆盘上认约分与通分",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "小数与十进制",
+        "children": [
+          {
+            "text": "分数化小数",
+            "children": []
+          },
+          {
+            "text": "十进制小数",
+            "children": []
+          },
+          {
+            "text": "四舍五入",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "百分比",
+        "children": [
+          {
+            "text": "百分数",
+            "children": []
+          },
+          {
+            "text": "小数",
+            "children": []
+          },
+          {
+            "text": "三角互化抽查",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [负数的乘除](./05-negative-multiply.md)——"负负得正"不是谁规定的，是规律表逼出来的必然；
 2. [运算优先级实战](./08-precedence-practice.md)——不讲新知识的纯练习课，把混合运算练到不出错。
 

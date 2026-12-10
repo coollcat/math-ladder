@@ -14,6 +14,112 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "计算机图形学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "计算机图形学",
+    "children": [
+      {
+        "text": "几何与变换",
+        "children": [
+          {
+            "text": "屏幕坐标"
+          },
+          {
+            "text": "齐次坐标"
+          },
+          {
+            "text": "仿射变换"
+          },
+          {
+            "text": "叉积与法向量"
+          },
+          {
+            "text": "四元数旋转"
+          }
+        ]
+      },
+      {
+        "text": "相机与光栅化",
+        "children": [
+          {
+            "text": "透视投影"
+          },
+          {
+            "text": "三角形光栅化"
+          },
+          {
+            "text": "重心坐标"
+          },
+          {
+            "text": "深度测试"
+          },
+          {
+            "text": "纹理采样与混合"
+          }
+        ]
+      },
+      {
+        "text": "曲线与计算几何",
+        "children": [
+          {
+            "text": "Bezier 曲线"
+          },
+          {
+            "text": "de Casteljau"
+          },
+          {
+            "text": "曲面细分"
+          },
+          {
+            "text": "凸包"
+          },
+          {
+            "text": "Voronoi 图"
+          }
+        ]
+      },
+      {
+        "text": "光照与渲染",
+        "children": [
+          {
+            "text": "Phong 光照"
+          },
+          {
+            "text": "光线求交"
+          },
+          {
+            "text": "路径追踪"
+          },
+          {
+            "text": "可微分渲染"
+          }
+        ]
+      },
+      {
+        "text": "现代重建",
+        "children": [
+          {
+            "text": "NeRF 体渲染"
+          },
+          {
+            "text": "3D 高斯泼溅"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -55,4 +161,14 @@ difficulty: 4
 # @tag: 论文
 # @desc: 把光传播写成积分方程：现代离线渲染器全部在解它。
 # @page: https://en.wikipedia.org/wiki/Rendering_equation
+```
+
+```paper
+# @title: Computer Graphics: Principles and Practice
+# @authors: James D. Foley、Andries van Dam、Steven K. Feiner、John F. Hughes
+# @year: 1990
+# @venue: 图形学奠基教材
+# @tag: 教材
+# @desc: 与《齐次坐标与仿射变换》《三角形光栅化与重心坐标》《Phong 光照直觉》有关。
+# @page: https://www.informit.com/store/computer-graphics-principles-practice-9780201121100
 ```

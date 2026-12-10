@@ -13,6 +13,362 @@ description: 角度、全等与相似、四边形家族、勾股定理与圆周�
 
 它们是后面弧度制、三角函数乃至傅里叶变换的全部地基；立体几何那八课，则是第 11 章空间向量与第 20 章多元微积分的几何直觉来源。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "几何入门：测量形状的学问 · 全章导图",
+  "root": {
+    "text": "几何入门：测量形状的学问",
+    "children": [
+      {
+        "text": "角度与三角形",
+        "children": [
+          {
+            "text": "平角",
+            "children": []
+          },
+          {
+            "text": "锐角三角形",
+            "children": []
+          },
+          {
+            "text": "直角三角形",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "测量、单位与估算",
+        "children": [
+          {
+            "text": "一支铅笔长约 18 cm",
+            "children": []
+          },
+          {
+            "text": "一栋楼高约 18 mm",
+            "children": []
+          },
+          {
+            "text": "换算",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "面积与勾股定理",
+        "children": [
+          {
+            "text": "直角边（中国古代叫勾、股）",
+            "children": []
+          },
+          {
+            "text": "斜边（古代叫弦）",
+            "children": []
+          },
+          {
+            "text": "三块正方形面积的跷跷板",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "全等三角形：形状的身份证",
+        "children": [
+          {
+            "text": "对应边 / 对应角",
+            "children": []
+          },
+          {
+            "text": "全等的性质",
+            "children": []
+          },
+          {
+            "text": "判定",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相似三角形与比例",
+        "children": [
+          {
+            "text": "对应边 / 对应角",
+            "children": []
+          },
+          {
+            "text": "判定（AA）",
+            "children": []
+          },
+          {
+            "text": "最短边",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "四边形家族：平行四边形的判定",
+        "children": [
+          {
+            "text": "两组对边分别平行（定义）",
+            "children": []
+          },
+          {
+            "text": "两组对边分别相等",
+            "children": []
+          },
+          {
+            "text": "一组对边平行且相等",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "圆周率 π",
+        "children": [
+          {
+            "text": "直径",
+            "children": []
+          },
+          {
+            "text": "半径",
+            "children": []
+          },
+          {
+            "text": "周长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "弧长与扇形面积",
+        "children": [
+          {
+            "text": "圆心角",
+            "children": []
+          },
+          {
+            "text": "占比",
+            "children": []
+          },
+          {
+            "text": "半径",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "垂径定理：弦与直径",
+        "children": [
+          {
+            "text": "弦心距",
+            "children": []
+          },
+          {
+            "text": "半弦",
+            "children": []
+          },
+          {
+            "text": "最长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "圆周角：站在圆上看同一段弧",
+        "children": [
+          {
+            "text": "圆心角",
+            "children": []
+          },
+          {
+            "text": "所对的弧",
+            "children": []
+          },
+          {
+            "text": "两段",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "切线、弦切角与四点共圆",
+        "children": [
+          {
+            "text": "切点",
+            "children": []
+          },
+          {
+            "text": "切线长",
+            "children": []
+          },
+          {
+            "text": "切线的判定定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平面直角坐标系",
+        "children": [
+          {
+            "text": "原点",
+            "children": []
+          },
+          {
+            "text": "上下",
+            "children": []
+          },
+          {
+            "text": "不属于任何象限",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "体积与立体几何",
+        "children": [
+          {
+            "text": "柱体（棱柱 / 圆柱）",
+            "children": []
+          },
+          {
+            "text": "锥体（棱锥 / 圆锥）",
+            "children": []
+          },
+          {
+            "text": "卡瓦列里原理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "空间中的点、直线与平面",
+        "children": [
+          {
+            "text": "基本事实 1",
+            "children": []
+          },
+          {
+            "text": "三条基本事实",
+            "children": []
+          },
+          {
+            "text": "不共面",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平行与垂直：线面与面面",
+        "children": [
+          {
+            "text": "直线在平面内",
+            "children": []
+          },
+          {
+            "text": "相交",
+            "children": []
+          },
+          {
+            "text": "判定",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "空间中的角：异面直线、直线与平面、二面角",
+        "children": [
+          {
+            "text": "取值范围",
+            "children": []
+          },
+          {
+            "text": "直线与平面平行，或直线在平面内",
+            "children": []
+          },
+          {
+            "text": "直线与平面垂直",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "空间直角坐标系",
+        "children": [
+          {
+            "text": "原点",
+            "children": []
+          },
+          {
+            "text": "卦限",
+            "children": []
+          },
+          {
+            "text": "x 轴",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "空间向量与立体几何：把角度算成点积",
+        "children": [
+          {
+            "text": "\\vec{a}",
+            "children": []
+          },
+          {
+            "text": "数量积",
+            "children": []
+          },
+          {
+            "text": "模（长度）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "球的截面、球面距离与外接球",
+        "children": [
+          {
+            "text": "大圆周长",
+            "children": []
+          },
+          {
+            "text": "长方体（棱 ）",
+            "children": []
+          },
+          {
+            "text": "正棱柱（底面外接圆半径 、高 ）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "棱柱、棱锥、棱台的表面积",
+        "children": [
+          {
+            "text": "直棱柱",
+            "children": []
+          },
+          {
+            "text": "正棱锥",
+            "children": []
+          },
+          {
+            "text": "正棱台",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [角度与三角形](./10-angle-triangle.md)——角是"转过的量"；拖动顶点，亲眼见证内角和恒为 180° 的铁律；
 2. [测量、单位与估算](./15-measure-units.md)——给数字配上单位和误差范围，让丈量变得可信；
 3. [面积与勾股定理](./20-area-pythagoras.md)——从铺地砖到 $a^2+b^2=c^2$，斜边计算器 math.hypot 在此诞生；
@@ -30,7 +386,7 @@ description: 角度、全等与相似、四边形家族、勾股定理与圆周�
 15. [平行与垂直：线面与面面](./55-parallel-perp.md)——判定与性质成对登场，勾股定理在三维里二次上岗；
 16. [空间中的角：异面直线、直线与平面、二面角](./60-solid-angles.md)——把"角"从平面搬进空间，异面直线所成角、线面角、二面角的平面角；
 17. [空间直角坐标系](./65-space-coords.md)——第三条数轴加入，两点距离变成两次勾股；
-18. [空间向量与立体几何：用坐标和向量重做一遍立体几何](./68-space-vector-method.md)——法向量一次叉积就能给出平面方程，线面角与二面角变成向量夹角，`math.acos`/`math.asin` 在此诞生
+18. [空间向量与立体几何：把角度算成点积](./68-space-vector-method.md)——法向量一次叉积就能给出平面方程，线面角与二面角变成向量夹角，`math.acos`/`math.asin` 在此诞生
 19. [球的截面、球面距离与外接球](./70-sphere-circum.md)——平面切球，截面圆半径由勾股给出；球面最短路走大圆劣弧；外接球靠"球心到各顶点等距"；
 20. [棱柱、棱锥、棱台的表面积](./75-prism-pyramid-area.md)——展开图是算表面积的地图，斜高与高别再搞混。
 

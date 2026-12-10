@@ -19,6 +19,141 @@ description: 黎曼和、微积分基本定理、积分技巧与数值积分：�
 
 本章七课，一级一级往上爬：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "积分：把无限个瞬间攒回总量 · 全章导图",
+  "root": {
+    "text": "积分：把无限个瞬间攒回总量",
+    "children": [
+      {
+        "text": "面积与黎曼和",
+        "children": [
+          {
+            "text": "积分号",
+            "children": []
+          },
+          {
+            "text": "下限、上限",
+            "children": []
+          },
+          {
+            "text": "样本高度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "微积分基本定理",
+        "children": [
+          {
+            "text": "被积函数",
+            "children": []
+          },
+          {
+            "text": "原函数",
+            "children": []
+          },
+          {
+            "text": "面积函数（变上限积分）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反常积分：对无穷做积分",
+        "children": [
+          {
+            "text": "极限审讯",
+            "children": []
+          },
+          {
+            "text": "极限存在",
+            "children": []
+          },
+          {
+            "text": "极限不存在或为无穷",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "不定积分与换元",
+        "children": [
+          {
+            "text": "一族函数",
+            "children": []
+          },
+          {
+            "text": "基本积分表",
+            "children": []
+          },
+          {
+            "text": "+C 到底长什么样",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分部积分：乘积法则的逆运算",
+        "children": [
+          {
+            "text": "转嫁担当",
+            "children": []
+          },
+          {
+            "text": "留守担当",
+            "children": []
+          },
+          {
+            "text": "结算项",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "部分分式：拆开有理函数",
+        "children": [
+          {
+            "text": "待定系数",
+            "children": []
+          },
+          {
+            "text": "比对的依据",
+            "children": []
+          },
+          {
+            "text": "基本定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数值积分",
+        "children": [
+          {
+            "text": "步长",
+            "children": []
+          },
+          {
+            "text": "节点",
+            "children": []
+          },
+          {
+            "text": "三种估计",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [面积与黎曼和](./10-riemann.md)——把曲边图形切成矩形，用"分割→取样→求和→取极限"驯服弯曲；
 2. [微积分基本定理](./20-ftc.md)——全数学最优雅的定理：面积问题原来是求导的逆问题；
 3. [反常积分：对无穷做积分](./25-improper-integrals.md)——先截断再取极限，判决无穷区域面积的有穷与无底洞，旗舰交互是 b 一路飞涨巡逻的尾巴赛跑表（两条著名尾巴谁停谁疯）；

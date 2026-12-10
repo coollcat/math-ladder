@@ -1,0 +1,79 @@
+{
+  "title": "信息论 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "信息论",
+    "children": [
+      {
+        "text": "度量不确定性",
+        "children": [
+          {
+            "text": "自信息"
+          },
+          {
+            "text": "熵"
+          },
+          {
+            "text": "联合熵"
+          },
+          {
+            "text": "条件熵"
+          }
+        ]
+      },
+      {
+        "text": "编码与压缩",
+        "children": [
+          {
+            "text": "前缀码"
+          },
+          {
+            "text": "Huffman 编码"
+          },
+          {
+            "text": "压缩下界"
+          },
+          {
+            "text": "典型序列"
+          }
+        ]
+      },
+      {
+        "text": "分布之间的差异",
+        "children": [
+          {
+            "text": "交叉熵"
+          },
+          {
+            "text": "对数损失"
+          },
+          {
+            "text": "KL 散度"
+          },
+          {
+            "text": "互信息"
+          },
+          {
+            "text": "困惑度"
+          }
+        ]
+      },
+      {
+        "text": "信道与容量",
+        "children": [
+          {
+            "text": "信道模型"
+          },
+          {
+            "text": "噪声"
+          },
+          {
+            "text": "信道容量"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -121,6 +121,55 @@ print(recommend(True,False,"order"))
 
 图论还有流、割、谱方法、超图等未展开主题；后续算法章会把遍历与复杂度讲得更严格。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "图论方法地图 · 结构导图",
+  "root": {
+    "text": "图论方法地图",
+    "children": [
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "三个开关，把工具表压缩成一条决策链",
+            "children": []
+          },
+          {
+            "text": "根据特征推荐图论方法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "方法边界",
+        "children": []
+      },
+      {
+        "text": "有向图",
+        "children": []
+      },
+      {
+        "text": "带权图",
+        "children": []
+      },
+      {
+        "text": "目标吻合",
+        "children": []
+      },
+      {
+        "text": "结构吻合",
+        "children": []
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 8. 下一站
 
 工具地图已经铺好，但图论还有两块最硬的拼图没翻：最多能送多少水（网络流）、边或点数越过多少就躲不掉某种结构（极图与 Ramsey）。先看第一块。

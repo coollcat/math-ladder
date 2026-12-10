@@ -13,6 +13,156 @@ difficulty: 5
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "强化学习 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "强化学习",
+    "children": [
+      {
+        "text": "问题框架：MDP",
+        "children": [
+          {
+            "text": "序贯决策"
+          },
+          {
+            "text": "智能体与环境"
+          },
+          {
+            "text": "回合与轨迹"
+          },
+          {
+            "text": "马尔可夫性质"
+          },
+          {
+            "text": "MDP 五元组"
+          }
+        ]
+      },
+      {
+        "text": "Bellman 方程",
+        "children": [
+          {
+            "text": "回报与折扣"
+          },
+          {
+            "text": "状态价值 V"
+          },
+          {
+            "text": "动作价值 Q"
+          },
+          {
+            "text": "Bellman 期望方程"
+          },
+          {
+            "text": "Bellman 最优方程"
+          }
+        ]
+      },
+      {
+        "text": "表格型规划",
+        "children": [
+          {
+            "text": "策略评估"
+          },
+          {
+            "text": "策略改进"
+          },
+          {
+            "text": "价值迭代"
+          },
+          {
+            "text": "误差上界"
+          }
+        ]
+      },
+      {
+        "text": "无模型学习",
+        "children": [
+          {
+            "text": "TD 自举"
+          },
+          {
+            "text": "蒙特卡洛"
+          },
+          {
+            "text": "Q-learning"
+          },
+          {
+            "text": "探索与利用"
+          },
+          {
+            "text": "多臂老虎机"
+          },
+          {
+            "text": "regret 曲线"
+          },
+          {
+            "text": "累积遗憾"
+          }
+        ]
+      },
+      {
+        "text": "策略梯度与深度 RL",
+        "children": [
+          {
+            "text": "REINFORCE 梯度"
+          },
+          {
+            "text": "baseline 降方差"
+          },
+          {
+            "text": "DQN 经验回放"
+          },
+          {
+            "text": "目标网络"
+          },
+          {
+            "text": "Actor-Critic"
+          },
+          {
+            "text": "PPO 裁剪"
+          }
+        ]
+      },
+      {
+        "text": "对齐与前沿",
+        "children": [
+          {
+            "text": "奖励设计"
+          },
+          {
+            "text": "奖励 hacking"
+          },
+          {
+            "text": "RLHF 概览"
+          },
+          {
+            "text": "DPO 思想"
+          },
+          {
+            "text": "离线 RL 与 GRPO"
+          },
+          {
+            "text": "多智能体"
+          },
+          {
+            "text": "非平稳性"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -77,4 +227,14 @@ difficulty: 5
 # @desc: 证明语言模型自己就是隐式奖励模型：偏好对齐省掉 RL 的复杂管线。
 # @page: https://arxiv.org/abs/2305.18290
 # @pdf64: aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzIzMDUuMTgyOTA=
+```
+
+```paper
+# @title: Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning
+# @authors: Ronald J. Williams
+# @year: 1992
+# @venue: 机器学习期刊 1992 论文
+# @tag: 论文
+# @desc: 对应《REINFORCE 策略梯度》《Baseline 与方差降低》两课。
+# @page: https://link.springer.com/doi/10.1007/BF00992696
 ```

@@ -14,6 +14,111 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "哈密顿力学与对称性 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "哈密顿力学与对称性",
+    "children": [
+      {
+        "text": "勒让德变换",
+        "children": [
+          {
+            "text": "速度换动量"
+          },
+          {
+            "text": "共轭动量"
+          },
+          {
+            "text": "凸函数对偶"
+          }
+        ]
+      },
+      {
+        "text": "正则方程",
+        "children": [
+          {
+            "text": "一阶方程对"
+          },
+          {
+            "text": "能量等高线"
+          },
+          {
+            "text": "相空间流"
+          }
+        ]
+      },
+      {
+        "text": "相空间与守恒",
+        "children": [
+          {
+            "text": "刘维尔定理"
+          },
+          {
+            "text": "密度不可压"
+          },
+          {
+            "text": "泊松括号"
+          },
+          {
+            "text": "守恒量判据"
+          }
+        ]
+      },
+      {
+        "text": "对称性",
+        "children": [
+          {
+            "text": "诺特定理"
+          },
+          {
+            "text": "时间平移"
+          },
+          {
+            "text": "空间平移"
+          },
+          {
+            "text": "旋转对称"
+          }
+        ]
+      },
+      {
+        "text": "辛结构",
+        "children": [
+          {
+            "text": "辛形式"
+          },
+          {
+            "text": "辛积分器"
+          },
+          {
+            "text": "能量不漂"
+          }
+        ]
+      },
+      {
+        "text": "可积与场论",
+        "children": [
+          {
+            "text": "哈密顿–雅可比"
+          },
+          {
+            "text": "环面分层"
+          },
+          {
+            "text": "到场论"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -94,4 +199,14 @@ difficulty: 4
 # @tag: 教材
 # @desc: 分析力学几十年的标准教科书：勒让德变换、正则变换与诺特定理一章一章讲透——本章 10 到 70 课的深造去处。
 # @page: https://en.wikipedia.org/wiki/Classical_Mechanics_(Goldstein)
+```
+
+```paper
+# @title: Mathematical Methods of Classical Mechanics
+# @authors: V. I. Arnold
+# @year: 1978
+# @venue: Springer 经典力学教材
+# @tag: 教材
+# @desc: 与「勒让德变换：从速度换到动量」「哈密顿正则方程」「辛结构与辛积分」相关。
+# @page: https://link.springer.com/book/10.1007/978-1-4757-2063-1
 ```

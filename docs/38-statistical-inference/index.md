@@ -16,6 +16,311 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "统计推断与实验设计 · 全章导图",
+  "root": {
+    "text": "统计推断与实验设计",
+    "children": [
+      {
+        "text": "从样本猜总体：点估计与标准误",
+        "children": [
+          {
+            "text": "总体参数",
+            "children": []
+          },
+          {
+            "text": "样本均值",
+            "children": []
+          },
+          {
+            "text": "点估计量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "置信区间：给猜测配一条误差带",
+        "children": [
+          {
+            "text": "临界值",
+            "children": []
+          },
+          {
+            "text": "下限",
+            "children": []
+          },
+          {
+            "text": "上限",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "t 检验",
+        "children": [
+          {
+            "text": "单样本",
+            "children": []
+          },
+          {
+            "text": "双样本（等方差）",
+            "children": []
+          },
+          {
+            "text": "双样本（Welch）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "假设检验与 p 值：统计裁决程序",
+        "children": [
+          {
+            "text": "零假设",
+            "children": []
+          },
+          {
+            "text": "备择假设",
+            "children": []
+          },
+          {
+            "text": "检验值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卡方检验",
+        "children": [
+          {
+            "text": "拟合优度",
+            "children": []
+          },
+          {
+            "text": "独立性",
+            "children": []
+          },
+          {
+            "text": "合计",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "A/B 测试实战：从分组到决策",
+        "children": [
+          {
+            "text": "两组观测转化率",
+            "children": []
+          },
+          {
+            "text": "合并转化率",
+            "children": []
+          },
+          {
+            "text": "差值的标准误",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "方差分析 ANOVA",
+        "children": [
+          {
+            "text": "组间 SSB",
+            "children": []
+          },
+          {
+            "text": "组内 SSW",
+            "children": []
+          },
+          {
+            "text": "总和 SST",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最大似然估计：让数据为自己说话",
+        "children": [
+          {
+            "text": "最大化位置",
+            "children": []
+          },
+          {
+            "text": "帽子记号",
+            "children": []
+          },
+          {
+            "text": "似然不是概率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "矩估计",
+        "children": [
+          {
+            "text": "中心矩",
+            "children": []
+          },
+          {
+            "text": "总体 r 阶矩",
+            "children": []
+          },
+          {
+            "text": "样本 r 阶矩",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "充分统计量与最优检验",
+        "children": [
+          {
+            "text": "拒绝",
+            "children": []
+          },
+          {
+            "text": "Neyman-Pearson 引理",
+            "children": []
+          },
+          {
+            "text": "似然比",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Fisher 信息：估计精度的尺子",
+        "children": [
+          {
+            "text": "单样本 Fisher 信息",
+            "children": []
+          },
+          {
+            "text": "总信息",
+            "children": []
+          },
+          {
+            "text": "方差下界",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Bootstrap 重采样：自己造误差带",
+        "children": [
+          {
+            "text": "经验分布",
+            "children": []
+          },
+          {
+            "text": "重抽统计量",
+            "children": []
+          },
+          {
+            "text": "世界个数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "非参数统计：不假设分布也能推断",
+        "children": [
+          {
+            "text": "带宽",
+            "children": []
+          },
+          {
+            "text": "核函数",
+            "children": []
+          },
+          {
+            "text": "核密度估计",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "置换检验：不靠分布假设的显著性",
+        "children": [
+          {
+            "text": "观测统计量",
+            "children": []
+          },
+          {
+            "text": "置换统计量",
+            "children": []
+          },
+          {
+            "text": "世界总数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多重检验与 FDR",
+        "children": [
+          {
+            "text": "假发现数",
+            "children": []
+          },
+          {
+            "text": "发现总数",
+            "children": []
+          },
+          {
+            "text": "家族错误率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "实验设计：随机化、区组与混杂",
+        "children": [
+          {
+            "text": "处理指示",
+            "children": []
+          },
+          {
+            "text": "潜在结果",
+            "children": []
+          },
+          {
+            "text": "平均处理效应",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "功效分析与样本量：实验要做多大",
+        "children": [
+          {
+            "text": "显著性水平",
+            "children": []
+          },
+          {
+            "text": "第二类错误率",
+            "children": []
+          },
+          {
+            "text": "判显著",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [从样本猜总体：点估计与标准误](./10-sampling-estimation.md)——工厂刚下线十万颗轴承，质检员不可能全部测量，只抽了 100 颗：平均直径 25.02 毫米；
 2. [置信区间：给猜测配一条误差带](./20-confidence-interval.md)——民调机构发布："候选人支持率 55%"；
 3. [t 检验](./25-t-test.md)——20 名患者服药后平均血压降了 5 mmHg，这算真有效还是随机波动？总体方差未知，改用样本方差顶上，t 分布替正态出面裁决；
@@ -53,7 +358,7 @@ difficulty: 4
 
 :::note[生产状态]
 
-本章六门首批课已上线（2026-08）：[从样本猜总体：点估计与标准误](./10-sampling-estimation.md)、[置信区间：给猜测配一条误差带](./20-confidence-interval.md)、[假设检验与 p 值：统计裁决程序](./30-hypothesis-testing.md)、[A/B 测试实战：从分组到决策](./40-ab-testing.md)、[置换检验：不靠分布假设的显著性](./80-permutation-tests.md)、[多重检验与 FDR](./85-multiple-testing-fdr.md)。同月第二批三门上线：[最大似然估计：让数据为自己说话](./50-mle.md)、[Fisher 信息：估计精度的尺子](./60-fisher-information.md)、[Bootstrap 重采样：自己造误差带](./70-bootstrap-resampling.md)。本批新课补齐估计理论主线。同月第三批上线：[充分统计量与最优检验](./55-sufficiency-np.md)——充分性、Neyman-Pearson 引理与功效四格落账，估计检验理论的铁三角合拢；本章十门至此全部齐线收官。2026-09 回填补入 [非参数统计：不假设分布也能推断](./75-nonparametric.md)——秩和检验与核密度估计补齐"分布不可知"的推断分支。
+本章六门首批课已上线（2026-08）：[从样本猜总体：点估计与标准误](./10-sampling-estimation.md)、[置信区间：给猜测配一条误差带](./20-confidence-interval.md)、[假设检验与 p 值：统计裁决程序](./30-hypothesis-testing.md)、[A/B 测试实战：从分组到决策](./40-ab-testing.md)、[置换检验：不靠分布假设的显著性](./80-permutation-tests.md)、[多重检验与 FDR](./85-multiple-testing-fdr.md)。同月第二批三门上线：[最大似然估计：让数据为自己说话](./50-mle.md)、[Fisher 信息：估计精度的尺子](./60-fisher-information.md)、[Bootstrap 重采样：自己造误差带](./70-bootstrap-resampling.md)。本批新课补齐估计理论主线。同月第三批上线：[充分统计量与最优检验](./55-sufficiency-np.md)——充分性、Neyman-Pearson 引理与功效四格落账，估计检验理论的铁三角合拢；本章十门至此齐线。2026-09 回填补入 [非参数统计：不假设分布也能推断](./75-nonparametric.md)——秩和检验与核密度估计补齐"分布不可知"的推断分支；此后又补入 t 检验、卡方检验、ANOVA、矩估计、实验设计与功效分析六门，本章现共 17 门全部上线。
 
 :::
 

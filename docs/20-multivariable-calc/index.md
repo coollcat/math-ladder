@@ -17,6 +17,210 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "多元微积分 · 全章导图",
+  "root": {
+    "text": "多元微积分",
+    "children": [
+      {
+        "text": "多元函数与等高线",
+        "children": [
+          {
+            "text": "定义域",
+            "children": []
+          },
+          {
+            "text": "高度",
+            "children": []
+          },
+          {
+            "text": "水平集",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二元极限与连续：路径一变命运就变",
+        "children": [
+          {
+            "text": "二维逼近",
+            "children": []
+          },
+          {
+            "text": "误差容限",
+            "children": []
+          },
+          {
+            "text": "半径",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "偏导数与梯度",
+        "children": [
+          {
+            "text": "梯度探针",
+            "children": []
+          },
+          {
+            "text": "等高线与梯度对照",
+            "children": []
+          },
+          {
+            "text": "Python 数值偏导",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Jacobian 与多元链式法则",
+        "children": [
+          {
+            "text": "链式法则走一遍",
+            "children": []
+          },
+          {
+            "text": "网格变形机",
+            "children": []
+          },
+          {
+            "text": "先看线性近似",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Hessian 与局部形状",
+        "children": [
+          {
+            "text": "正定",
+            "children": []
+          },
+          {
+            "text": "负定",
+            "children": []
+          },
+          {
+            "text": "不定",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二重积分与 Fubini 直觉",
+        "children": [
+          {
+            "text": "二维黎曼柱体",
+            "children": []
+          },
+          {
+            "text": "一元切片对照",
+            "children": []
+          },
+          {
+            "text": "Python 数值二重黎曼和",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二重积分换元：极坐标与雅可比",
+        "children": [
+          {
+            "text": "地砖的尺寸变了",
+            "children": []
+          },
+          {
+            "text": "面积放大率",
+            "children": []
+          },
+          {
+            "text": "极坐标面积元",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "路径积分与 Green 定理",
+        "children": [
+          {
+            "text": "路径功",
+            "children": []
+          },
+          {
+            "text": "闭路径环流",
+            "children": []
+          },
+          {
+            "text": "Python 数值环流",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "保守场与势函数",
+        "children": [
+          {
+            "text": "边界之外与选读",
+            "children": []
+          },
+          {
+            "text": "判据",
+            "children": []
+          },
+          {
+            "text": "单连通",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "散度定理与 Stokes：三维的边界定理",
+        "children": [
+          {
+            "text": "外法向",
+            "children": []
+          },
+          {
+            "text": "Stokes 定理",
+            "children": []
+          },
+          {
+            "text": "之外",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反函数定理与隐函数定理",
+        "children": [
+          {
+            "text": "关键条件",
+            "children": []
+          },
+          {
+            "text": "Jacobian 行列式与局部可逆性",
+            "children": []
+          },
+          {
+            "text": "隐函数的数值求解",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [多元函数与等高线](./10-multivariable-functions.md)——一张山的地图不会把每座山峰画成浮雕，而是画一圈圈等高线；
 2. [二元极限与连续：路径一变命运就变](./15-two-var-limits.md)——逼近一个点的路有无穷多条，所有路径必须异口同声，极限才存在；
 3. [偏导数与梯度](./20-partial-gradient.md)——飞机同时受风速和油门影响；

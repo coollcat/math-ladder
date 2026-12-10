@@ -17,6 +17,361 @@ difficulty: 4
 
 ## 课程地图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "图与网络 · 全章导图",
+  "root": {
+    "text": "图与网络",
+    "children": [
+      {
+        "text": "网络不只是点线图",
+        "children": [
+          {
+            "text": "结构视角",
+            "children": []
+          },
+          {
+            "text": "社交平台",
+            "children": []
+          },
+          {
+            "text": "网页",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图卷积一层聚合",
+        "children": [
+          {
+            "text": "三种归一化，谁压得住枢纽",
+            "children": []
+          },
+          {
+            "text": "手算链形图",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图注意力：邻居的权重也学出来",
+        "children": [
+          {
+            "text": "固定",
+            "children": []
+          },
+          {
+            "text": "动一动特征，热力图当场换亮区",
+            "children": []
+          },
+          {
+            "text": "把权重矩阵打印出来",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多层 GNN 与过平滑",
+        "children": [
+          {
+            "text": "双随机",
+            "children": []
+          },
+          {
+            "text": "一层一层加，看节点怎么糊成一片",
+            "children": []
+          },
+          {
+            "text": "把每层极差打成一行",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图网络方法地图",
+        "children": [
+          {
+            "text": "方法对照表",
+            "children": []
+          },
+          {
+            "text": "选型流程",
+            "children": []
+          },
+          {
+            "text": "“下一步会去哪？”",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图的类型与建模",
+        "children": [
+          {
+            "text": "无向图",
+            "children": []
+          },
+          {
+            "text": "有向图",
+            "children": []
+          },
+          {
+            "text": "同三条关系，四种建图方式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "经典网络模型：随机图、无标度与六度分隔",
+        "children": [
+          {
+            "text": "节点数",
+            "children": []
+          },
+          {
+            "text": "连边概率",
+            "children": []
+          },
+          {
+            "text": "幂律指数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "度序列与中心性初步",
+        "children": [
+          {
+            "text": "度序列与它的直方图",
+            "children": []
+          },
+          {
+            "text": "从边表算度和中心性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "邻接矩阵",
+        "children": [
+          {
+            "text": "把边表、图和矩阵摆在同一屏",
+            "children": []
+          },
+          {
+            "text": "检查无向边的双向记录",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "邻接矩阵幂与路径计数",
+        "children": [
+          {
+            "text": "概率版本",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "加权图与转移矩阵",
+        "children": [
+          {
+            "text": "列随机",
+            "children": []
+          },
+          {
+            "text": "把权重一列一列归一化成概率",
+            "children": []
+          },
+          {
+            "text": "调整留守概率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Laplacian 矩阵",
+        "children": [
+          {
+            "text": "给节点赋值，看能量怎么变",
+            "children": []
+          },
+          {
+            "text": "从边表构造三角形 Laplacian",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "度矩阵与归一化 Laplacian",
+        "children": [
+          {
+            "text": "三种归一化同屏对照",
+            "children": []
+          },
+          {
+            "text": "比较原始行和归一化行",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "特征值与谱布局",
+        "children": [
+          {
+            "text": "把 Fiedler 向量当横坐标",
+            "children": []
+          },
+          {
+            "text": "对称矩阵的不变方向热身",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "连通分量与代数判据",
+        "children": [
+          {
+            "text": "两个计数器，同一张图",
+            "children": []
+          },
+          {
+            "text": "两种方法数同一张图",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "谱聚类直觉",
+        "children": [
+          {
+            "text": "vs 其余",
+            "children": []
+          },
+          {
+            "text": "刀放在哪儿，Ncut 说了算",
+            "children": []
+          },
+          {
+            "text": "改阈值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图上的随机游走",
+        "children": [
+          {
+            "text": "走 400 步，频率自己贴到平稳分布",
+            "children": []
+          },
+          {
+            "text": "最小的两节点游走",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平稳分布",
+        "children": [
+          {
+            "text": "轨迹一步步滑向不动点",
+            "children": []
+          },
+          {
+            "text": "两状态链的收敛形状",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PageRank 与阻尼",
+        "children": [
+          {
+            "text": "让链接流与传送流在图上同时发生",
+            "children": []
+          },
+          {
+            "text": "把幂迭代写成代码",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "中心性家族比较",
+        "children": [
+          {
+            "text": "度中心性",
+            "children": []
+          },
+          {
+            "text": "接近中心性",
+            "children": []
+          },
+          {
+            "text": "同一张图，四种「重要」",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "社区检测",
+        "children": [
+          {
+            "text": "两个三角形",
+            "children": []
+          },
+          {
+            "text": "vs 其余",
+            "children": []
+          },
+          {
+            "text": "亲手改标签，看三个量怎么互相拉扯",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "模块度",
+        "children": [
+          {
+            "text": "贪心合并，看 Q 爬到哪一步最高",
+            "children": []
+          },
+          {
+            "text": "逐条累加贡献",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "消息传递",
+        "children": [
+          {
+            "text": "表达边界",
+            "children": []
+          },
+          {
+            "text": "一层一层地听邻居说话",
+            "children": []
+          },
+          {
+            "text": "只听邻居 vs 把自己也算进邻居",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [网络不只是点线图](./10-network-models.md)——一张地铁线路图其实在回答三个问题：哪站换乘最多、两站之间隔几段、坏掉哪些站会让系统裂成两块；先从"统计唯一合作关系"的判题练习热身；
 2. [图的类型与建模](./15-graph-types.md)——把"我关注你"建成无向图，粉丝数会凭空翻倍：建模型前先回答边有没有方向、有没有轻重；判题练习算邮件网络的出入度；
 3. [经典网络模型：随机图、无标度与六度分隔](./18-classic-network-models.md)——ER 随机图没有枢纽，优先连接长出幂律，少量重连造就小世界；生成模型回答的是"网络的形状从哪来"
@@ -53,7 +408,7 @@ difficulty: 4
 - eigen-direction 组件在第 50 课做对称矩阵不变方向的热身实验，通往 Fiedler 向量；
 - 浮窗 Python 全程兜底：边表统计、Laplacian 构造、谱布局坐标、随机游走模拟直至 GNN 逐层聚合；
 - 判题式练习覆盖全部 23 门正式课；
-- 其中 17 门配有概念 quiz（含邻接矩阵、Laplacian 与归一化 Laplacian）。
+- 全部 23 门均配有概念 quiz（含邻接矩阵、Laplacian 与归一化 Laplacian）。
 
 仍为规划（设计稿见 `COMPONENT_SPEC.md`，正文当前一律引用已实现交互）：
 

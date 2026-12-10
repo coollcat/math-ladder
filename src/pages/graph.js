@@ -22,7 +22,8 @@ export default function GraphPage() {
           <p className="ml-gp-kicker">知识图谱 · 阶梯版图</p>
           <h1>整座数学阶梯，一张图看完</h1>
           <p className="ml-gp-lede">
-            往右是台阶，往下是领域。每张卡是一章，卡里每一格是一门课。悬停看谁托起它，点击看课表和来路。
+            往右是台阶，往下是领域。每张卡是一章，卡里每一格是一门课。悬停看谁托起它；
+            点击以它为中心，只看前后几步和本章课表。
             想看单门课的来龙去脉，去<Link to="/tree">课程家谱</Link>。
           </p>
         </header>

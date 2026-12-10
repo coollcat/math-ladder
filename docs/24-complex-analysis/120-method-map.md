@@ -169,6 +169,89 @@ for task in targets:            # 逐个任务处理
 偏微分方程中的调和函数会继续使用共轭调和对；控制课程会用 $s$ 平面极零点设计反馈；测度论与泛函分析会把这里的积分概念放到更一般的函数空间；数值分析则会研究围道积分和变换反演的稳定算法。
 </details>
 
+```lab
+{
+  "type": "mindmap",
+  "title": "复分析与方法地图 · 结构导图",
+  "root": {
+    "text": "复分析与方法地图",
+    "children": [
+      {
+        "text": "各定理的适用条件速查表",
+        "children": [
+          {
+            "text": "问是否可复导",
+            "children": []
+          },
+          {
+            "text": "局部逼近函数值",
+            "children": []
+          },
+          {
+            "text": "沿曲线累积",
+            "children": []
+          },
+          {
+            "text": "闭路无奇点",
+            "children": []
+          },
+          {
+            "text": "已知边界还原内部",
+            "children": []
+          },
+          {
+            "text": "奇点附近狂野",
+            "children": []
+          },
+          {
+            "text": "计算实定积分",
+            "children": []
+          },
+          {
+            "text": "解线性常微分系统",
+            "children": []
+          },
+          {
+            "text": "把一块区域搬成另一块",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "把三种典型波形放进一张图",
+            "children": []
+          },
+          {
+            "text": "写一个迷你选路器",
+            "children": []
+          },
+          {
+            "text": "实验 3（quiz 小结）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "函数在一点的复导数存在，能否立刻断言它在该…",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 9. 下一站
 
 第 24 章到此收束。你可以回到知识图谱，看看这条 analysis-change 支线如何连接多元微积分、ODE、测度论和泛函分析。

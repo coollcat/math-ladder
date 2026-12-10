@@ -16,6 +16,243 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "贝叶斯统计 · 全章导图",
+  "root": {
+    "text": "贝叶斯统计",
+    "children": [
+      {
+        "text": "先验与后验：让观点可以被数据更新",
+        "children": [
+          {
+            "text": "先验概率",
+            "children": []
+          },
+          {
+            "text": "似然",
+            "children": []
+          },
+          {
+            "text": "后验概率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "共轭先验：Beta 与二项的天作之合",
+        "children": [
+          {
+            "text": "待估参数",
+            "children": []
+          },
+          {
+            "text": "先验超参数",
+            "children": []
+          },
+          {
+            "text": "数据",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "贝叶斯更新实验室：序列、预测与共识",
+        "children": [
+          {
+            "text": "数据批次",
+            "children": []
+          },
+          {
+            "text": "当前后验参数",
+            "children": []
+          },
+          {
+            "text": "预测概率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "频率派与贝叶斯：一场世纪之争",
+        "children": [
+          {
+            "text": "参数地位",
+            "children": []
+          },
+          {
+            "text": "核心工具",
+            "children": []
+          },
+          {
+            "text": "区间名称",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "连续先验的更新：从数格子到算积分",
+        "children": [
+          {
+            "text": "格子中心",
+            "children": []
+          },
+          {
+            "text": "先验密度",
+            "children": []
+          },
+          {
+            "text": "似然",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正态均值与方差的贝叶斯推断",
+        "children": [
+          {
+            "text": "待估参数",
+            "children": []
+          },
+          {
+            "text": "观测方差",
+            "children": []
+          },
+          {
+            "text": "先验均值与方差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "边际似然与模型比较：奥卡姆剃刀的数学",
+        "children": [
+          {
+            "text": "一个完整模型",
+            "children": []
+          },
+          {
+            "text": "对参数积分",
+            "children": []
+          },
+          {
+            "text": "一切宽度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "MCMC 直觉：Metropolis-Hastings 与 HMC",
+        "children": [
+          {
+            "text": "当前点与提议点",
+            "children": []
+          },
+          {
+            "text": "未归一化目标密度",
+            "children": []
+          },
+          {
+            "text": "接受率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "层次模型与部分池化",
+        "children": [
+          {
+            "text": "第 j 家店的顾客数与成交数",
+            "children": []
+          },
+          {
+            "text": "账面转化率",
+            "children": []
+          },
+          {
+            "text": "全局水位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Gibbs 采样",
+        "children": [
+          {
+            "text": "扫描",
+            "children": []
+          },
+          {
+            "text": "Gibbs 作为 MH 的特例",
+            "children": []
+          },
+          {
+            "text": "符号说明",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "贝叶斯线性回归",
+        "children": [
+          {
+            "text": "先验",
+            "children": []
+          },
+          {
+            "text": "后验",
+            "children": []
+          },
+          {
+            "text": "模型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "概率图模型：联合分布拆成一张图",
+        "children": [
+          {
+            "text": "父节点集",
+            "children": []
+          },
+          {
+            "text": "局部因子",
+            "children": []
+          },
+          {
+            "text": "条件独立",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "粒子滤波：用一群样本追一个会动的隐状态",
+        "children": [
+          {
+            "text": "观测",
+            "children": []
+          },
+          {
+            "text": "加权",
+            "children": []
+          },
+          {
+            "text": "有效样本量（ESS）",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [先验与后验：让观点可以被数据更新](./10-prior-posterior.md)——两位球迷看到同一条新闻："某球员今晚训练中投进 90% 的罚球"；
 2. [共轭先验：Beta 与二项的天作之合](./20-beta-binomial.md)——新按钮上线第一天：3 次点击、1 次转化；
 3. [贝叶斯更新实验室：序列、预测与共识](./30-bayes-update-lab.md)——垃圾邮件过滤器每收到一封新邮件，都要在毫秒之内回答两个问题：这封邮件像不像垃圾？；

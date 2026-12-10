@@ -17,6 +17,277 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "音频与声学 · 全章导图",
+  "root": {
+    "text": "音频与声学",
+    "children": [
+      {
+        "text": "声音是空气的压强波",
+        "children": [
+          {
+            "text": "大气压",
+            "children": []
+          },
+          {
+            "text": "声压振幅",
+            "children": []
+          },
+          {
+            "text": "频率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "共振与房间模式",
+        "children": [
+          {
+            "text": "轴向模式",
+            "children": []
+          },
+          {
+            "text": "切向模式",
+            "children": []
+          },
+          {
+            "text": "斜向模式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "混响与卷积混响",
+        "children": [
+          {
+            "text": "直达声",
+            "children": []
+          },
+          {
+            "text": "预延迟（predelay）",
+            "children": []
+          },
+          {
+            "text": "早期反射",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "延迟、回声与梳状滤波",
+        "children": [
+          {
+            "text": "延迟量（样本数）",
+            "children": []
+          },
+          {
+            "text": "反馈系数",
+            "children": []
+          },
+          {
+            "text": "往回看 D 拍",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动态范围压缩与限幅",
+        "children": [
+          {
+            "text": "阈值 threshold",
+            "children": []
+          },
+          {
+            "text": "压缩比 ratio",
+            "children": []
+          },
+          {
+            "text": "拐点宽度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "立体声与双耳线索",
+        "children": [
+          {
+            "text": "时间差 ITD",
+            "children": []
+          },
+          {
+            "text": "强度差 ILD",
+            "children": []
+          },
+          {
+            "text": "头半径",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "音频与声学方法地图",
+        "children": [
+          {
+            "text": "分诊两问法",
+            "children": []
+          },
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "听见",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "频率、音高与八度",
+        "children": [
+          {
+            "text": "感觉量",
+            "children": []
+          },
+          {
+            "text": "×2",
+            "children": []
+          },
+          {
+            "text": "八度等价",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "振幅、声压级与分贝",
+        "children": [
+          {
+            "text": "基准声压",
+            "children": []
+          },
+          {
+            "text": "为什么是 20 不是 10",
+            "children": []
+          },
+          {
+            "text": "健康年轻人 1 kHz 的平均听阈",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "等响曲线：人耳不平直",
+        "children": [
+          {
+            "text": "声压级",
+            "children": []
+          },
+          {
+            "text": "响度级",
+            "children": []
+          },
+          {
+            "text": "0 phon",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "谐波、音色与频谱",
+        "children": [
+          {
+            "text": "全部",
+            "children": []
+          },
+          {
+            "text": "奇次",
+            "children": []
+          },
+          {
+            "text": "方波",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "拍频与音程",
+        "children": [
+          {
+            "text": "同度",
+            "children": []
+          },
+          {
+            "text": "纯四度",
+            "children": []
+          },
+          {
+            "text": "纯五度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "包络 ADSR：声音的骨架",
+        "children": [
+          {
+            "text": "起音",
+            "children": []
+          },
+          {
+            "text": "衰减",
+            "children": []
+          },
+          {
+            "text": "延音",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "加法合成：音色是拼出来的",
+        "children": [
+          {
+            "text": "基频",
+            "children": []
+          },
+          {
+            "text": "谐波次数",
+            "children": []
+          },
+          {
+            "text": "谐波幅度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "滤波与均衡",
+        "children": [
+          {
+            "text": "中心频率",
+            "children": []
+          },
+          {
+            "text": "峰值增益",
+            "children": []
+          },
+          {
+            "text": "品质因数",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [声音是空气的压强波](./10-wave-basics.md)——喇叭推空气，空气推耳膜：07 章那条正弦曲线换了个物理身份。
 2. [频率、音高与八度](./20-tone-sweep.md)——拖一遍频率轴：高八度为什么恰好是两倍频？
 3. [振幅、声压级与分贝](./30-db-meter.md)——耳朵的量程横跨一万亿倍，对数是为它发明的。
@@ -41,7 +312,7 @@ difficulty: 3
 
 ## 生产状态
 
-本章十五门课程全线成型，十四个专属 lab 组件全部就绪——**全部真出声**：扫频能拖着爬八度，拍频能听见每秒几拍，ADSR 能拖着听音头变化，均衡器曲线与听感同步，混响真的卷积，声像真的在两耳之间移动。每个组件都遵守音频四规矩：手势解锁、停止按钮、离屏自动停、默认音量约 0.2。
+本章十五门课程全线成型，十四个专属 lab 组件全部就绪：其中十二个能真出声——扫频能拖着爬八度，拍频能听见每秒几拍，ADSR 能拖着听音头变化，均衡器曲线与听感同步，混响真的卷积，声像真的在两耳之间移动；等响曲线与房间模式两个是纯可视化，刻意不出声（等响曲线要用真实声压级标定，浏览器拿不到回放声压级，硬做「补偿试听」只会骗人）。出声组件都遵守音频四规矩：手势解锁、停止按钮、离屏自动停、默认音量约 0.2。
 
 ## 实战挑战 · 分贝的三笔账
 

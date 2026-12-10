@@ -17,10 +17,179 @@ Riemann 积分切开横轴，Lebesgue 积分先测量纵轴上的水平层。这
 
 本章你会学到：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "测度论与 Lebesgue 入门 · 全章导图",
+  "root": {
+    "text": "测度论与 Lebesgue 入门",
+    "children": [
+      {
+        "text": "从长度到测度",
+        "children": [
+          {
+            "text": "零空集",
+            "children": []
+          },
+          {
+            "text": "可数可加",
+            "children": []
+          },
+          {
+            "text": "不是",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "σ-代数与 Borel 集",
+        "children": [
+          {
+            "text": "包含全集",
+            "children": []
+          },
+          {
+            "text": "对补集封闭",
+            "children": []
+          },
+          {
+            "text": "对可数并封闭",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "康托集与外测度",
+        "children": [
+          {
+            "text": "可数多个开区间",
+            "children": []
+          },
+          {
+            "text": "定义（Lebesgue 外测度）",
+            "children": []
+          },
+          {
+            "text": "定义（零测集）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可测函数",
+        "children": [
+          {
+            "text": "连续函数",
+            "children": []
+          },
+          {
+            "text": "单调函数",
+            "children": []
+          },
+          {
+            "text": "Dirichlet 函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "勒贝格积分思想",
+        "children": [
+          {
+            "text": "切谁",
+            "children": []
+          },
+          {
+            "text": "积木",
+            "children": []
+          },
+          {
+            "text": "Dirichlet 函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Radon-Nikodym 定理：密度的出生证",
+        "children": [
+          {
+            "text": "两个测度",
+            "children": []
+          },
+          {
+            "text": "绝对连续",
+            "children": []
+          },
+          {
+            "text": "RN 导数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "收敛定理",
+        "children": [
+          {
+            "text": "收敛方式",
+            "children": []
+          },
+          {
+            "text": "额外担保",
+            "children": []
+          },
+          {
+            "text": "尖峰反例为何被拒",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "乘积测度与 Fubini：交换积分次序的资格",
+        "children": [
+          {
+            "text": "σ-有限",
+            "children": []
+          },
+          {
+            "text": "定义（乘积测度）",
+            "children": []
+          },
+          {
+            "text": "先把 20 章的地砖搬过来",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "概率论的测度论视角",
+        "children": [
+          {
+            "text": "定义（柱集与其概率）",
+            "children": []
+          },
+          {
+            "text": "定义（概率空间）",
+            "children": []
+          },
+          {
+            "text": "必然事件",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [从长度到测度](./10-from-length-to-measure.md)——一根线段的长度你量了十几年：区间 $[a,b]$ 的长度是 $b-a$。可一个点、一万万个点的“总长度”又是多少？；
 2. [σ-代数与 Borel 集](./15-sigma-algebra.md)——Vitali 集合告诉你世上真有“量不出长度”的集合，σ-代数正是那份“哪些集合才准测”的许可证；
 3. [康托集与外测度](./20-cantor-outer-measure.md)——拿一根 $[0,1]$ 长的铁丝，从正中间剪掉开区间 $(\tfrac13,\tfrac23)$，再把每段的中三分之一无穷剪下去：最后剩下的铁丝有多长？；
-4. [可测函数](./30-measurable-functions.md)——上一章的 [Riemann 积分的严格定义](../19-real-analysis/50-riemann-upper-lower.md)见识过数学史上著名的恶棍：Dirichlet 函数——有理数处取 1、无理数处取 0，Riemann 当场拒收；换个问法它却可能变乖；
+4. [可测函数](./30-measurable-functions.md)——第 19 章的 [Riemann 积分的严格定义](../19-real-analysis/50-riemann-upper-lower.md)见识过数学史上著名的恶棍：Dirichlet 函数——有理数处取 1、无理数处取 0，Riemann 当场拒收；换个问法它却可能变乖；
 5. [勒贝格积分思想](./40-lebesgue-integral.md)——数一罐硬币有两种方式；
 6. [Radon-Nikodym 定理：密度的出生证](./45-radon-nikodym.md)——"密度"这个词在初等概率里是直觉，在测度论里要靠绝对连续与 RN 导数才站得住；条件期望由此获得严格身份；
 7. [收敛定理](./50-convergence-theorems.md)——严格分析里还有一张老通行证叫一致收敛：它要求函数列全员齐步走；

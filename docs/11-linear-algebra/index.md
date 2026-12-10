@@ -17,6 +17,137 @@ description: 向量、点积、矩阵与行列式：把几何动作翻译成算�
 
 本章七课，一步一个脚印：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "线性代数：会算术的几何 · 全章导图",
+  "root": {
+    "text": "线性代数：会算术的几何",
+    "children": [
+      {
+        "text": "向量：既有大小又有方向的量",
+        "children": [
+          {
+            "text": "分量",
+            "children": []
+          },
+          {
+            "text": "模（长度）",
+            "children": []
+          },
+          {
+            "text": "加法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "点积：两个向量合不合拍",
+        "children": [
+          {
+            "text": "夹角",
+            "children": []
+          },
+          {
+            "text": "余弦",
+            "children": []
+          },
+          {
+            "text": "拖出锐角、直角、钝角三种判决",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "矩阵：让整个平面动起来",
+        "children": [
+          {
+            "text": "矩阵乘向量",
+            "children": []
+          },
+          {
+            "text": "行列式",
+            "children": []
+          },
+          {
+            "text": "翻了个面",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "矩阵乘法：动作的接力",
+        "children": [
+          {
+            "text": "先盯住两支基箭头",
+            "children": []
+          },
+          {
+            "text": "把 30 课的两步合成一步",
+            "children": []
+          },
+          {
+            "text": "复合矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "基与坐标：换一套语言说同一个点",
+        "children": [
+          {
+            "text": "标准基",
+            "children": []
+          },
+          {
+            "text": "新基",
+            "children": []
+          },
+          {
+            "text": "新坐标",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "逆矩阵：撤销键的出生课",
+        "children": [
+          {
+            "text": "把动作倒放",
+            "children": []
+          },
+          {
+            "text": "单位矩阵",
+            "children": []
+          },
+          {
+            "text": "行列式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "投影：沿光线量影子",
+        "children": [
+          {
+            "text": "盯住那截橙色影子",
+            "children": []
+          },
+          {
+            "text": "三步流水线算影子",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [向量：既有大小又有方向的量](./10-vectors.md)——给箭头配上算术：加法与数乘；
 2. [点积：两个向量合不合拍](./20-dot-product.md)——一个数说了算；
 3. [矩阵：让整个平面动起来](./30-matrix.md)——对整个平面动手脚的配方；

@@ -16,6 +16,368 @@ difficulty: 5
 
 本章你会学到：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "强化学习 · 全章导图",
+  "root": {
+    "text": "强化学习",
+    "children": [
+      {
+        "text": "序贯决策与反馈延迟",
+        "children": [
+          {
+            "text": "时间步",
+            "children": []
+          },
+          {
+            "text": "状态",
+            "children": []
+          },
+          {
+            "text": "动作",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Bellman 最优方程",
+        "children": [
+          {
+            "text": "max 把格子里的箭头一根根扶正",
+            "children": []
+          },
+          {
+            "text": "单路口的两个分支",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "策略迭代",
+        "children": [
+          {
+            "text": "策略评估",
+            "children": []
+          },
+          {
+            "text": "评估 → 改进，箭头一根根扶正",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "价值迭代",
+        "children": [
+          {
+            "text": "同步扫描，Δ 和误差上界一起缩水",
+            "children": []
+          },
+          {
+            "text": "4 格线性世界逐轮打印",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "TD 学习与自举",
+        "children": [
+          {
+            "text": "自举——用估计去更新估计",
+            "children": []
+          },
+          {
+            "text": "TD(0) 的三格演示",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Q-learning 更新",
+        "children": [
+          {
+            "text": "Q 表热力图 + 一条正在跑的轨迹",
+            "children": []
+          },
+          {
+            "text": "一行格子的教学 Q-learning",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "epsilon-greedy 探索",
+        "children": [
+          {
+            "text": "计算 epsilon-greedy 概率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多臂老虎机与 regret 预告",
+        "children": [
+          {
+            "text": "两条 regret 曲线，同一台老虎机",
+            "children": []
+          },
+          {
+            "text": "纯贪心 vs 带探索",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "REINFORCE 策略梯度",
+        "children": [
+          {
+            "text": "计算 softmax 策略概率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "深度强化学习：把表格换成网络",
+        "children": [
+          {
+            "text": "函数逼近的泛化——直线就是最简单的「网络」",
+            "children": []
+          },
+          {
+            "text": "冻结目标 vs 在线目标——追影子的下场",
+            "children": []
+          },
+          {
+            "text": "actor-critic 的一次双向更新",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Baseline 与方差降低",
+        "children": [
+          {
+            "text": "两堆样本，一个 σ",
+            "children": []
+          },
+          {
+            "text": "逐样本算两种梯度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PPO 的裁剪思想",
+        "children": [
+          {
+            "text": "裁剪在哪一段把梯度摁成 0",
+            "children": []
+          },
+          {
+            "text": "枚举几个关键点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Agent、Environment、State、Action 与 Reward",
+        "children": [
+          {
+            "text": "动作集",
+            "children": []
+          },
+          {
+            "text": "状态集",
+            "children": []
+          },
+          {
+            "text": "转移分布",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "奖励设计与奖励 hacking",
+        "children": [
+          {
+            "text": "两个冠军，拧成一把剪刀",
+            "children": []
+          },
+          {
+            "text": "小评分器逐条对比",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "RLHF 概览",
+        "children": [
+          {
+            "text": "偏好 → 奖励模型 → 策略",
+            "children": []
+          },
+          {
+            "text": "小样本线性偏好模型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "DPO 思想预告",
+        "children": [
+          {
+            "text": "计算 DPO 边际",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "离线强化学习与 GRPO：只用旧账本做决策",
+        "children": [
+          {
+            "text": "分布偏移",
+            "children": []
+          },
+          {
+            "text": "外推误差",
+            "children": []
+          },
+          {
+            "text": "保守 Q 学习（CQL）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "强化学习方法地图",
+        "children": [
+          {
+            "text": "方法对照表",
+            "children": []
+          },
+          {
+            "text": "策略迭代 / 价值迭代",
+            "children": []
+          },
+          {
+            "text": "TD(0)",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多智能体强化学习：一群学习者互相改变环境",
+        "children": [
+          {
+            "text": "智能体集合",
+            "children": []
+          },
+          {
+            "text": "全局状态",
+            "children": []
+          },
+          {
+            "text": "联合动作",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Episode 与 Trajectory",
+        "children": [
+          {
+            "text": "一条轨迹的生成与回溯",
+            "children": []
+          },
+          {
+            "text": "两个 episode 的轨迹表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Markov 性质",
+        "children": [
+          {
+            "text": "同一段经历，两本账",
+            "children": []
+          },
+          {
+            "text": "有界计数器上的预测差异",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "MDP 五元组",
+        "children": [
+          {
+            "text": "状态集",
+            "children": []
+          },
+          {
+            "text": "动作集",
+            "children": []
+          },
+          {
+            "text": "转移核",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "回报与折扣因子",
+        "children": [
+          {
+            "text": "计算折扣回报",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "状态价值函数",
+        "children": [
+          {
+            "text": "状态价值 V(s) 的准确含义是什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动作价值函数 Q",
+        "children": [
+          {
+            "text": "Q 是柱子，V 是那根横线",
+            "children": []
+          },
+          {
+            "text": "教学 Q 表与抽样估计",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Bellman 期望方程",
+        "children": [
+          {
+            "text": "价值回传波纹——固定策略的价值怎么渗回来",
+            "children": []
+          },
+          {
+            "text": "手写迭代，逐轮打印",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [序贯决策与反馈延迟](./10-sequential-decisions.md)——自动驾驶不能只问“这一秒方向盘打多少最舒服”；
 2. [Agent、Environment、State、Action 与 Reward](./20-agent-environment.md)——游戏玩家盯着屏幕，按下按键，游戏改变画面和分数；
 3. [Episode 与 Trajectory](./30-episode-trajectory.md)——一局棋有胜负，一局游戏会回到主菜单，一次推荐会话会结束；
@@ -51,7 +413,7 @@ difficulty: 5
 
 - 现有 `plot` 组件展示折扣权重和探索概率；
 - 有界浮窗 Python 模拟 MDP、TD/Q 更新、bandit regret 和策略梯度；
-- 每门正式课至少一个判题式练习；MDP、Bellman、TD 和策略梯度另配概念 quiz。
+- 每门正式课至少一个判题式练习与一个概念 quiz（26 门全覆盖）。
 
 :::note[生产状态]
 

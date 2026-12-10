@@ -13,6 +13,107 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "随机过程 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "随机过程",
+    "children": [
+      {
+        "text": "马尔可夫链",
+        "children": [
+          {
+            "text": "状态与转移"
+          },
+          {
+            "text": "转移矩阵"
+          },
+          {
+            "text": "多步转移"
+          },
+          {
+            "text": "C-K 方程"
+          },
+          {
+            "text": "平稳分布"
+          },
+          {
+            "text": "遍历性"
+          },
+          {
+            "text": "吸收态"
+          },
+          {
+            "text": "常返与暂过"
+          },
+          {
+            "text": "PageRank"
+          }
+        ]
+      },
+      {
+        "text": "连续时间过程",
+        "children": [
+          {
+            "text": "样本路径"
+          },
+          {
+            "text": "有限维分布"
+          },
+          {
+            "text": "布朗运动"
+          },
+          {
+            "text": "更新过程"
+          },
+          {
+            "text": "泊松过程"
+          },
+          {
+            "text": "连续时间马尔可夫链"
+          }
+        ]
+      },
+      {
+        "text": "隐状态与时间序列",
+        "children": [
+          {
+            "text": "隐马尔可夫模型"
+          },
+          {
+            "text": "Viterbi 解码"
+          },
+          {
+            "text": "时间序列平稳性"
+          },
+          {
+            "text": "AR/MA 模型"
+          },
+          {
+            "text": "GARCH 波动率"
+          }
+        ]
+      },
+      {
+        "text": "鞅与随机分析",
+        "children": [
+          {
+            "text": "鞅直觉"
+          },
+          {
+            "text": "公平游戏账本"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -43,4 +144,14 @@ difficulty: 4
 # @tag: 论文
 # @desc: 正矩阵必有正主特征向量：马尔可夫链收敛性的幕后英雄。
 # @page: https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem
+```
+
+```paper
+# @title: Differential-Space
+# @authors: Norbert Wiener
+# @year: 1923
+# @venue: 1923 年布朗运动奠基论文
+# @tag: 论文
+# @desc: 对应《布朗运动入门》一课：维纳过程作为连续弥漫的原型。
+# @page: https://onlinelibrary.wiley.com/doi/10.1002/sapm192321131
 ```

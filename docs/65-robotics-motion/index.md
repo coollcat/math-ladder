@@ -17,6 +17,396 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "机器人与无人机的运动数学 · 全章导图",
+  "root": {
+    "text": "机器人与无人机的运动数学",
+    "children": [
+      {
+        "text": "位姿与坐标系",
+        "children": [
+          {
+            "text": "旋转块",
+            "children": []
+          },
+          {
+            "text": "平移列",
+            "children": []
+          },
+          {
+            "text": "位姿矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "计算力矩控制与轨迹跟踪",
+        "children": [
+          {
+            "text": "计算力矩控制律",
+            "children": []
+          },
+          {
+            "text": "线性化魔法现场验证",
+            "children": []
+          },
+          {
+            "text": "两档阻尼的误差宿命",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "LQR 回望与 MPC 入门：会看路面的控制器",
+        "children": [
+          {
+            "text": "时域",
+            "children": []
+          },
+          {
+            "text": "约束",
+            "children": []
+          },
+          {
+            "text": "在线计算",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "状态估计：卡尔曼滤波与 IMU/GNSS 融合直觉",
+        "children": [
+          {
+            "text": "预测状态",
+            "children": []
+          },
+          {
+            "text": "预测方差",
+            "children": []
+          },
+          {
+            "text": "增益",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "SLAM：边建图边找自己",
+        "children": [
+          {
+            "text": "时刻状态",
+            "children": []
+          },
+          {
+            "text": "里程计输入",
+            "children": []
+          },
+          {
+            "text": "运动模型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相机位姿与 SfM：从照片堆里同时解出自己在哪",
+        "children": [
+          {
+            "text": "投影",
+            "children": []
+          },
+          {
+            "text": "观测落点",
+            "children": []
+          },
+          {
+            "text": "三角测量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "SLAM 现代后端：位姿图优化与 ICP 点云配准",
+        "children": [
+          {
+            "text": "节点位姿",
+            "children": []
+          },
+          {
+            "text": "相对运动测量",
+            "children": []
+          },
+          {
+            "text": "边误差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "视觉 SLAM：把相机当成主传感器",
+        "children": [
+          {
+            "text": "描述子",
+            "children": []
+          },
+          {
+            "text": "匹配阈值",
+            "children": []
+          },
+          {
+            "text": "焦距（像素单位）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "视觉伺服：用像素误差直接开车",
+        "children": [
+          {
+            "text": "特征向量",
+            "children": []
+          },
+          {
+            "text": "图像误差",
+            "children": []
+          },
+          {
+            "text": "图像雅可比",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "力与阻抗控制：给机械臂装上手感",
+        "children": [
+          {
+            "text": "末端受力",
+            "children": []
+          },
+          {
+            "text": "虚拟轨迹与速度",
+            "children": []
+          },
+          {
+            "text": "虚拟刚度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "模仿学习与行为克隆：看一遍，学就会",
+        "children": [
+          {
+            "text": "观察",
+            "children": []
+          },
+          {
+            "text": "动作",
+            "children": []
+          },
+          {
+            "text": "策略网络",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "3DGS-SLAM：边飞边泼一张可微地图",
+        "children": [
+          {
+            "text": "地图参数",
+            "children": []
+          },
+          {
+            "text": "可微渲染",
+            "children": []
+          },
+          {
+            "text": "在线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "视觉-语言-动作：机器人基础模型",
+        "children": [
+          {
+            "text": "观察",
+            "children": []
+          },
+          {
+            "text": "语言指令",
+            "children": []
+          },
+          {
+            "text": "接地",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正运动学：二连杆手算",
+        "children": [
+          {
+            "text": "肩角",
+            "children": []
+          },
+          {
+            "text": "肘角",
+            "children": []
+          },
+          {
+            "text": "可达区域",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "路径规划：可视图与 A* 雏形",
+        "children": [
+          {
+            "text": "已走代价",
+            "children": []
+          },
+          {
+            "text": "启发式",
+            "children": []
+          },
+          {
+            "text": "h 不高估",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "采样规划：RRT 让树替你探路",
+        "children": [
+          {
+            "text": "1. 采样",
+            "children": []
+          },
+          {
+            "text": "2. 最近邻",
+            "children": []
+          },
+          {
+            "text": "3. 延伸",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "四元数选讲：免奇异的姿态语言",
+        "children": [
+          {
+            "text": "标量部",
+            "children": []
+          },
+          {
+            "text": "向量部",
+            "children": []
+          },
+          {
+            "text": "双覆盖",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "逆运动学与数值求根",
+        "children": [
+          {
+            "text": "肘上/肘下",
+            "children": []
+          },
+          {
+            "text": "两个姿势",
+            "children": []
+          },
+          {
+            "text": "二连杆闭式解",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "速度雅可比与奇异位形",
+        "children": [
+          {
+            "text": "肩角三角",
+            "children": []
+          },
+          {
+            "text": "总角三角",
+            "children": []
+          },
+          {
+            "text": "体检指标",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "广义坐标与拉格朗日方程：动力学的系统化写法",
+        "children": [
+          {
+            "text": "全导数",
+            "children": []
+          },
+          {
+            "text": "给双连杆臂记能量账",
+            "children": []
+          },
+          {
+            "text": "跑一遍方程，看能量守不守",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "机械臂动力学方程：一本三栏的力账",
+        "children": [
+          {
+            "text": "惯量随姿势变",
+            "children": []
+          },
+          {
+            "text": "肩关节的有效惯量",
+            "children": []
+          },
+          {
+            "text": "重力补偿——静止也要出力",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "四旋翼动力学与微分平坦选讲",
+        "children": [
+          {
+            "text": "平坦输出",
+            "children": []
+          },
+          {
+            "text": "推力",
+            "children": []
+          },
+          {
+            "text": "倾角",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [位姿与坐标系](./10-pose-frames.md)——工厂里一台机械臂要去抓桌上的杯子；
 2. [正运动学：二连杆手算](./20-forward-kinematics.md)——扫地机器人的小手臂要伸进沙发底够到一颗纽扣；
 3. [路径规划：可视图与 A* 雏形](./30-planning-astar.md)——仓库里一台 AGV（自动搬运车）要从货架区驶向打包台，路上货架林立；

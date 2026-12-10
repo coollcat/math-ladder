@@ -17,6 +17,294 @@ difficulty: 4
 
 这一章已全线成型，按下面的路线图逐门铺开：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "数字信号处理 · 全章导图",
+  "root": {
+    "text": "数字信号处理",
+    "children": [
+      {
+        "text": "采样与混叠：连续世界的数字快照",
+        "children": [
+          {
+            "text": "采样率",
+            "children": []
+          },
+          {
+            "text": "采样间隔",
+            "children": []
+          },
+          {
+            "text": "奈奎斯特频率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自适应滤波选讲：跟着信号自我校准",
+        "children": [
+          {
+            "text": "参考输入",
+            "children": []
+          },
+          {
+            "text": "期望信号",
+            "children": []
+          },
+          {
+            "text": "误差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数字信号处理方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "数字化之前先问会不会糊掉",
+            "children": []
+          },
+          {
+            "text": "平移不变系统的万能预测",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卷积与线性时不变系统",
+        "children": [
+          {
+            "text": "输入序列",
+            "children": []
+          },
+          {
+            "text": "冲激响应",
+            "children": []
+          },
+          {
+            "text": "输出序列",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "冲激响应与差分方程",
+        "children": [
+          {
+            "text": "输入侧系数",
+            "children": []
+          },
+          {
+            "text": "反馈系数",
+            "children": []
+          },
+          {
+            "text": "输入、输出",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Z 变换与零极点图入门",
+        "children": [
+          {
+            "text": "复变量",
+            "children": []
+          },
+          {
+            "text": "分子为零处",
+            "children": []
+          },
+          {
+            "text": "极点必须住在单位圆内",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "FIR 滤波器：加权滑动平均",
+        "children": [
+          {
+            "text": "滤波系数",
+            "children": []
+          },
+          {
+            "text": "数字频率",
+            "children": []
+          },
+          {
+            "text": "幅频响应",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "IIR 滤波器设计：用反馈换陡峭",
+        "children": [
+          {
+            "text": "前馈系数",
+            "children": []
+          },
+          {
+            "text": "反馈系数",
+            "children": []
+          },
+          {
+            "text": "阶数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "DFT 与频谱泄漏",
+        "children": [
+          {
+            "text": "桶宽",
+            "children": []
+          },
+          {
+            "text": "卷积",
+            "children": []
+          },
+          {
+            "text": "泄漏显微镜——整桶一根针，骑桶一座山",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "FFT：DFT 背后的分治魔法",
+        "children": [
+          {
+            "text": "旋转因子",
+            "children": []
+          },
+          {
+            "text": "偶 / 奇子变换",
+            "children": []
+          },
+          {
+            "text": "蝴蝶操作",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "窗函数与时频权衡",
+        "children": [
+          {
+            "text": "矩形",
+            "children": []
+          },
+          {
+            "text": "Hann（汉宁）",
+            "children": []
+          },
+          {
+            "text": "Hamming（海明）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "DCT 与 JPEG：图像如何被压缩",
+        "children": [
+          {
+            "text": "量化",
+            "children": []
+          },
+          {
+            "text": "同一块 8×8，只留前 k 个系数",
+            "children": []
+          },
+          {
+            "text": "质量因子往下拖，块效应长出来",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多速率处理与重采样",
+        "children": [
+          {
+            "text": "抽取因子",
+            "children": []
+          },
+          {
+            "text": "内插因子",
+            "children": []
+          },
+          {
+            "text": "假频换算",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "小波变换选讲：时间与频率一起放大",
+        "children": [
+          {
+            "text": "还原式",
+            "children": []
+          },
+          {
+            "text": "DFT/FFT（第 16 章）",
+            "children": []
+          },
+          {
+            "text": "窗函数与 STFT（上一课）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "脑电节律与伪迹地图",
+        "children": [
+          {
+            "text": "桶宽",
+            "children": []
+          },
+          {
+            "text": "1 Hz 以下的缓漂与大幅宽山",
+            "children": []
+          },
+          {
+            "text": "高频段一地毛刺",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "ICA 与盲源分离：鸡尾酒会上挑声音",
+        "children": [
+          {
+            "text": "中心化",
+            "children": []
+          },
+          {
+            "text": "白化",
+            "children": []
+          },
+          {
+            "text": "非高斯性搜索",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [采样与混叠：连续世界的数字快照](./10-sampling-aliasing.md)——视频里的汽车加速时，车轮先变快、然后仿佛停住、最后竟然倒着转；
 2. [卷积与线性时不变系统](./20-convolution-lti.md)——在大教堂里拍一下手，声音会拖着长长的尾巴——每一面墙壁都把声音延迟、削弱后送回来一点；
 3. [冲激响应与差分方程](./30-diff-eq-response.md)——反馈线接到输出端，两行循环长出无限记忆的回声尾巴；

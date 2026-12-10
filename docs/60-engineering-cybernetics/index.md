@@ -19,6 +19,285 @@ difficulty: 4
 
 本章你会学到：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "工程控制论与系统工程 · 全章导图",
+  "root": {
+    "text": "工程控制论与系统工程",
+    "children": [
+      {
+        "text": "从反馈控制到工程控制论",
+        "children": [
+          {
+            "text": "正式定义与历史定位",
+            "children": []
+          },
+          {
+            "text": "被控量",
+            "children": []
+          },
+          {
+            "text": "传感器",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "系统、环境、信息和调节",
+        "children": [
+          {
+            "text": "有限时段的队列仿真",
+            "children": []
+          },
+          {
+            "text": "把偏差变成方向场",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "黑箱建模与输入输出关系",
+        "children": [
+          {
+            "text": "拖动工作点读响应",
+            "children": []
+          },
+          {
+            "text": "用对称探测估局部增益",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "状态、观测与扰动",
+        "children": [
+          {
+            "text": "相图里盘旋回原点的轨迹",
+            "children": []
+          },
+          {
+            "text": "一维观测器仿真",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反馈放大器的稳定性问题",
+        "children": [
+          {
+            "text": "阻尼不足时的受迫振动",
+            "children": []
+          },
+          {
+            "text": "有界离散闭环仿真",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "频率响应与 Bode 图直觉",
+        "children": [
+          {
+            "text": "正弦叠加的频率感",
+            "children": []
+          },
+          {
+            "text": "扫频画出幅值与相位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Nyquist 稳定判据直观",
+        "children": [
+          {
+            "text": "与 Bode 图互查",
+            "children": []
+          },
+          {
+            "text": "曲线穿过",
+            "children": []
+          },
+          {
+            "text": "顺时针包围",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "灵敏度函数",
+        "children": [
+          {
+            "text": "正式定义与裕度关系",
+            "children": []
+          },
+          {
+            "text": "扫频看灵敏度峰",
+            "children": []
+          },
+          {
+            "text": "Nyquist 距离的几何感",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "鲁棒控制的权衡",
+        "children": [
+          {
+            "text": "参数角点的有界扫描",
+            "children": []
+          },
+          {
+            "text": "带宽与裕度的静态折中",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "大系统分解与协调",
+        "children": [
+          {
+            "text": "时间分层",
+            "children": []
+          },
+          {
+            "text": "空间分区",
+            "children": []
+          },
+          {
+            "text": "价格协调迭代",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分层控制：调度、监督、局部回路",
+        "children": [
+          {
+            "text": "三层数据流仿真",
+            "children": []
+          },
+          {
+            "text": "层级目标映射",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "系统工程的需求闭环",
+        "children": [
+          {
+            "text": "需求追踪矩阵",
+            "children": []
+          },
+          {
+            "text": "变更传播映射",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可靠性、冗余与故障树",
+        "children": [
+          {
+            "text": "并联结构对比",
+            "children": []
+          },
+          {
+            "text": "共因失效的有界扫描",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可观测性、诊断和维护决策",
+        "children": [
+          {
+            "text": "症状映射",
+            "children": []
+          },
+          {
+            "text": "维护阈值扫描",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最优调度与资源分配",
+        "children": [
+          {
+            "text": "贪心增量分配",
+            "children": []
+          },
+          {
+            "text": "边际收益递减",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "排队论与吞吐量",
+        "children": [
+          {
+            "text": "正式定义与 Little 定律",
+            "children": []
+          },
+          {
+            "text": "确定性队列演化",
+            "children": []
+          },
+          {
+            "text": "利用率与等待放大",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "信息反馈在组织系统中的作用",
+        "children": [
+          {
+            "text": "组织反馈中的相位滞后最像什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自动化、人和安全边界",
+        "children": [
+          {
+            "text": "安全仪表系统的关键特征是什么？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "工程控制论方法地图",
+        "children": [
+          {
+            "text": "方法对照",
+            "children": []
+          },
+          {
+            "text": "输入输出关系未知",
+            "children": []
+          },
+          {
+            "text": "内部状态隐藏",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [从反馈控制到工程控制论](./10-feedback-to-engineering-cybernetics.md)——火箭遇阵风时姿态会偏，电网负荷突增时频率会掉；
 2. [系统、环境、信息和调节](./15-systems-information-regulation.md)——高峰期一个路口延长红灯，几条街外的车流也会变化；
 3. [黑箱建模与输入输出关系](./20-blackbox-input-output.md)——地面测试台上的航天部件不允许随便拆开；

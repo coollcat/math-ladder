@@ -58,7 +58,7 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d}}\right)V$
 
 ### Flash Attention 的分块策略
 
-设 SRAM 容量为 $M$，块大小 $B = \lfloor M / (4d) \rfloor$（每个块存 Q/K/V 的一小片）：
+设 SRAM 容量为 $M$、每个元素 4 字节（float32），每个块要同时放 Q/K/V 三份 $d$ 维小片，故块大小 $B = \lfloor M / (4\times3\times d) \rfloor$（与练习 1 同一口径；S 块与输出缓冲另计）：
 
 1. 将 $Q$ 分成 $T_Q = \lceil n/B \rceil$ 块，$K, V$ 分成 $T_K = \lceil n/B \rceil$ 块
 2. 外层遍历 $K, V$ 块，内层遍历 $Q$ 块

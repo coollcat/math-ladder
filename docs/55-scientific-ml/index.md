@@ -17,6 +17,158 @@ difficulty: 5
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "科学计算与神经算子 · 全章导图",
+  "root": {
+    "text": "科学计算与神经算子",
+    "children": [
+      {
+        "text": "PINN：把物理方程写进损失函数",
+        "children": [
+          {
+            "text": "模型参数",
+            "children": []
+          },
+          {
+            "text": "数据点",
+            "children": []
+          },
+          {
+            "text": "残差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "逆问题与正则化",
+        "children": [
+          {
+            "text": "Ax-y\\",
+            "children": []
+          },
+          {
+            "text": "正则强度",
+            "children": []
+          },
+          {
+            "text": "吉洪诺夫（Tikhonov）正则化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "替代模型与降阶",
+        "children": [
+          {
+            "text": "基模式",
+            "children": []
+          },
+          {
+            "text": "模态坐标",
+            "children": []
+          },
+          {
+            "text": "截断阶数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自动微分与计算图重访",
+        "children": [
+          {
+            "text": "切向量",
+            "children": []
+          },
+          {
+            "text": "上游梯度",
+            "children": []
+          },
+          {
+            "text": "Jacobian 向量积",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Neural ODE 与连续深度",
+        "children": [
+          {
+            "text": "隐藏状态",
+            "children": []
+          },
+          {
+            "text": "速度场",
+            "children": []
+          },
+          {
+            "text": "终端时刻",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "随机微分方程与 SDE 网络",
+        "children": [
+          {
+            "text": "漂移率",
+            "children": []
+          },
+          {
+            "text": "扩散强度",
+            "children": []
+          },
+          {
+            "text": "布朗运动",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "参数辨识与观测设计",
+        "children": [
+          {
+            "text": "观测时刻",
+            "children": []
+          },
+          {
+            "text": "参数估计",
+            "children": []
+          },
+          {
+            "text": "信息量代理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "神经算子与函数到函数映射",
+        "children": [
+          {
+            "text": "函数样本",
+            "children": []
+          },
+          {
+            "text": "谱域卷积",
+            "children": []
+          },
+          {
+            "text": "逐点线性层",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [PINN：把物理方程写进损失函数](./10-pinn-physics-loss.md)——一根受热的金属杆，你只有三个温度传感器的读数——数据太稀，拟合出的曲线千奇百怪；
 2. [逆问题与正则化](./20-inverse-problem-regularization.md)——把一杯清水倒进墨水里，瞬间扩散——正向过程顺滑无比；
 3. [替代模型与降阶](./30-surrogate-reduced-order.md)——一套翼型气动仿真跑一次要 8 小时，而设计迭代需要试上万个外形——按部就班要算一个世纪；

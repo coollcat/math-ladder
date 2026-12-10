@@ -16,6 +16,311 @@ difficulty: 5
 
 本章你会学到：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "复分析 · 全章导图",
+  "root": {
+    "text": "复分析",
+    "children": [
+      {
+        "text": "复变函数与映射",
+        "children": [
+          {
+            "text": "定义域",
+            "children": []
+          },
+          {
+            "text": "实部函数",
+            "children": []
+          },
+          {
+            "text": "虚部函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Laplace 变换与 s 平面",
+        "children": [
+          {
+            "text": "看衰减率如何压住振荡",
+            "children": []
+          },
+          {
+            "text": "在具体 s 点采样复指数",
+            "children": []
+          },
+          {
+            "text": "数值验证 L{1}=1/s",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "解析延拓选讲",
+        "children": [
+          {
+            "text": "正式定义与唯一性定理",
+            "children": []
+          },
+          {
+            "text": "局部多项式为什么有边界",
+            "children": []
+          },
+          {
+            "text": "比较新旧中心的收敛半径",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "复分析与方法地图",
+        "children": [
+          {
+            "text": "各定理的适用条件速查表",
+            "children": []
+          },
+          {
+            "text": "问是否可复导",
+            "children": []
+          },
+          {
+            "text": "局部逼近函数值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "极限与解析",
+        "children": [
+          {
+            "text": "复极限",
+            "children": []
+          },
+          {
+            "text": "复可导",
+            "children": []
+          },
+          {
+            "text": "先回顾“带子收紧”的语言",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Cauchy-Riemann 方程",
+        "children": [
+          {
+            "text": "Jacobian 网格暴露保角性",
+            "children": []
+          },
+          {
+            "text": "非解析映射会剪切",
+            "children": []
+          },
+          {
+            "text": "数值检查 CR 残差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Möbius 变换：把圆还给你",
+        "children": [
+          {
+            "text": "四个系数",
+            "children": []
+          },
+          {
+            "text": "行列式",
+            "children": []
+          },
+          {
+            "text": "极点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "复级数与幂级数",
+        "children": [
+          {
+            "text": "泰勒多项式的局部贴合",
+            "children": []
+          },
+          {
+            "text": "ln(1+x) 的边界警报",
+            "children": []
+          },
+          {
+            "text": "在复平面的三个点上试几何级数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "围道积分",
+        "children": [
+          {
+            "text": "路径形状如何改变实功",
+            "children": []
+          },
+          {
+            "text": "解析场绕闭合圈的零环流",
+            "children": []
+          },
+          {
+            "text": "数值验证单位圆上的零积分",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Cauchy-Goursat 定理",
+        "children": [
+          {
+            "text": "单连通区域",
+            "children": []
+          },
+          {
+            "text": "原函数判据",
+            "children": []
+          },
+          {
+            "text": "z³ 对应场的双零账本",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Cauchy 积分公式",
+        "children": [
+          {
+            "text": "正式定义与推论",
+            "children": []
+          },
+          {
+            "text": "导数公式",
+            "children": []
+          },
+          {
+            "text": "1/z 的基本配额",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Laurent 级数与孤立奇点",
+        "children": [
+          {
+            "text": "奇点决定实轴上的失灵半径",
+            "children": []
+          },
+          {
+            "text": "截断 Laurent 级数看主部",
+            "children": []
+          },
+          {
+            "text": "用数值验证一阶极点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Liouville 定理",
+        "children": [
+          {
+            "text": "Cauchy 估计",
+            "children": []
+          },
+          {
+            "text": "代数基本定理",
+            "children": []
+          },
+          {
+            "text": "R 越大，圆盘上的上界掉得越快",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最大模原理",
+        "children": [
+          {
+            "text": "Schwarz 引理",
+            "children": []
+          },
+          {
+            "text": "推论",
+            "children": []
+          },
+          {
+            "text": "|f| 的地形图上，最高点永远在边缘",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "留数定理",
+        "children": [
+          {
+            "text": "正式定理",
+            "children": []
+          },
+          {
+            "text": "半径变了，净额不变",
+            "children": []
+          },
+          {
+            "text": "数值验证总留数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Rouché 定理与辐角原理",
+        "children": [
+          {
+            "text": "卷绕数",
+            "children": []
+          },
+          {
+            "text": "另一个常用写法",
+            "children": []
+          },
+          {
+            "text": "辐角变化可视化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "定积分计算应用",
+        "children": [
+          {
+            "text": "正式适用条件",
+            "children": []
+          },
+          {
+            "text": "看看大尾巴有多快衰减",
+            "children": []
+          },
+          {
+            "text": "数值逼近实积分",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [复变函数与映射](./10-complex-functions-maps.md)——把一张橡皮网格放进流水里，每个点都会被推到新位置；
 2. [极限与解析](./20-limits-analytic.md)——实函数的极限只需要从左右两侧靠近一个点；
 3. [Cauchy-Riemann 方程](./30-cauchy-riemann.md)——一张理想热传导图的温度线与热流线总是互相垂直，而且疏密配合得天衣无缝；

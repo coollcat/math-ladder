@@ -14,6 +14,100 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "机电系统与嵌入式 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "机电系统与嵌入式",
+    "children": [
+      {
+        "text": "电机与驱动",
+        "children": [
+          {
+            "text": "机/电/控耦合"
+          },
+          {
+            "text": "反电动势与转矩"
+          },
+          {
+            "text": "电气/机械时间常数"
+          },
+          {
+            "text": "六步换向与霍尔"
+          },
+          {
+            "text": "坐标变换 FOC"
+          },
+          {
+            "text": "整步与 m 细分"
+          },
+          {
+            "text": "占空比与 H 桥"
+          }
+        ]
+      },
+      {
+        "text": "感知与控制",
+        "children": [
+          {
+            "text": "线数与闸门时间"
+          },
+          {
+            "text": "运放放大与滤波"
+          },
+          {
+            "text": "积分饱和与限幅"
+          },
+          {
+            "text": "采样定理与延迟"
+          }
+        ]
+      },
+      {
+        "text": "实时嵌入式",
+        "children": [
+          {
+            "text": "RMS 与 EDF"
+          },
+          {
+            "text": "消抖与串口成帧"
+          },
+          {
+            "text": "CAN 仲裁/位时间"
+          }
+        ]
+      },
+      {
+        "text": "硬件与供电",
+        "children": [
+          {
+            "text": "去耦与电源阻抗"
+          },
+          {
+            "text": "返回路径与屏蔽"
+          }
+        ]
+      },
+      {
+        "text": "工程闭环",
+        "children": [
+          {
+            "text": "需求到样机迭代"
+          },
+          {
+            "text": "决策树导诊"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -74,4 +168,14 @@ difficulty: 3
 # @tag: 资源
 # @desc: 四个开关摆成 H 形就能让电机正反转：H 桥一课的换向、刹车、滑行三态都从这张拓扑图读出来。
 # @page: https://en.wikipedia.org/wiki/H_bridge
+```
+
+```paper
+# @title: Electric Machinery
+# @authors: A. E. Fitzgerald、Charles Kingsley
+# @year: 1952
+# @venue: 电机学经典教材
+# @tag: 教材
+# @desc: 与「直流电机原理与机械特性」「无刷直流与电子换向」「步进电机与细分驱动」相关。
+# @page: https://highered.mheducation.com/sites/0073380466/information_center_view0/
 ```

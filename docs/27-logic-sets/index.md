@@ -16,6 +16,124 @@ difficulty: 3
 
 ## 学习路线
 
+```lab
+{
+  "type": "mindmap",
+  "title": "逻辑与集合 · 全章导图",
+  "root": {
+    "text": "逻辑与集合",
+    "children": [
+      {
+        "text": "命题逻辑与自然演绎",
+        "children": [
+          {
+            "text": "肯定前件",
+            "children": []
+          },
+          {
+            "text": "否定后件",
+            "children": []
+          },
+          {
+            "text": "假言三段论",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "谓词、量词与模型",
+        "children": [
+          {
+            "text": "论域（非空集合）",
+            "children": []
+          },
+          {
+            "text": "谓词的解释",
+            "children": []
+          },
+          {
+            "text": "反例",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "集合运算与证明",
+        "children": [
+          {
+            "text": "子集证明的双包含法",
+            "children": []
+          },
+          {
+            "text": "成员身份只有四种",
+            "children": []
+          },
+          {
+            "text": "特征向量——让机器做集合代数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "关系、等价与序",
+        "children": [
+          {
+            "text": "自反",
+            "children": []
+          },
+          {
+            "text": "对称",
+            "children": []
+          },
+          {
+            "text": "传递",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "函数、单射满射与双射",
+        "children": [
+          {
+            "text": "可逆判据",
+            "children": []
+          },
+          {
+            "text": "亲手拆装一枚双射",
+            "children": []
+          },
+          {
+            "text": "枚举所有函数并分类统计",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可数性与基数入门",
+        "children": [
+          {
+            "text": "偶数集",
+            "children": []
+          },
+          {
+            "text": "整数",
+            "children": []
+          },
+          {
+            "text": "有理数",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [命题逻辑与自然演绎](./10-propositional-deduction.md)：论证有效性、推理规则与经典谬误——第 18 章真值表的"造句篇"；
 2. [谓词、量词与模型](./20-predicates-models.md)：论域与解释如何决定真假，量词否定律与反例搜索；
 3. [集合运算与证明](./30-set-algebra.md)：并交补差、德摩根与双包含法，特征向量让恒等式接受机器检验；

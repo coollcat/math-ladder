@@ -18,6 +18,269 @@ difficulty: 4
 
 主线十五站，按顺序学习：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "随机过程 · 全章导图",
+  "root": {
+    "text": "随机过程",
+    "children": [
+      {
+        "text": "马尔可夫链：状态与转移",
+        "children": [
+          {
+            "text": "时刻 t 的状态",
+            "children": []
+          },
+          {
+            "text": "转移概率",
+            "children": []
+          },
+          {
+            "text": "转移矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多步转移与 Chapman-Kolmogorov",
+        "children": [
+          {
+            "text": "n 步转移概率",
+            "children": []
+          },
+          {
+            "text": "对中途站求和",
+            "children": []
+          },
+          {
+            "text": "矩阵幂",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平稳分布与遍历性",
+        "children": [
+          {
+            "text": "不动点方程",
+            "children": []
+          },
+          {
+            "text": "全连通",
+            "children": []
+          },
+          {
+            "text": "无节拍锁",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "吸收态：常返、暂过与逃逸时间",
+        "children": [
+          {
+            "text": "吸收条件",
+            "children": []
+          },
+          {
+            "text": "吸收概率",
+            "children": []
+          },
+          {
+            "text": "期望吸收时间",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PageRank：互联网上的马尔可夫链",
+        "children": [
+          {
+            "text": "出链度",
+            "children": []
+          },
+          {
+            "text": "链接矩阵",
+            "children": []
+          },
+          {
+            "text": "阻尼系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "样本路径与有限维分布",
+        "children": [
+          {
+            "text": "基本结果",
+            "children": []
+          },
+          {
+            "text": "有限维随机向量",
+            "children": []
+          },
+          {
+            "text": "剧照定不了电影",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "布朗运动入门",
+        "children": [
+          {
+            "text": "独立增量",
+            "children": []
+          },
+          {
+            "text": "正态增量",
+            "children": []
+          },
+          {
+            "text": "路径连续",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "更新过程：事件反复发生时的节拍",
+        "children": [
+          {
+            "text": "间隔",
+            "children": []
+          },
+          {
+            "text": "计数过程",
+            "children": []
+          },
+          {
+            "text": "更新函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泊松过程与等待时间",
+        "children": [
+          {
+            "text": "平均次数",
+            "children": []
+          },
+          {
+            "text": "相邻间隔",
+            "children": []
+          },
+          {
+            "text": "无记忆",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "连续时间马尔可夫链",
+        "children": [
+          {
+            "text": "Q 矩阵",
+            "children": []
+          },
+          {
+            "text": "嵌入链",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "隐马尔可夫模型与 Viterbi 解码",
+        "children": [
+          {
+            "text": "初始分布",
+            "children": []
+          },
+          {
+            "text": "转移表",
+            "children": []
+          },
+          {
+            "text": "发射表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "AR/MA 时间序列模型",
+        "children": [
+          {
+            "text": "天然平稳",
+            "children": []
+          },
+          {
+            "text": "AR(p) 模型",
+            "children": []
+          },
+          {
+            "text": "MA(q) 模型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "时间序列与平稳性",
+        "children": [
+          {
+            "text": "常数均值",
+            "children": []
+          },
+          {
+            "text": "常数方差",
+            "children": []
+          },
+          {
+            "text": "滞后",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "鞅直觉：公平游戏的账本",
+        "children": [
+          {
+            "text": "信息流",
+            "children": []
+          },
+          {
+            "text": "条件期望",
+            "children": []
+          },
+          {
+            "text": "上鞅",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "GARCH 波动率模型",
+        "children": [
+          {
+            "text": "波动聚集成串，σ² 又总被拉回水位线",
+            "children": []
+          },
+          {
+            "text": "让大波动在时间序列里留下余波",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [马尔可夫链：状态与转移](./10-markov-chain.md)——健忘的链条：转移矩阵与分布演化；
 2. [多步转移与 Chapman-Kolmogorov](./20-chapman-kolmogorov.md)——让矩阵幂把时间折叠起来；
 3. [平稳分布与遍历性](./30-stationary-distribution.md)——时间尽头的不动点；

@@ -1,0 +1,90 @@
+{
+  "title": "随机分析 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "随机分析",
+    "children": [
+      {
+        "text": "布朗运动",
+        "children": [
+          {
+            "text": "随机游走缩放"
+          },
+          {
+            "text": "布朗运动性质"
+          },
+          {
+            "text": "连续不可微"
+          }
+        ]
+      },
+      {
+        "text": "二次变差与积分",
+        "children": [
+          {
+            "text": "二次变差"
+          },
+          {
+            "text": "链式法则失效"
+          },
+          {
+            "text": "Itō 积分"
+          }
+        ]
+      },
+      {
+        "text": "Itō 引理与 SDE",
+        "children": [
+          {
+            "text": "Itō 引理"
+          },
+          {
+            "text": "几何布朗运动"
+          },
+          {
+            "text": "SDE 表述"
+          },
+          {
+            "text": "Euler 格式"
+          }
+        ]
+      },
+      {
+        "text": "收敛与密度",
+        "children": [
+          {
+            "text": "强收敛"
+          },
+          {
+            "text": "弱收敛"
+          },
+          {
+            "text": "密度演化"
+          }
+        ]
+      },
+      {
+        "text": "应用专题",
+        "children": [
+          {
+            "text": "OU 过程"
+          },
+          {
+            "text": "均值回归"
+          },
+          {
+            "text": "测度变换"
+          },
+          {
+            "text": "鞅表示"
+          },
+          {
+            "text": "期权定价"
+          }
+        ]
+      }
+    ]
+  }
+}

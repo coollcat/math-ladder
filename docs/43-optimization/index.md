@@ -16,6 +16,286 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "优化 · 全章导图",
+  "root": {
+    "text": "优化",
+    "children": [
+      {
+        "text": "目标函数与可行域",
+        "children": [
+          {
+            "text": "可行点",
+            "children": []
+          },
+          {
+            "text": "全局最优",
+            "children": []
+          },
+          {
+            "text": "局部最优",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "凸集、凸函数与局部即全局",
+        "children": [
+          {
+            "text": "先混合再算 ≤ 先算再混合",
+            "children": []
+          },
+          {
+            "text": "不凸",
+            "children": []
+          },
+          {
+            "text": "曲率实验台——调出碗、倒碗和马鞍",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "梯度下降、学习率与收敛",
+        "children": [
+          {
+            "text": "梯度探针——先看清\"往哪边走\"",
+            "children": []
+          },
+          {
+            "text": "学习率赛跑——四种命运",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "拉格朗日乘数法",
+        "children": [
+          {
+            "text": "拉格朗日函数",
+            "children": []
+          },
+          {
+            "text": "单变量视角——约束消元后的山峰",
+            "children": []
+          },
+          {
+            "text": "数值验证——梯度平行 + 影子价格",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "一阶与二阶最优性条件",
+        "children": [
+          {
+            "text": "驻点体检台——亲手调出三种身份",
+            "children": []
+          },
+          {
+            "text": "手算版体检——网格找驻点 + 特征值验证",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "牛顿法与拟牛顿：二阶的加速度",
+        "children": [
+          {
+            "text": "牛顿 1 步",
+            "children": []
+          },
+          {
+            "text": "上坡",
+            "children": []
+          },
+          {
+            "text": "不正定会翻车",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动量、RMSProp 与 Adam：优化器的进化史",
+        "children": [
+          {
+            "text": "起点",
+            "children": []
+          },
+          {
+            "text": "动量是梯度的指数移动平均",
+            "children": []
+          },
+          {
+            "text": "先看清病态山谷的地形",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "随机梯度下降与噪声",
+        "children": [
+          {
+            "text": "单样本梯度",
+            "children": []
+          },
+          {
+            "text": "小批量 、批量大小",
+            "children": []
+          },
+          {
+            "text": "无偏估计",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "KKT 条件与对偶问题",
+        "children": [
+          {
+            "text": "平稳性",
+            "children": []
+          },
+          {
+            "text": "原始可行",
+            "children": []
+          },
+          {
+            "text": "对偶可行",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "线性规划与单纯形法",
+        "children": [
+          {
+            "text": "决策变量",
+            "children": []
+          },
+          {
+            "text": "目标系数向量",
+            "children": []
+          },
+          {
+            "text": "不等式约束组",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "内点法",
+        "children": [
+          {
+            "text": "障碍参数",
+            "children": []
+          },
+          {
+            "text": "对数障碍",
+            "children": []
+          },
+          {
+            "text": "中心路径上的点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "锥规划与 Fenchel 对偶：凸优化的统一舞台",
+        "children": [
+          {
+            "text": "三角形最大割的 SDP 松弛",
+            "children": []
+          },
+          {
+            "text": "凸锥",
+            "children": []
+          },
+          {
+            "text": "锥约束",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "次梯度与非光滑优化：L1 的几何",
+        "children": [
+          {
+            "text": "次微分（一个集合）",
+            "children": []
+          },
+          {
+            "text": "一根合法指南针",
+            "children": []
+          },
+          {
+            "text": "全局最小的充要条件（凸）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "EM 算法：隐变量的坐标上升",
+        "children": [
+          {
+            "text": "两枚硬币的偏置",
+            "children": []
+          },
+          {
+            "text": "抓到 A 的先验概率",
+            "children": []
+          },
+          {
+            "text": "E 步",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "ADMM 与分布式优化",
+        "children": [
+          {
+            "text": "原始变量",
+            "children": []
+          },
+          {
+            "text": "共享变量",
+            "children": []
+          },
+          {
+            "text": "局部目标",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "贝叶斯优化：只许试三十次怎么找最优",
+        "children": [
+          {
+            "text": "手算两个候选点的 EI 与 UCB",
+            "children": []
+          },
+          {
+            "text": "已观测的最好值",
+            "children": []
+          },
+          {
+            "text": "后验均值",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [目标函数与可行域](./10-objective-feasible.md)——你是快递站的站长，手里有两辆货车；
 2. [凸集、凸函数与局部即全局](./20-convexity.md)——浓雾里下山有两种命运：在一只光滑的碗底，随便朝下坡走都能走到谷底；
 3. [梯度下降、学习率与收敛](./30-gradient-descent.md)——浓雾封山，你被困在半山腰，看不见谷底，只能用脚感受脚下的坡度；

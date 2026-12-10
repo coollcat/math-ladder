@@ -2324,6 +2324,10 @@ a:hover .ml-chapter.is-done {
   background: var(--ifm-color-emphasis-600);
 }
 
+.ml-nb__kind--mm {
+  background: var(--ifm-color-emphasis-800);
+}
+
 .ml-nb__mini {
   border: 1px solid transparent;
   background: transparent;
@@ -2345,7 +2349,8 @@ a:hover .ml-chapter.is-done {
 }
 
 .ml-nb__code,
-.ml-nb__md {
+.ml-nb__md,
+.ml-nb__mmjson {
   display: block;
   width: 100%;
   border: none;
@@ -2363,6 +2368,10 @@ a:hover .ml-chapter.is-done {
 .ml-nb__md {
   font-family: var(--ifm-font-family-base);
   min-height: 4rem;
+}
+
+.ml-nb__mmjson {
+  min-height: 9rem;
 }
 
 .ml-nb__out {
@@ -2448,6 +2457,62 @@ a:hover .ml-chapter.is-done {
   padding: 0.05rem 0.3rem;
   border-radius: 4px;
   background: var(--ifm-color-emphasis-200);
+}
+
+/* ---- 导图单元：渲染区 + JSON 编辑态 ---- */
+
+.ml-nb__mmview {
+  padding: 0.5rem 0.7rem 0.2rem;
+  overflow-x: auto;
+}
+
+.ml-nb__mm {
+  min-width: 0;
+}
+
+.ml-nb__mmtitle {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ml-nb__mm canvas {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* 导图自带的工具条：贴着画布，不再画一条分隔线 */
+.ml-nb__mm .ml-viz__controls {
+  padding: 0.35rem 0 0;
+  border-top: none;
+}
+
+.ml-nb__mm .ml-viz__controls .ml-viz-btn {
+  margin-right: 0;
+}
+
+.ml-nb__mm .ml-lab__hint {
+  padding: 0.15rem 0;
+}
+
+.ml-nb__mmerr {
+  margin: 0.25rem 0.7rem 0.5rem;
+  color: var(--ifm-color-danger-dark, #b3261e);
+  font-size: 0.84rem;
+}
+
+.ml-nb__mmraw {
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.5rem 0.6rem;
+  max-height: 14rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--pyr-mono);
+  font-size: 0.82rem;
+  background: var(--ifm-color-emphasis-100);
+  border-radius: 6px;
 }
 
 .ml-nb__empty,
@@ -2791,7 +2856,8 @@ a:hover .ml-chapter.is-done {
   }
 
   .ml-nb__code,
-  .ml-nb__md {
+  .ml-nb__md,
+  .ml-nb__mmjson {
     font-size: 1rem;
   }
 }
@@ -3583,4 +3649,3 @@ a:hover .ml-chapter.is-done {
     padding-bottom: 0.4rem;
   }
 }
-

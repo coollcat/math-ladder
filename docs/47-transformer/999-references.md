@@ -13,6 +13,118 @@ difficulty: 5
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "Transformer 数学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "Transformer 数学",
+    "children": [
+      {
+        "text": "输入表示",
+        "children": [
+          {
+            "text": "Token 与词向量"
+          },
+          {
+            "text": "正弦位置编码"
+          },
+          {
+            "text": "RoPE 旋转位置"
+          }
+        ]
+      },
+      {
+        "text": "注意力机制",
+        "children": [
+          {
+            "text": "查询、键、值"
+          },
+          {
+            "text": "点积打分"
+          },
+          {
+            "text": "缩放点积"
+          },
+          {
+            "text": "softmax 与温度"
+          },
+          {
+            "text": "自注意力加权"
+          },
+          {
+            "text": "Flash 分块"
+          },
+          {
+            "text": "在线 softmax"
+          },
+          {
+            "text": "多头子空间"
+          }
+        ]
+      },
+      {
+        "text": "Transformer块",
+        "children": [
+          {
+            "text": "LayerNorm"
+          },
+          {
+            "text": "残差连接"
+          },
+          {
+            "text": "前馈层"
+          },
+          {
+            "text": "参数大头"
+          }
+        ]
+      },
+      {
+        "text": "稀疏与推理效率",
+        "children": [
+          {
+            "text": "MoE 专家门控"
+          },
+          {
+            "text": "稀疏激活"
+          },
+          {
+            "text": "KV cache 显存账"
+          },
+          {
+            "text": "温度与 top-k"
+          },
+          {
+            "text": "top-p 采样"
+          }
+        ]
+      },
+      {
+        "text": "线性 RNN 与状态空间",
+        "children": [
+          {
+            "text": "S4 状态空间"
+          },
+          {
+            "text": "Mamba 选择性"
+          },
+          {
+            "text": "RWKV"
+          },
+          {
+            "text": "复杂度交换"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -156,4 +268,24 @@ difficulty: 5
 # @desc: RWKV 后续世代把标量状态扩展到矩阵值状态，并强化动态递推与数据相关门控。
 # @page: https://arxiv.org/abs/2404.05892
 # @pdf64: aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzI0MDQuMDU4OTI=
+```
+
+```paper
+# @title: MiniMax-M4: Scaling Model Intelligence Under Compute Constraints
+# @authors: MiniMax 团队
+# @year: 2026
+# @venue: arXiv:2612.11484（技术报告）
+# @tag: 论文
+# @desc: 2.74T 总参数、66B 激活的原生多模态 MoE，1M token 上下文窗口：讲 MoE、注意力与长上下文效率时可直接对照。
+# @page: https://arxiv.org/abs/2612.11484
+```
+
+```paper
+# @title: Neural Machine Translation by Jointly Learning to Align and Translate
+# @authors: Bahdanau、Cho、Bengio
+# @year: 2014
+# @venue: ICLR 2015 注意力原论文
+# @tag: 论文
+# @desc: 对应《注意力：查询、键、值》与《自注意力手算》：注意力机制的起点。
+# @page: https://arxiv.org/abs/1409.0473
 ```

@@ -171,21 +171,7 @@ Fiedler 向量整体乘以 -1 后，一维符号聚类会怎样？
 
 正文把 Fiedler 向量的符号当分界线用。这条分界线在优化什么？答案是切图的代价函数。
 
-**两种代价。** 设把节点分成 $S$ 与 $\bar S$，$\text{cut}(S)$ 是跨越两边的边数。
-
-$$\text{RatioCut}(S)=\text{cut}(S)\Big(\frac{1}{|S|}+\frac{1}{|\bar S|}\Big),\qquad \text{Ncut}(S)=\text{cut}(S)\Big(\frac{1}{\text{vol}(S)}+\frac{1}{\text{vol}(\bar S)}\Big).$$
-
-差别只在分母：RatioCut 数**人头**，Ncut 数**度数和**。所以 Ncut 不会因为把几个孤立点单独切出去而"占便宜"，RatioCut 会。
-
-**实跑对账**（六节点：两个三角形 + 一座桥 $2{-}3$，$m=7$）：
-
-| 切法 | cut | vol | RatioCut | Ncut |
-| --- | --- | --- | --- | --- |
-| $\lbrace0,1,2\rbrace$ vs 其余 | 1 | 7 | $0.667$ | $0.286$ |
-| $\lbrace0,1\rbrace$ vs 其余 | 2 | 4 | $1.500$ | $0.700$ |
-| $\lbrace0\rbrace$ vs 其余 | 2 | 2 | $2.400$ | $1.167$ |
-
-三种切法的大小次序两种度量一致，但**相对差距完全不同**：Ncut 认为正确切法比"切掉一个点"好四倍，RatioCut 只认为好三倍半。选哪个，会改变算法在边界情形下的偏好。
+**两种代价。** 设把节点分成 $S$ 与 $\bar S$，$\text{cut}(S)$ 是跨越两边的边数：$\text{RatioCut}$ 拿它除以两侧**人头**，$\text{Ncut}$ 除以两侧**度数和**。同样的切法在两种度量下大小次序一致，但相对差距不同；完整公式、实跑对照表与「为什么 Ncut 更常用」见 [社区检测](./85-community-detection.md) 的选读，这里不重复。
 
 **为什么只取符号就够。** 松弛后的最小化问题是 $\min_{\vec x\perp\vec 1}\vec x^{\top}L\vec x/\vec x^{\top}\vec x$，瑞利商的最小值正是 $\lambda_2$，取到它的就是 Fiedler 向量。而"分成两块"这件事只关心 $x_i$ 的正负——值的大小是松弛的副产品，不是结论。
 

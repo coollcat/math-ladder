@@ -10,8 +10,8 @@
 | --- | --- |
 | 闭环课程与依赖顺序 | `node scripts/validate.mjs`（权威输出） |
 | 章名/短名/卷号与图谱规模 | `node scripts/check-chapter-sync.mjs` / `node scripts/gen-graph.mjs` |
-| 内容缺口（九段式 / 练习 / 可视化 / 误区 / 选读 / 首现注释） | `node _ai-workspace/skills/math-ladder-lesson-audit/scripts/scan-gaps.mjs .` |
-| 单课实跑（python 块 / 判题链 / MDX 三坑） | `python _ai-workspace/skills/math-ladder-lesson-audit/scripts/run-lesson.py <课.md>` |
+| 内容缺口（九段式 / 练习 / 可视化 / 误区 / 选读 / 首现注释） | `node scripts/scan-gaps.mjs docs`（加 `--json=out.json` 出机器可读明细） |
+| 单课实跑（python 块 / 判题链 / MDX 三坑） | `python scripts/run-lesson.py <课.md>` |
 | 站内相对链接断链 | `node scripts/check-links.mjs docs` |
 | 章首页是否漏收本章课 | `node scripts/check-index-links.mjs docs` |
 

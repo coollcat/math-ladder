@@ -19,6 +19,175 @@ difficulty: 4
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "脑机接口的数学 · 全章导图",
+  "root": {
+    "text": "脑机接口的数学",
+    "children": [
+      {
+        "text": "神经元为什么放电：膜电位与积分点火",
+        "children": [
+          {
+            "text": "膜电容",
+            "children": []
+          },
+          {
+            "text": "漏电导",
+            "children": []
+          },
+          {
+            "text": "f–I 曲线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "脉冲串的数学：发放率、调谐曲线与点过程",
+        "children": [
+          {
+            "text": "发放率 / 调谐曲线",
+            "children": []
+          },
+          {
+            "text": "观察窗",
+            "children": []
+          },
+          {
+            "text": "期望计数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "神经解码 I：贝叶斯解码与群体向量",
+        "children": [
+          {
+            "text": "计数",
+            "children": []
+          },
+          {
+            "text": "基线发放率",
+            "children": []
+          },
+          {
+            "text": "为什么必须扣基线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "神经解码 II：卡尔曼滤波与光标控制",
+        "children": [
+          {
+            "text": "状态转移矩阵",
+            "children": []
+          },
+          {
+            "text": "过程噪声协方差",
+            "children": []
+          },
+          {
+            "text": "观测矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "脑电的正问题与反问题：源定位与空间滤波",
+        "children": [
+          {
+            "text": "通道信号",
+            "children": []
+          },
+          {
+            "text": "导联场矩阵",
+            "children": []
+          },
+          {
+            "text": "两类协方差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "诱发电位：基线校正、叠加平均与 SNR",
+        "children": [
+          {
+            "text": "单试次波形",
+            "children": []
+          },
+          {
+            "text": "锁时 ERP",
+            "children": []
+          },
+          {
+            "text": "随机噪声",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "协方差的几何：SPD 流形上的脑电分类",
+        "children": [
+          {
+            "text": "白化后的",
+            "children": []
+          },
+          {
+            "text": "矩阵对数",
+            "children": []
+          },
+          {
+            "text": "上半个平面",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "神经编码能传多少比特：互信息与容量",
+        "children": [
+          {
+            "text": "刺激熵",
+            "children": []
+          },
+          {
+            "text": "响应熵",
+            "children": []
+          },
+          {
+            "text": "噪声熵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "闭环脑机接口：刺激、辨识与自适应",
+        "children": [
+          {
+            "text": "开环极点",
+            "children": []
+          },
+          {
+            "text": "反馈增益",
+            "children": []
+          },
+          {
+            "text": "反馈延迟",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [神经元为什么放电：膜电位与积分点火](./10-spike-model.md)——一只漏水的桶：灌进来的电流与漏掉的电流拔河，赢了就放电。
 2. [脉冲串的数学：发放率、调谐曲线与点过程](./20-rate-coding.md)——同样的刺激，每次数到的脉冲数都不一样：抖动有多大，信息就有多少。
 3. [神经解码 I：贝叶斯解码与群体向量](./30-bayesian-decoding.md)——每个神经元朝自己的偏好方向投一票，合力的方向就是答案。

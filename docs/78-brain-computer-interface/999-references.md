@@ -14,6 +14,112 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "脑机接口的数学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "脑机接口的数学",
+    "children": [
+      {
+        "text": "神经元与编码",
+        "children": [
+          {
+            "text": "膜电位"
+          },
+          {
+            "text": "积分点火"
+          },
+          {
+            "text": "f–I 曲线"
+          },
+          {
+            "text": "调谐曲线"
+          },
+          {
+            "text": "点过程"
+          }
+        ]
+      },
+      {
+        "text": "神经解码",
+        "children": [
+          {
+            "text": "贝叶斯解码"
+          },
+          {
+            "text": "群体向量"
+          },
+          {
+            "text": "卡尔曼滤波"
+          },
+          {
+            "text": "光标控制"
+          }
+        ]
+      },
+      {
+        "text": "脑电与空间滤波",
+        "children": [
+          {
+            "text": "正问题"
+          },
+          {
+            "text": "反问题"
+          },
+          {
+            "text": "源定位"
+          },
+          {
+            "text": "CSP 空间滤波"
+          }
+        ]
+      },
+      {
+        "text": "诱发电位与几何",
+        "children": [
+          {
+            "text": "基线校正"
+          },
+          {
+            "text": "叠加平均"
+          },
+          {
+            "text": "SNR 提升"
+          },
+          {
+            "text": "SPD 流形"
+          },
+          {
+            "text": "协方差分类"
+          }
+        ]
+      },
+      {
+        "text": "信息与闭环",
+        "children": [
+          {
+            "text": "互信息"
+          },
+          {
+            "text": "信道容量"
+          },
+          {
+            "text": "闭环刺激"
+          },
+          {
+            "text": "延迟裕度"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -23,7 +129,7 @@ difficulty: 4
 # @venue: The Journal of Physiology
 # @tag: 论文
 # @desc: 动作电位的定量模型（1963 年诺奖）：膜电导动力学如何长出脉冲——10 课的生物出身。
-# @page: https://en.wikipedia.org/wiki/Hodgkin%E2%80%93Huxley_model
+# @page: https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/
 ```
 
 ```paper
@@ -94,4 +200,14 @@ difficulty: 4
 # @tag: 资源
 # @desc: 神经数据的隐私、知情同意与增强边界。
 # @page: https://en.wikipedia.org/wiki/Neuroethics
+```
+
+```paper
+# @title: Theoretical Neuroscience
+# @authors: Peter Dayan、L. F. Abbott
+# @year: 2001
+# @venue: MIT Press 神经科学教材
+# @tag: 教材
+# @desc: 与「神经元为什么放电：膜电位与积分点火」「神经解码 I：贝叶斯解码」「神经编码能传多少比特」相关。
+# @page: https://mitpress.mit.edu/9780262041997/theoretical-neuroscience/
 ```

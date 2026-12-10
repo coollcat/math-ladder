@@ -79,6 +79,34 @@ export function descendantsOf(atlas, n) {
   return closure(atlas.model, n, 'succ');
 }
 
+/**
+ * 前后 steps 步内的章（最短步数，含自身）。
+ * 返回 Map<章号, 有符号步数>：负数＝先修侧，正数＝后续侧，0＝自身。
+ * /graph 的「点击一章、只留它的前后 N 步」直接消费这张表。
+ */
+export function neighborhoodOf(atlas, n, steps) {
+  const out = new Map([[n, 0]]);
+  const walk = (adj, sign) => {
+    let frontier = [n];
+    for (let d = 1; d <= steps && frontier.length; d++) {
+      const next = [];
+      frontier.forEach((v) => {
+        const c = atlas.model.byN.get(v);
+        if (!c) return;
+        adj(c).forEach((w) => {
+          if (out.has(w)) return;
+          out.set(w, sign * d);
+          next.push(w);
+        });
+      });
+      frontier = next;
+    }
+  };
+  walk((c) => c.pred, -1);
+  walk((c) => c.succ, 1);
+  return out;
+}
+
 /** 章名搜索：章号、全名、短名都认 */
 export function searchChapters(atlas, q) {
   const s = String(q || '').trim().toLowerCase();

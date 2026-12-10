@@ -14,6 +14,141 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "电子电路与电子设计 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "电子电路与电子设计",
+    "children": [
+      {
+        "text": "电路基础",
+        "children": [
+          {
+            "text": "电荷电流电压"
+          },
+          {
+            "text": "欧姆定律"
+          },
+          {
+            "text": "基尔霍夫定律"
+          },
+          {
+            "text": "节点分析"
+          },
+          {
+            "text": "分压与分流"
+          },
+          {
+            "text": "戴维南等效"
+          }
+        ]
+      },
+      {
+        "text": "动态元件与响应",
+        "children": [
+          {
+            "text": "电容惯性"
+          },
+          {
+            "text": "电感惯性"
+          },
+          {
+            "text": "RC 一阶响应"
+          },
+          {
+            "text": "RLC 二阶"
+          },
+          {
+            "text": "阻尼振荡"
+          }
+        ]
+      },
+      {
+        "text": "交流与半导体",
+        "children": [
+          {
+            "text": "相量与阻抗"
+          },
+          {
+            "text": "交流功率"
+          },
+          {
+            "text": "功率因数"
+          },
+          {
+            "text": "二极管整流"
+          },
+          {
+            "text": "晶体管开关"
+          },
+          {
+            "text": "晶体管放大"
+          }
+        ]
+      },
+      {
+        "text": "模拟电路设计",
+        "children": [
+          {
+            "text": "运算放大器"
+          },
+          {
+            "text": "虚短与负反馈"
+          },
+          {
+            "text": "仪表放大器"
+          },
+          {
+            "text": "CMRR"
+          },
+          {
+            "text": "有源滤波"
+          },
+          {
+            "text": "振荡器"
+          }
+        ]
+      },
+      {
+        "text": "电源与数字化",
+        "children": [
+          {
+            "text": "稳压与纹波"
+          },
+          {
+            "text": "DC-DC 变换"
+          },
+          {
+            "text": "Buck 拓扑"
+          },
+          {
+            "text": "ADC 与 DAC"
+          },
+          {
+            "text": "传输线"
+          }
+        ]
+      },
+      {
+        "text": "方法地图",
+        "children": [
+          {
+            "text": "原理图到 PCB"
+          },
+          {
+            "text": "故障分诊地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -64,7 +199,7 @@ difficulty: 3
 # @venue: Bell System Technical Journal 28(3)
 # @tag: 论文
 # @desc: 把 0.7 V 这个数字从实验台算了出来：二极管与双极型晶体管的定量理论起点，第 11、12 课的理论底座。
-# @page: https://en.wikipedia.org/wiki/Point-contact_transistor
+# @page: https://en.wikipedia.org/wiki/P%E2%80%93n_junction
 # @pdf64: aHR0cHM6Ly9hcmNoaXZlLm9yZy9kb3dubG9hZC9ic3RqMjgtMy00MzUvYnN0ajI4LTMtNDM1LnBkZg==
 ```
 
@@ -77,4 +212,14 @@ difficulty: 3
 # @desc: 采样定理的原始出处：第 68 章第 170 课 ADC 那把「把时间切段」的刀，是从这里递过来的。
 # @page: https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem
 # @pdf64: aHR0cHM6Ly9wZW9wbGUubWF0aC5oYXJ2YXJkLmVkdS9+Y3RtL2hvbWUvdGV4dC9vdGhlcnMvc2hhbm5vbi9lbnRyb3B5L2VudHJvcHkucGRm
+```
+
+```paper
+# @title: The Art of Electronics
+# @authors: Paul Horowitz、Winfield Hill
+# @year: 1980
+# @venue: 电子学圣经级教材
+# @tag: 教材
+# @desc: 与「晶体管：开关与放大」「运算放大器：虚短与负反馈」「有源滤波器设计」相关。
+# @page: https://artofelectronics.net/
 ```

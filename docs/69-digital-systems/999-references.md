@@ -14,6 +14,101 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "数字系统与计算机组成 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "数字系统与计算机组成",
+    "children": [
+      {
+        "text": "信号与逻辑",
+        "children": [
+          {
+            "text": "采样与量化误差"
+          },
+          {
+            "text": "逻辑门完备性"
+          },
+          {
+            "text": "卡诺圈化简"
+          },
+          {
+            "text": "进位传播链"
+          },
+          {
+            "text": "MUX 与译码器"
+          }
+        ]
+      },
+      {
+        "text": "记忆与时序",
+        "children": [
+          {
+            "text": "锁存器/触发器"
+          },
+          {
+            "text": "移位即乘二"
+          },
+          {
+            "text": "分频链与计数"
+          },
+          {
+            "text": "状态图到电路"
+          },
+          {
+            "text": "建立/保持窗口"
+          },
+          {
+            "text": "时钟偏斜"
+          }
+        ]
+      },
+      {
+        "text": "算术与指令",
+        "children": [
+          {
+            "text": "模运算与补码"
+          },
+          {
+            "text": "ALU 标志位"
+          },
+          {
+            "text": "取指到写回"
+          },
+          {
+            "text": "指令字段与译码"
+          }
+        ]
+      },
+      {
+        "text": "性能与系统",
+        "children": [
+          {
+            "text": "结构/数据冒险"
+          },
+          {
+            "text": "控制冒险与冲刷"
+          },
+          {
+            "text": "命中率与缺失代价"
+          },
+          {
+            "text": "指令边界中断"
+          },
+          {
+            "text": "按症状分诊"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -74,4 +169,14 @@ difficulty: 3
 # @tag: 资源
 # @desc: 中断请求、屏蔽、优先级与嵌套的标准术语表——170 课时间线上每一个动作都能在这对上正式名字。
 # @page: https://en.wikipedia.org/wiki/Interrupt
+```
+
+```paper
+# @title: First Draft of a Report on the EDVAC
+# @authors: John von Neumann（冯·诺依曼）
+# @year: 1945
+# @venue: 互联网档案馆馆藏扫描件
+# @tag: 原著
+# @desc: 存储程序思想贯穿单周期数据通路、指令集与译码、流水线等课。
+# @page: https://archive.org/details/firstdraftofrepo00vonn
 ```

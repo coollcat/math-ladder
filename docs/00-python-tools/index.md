@@ -9,6 +9,137 @@ description: 写数学代码前的装备检查，外加三张随翻随用的地�
 
 在爬数学阶梯之前，先把登山杖检查一遍。这一章不教新数学——你先认设备、再学规矩、然后亲手走一遍完整的建模流程，最后学会把数字画成图：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "Python 工具箱与速查表 · 全章导图",
+  "root": {
+    "text": "Python 工具箱与速查表",
+    "children": [
+      {
+        "text": "浮窗实验台与交互组件",
+        "children": [
+          {
+            "text": "浮窗就是你的私人实验台",
+            "children": []
+          },
+          {
+            "text": "怎么运行代码",
+            "children": []
+          },
+          {
+            "text": "滑块",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "本站 Python 约定",
+        "children": [
+          {
+            "text": "代码就是一台\"可提问的计算器\"",
+            "children": []
+          },
+          {
+            "text": "五个约定",
+            "children": []
+          },
+          {
+            "text": "约定：变量起有意义的名字",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数学建模五步：把现实问题翻译成算式",
+        "children": [
+          {
+            "text": "提出问题",
+            "children": []
+          },
+          {
+            "text": "抽象变量",
+            "children": []
+          },
+          {
+            "text": "建立关系",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "matplotlib 入门",
+        "children": [
+          {
+            "text": "plot 就是\"在方格纸上描点连线\"",
+            "children": []
+          },
+          {
+            "text": "约定用法",
+            "children": []
+          },
+          {
+            "text": "累加和的形状",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "公式速查表",
+        "children": [
+          {
+            "text": "算术与运算律",
+            "children": []
+          },
+          {
+            "text": "分数与小数",
+            "children": []
+          },
+          {
+            "text": "加法交换律",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Python 工具索引",
+        "children": [
+          {
+            "text": "内置函数",
+            "children": []
+          },
+          {
+            "text": "math 模块",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "术语表",
+        "children": [
+          {
+            "text": "数与运算",
+            "children": []
+          },
+          {
+            "text": "图形与几何",
+            "children": []
+          },
+          {
+            "text": "分数（fraction）",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [浮窗实验台与交互组件](./05-console-playground.md)——先认识本站的"实验室"：怎么写代码、怎么运行、怎么拖滑块、怎么让交互组件跟上代码；
 2. [本站 Python 约定](./10-conventions.md)——把你会的基础语法对齐到"用代码研究数学"的用法上；顺便见证第一个工具 `sum()` 的诞生；
 3. [数学建模五步：把现实问题翻译成算式](./15-modeling-loop.md)——拿起装备做的第一件事：把生活问题翻译成算式，再翻译回来；

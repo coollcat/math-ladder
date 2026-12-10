@@ -375,4 +375,4 @@ $$W \leftarrow E\left[\mathbf{x}\, g(W^\top \mathbf{x})\right] - E\left[g'(W^\to
 
 → [多速率处理与重采样](./90-multirate-resampling.md)
 
-想先看这些工具押上通信战场，也可以跳到 [第 62 章 · 通信系统](../62-communication-systems/index.md)——把比特变成波形，再从噪声手里抢回来。
+分离出的源信号最后也要回到通信与传感的链路：想看它们如何被传输、混叠与恢复，可跳到 [第 62 章 · 通信系统](../62-communication-systems/index.md)。

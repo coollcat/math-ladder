@@ -217,10 +217,10 @@ print(f"(a) limsup = {limsup_a}, liminf = {liminf_a}")   # f-string：花括号�
 
 # (b) 1 + (-1)^n / n
 # 偶子列 → 1 + 1/n，奇子列 → 1 - 1/n，两条都趋于 1；
-# 用前 100 项的最后 10 项近似，保留 1 位小数读数就是 1.0 / 1.0（真值也正是 1）
+# 用前 100 项的尾部近似，保留 1 位小数读数（真值也正是 1）
 b_seq = [1 + ((-1)**n) / n for n in range(1, 101)]   # 从 n=1 起：n 当分母，取 0 会除零
-limsup_b = round(max(b_seq[-10:]), 1)
-liminf_b = round(min(b_seq[-10:]), 1)
+limsup_b = round(max(b_seq[:10]), 1)   # ← 有错：limsup 看的是无穷远处的子列，不是开头 10 项
+liminf_b = round(min(b_seq[:10]), 1)   # ← 有错：同上
 print(f"(b) limsup = {limsup_b}, liminf = {liminf_b}")
 ```
 

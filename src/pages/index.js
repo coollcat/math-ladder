@@ -212,7 +212,9 @@ function ChapterWall() {
           </div>
           <p className="ml-wall__desc">{g.desc}</p>
           <div className="ml-wall__chips">
-            {g.chapters.map((c) => (
+            {/* 第 0 章（工具箱）是工具附录，不进知识树，也不在这面墙上重复一次；
+                它的入口仍在首屏「从第 0 课开始」。 */}
+            {g.chapters.filter((c) => c.n !== 0).map((c) => (
               <Link key={c.n} to={c.to} className="ml-wall__chip" title={`${c.title} · ${c.count} 门课`}>
                 <span className="ml-wall__chip-num">{String(c.n).padStart(2, '0')}</span>
                 {c.short}

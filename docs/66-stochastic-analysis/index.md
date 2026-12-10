@@ -18,6 +18,201 @@ sidebar_position: 66
 
 十一门正式课已全部按下列路线图上线：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "随机分析 · 全章导图",
+  "root": {
+    "text": "随机分析",
+    "children": [
+      {
+        "text": "从随机游走缩放出布朗运动",
+        "children": [
+          {
+            "text": "方差核验",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "布朗运动的三副面孔",
+        "children": [
+          {
+            "text": "连续",
+            "children": []
+          },
+          {
+            "text": "无处可微",
+            "children": []
+          },
+          {
+            "text": "一个切线制造厂都没有",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二次变差：普通链式法则为何失效",
+        "children": [
+          {
+            "text": "极限",
+            "children": []
+          },
+          {
+            "text": "一阶",
+            "children": []
+          },
+          {
+            "text": "二阶",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Itō 积分直觉",
+        "children": [
+          {
+            "text": "极限含义",
+            "children": []
+          },
+          {
+            "text": "关键性质",
+            "children": []
+          },
+          {
+            "text": "左端点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Itō 引理与几何布朗运动",
+        "children": [
+          {
+            "text": "光滑函数路径",
+            "children": []
+          },
+          {
+            "text": "布朗驱动路径",
+            "children": []
+          },
+          {
+            "text": "几何布朗运动（GBM）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "SDE 与 Euler-Maruyama 数值格式",
+        "children": [
+          {
+            "text": "相合性",
+            "children": []
+          },
+          {
+            "text": "漂移半步",
+            "children": []
+          },
+          {
+            "text": "噪声半步",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "强收敛与弱收敛选讲",
+        "children": [
+          {
+            "text": "开根",
+            "children": []
+          },
+          {
+            "text": "测试函数",
+            "children": []
+          },
+          {
+            "text": "网格加倍，误差减半还是一阶、只缩三成是半阶",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Fokker-Planck 方程：样本路径到密度演化",
+        "children": [
+          {
+            "text": "质量守恒",
+            "children": []
+          },
+          {
+            "text": "对流",
+            "children": []
+          },
+          {
+            "text": "扩散",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Ornstein-Uhlenbeck 与均值回归选讲",
+        "children": [
+          {
+            "text": "显式解",
+            "children": []
+          },
+          {
+            "text": "回家的速度",
+            "children": []
+          },
+          {
+            "text": "醉汉的脾气",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "测度变换与鞅表示：换个世界观算期望",
+        "children": [
+          {
+            "text": "挂出汇率表",
+            "children": []
+          },
+          {
+            "text": "核对账本自洽",
+            "children": []
+          },
+          {
+            "text": "Girsanov 密度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Black–Scholes：Itô 引理最著名的出口",
+        "children": [
+          {
+            "text": "现价",
+            "children": []
+          },
+          {
+            "text": "行权价",
+            "children": []
+          },
+          {
+            "text": "无风险利率",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [从随机游走缩放出布朗运动](./10-random-walk-scaling.md)——配速表查清三档步长的命运，滑块里拖出唯一的临界指数；
 2. [布朗运动的三副面孔](./20-brownian-three-faces.md)——三级放大镜逐级下钻，浮窗实测弦斜率的爆炸现场；
 3. [二次变差：普通链式法则为何失效](./30-quadratic-variation.md)——同一批噪声过三种筛子，平方账钉死在 1、普通账冲上天花板；

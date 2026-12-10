@@ -1,0 +1,99 @@
+{
+  "title": "量子信息 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "量子信息",
+    "children": [
+      {
+        "text": "量子比特与测量",
+        "children": [
+          {
+            "text": "叠加"
+          },
+          {
+            "text": "振幅"
+          },
+          {
+            "text": "玻恩规则"
+          },
+          {
+            "text": "测量投影"
+          }
+        ]
+      },
+      {
+        "text": "线性代数语言",
+        "children": [
+          {
+            "text": "单比特门"
+          },
+          {
+            "text": "酉矩阵"
+          },
+          {
+            "text": "Dirac 记号"
+          },
+          {
+            "text": "张量积"
+          }
+        ]
+      },
+      {
+        "text": "纠缠与混合态",
+        "children": [
+          {
+            "text": "纠缠"
+          },
+          {
+            "text": "贝尔不等式"
+          },
+          {
+            "text": "密度矩阵"
+          },
+          {
+            "text": "冯诺依曼熵"
+          },
+          {
+            "text": "Bloch 球"
+          },
+          {
+            "text": "干涉"
+          }
+        ]
+      },
+      {
+        "text": "量子算法",
+        "children": [
+          {
+            "text": "QFT"
+          },
+          {
+            "text": "相位估计"
+          },
+          {
+            "text": "Grover"
+          },
+          {
+            "text": "Shor"
+          }
+        ]
+      },
+      {
+        "text": "纠错与应用",
+        "children": [
+          {
+            "text": "量子纠错"
+          },
+          {
+            "text": "隐形传态"
+          },
+          {
+            "text": "量子机器学习"
+          }
+        ]
+      }
+    ]
+  }
+}

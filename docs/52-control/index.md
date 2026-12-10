@@ -16,6 +16,239 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "控制与反馈 · 全章导图",
+  "root": {
+    "text": "控制与反馈",
+    "children": [
+      {
+        "text": "开环与闭环：反馈让误差变成燃料",
+        "children": [
+          {
+            "text": "被控量",
+            "children": []
+          },
+          {
+            "text": "控制量",
+            "children": []
+          },
+          {
+            "text": "扰动",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "状态空间：把动力学装进矩阵",
+        "children": [
+          {
+            "text": "状态向量",
+            "children": []
+          },
+          {
+            "text": "输入向量",
+            "children": []
+          },
+          {
+            "text": "状态矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "特征值判决书：稳定性与相图",
+        "children": [
+          {
+            "text": "判别式",
+            "children": []
+          },
+          {
+            "text": "相图实验室",
+            "children": []
+          },
+          {
+            "text": "数值迭代看模态此消彼长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PID 控制：三股力量的分工",
+        "children": [
+          {
+            "text": "误差",
+            "children": []
+          },
+          {
+            "text": "比例增益",
+            "children": []
+          },
+          {
+            "text": "积分增益",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可控性与可观性",
+        "children": [
+          {
+            "text": "可控性矩阵",
+            "children": []
+          },
+          {
+            "text": "可观性矩阵",
+            "children": []
+          },
+          {
+            "text": "画出\"够得着\"的疆域",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Lyapunov 稳定性直觉",
+        "children": [
+          {
+            "text": "负定（除原点外恒为负）",
+            "children": []
+          },
+          {
+            "text": "半负定（ 但有一片平地）",
+            "children": []
+          },
+          {
+            "text": "存在某处",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Pontryagin 极大值原理：最优控制的另一半地图",
+        "children": [
+          {
+            "text": "状态",
+            "children": []
+          },
+          {
+            "text": "协态",
+            "children": []
+          },
+          {
+            "text": "与 LQR 的关系",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "LQR 与最优控制",
+        "children": [
+          {
+            "text": "代价泛函",
+            "children": []
+          },
+          {
+            "text": "状态罚阵",
+            "children": []
+          },
+          {
+            "text": "控制罚阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "鲁棒性与扰动抑制",
+        "children": [
+          {
+            "text": "增益裕度",
+            "children": []
+          },
+          {
+            "text": "灵敏度函数",
+            "children": []
+          },
+          {
+            "text": "相位裕度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "模型预测控制 MPC",
+        "children": [
+          {
+            "text": "关键区别",
+            "children": []
+          },
+          {
+            "text": "无约束 + 无限时域 + 线性",
+            "children": []
+          },
+          {
+            "text": "有约束",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卡尔曼滤波",
+        "children": [
+          {
+            "text": "$\\hat{x}_{k",
+            "children": []
+          },
+          {
+            "text": "$z_k - H\\hat{x}_{k",
+            "children": []
+          },
+          {
+            "text": "更新（融合）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "扩展卡尔曼滤波",
+        "children": [
+          {
+            "text": "拖住估计值，看那条被掰直的切线",
+            "children": []
+          },
+          {
+            "text": "非线性观测的一步 EKF",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "非线性与自适应控制：当线性化不够用",
+        "children": [
+          {
+            "text": "向量场与输出",
+            "children": []
+          },
+          {
+            "text": "相对阶",
+            "children": []
+          },
+          {
+            "text": "Lie 导数",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [开环与闭环：反馈让误差变成燃料](./10-open-loop-closed-loop.md)——定速巡航把目标设成 90 km/h；
 2. [状态空间：把动力学装进矩阵](./20-state-space-model.md)——水厂有两级水箱：泵把水打进高位箱 A，A 满了溢流到低位箱 B，用户从 B 取水；
 3. [特征值判决书：稳定性与相图](./30-stability-eigenvalues.md)——把扫帚倒立在指尖：稍一歪就倒，怎么扶都白搭；

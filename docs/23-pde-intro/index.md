@@ -16,6 +16,345 @@ difficulty: 5
 
 本章你会学到：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "偏微分方程入门 · 全章导图",
+  "root": {
+    "text": "偏微分方程入门",
+    "children": [
+      {
+        "text": "从 ODE 到 PDE",
+        "children": [
+          {
+            "text": "未知函数",
+            "children": []
+          },
+          {
+            "text": "时间偏导",
+            "children": []
+          },
+          {
+            "text": "空间偏导",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "特征函数与边界：模态是被筛出来的",
+        "children": [
+          {
+            "text": "两端固定",
+            "children": []
+          },
+          {
+            "text": "两端绝热",
+            "children": []
+          },
+          {
+            "text": "左固定右绝热",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Fourier 合成：把任意初值拆成模态",
+        "children": [
+          {
+            "text": "叠加",
+            "children": []
+          },
+          {
+            "text": "拖动项数 N，看尖角怎么被磨掉",
+            "children": []
+          },
+          {
+            "text": "系数谱，以及 Gibbs 过冲的读数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Laplace 与 Poisson：直接问稳态长什么样",
+        "children": [
+          {
+            "text": "Laplace 算子",
+            "children": []
+          },
+          {
+            "text": "源项",
+            "children": []
+          },
+          {
+            "text": "网格步长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二维热扩散项目：涂一笔，看它自己摊开",
+        "children": [
+          {
+            "text": "差分比",
+            "children": []
+          },
+          {
+            "text": "中心自减项",
+            "children": []
+          },
+          {
+            "text": "稳定上限",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "有限元入门：把连续切成小段再拼起来",
+        "children": [
+          {
+            "text": "有限元解",
+            "children": []
+          },
+          {
+            "text": "帽子基函数",
+            "children": []
+          },
+          {
+            "text": "测试函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PDE 分类与方法地图",
+        "children": [
+          {
+            "text": "特征线法",
+            "children": []
+          },
+          {
+            "text": "分离变量 + 特征函数展开",
+            "children": []
+          },
+          {
+            "text": "拖动 a、b、c，看判别式把平面分成三家",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "通量与守恒律",
+        "children": [
+          {
+            "text": "可拖的通量盒",
+            "children": []
+          },
+          {
+            "text": "加入源项",
+            "children": []
+          },
+          {
+            "text": "离散记账",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "初值与边界条件",
+        "children": [
+          {
+            "text": "Dirichlet",
+            "children": []
+          },
+          {
+            "text": "Neumann",
+            "children": []
+          },
+          {
+            "text": "周期",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "一维热方程",
+        "children": [
+          {
+            "text": "热扩散率",
+            "children": []
+          },
+          {
+            "text": "二阶空间导数",
+            "children": []
+          },
+          {
+            "text": "热点如何摊开",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "差分与稳定性",
+        "children": [
+          {
+            "text": "拖动差分模板",
+            "children": []
+          },
+          {
+            "text": "观察一层更新",
+            "children": []
+          },
+          {
+            "text": "手算一步并测试稳定参数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "CFL 与显式格式稳定性",
+        "children": [
+          {
+            "text": "复平面安全圈",
+            "children": []
+          },
+          {
+            "text": "临界 CFL",
+            "children": []
+          },
+          {
+            "text": "扫描最坏相位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对流方程与特征线",
+        "children": [
+          {
+            "text": "流速",
+            "children": []
+          },
+          {
+            "text": "固定地点的时间变化率",
+            "children": []
+          },
+          {
+            "text": "固定时刻的空间变化率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "激波：特征线相交之后",
+        "children": [
+          {
+            "text": "被输运的量",
+            "children": []
+          },
+          {
+            "text": "固定地点的时间变化率",
+            "children": []
+          },
+          {
+            "text": "固定时刻的空间变化率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "波动方程：弦的横振动",
+        "children": [
+          {
+            "text": "位移的时间二阶偏导",
+            "children": []
+          },
+          {
+            "text": "位移的空间二阶偏导",
+            "children": []
+          },
+          {
+            "text": "张力",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "达朗贝尔解与初始形状",
+        "children": [
+          {
+            "text": "初始位移",
+            "children": []
+          },
+          {
+            "text": "初速度",
+            "children": []
+          },
+          {
+            "text": "影子位置",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "热核：一点热量如何摊开",
+        "children": [
+          {
+            "text": "点源初值",
+            "children": []
+          },
+          {
+            "text": "指数分母",
+            "children": []
+          },
+          {
+            "text": "拖动时间看钟形摊开",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分离变量：把时间和空间拆开算",
+        "children": [
+          {
+            "text": "分离常数（特征值）",
+            "children": []
+          },
+          {
+            "text": "时间因子",
+            "children": []
+          },
+          {
+            "text": "三条带看懂一次分离",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "特殊函数：Bessel 与 Legendre 从哪里冒出来",
+        "children": [
+          {
+            "text": "阶 Bessel 函数",
+            "children": []
+          },
+          {
+            "text": "Bessel 零点",
+            "children": []
+          },
+          {
+            "text": "Legendre 多项式",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [从 ODE 到 PDE](./10-from-ode-to-pde.md)——一根长绳被抖动一下，鼓包会向远处跑；
 2. [通量与守恒律](./20-flux-conservation.md)——一段河道里的水不会凭空出现；
 3. [初值与边界条件](./30-initial-boundary-data.md)——同样一根金属杆，一头泡在冰水里、两头绝热、首尾相连，命运完全不同；

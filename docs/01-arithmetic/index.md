@@ -9,6 +9,124 @@ description: 从加法交换律到负数运算：用一万次随机实验和图�
 
 一切从这里开始。这一章你会学到：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "算术四则：加、减、乘、除与负数 · 全章导图",
+  "root": {
+    "text": "算术四则：加、减、乘、除与负数",
+    "children": [
+      {
+        "text": "加法与交换律",
+        "children": [
+          {
+            "text": "换位置不变",
+            "children": []
+          },
+          {
+            "text": "先算谁都不变",
+            "children": []
+          },
+          {
+            "text": "0 是\"加了白加\"",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "减法与负数",
+        "children": [
+          {
+            "text": "相反数",
+            "children": []
+          },
+          {
+            "text": "减法定义为新运算",
+            "children": []
+          },
+          {
+            "text": "定义就是定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "乘法与分配律",
+        "children": [
+          {
+            "text": "交换律",
+            "children": []
+          },
+          {
+            "text": "结合律",
+            "children": []
+          },
+          {
+            "text": "因数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "除法与余数",
+        "children": [
+          {
+            "text": "整除取商",
+            "children": []
+          },
+          {
+            "text": "取余数",
+            "children": []
+          },
+          {
+            "text": "注意 // 是两个斜杠",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "因数与倍数：整除的语法",
+        "children": [
+          {
+            "text": "1 和 a 都在名册上",
+            "children": []
+          },
+          {
+            "text": "b 整除 a",
+            "children": []
+          },
+          {
+            "text": "因数成对",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "运算优先级与括号",
+        "children": [
+          {
+            "text": "同级从左到右",
+            "children": []
+          },
+          {
+            "text": "括号可以嵌套",
+            "children": []
+          },
+          {
+            "text": "两种算法，一张图分胜负",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [加法与交换律](./10-addition.md)——$a+b=b+a$ 为什么值得"证明"；
 2. [减法与负数](./20-subtract-negative.md)——减不掉的时候，数学家发明了新数；
 3. [乘法与分配律](./30-multiplication.md)——压缩的加法，代数的引擎；

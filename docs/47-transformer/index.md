@@ -1,7 +1,7 @@
 ---
 title: 第 47 章 · Transformer 数学
 short: Transformer
-description: 把注意力拆开看：tokenization、QKV、多头机制、位置编码、LayerNorm 与 KV cache。
+description: 把注意力拆开看：tokenization、QKV、softmax、缩放点积、Flash Attention、RoPE、多头、LayerNorm/残差/FFN、MoE、KV cache、解码策略与线性 RNN/SSM。
 volume: 5
 layer: L11
 track:
@@ -15,6 +15,236 @@ difficulty: 5
 Transformer 的关键不是神秘架构，而是把序列中的元素两两比较，再按相关性加权汇总信息。本章逐个拆开它的张量形状和计算含义。
 
 这一章共 13 门课，按下述路线图依次推进：
+
+
+```lab
+{
+  "type": "mindmap",
+  "title": "Transformer 数学 · 全章导图",
+  "root": {
+    "text": "Transformer 数学",
+    "children": [
+      {
+        "text": "Token 与词向量",
+        "children": [
+          {
+            "text": "相似度就是夹角",
+            "children": []
+          },
+          {
+            "text": "手写一个迷你语义地图",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "注意力之外：线性 RNN、状态空间与 RWKV",
+        "children": [
+          {
+            "text": "S4",
+            "children": []
+          },
+          {
+            "text": "Mamba",
+            "children": []
+          },
+          {
+            "text": "复杂度的交换",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "注意力：查询、键、值",
+        "children": [
+          {
+            "text": "点积 = 键长 × 方向匹配",
+            "children": []
+          },
+          {
+            "text": "手写打分循环",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Softmax 与温度",
+        "children": [
+          {
+            "text": "保序",
+            "children": []
+          },
+          {
+            "text": "归一",
+            "children": []
+          },
+          {
+            "text": "极限",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自注意力手算",
+        "children": [
+          {
+            "text": "softmax 按行",
+            "children": []
+          },
+          {
+            "text": "缩放旋钮与冠军概率",
+            "children": []
+          },
+          {
+            "text": "纯循环版自注意力",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "位置编码",
+        "children": [
+          {
+            "text": "有界",
+            "children": []
+          },
+          {
+            "text": "波长几何级数",
+            "children": []
+          },
+          {
+            "text": "逐元素相加",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Flash Attention",
+        "children": [
+          {
+            "text": "计算量",
+            "children": []
+          },
+          {
+            "text": "HBM 访问",
+            "children": []
+          },
+          {
+            "text": "额外内存",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "旋转位置编码 RoPE",
+        "children": [
+          {
+            "text": "二维情形",
+            "children": []
+          },
+          {
+            "text": "复数视角",
+            "children": []
+          },
+          {
+            "text": "相对位置性质",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多头注意力的子空间分工",
+        "children": [
+          {
+            "text": "切多桌不涨账",
+            "children": []
+          },
+          {
+            "text": "参数账",
+            "children": []
+          },
+          {
+            "text": "横向并排",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "LayerNorm、残差与前馈层：每个 Transformer 块的骨架",
+        "children": [
+          {
+            "text": "FFN 两层",
+            "children": []
+          },
+          {
+            "text": "高速公路的主路始终是那条直线",
+            "children": []
+          },
+          {
+            "text": "参数大头账本 + 大嗓门调节器",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "MoE 与稀疏门控：专家们的分诊台",
+        "children": [
+          {
+            "text": "负载均衡辅助损失",
+            "children": []
+          },
+          {
+            "text": "路由的温度——分诊台也有手感",
+            "children": []
+          },
+          {
+            "text": "拖动温度与名额数，看门控权重怎么分",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "KV cache 与推理成本",
+        "children": [
+          {
+            "text": "数学等价性",
+            "children": []
+          },
+          {
+            "text": "每 token 代价",
+            "children": []
+          },
+          {
+            "text": "每层每 token",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "解码策略：模型吐出概率之后怎么办",
+        "children": [
+          {
+            "text": "温度",
+            "children": []
+          },
+          {
+            "text": "三种筛选/挑选",
+            "children": []
+          },
+          {
+            "text": "大小自动伸缩",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
 
 1. [Token 与词向量](./10-token-embedding.md)——你对着手机说"给妈妈回个消息"，ChatGPT 这类模型却根本不认识汉字——它眼里只有一串编号：先切分、再查表，把门牌号翻译成一张学出来的语义身份证；
 2. [注意力：查询、键、值](./20-attention-qkv.md)——读"小明把书放下，因为他累了"——你瞬间知道"他"指小明而不是书，靠的是"按需求加权取材"的检索动作；

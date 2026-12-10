@@ -18,6 +18,188 @@ sidebar_position: 67
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "范畴论与应用结构 · 全章导图",
+  "root": {
+    "text": "范畴论与应用结构",
+    "children": [
+      {
+        "text": "对象与态射：只保留箭头的世界",
+        "children": [
+          {
+            "text": "复合",
+            "children": []
+          },
+          {
+            "text": "定义（范畴）",
+            "children": []
+          },
+          {
+            "text": "重要口诀",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "组合律与单位元：范畴公理",
+        "children": [
+          {
+            "text": "等式的箭头版",
+            "children": []
+          },
+          {
+            "text": "自己的",
+            "children": []
+          },
+          {
+            "text": "一行范畴的自环凯莱表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "函子：结构之间的翻译官",
+        "children": [
+          {
+            "text": "对象层",
+            "children": []
+          },
+          {
+            "text": "箭头层",
+            "children": []
+          },
+          {
+            "text": "函子就是一种范畴层面的同态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自然变换：翻译之间再翻译",
+        "children": [
+          {
+            "text": "方形左边",
+            "children": []
+          },
+          {
+            "text": "方形右边",
+            "children": []
+          },
+          {
+            "text": "自然同构",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泛性质：不构造也能定义",
+        "children": [
+          {
+            "text": "条款里的",
+            "children": []
+          },
+          {
+            "text": "对偶",
+            "children": []
+          },
+          {
+            "text": "承认即同一",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "积、余积与指数对象直觉",
+        "children": [
+          {
+            "text": "八件商品自己盘点",
+            "children": []
+          },
+          {
+            "text": "三本大账当场对数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "极限与余极限速览",
+        "children": [
+          {
+            "text": "余角形",
+            "children": []
+          },
+          {
+            "text": "在图案上方造观测台",
+            "children": []
+          },
+          {
+            "text": "微型拉回机当场开火",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Yoneda 与伴随函子：范畴论的双核",
+        "children": [
+          {
+            "text": "直觉读法",
+            "children": []
+          },
+          {
+            "text": "Yoneda 嵌入",
+            "children": []
+          },
+          {
+            "text": "Yoneda 引理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Monad：副作用与计算的封装模式",
+        "children": [
+          {
+            "text": "合同",
+            "children": []
+          },
+          {
+            "text": "先 f 后 g",
+            "children": []
+          },
+          {
+            "text": "结合律",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "应用出口：类型系统、函数式编程与机器学习中的组合性",
+        "children": [
+          {
+            "text": "全程方法地图",
+            "children": []
+          },
+          {
+            "text": "对象与态射",
+            "children": []
+          },
+          {
+            "text": "组合律与单位元",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [对象与态射：只保留箭头的世界](./10-arrows-and-composition.md)——第 33 章研究群时，真正干活的是同态映射：它告诉你两个群"结构相同"哪怕元素名字完全不同；
 2. [组合律与单位元：范畴公理](./20-composition-law-and-unit.md)——两条公理是一份焊接说明书：三段连焊不分先后、白接线接到谁身上都不添乱；
 3. [函子：结构之间的翻译官](./30-functors.md)——既搬对象又搬箭头还得焊缝不走样，Set 到 Python 列表只隔一步；

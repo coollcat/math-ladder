@@ -14,6 +14,109 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "无线电与无线信道 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "无线电与无线信道",
+    "children": [
+      {
+        "text": "电波与天线",
+        "children": [
+          {
+            "text": "频率与波长"
+          },
+          {
+            "text": "天线方向图"
+          },
+          {
+            "text": "增益与波束宽度"
+          },
+          {
+            "text": "分贝换算"
+          }
+        ]
+      },
+      {
+        "text": "链路预算",
+        "children": [
+          {
+            "text": "Friis 公式"
+          },
+          {
+            "text": "链路余量"
+          },
+          {
+            "text": "噪声系数"
+          },
+          {
+            "text": "级联系统"
+          }
+        ]
+      },
+      {
+        "text": "传播与衰落",
+        "children": [
+          {
+            "text": "多径衰落"
+          },
+          {
+            "text": "大尺度路径损耗"
+          },
+          {
+            "text": "阴影衰落"
+          },
+          {
+            "text": "多普勒与相干带宽"
+          }
+        ]
+      },
+      {
+        "text": "组网与抗衰落",
+        "children": [
+          {
+            "text": "蜂窝频率复用"
+          },
+          {
+            "text": "分集"
+          },
+          {
+            "text": "均衡"
+          },
+          {
+            "text": "OFDM"
+          },
+          {
+            "text": "MIMO 空间复用"
+          }
+        ]
+      },
+      {
+        "text": "定位与方法地图",
+        "children": [
+          {
+            "text": "伪距方程"
+          },
+          {
+            "text": "钟差未知数"
+          },
+          {
+            "text": "最小二乘与 DOP"
+          },
+          {
+            "text": "系统分诊地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -44,4 +147,14 @@ difficulty: 4
 # @tag: 论文
 # @desc: 多天线并行传数据：4G/5G 频谱效率的功臣。
 # @page: https://en.wikipedia.org/wiki/MIMO
+```
+
+```paper
+# @title: A Note on a Simple Transmission Formula
+# @authors: Harald T. Friis
+# @year: 1946
+# @venue: Friis 传输公式原始论文
+# @tag: 论文
+# @desc: 与《Friis 公式与链路预算》《天线方向图与增益》直接相关。
+# @page: https://ieeexplore.ieee.org/document/1697062
 ```

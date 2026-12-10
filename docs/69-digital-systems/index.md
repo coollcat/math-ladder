@@ -17,6 +17,328 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "数字系统与计算机组成 · 全章导图",
+  "root": {
+    "text": "数字系统与计算机组成",
+    "children": [
+      {
+        "text": "从模拟到数字：为什么离散",
+        "children": [
+          {
+            "text": "采样率",
+            "children": []
+          },
+          {
+            "text": "电平数",
+            "children": []
+          },
+          {
+            "text": "台阶",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "时序约束：建立与保持",
+        "children": [
+          {
+            "text": "时钟周期",
+            "children": []
+          },
+          {
+            "text": "时钟到输出延迟",
+            "children": []
+          },
+          {
+            "text": "组合逻辑延迟",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二进制、定点与补码",
+        "children": [
+          {
+            "text": "位模式",
+            "children": []
+          },
+          {
+            "text": "无符号读法",
+            "children": []
+          },
+          {
+            "text": "补码读法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "ALU 设计",
+        "children": [
+          {
+            "text": "进位/借位",
+            "children": []
+          },
+          {
+            "text": "溢出",
+            "children": []
+          },
+          {
+            "text": "4 位 ALU",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "单周期数据通路",
+        "children": [
+          {
+            "text": "$0 恒为 0",
+            "children": []
+          },
+          {
+            "text": "三条关键语义",
+            "children": []
+          },
+          {
+            "text": "指令格式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "指令集与译码",
+        "children": [
+          {
+            "text": "字段语义",
+            "children": []
+          },
+          {
+            "text": "寄存器有名字",
+            "children": []
+          },
+          {
+            "text": "按补码读",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "流水线与冒险",
+        "children": [
+          {
+            "text": "结构冒险",
+            "children": []
+          },
+          {
+            "text": "数据冒险",
+            "children": []
+          },
+          {
+            "text": "控制冒险",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "存储层次与缓存",
+        "children": [
+          {
+            "text": "命中耗时",
+            "children": []
+          },
+          {
+            "text": "缺失代价",
+            "children": []
+          },
+          {
+            "text": "块大小",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "总线、中断与 I/O",
+        "children": [
+          {
+            "text": "地址线",
+            "children": []
+          },
+          {
+            "text": "数据线",
+            "children": []
+          },
+          {
+            "text": "控制线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "数字系统方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "数值表示",
+            "children": []
+          },
+          {
+            "text": "逻辑功能",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "布尔代数与逻辑门",
+        "children": [
+          {
+            "text": "（AB）",
+            "children": []
+          },
+          {
+            "text": "布尔代数基本恒等式",
+            "children": []
+          },
+          {
+            "text": "真值表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卡诺图与逻辑化简",
+        "children": [
+          {
+            "text": "质蕴涵项",
+            "children": []
+          },
+          {
+            "text": "最小覆盖",
+            "children": []
+          },
+          {
+            "text": "最小项",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "组合逻辑：加法器",
+        "children": [
+          {
+            "text": "产生 G（generate）",
+            "children": []
+          },
+          {
+            "text": "传播 P（propagate）",
+            "children": []
+          },
+          {
+            "text": "掐断 K（kill）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "多路选择器与译码器",
+        "children": [
+          {
+            "text": "MUX（ 选 1）",
+            "children": []
+          },
+          {
+            "text": "译码器（ 线入）",
+            "children": []
+          },
+          {
+            "text": "使能端 EN",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "锁存器与触发器",
+        "children": [
+          {
+            "text": "电平敏感",
+            "children": []
+          },
+          {
+            "text": "边沿触发",
+            "children": []
+          },
+          {
+            "text": "亚稳态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "寄存器与移位寄存器",
+        "children": [
+          {
+            "text": "左移（补 0）",
+            "children": []
+          },
+          {
+            "text": "右移（补 0）",
+            "children": []
+          },
+          {
+            "text": "循环移位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "计数器与时钟分频",
+        "children": [
+          {
+            "text": "模（mod）",
+            "children": []
+          },
+          {
+            "text": "回零",
+            "children": []
+          },
+          {
+            "text": "分频系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "同步状态机设计",
+        "children": [
+          {
+            "text": "S0",
+            "children": []
+          },
+          {
+            "text": "S1",
+            "children": []
+          },
+          {
+            "text": "S2",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [从模拟到数字：为什么离散](./10-analog-vs-digital.md)——同一只麦克风，采得越稀、量得越粗，声音就烂得越快：离散化的代价与回报。
 2. [布尔代数与逻辑门](./20-logic-gates.md)——AND、OR、NOT 三块积木，凭什么能搭出一切计算？
 3. [卡诺图与逻辑化简](./30-karnaugh.md)——五个圈省下一半门电路：化简不是 aesthetic，是真金白银。

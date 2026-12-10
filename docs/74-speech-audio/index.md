@@ -17,6 +17,294 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "语音与音频智能 · 全章导图",
+  "root": {
+    "text": "语音与音频智能",
+    "children": [
+      {
+        "text": "源-滤波器模型：人是怎样发声的",
+        "children": [
+          {
+            "text": "浊音",
+            "children": []
+          },
+          {
+            "text": "清音",
+            "children": []
+          },
+          {
+            "text": "混合",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "心理声学与感知掩蔽",
+        "children": [
+          {
+            "text": "Bark 刻度",
+            "children": []
+          },
+          {
+            "text": "判定",
+            "children": []
+          },
+          {
+            "text": "扩展函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "音频编码：MP3/AAC 的取舍",
+        "children": [
+          {
+            "text": "安全余量",
+            "children": []
+          },
+          {
+            "text": "文件体积",
+            "children": []
+          },
+          {
+            "text": "码率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "关键词唤醒与端点检测",
+        "children": [
+          {
+            "text": "CMS",
+            "children": []
+          },
+          {
+            "text": "判决",
+            "children": []
+          },
+          {
+            "text": "帧特征",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "语音识别概貌：从 HMM 到端到端",
+        "children": [
+          {
+            "text": "① HMM+GMM（1990s）",
+            "children": []
+          },
+          {
+            "text": "② CTC/RNN-T（2015s）",
+            "children": []
+          },
+          {
+            "text": "CTC 坍缩规则",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "语音合成与神经声码器",
+        "children": [
+          {
+            "text": "参数声码器",
+            "children": []
+          },
+          {
+            "text": "声学模型",
+            "children": []
+          },
+          {
+            "text": "梅尔刻度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "语音增强与说话人：从降噪到分离",
+        "children": [
+          {
+            "text": "观测信号",
+            "children": []
+          },
+          {
+            "text": "干净语音 / 噪声",
+            "children": []
+          },
+          {
+            "text": "短时频谱",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "语音与音频智能方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "特征",
+            "children": []
+          },
+          {
+            "text": "检测",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分帧与短时分析",
+        "children": [
+          {
+            "text": "频率分辨率",
+            "children": []
+          },
+          {
+            "text": "时间分辨率",
+            "children": []
+          },
+          {
+            "text": "加窗",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "语谱图：声音的照片",
+        "children": [
+          {
+            "text": "128（8 ms）",
+            "children": []
+          },
+          {
+            "text": "2048（128 ms）",
+            "children": []
+          },
+          {
+            "text": "一列不可能同时\"瞬间\"又\"单频\"",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "梅尔刻度与听觉滤波组",
+        "children": [
+          {
+            "text": "半重叠",
+            "children": []
+          },
+          {
+            "text": "把几百个频点压成 26 个数",
+            "children": []
+          },
+          {
+            "text": "把谱的细刺抹平只留包络",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "MFCC：语音识别的老饭碗",
+        "children": [
+          {
+            "text": "响度",
+            "children": []
+          },
+          {
+            "text": "截断高阶顺带完成了一次去噪",
+            "children": []
+          },
+          {
+            "text": "DCT",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "基频与音高检测",
+        "children": [
+          {
+            "text": "搜索下限",
+            "children": []
+          },
+          {
+            "text": "搜索上限",
+            "children": []
+          },
+          {
+            "text": "帧长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "清浊音与端点检测",
+        "children": [
+          {
+            "text": "静音",
+            "children": []
+          },
+          {
+            "text": "清音",
+            "children": []
+          },
+          {
+            "text": "浊音（a、o、m）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "线性预测：用前几个样点猜下一个",
+        "children": [
+          {
+            "text": "正规方程",
+            "children": []
+          },
+          {
+            "text": "自相关矩阵",
+            "children": []
+          },
+          {
+            "text": "阶数经验值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "声码器：把语音压缩成参数",
+        "children": [
+          {
+            "text": "V/UV",
+            "children": []
+          },
+          {
+            "text": "反向运转",
+            "children": []
+          },
+          {
+            "text": "合成器",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [源-滤波器模型：人是怎样发声的](./10-source-filter.md)——声门给激励、声道做滤波：一句话拆成"源"与"滤波器"两个部件。
 2. [分帧与短时分析](./20-frame-window.md)——语音的统计特性每 20 ms 变一次：为什么要切着分析。
 3. [语谱图：声音的照片](./30-spectrogram-lab.md)——傅里叶变换按帧滑动：时间与频率终于同框。

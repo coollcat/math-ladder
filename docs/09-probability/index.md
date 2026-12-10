@@ -11,6 +11,192 @@ description: 计数原理、大数定律、均值方差与标准差：单次随�
 
 本章搭十级台阶：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "计数、概率与统计：驯服不确定性 · 全章导图",
+  "root": {
+    "text": "计数、概率与统计：驯服不确定性",
+    "children": [
+      {
+        "text": "数据分类与直观统计",
+        "children": [
+          {
+            "text": "水果茶",
+            "children": []
+          },
+          {
+            "text": "珍珠奶茶",
+            "children": []
+          },
+          {
+            "text": "美式咖啡",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "抽样：从总体里挑出代表",
+        "children": [
+          {
+            "text": "简单随机抽样",
+            "children": []
+          },
+          {
+            "text": "分层抽样",
+            "children": []
+          },
+          {
+            "text": "系统抽样",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "排列与组合：数清楚每一种可能",
+        "children": [
+          {
+            "text": "乘法原理",
+            "children": []
+          },
+          {
+            "text": "阶乘",
+            "children": []
+          },
+          {
+            "text": "排列数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "概率与大数定律",
+        "children": [
+          {
+            "text": "样本总数",
+            "children": []
+          },
+          {
+            "text": "有利结果数",
+            "children": []
+          },
+          {
+            "text": "古典概型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "期望：加权平均的随机版",
+        "children": [
+          {
+            "text": "可能结果",
+            "children": []
+          },
+          {
+            "text": "概率",
+            "children": []
+          },
+          {
+            "text": "单骰机——亲眼看平均价趴向 3.5",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平均数、方差与标准差",
+        "children": [
+          {
+            "text": "均值",
+            "children": []
+          },
+          {
+            "text": "偏差",
+            "children": []
+          },
+          {
+            "text": "拖动数据点，三件套联动",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "中位数、分位数与箱线图",
+        "children": [
+          {
+            "text": "下四分位数",
+            "children": []
+          },
+          {
+            "text": "上四分位数",
+            "children": []
+          },
+          {
+            "text": "半边中位数法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "条件概率与独立性",
+        "children": [
+          {
+            "text": "独立的乘法形式",
+            "children": []
+          },
+          {
+            "text": "P(戴眼镜)",
+            "children": []
+          },
+          {
+            "text": "P(戴眼镜 \\",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "离散型随机变量与分布列",
+        "children": [
+          {
+            "text": "概率",
+            "children": []
+          },
+          {
+            "text": "归一性",
+            "children": []
+          },
+          {
+            "text": "B(10,\\,0.5) 的分布列长什么样",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正态、回归与独立性检验",
+        "children": [
+          {
+            "text": "均值",
+            "children": []
+          },
+          {
+            "text": "标准差",
+            "children": []
+          },
+          {
+            "text": "方差",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [数据分类与直观统计](./05-data-charts.md)——先把原始数据分类、计数并诚实画图；
 2. [抽样：从总体里挑出代表](./07-sampling-methods.md)——全查不现实时怎么挑样本：简单随机、分层、系统三种抽法，以及偏差藏在哪里；
 3. [排列与组合：数清楚每一种可能](./10-counting.md)——把"有多少种可能"数清楚，见证 math.factorial 的诞生；

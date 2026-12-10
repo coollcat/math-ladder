@@ -13,6 +13,97 @@ difficulty: 5
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "可信 AI · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "可信 AI",
+    "children": [
+      {
+        "text": "校准与可靠",
+        "children": [
+          {
+            "text": "校准误差"
+          },
+          {
+            "text": "可靠性图"
+          },
+          {
+            "text": "过度自信"
+          }
+        ]
+      },
+      {
+        "text": "对抗与安全",
+        "children": [
+          {
+            "text": "对抗样本"
+          },
+          {
+            "text": "数据投毒"
+          },
+          {
+            "text": "提示注入"
+          }
+        ]
+      },
+      {
+        "text": "公平与解释",
+        "children": [
+          {
+            "text": "机会均等"
+          },
+          {
+            "text": "校准公平"
+          },
+          {
+            "text": "归因解释"
+          },
+          {
+            "text": "反事实"
+          }
+        ]
+      },
+      {
+        "text": "分布偏移与不确定",
+        "children": [
+          {
+            "text": "分布外检测"
+          },
+          {
+            "text": "保形预测"
+          },
+          {
+            "text": "覆盖保证"
+          }
+        ]
+      },
+      {
+        "text": "隐私与治理",
+        "children": [
+          {
+            "text": "差分隐私"
+          },
+          {
+            "text": "隐私预算"
+          },
+          {
+            "text": "监控审计"
+          },
+          {
+            "text": "失败模式"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -57,4 +148,14 @@ difficulty: 5
 # @desc: 沙普利值走进机器学习：特征贡献的统一度量框架。
 # @page: https://arxiv.org/abs/1705.07874
 # @pdf64: aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzE3MDUuMDc4NzQ=
+```
+
+```paper
+# @title: On Calibration of Modern Neural Networks
+# @authors: Guo、Pleiss、Sun、Weinberger
+# @year: 2017
+# @venue: 现代神经网络校准研究经典
+# @tag: 论文
+# @desc: 第 10 课可靠性图与 ECE、第 50 课分布偏移、第 80 课监控清单的原始出处。
+# @page: https://arxiv.org/abs/1706.04599
 ```

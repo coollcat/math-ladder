@@ -1,0 +1,108 @@
+{
+  "title": "Transformer 数学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "Transformer 数学",
+    "children": [
+      {
+        "text": "输入表示",
+        "children": [
+          {
+            "text": "Token 与词向量"
+          },
+          {
+            "text": "正弦位置编码"
+          },
+          {
+            "text": "RoPE 旋转位置"
+          }
+        ]
+      },
+      {
+        "text": "注意力机制",
+        "children": [
+          {
+            "text": "查询、键、值"
+          },
+          {
+            "text": "点积打分"
+          },
+          {
+            "text": "缩放点积"
+          },
+          {
+            "text": "softmax 与温度"
+          },
+          {
+            "text": "自注意力加权"
+          },
+          {
+            "text": "Flash 分块"
+          },
+          {
+            "text": "在线 softmax"
+          },
+          {
+            "text": "多头子空间"
+          }
+        ]
+      },
+      {
+        "text": "Transformer块",
+        "children": [
+          {
+            "text": "LayerNorm"
+          },
+          {
+            "text": "残差连接"
+          },
+          {
+            "text": "前馈层"
+          },
+          {
+            "text": "参数大头"
+          }
+        ]
+      },
+      {
+        "text": "稀疏与推理效率",
+        "children": [
+          {
+            "text": "MoE 专家门控"
+          },
+          {
+            "text": "稀疏激活"
+          },
+          {
+            "text": "KV cache 显存账"
+          },
+          {
+            "text": "温度与 top-k"
+          },
+          {
+            "text": "top-p 采样"
+          }
+        ]
+      },
+      {
+        "text": "线性 RNN 与状态空间",
+        "children": [
+          {
+            "text": "S4 状态空间"
+          },
+          {
+            "text": "Mamba 选择性"
+          },
+          {
+            "text": "RWKV"
+          },
+          {
+            "text": "复杂度交换"
+          }
+        ]
+      }
+    ]
+  }
+}

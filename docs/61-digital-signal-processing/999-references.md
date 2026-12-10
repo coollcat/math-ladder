@@ -14,6 +14,109 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "数字信号处理 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "数字信号处理",
+    "children": [
+      {
+        "text": "采样与系统基础",
+        "children": [
+          {
+            "text": "采样与混叠"
+          },
+          {
+            "text": "奈奎斯特频率"
+          },
+          {
+            "text": "卷积与 LTI"
+          },
+          {
+            "text": "冲激响应"
+          },
+          {
+            "text": "差分方程"
+          }
+        ]
+      },
+      {
+        "text": "Z 变换与滤波器",
+        "children": [
+          {
+            "text": "Z 变换"
+          },
+          {
+            "text": "零极点图"
+          },
+          {
+            "text": "单位圆稳定"
+          },
+          {
+            "text": "FIR 加权滑动平均"
+          },
+          {
+            "text": "IIR 反馈换陡峭"
+          }
+        ]
+      },
+      {
+        "text": "频域分析",
+        "children": [
+          {
+            "text": "DFT 与泄漏"
+          },
+          {
+            "text": "FFT 分治"
+          },
+          {
+            "text": "窗函数权衡"
+          },
+          {
+            "text": "DCT 与 JPEG"
+          }
+        ]
+      },
+      {
+        "text": "进阶变换与专题",
+        "children": [
+          {
+            "text": "小波变换"
+          },
+          {
+            "text": "多速率重采样"
+          },
+          {
+            "text": "自适应滤波"
+          },
+          {
+            "text": "ICA 盲源分离"
+          }
+        ]
+      },
+      {
+        "text": "应用与方法地图",
+        "children": [
+          {
+            "text": "脑电节律"
+          },
+          {
+            "text": "伪迹识别"
+          },
+          {
+            "text": "按症状选工具"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -54,4 +157,14 @@ difficulty: 4
 # @tag: 论文
 # @desc: 边跑边调权重的滤波器：降噪与回声消除的祖师爷。
 # @page: https://en.wikipedia.org/wiki/Least_mean_squares_filter
+```
+
+```paper
+# @title: Discrete-Time Signal Processing
+# @authors: Alan V. Oppenheim、Ronald W. Schafer
+# @year: 1989
+# @venue: MIT OCW 课程资料
+# @tag: 教材
+# @desc: 与《采样与混叠：连续世界的数字快照》《Z 变换与零极点图入门》《FIR 滤波器：加权滑动平均》有关。
+# @page: https://ocw.mit.edu/courses/res-6-dtsp-discrete-time-signal-processing/
 ```

@@ -16,6 +16,192 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "学习理论 · 全章导图",
+  "root": {
+    "text": "学习理论",
+    "children": [
+      {
+        "text": "学习问题的形式化：经验风险最小化",
+        "children": [
+          {
+            "text": "样本",
+            "children": []
+          },
+          {
+            "text": "假设类",
+            "children": []
+          },
+          {
+            "text": "预测",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "训练误差与泛化鸿沟",
+        "children": [
+          {
+            "text": "泛化风险",
+            "children": []
+          },
+          {
+            "text": "库里所有规则",
+            "children": []
+          },
+          {
+            "text": "泛化界随样本量衰减",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "偏差、方差与不可约误差",
+        "children": [
+          {
+            "text": "偏差平方",
+            "children": []
+          },
+          {
+            "text": "不可约噪声",
+            "children": []
+          },
+          {
+            "text": "期望是对\"抽到哪份训练集\"取的",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "交叉验证实战",
+        "children": [
+          {
+            "text": "k 折平均验证误差",
+            "children": []
+          },
+          {
+            "text": "折数",
+            "children": []
+          },
+          {
+            "text": "这套训练流程",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "假设类容量与一致性：多大的模型学得会",
+        "children": [
+          {
+            "text": "ERM 输出",
+            "children": []
+          },
+          {
+            "text": "近似精度",
+            "children": []
+          },
+          {
+            "text": "一致泛化界（有限类）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "VC 维与 shattering：给模型复杂度定量",
+        "children": [
+          {
+            "text": "增长函数",
+            "children": []
+          },
+          {
+            "text": "打碎",
+            "children": []
+          },
+          {
+            "text": "存在一个",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PAC 学习框架：可能近似正确",
+        "children": [
+          {
+            "text": "近似参数",
+            "children": []
+          },
+          {
+            "text": "置信参数",
+            "children": []
+          },
+          {
+            "text": "行为计数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正则化的理论视角",
+        "children": [
+          {
+            "text": "正则强度",
+            "children": []
+          },
+          {
+            "text": "数据杠杆量",
+            "children": []
+          },
+          {
+            "text": "OLS 解",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "双下降：现代过参数化的意外曲线",
+        "children": [
+          {
+            "text": "参数量",
+            "children": []
+          },
+          {
+            "text": "样本量",
+            "children": []
+          },
+          {
+            "text": "设计矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Scaling Laws：堆料背后的经验规律",
+        "children": [
+          {
+            "text": "规模量",
+            "children": []
+          },
+          {
+            "text": "渐近地板",
+            "children": []
+          },
+          {
+            "text": "幂指数",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [学习问题的形式化：经验风险最小化](./10-erm-formalize.md)——你负责公司的邮件过滤；
 2. [训练误差与泛化鸿沟](./20-generalization-gap.md)——一个学生把去年的模拟卷反复做了 100 遍，模拟成绩 99 分；
 3. [偏差、方差与不可约误差](./30-bias-variance.md)——射击队要选一人参赛；

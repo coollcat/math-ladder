@@ -14,6 +14,122 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "工程控制论与系统工程 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "工程控制论与系统工程",
+    "children": [
+      {
+        "text": "系统建模",
+        "children": [
+          {
+            "text": "负反馈与闭环增益"
+          },
+          {
+            "text": "系统边界"
+          },
+          {
+            "text": "调节回路"
+          },
+          {
+            "text": "输入输出辨识"
+          },
+          {
+            "text": "状态观测器"
+          },
+          {
+            "text": "能观性"
+          },
+          {
+            "text": "扰动抑制"
+          }
+        ]
+      },
+      {
+        "text": "稳定性与频率",
+        "children": [
+          {
+            "text": "环路失稳与啸叫"
+          },
+          {
+            "text": "幅频与相频"
+          },
+          {
+            "text": "相位裕度"
+          },
+          {
+            "text": "包围数判稳"
+          },
+          {
+            "text": "稳定裕度"
+          },
+          {
+            "text": "灵敏度峰"
+          },
+          {
+            "text": "鲁棒权衡"
+          }
+        ]
+      },
+      {
+        "text": "大系统与组织",
+        "children": [
+          {
+            "text": "分解与协调"
+          },
+          {
+            "text": "分层递阶控制"
+          },
+          {
+            "text": "需求追踪"
+          },
+          {
+            "text": "冗余与故障树"
+          },
+          {
+            "text": "共因失效"
+          },
+          {
+            "text": "诊断与维修决策"
+          }
+        ]
+      },
+      {
+        "text": "资源与人机安全",
+        "children": [
+          {
+            "text": "资源分配"
+          },
+          {
+            "text": "排队与吞吐"
+          },
+          {
+            "text": "利特尔定律"
+          },
+          {
+            "text": "组织信息反馈"
+          },
+          {
+            "text": "人机安全边界"
+          },
+          {
+            "text": "自动化等级"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -44,4 +160,14 @@ difficulty: 4
 # @tag: 论文
 # @desc: 对数频率图上的增益与相位：控制工程师的日常语言。
 # @page: https://en.wikipedia.org/wiki/Bode_plot
+```
+
+```paper
+# @title: Cybernetics: Or Control and Communication in the Animal and the Machine
+# @authors: Norbert Wiener
+# @year: 1948
+# @venue: MIT 出版社开放获取原著
+# @tag: 原著
+# @desc: 与《从反馈控制到工程控制论》《信息反馈在组织系统中的作用》互通。
+# @page: https://direct.mit.edu/books/oa-monograph/4581/Cybernetics-or-Control-and-Communication-in-the
 ```

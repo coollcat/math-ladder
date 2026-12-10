@@ -61,6 +61,8 @@ $$I(S;R) = \sum_{s}p(s)\sum_{k}p(k\mid s)\log_2\frac{p(k\mid s)}{p(k)}, \qquad p
 
 $$I(S;R) = H(R) - H(R\mid S) = H(S) - H(S\mid R)$$
 
+（这三条等价式与它们性质的系统推导见[第 40 章 · 互信息](../40-information-theory/70-mutual-information.md)；本课只用到泊松信道这一特化。）
+
 - $H(R)$：**响应熵**——光看脉冲数的不确定性；
 - $H(R\mid S)$：**噪声熵**——知道了刺激之后，脉冲数还剩多少不确定性（这是"噪声"）；
 - 两者相减就是"刺激解释掉的那部分不确定性"，也就是**信号**。

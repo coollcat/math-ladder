@@ -14,6 +14,150 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "机械工程与力学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "机械工程与力学",
+    "children": [
+      {
+        "text": "静力学",
+        "children": [
+          {
+            "text": "力与力矩"
+          },
+          {
+            "text": "静力平衡"
+          },
+          {
+            "text": "自由体图"
+          },
+          {
+            "text": "约束反力"
+          },
+          {
+            "text": "桁架"
+          },
+          {
+            "text": "杆件内力"
+          }
+        ]
+      },
+      {
+        "text": "材料与应力",
+        "children": [
+          {
+            "text": "应力与应变"
+          },
+          {
+            "text": "本构关系"
+          },
+          {
+            "text": "弹性模量"
+          },
+          {
+            "text": "疲劳"
+          },
+          {
+            "text": "S-N 曲线"
+          }
+        ]
+      },
+      {
+        "text": "流体与传热",
+        "children": [
+          {
+            "text": "连续性方程"
+          },
+          {
+            "text": "伯努利方程"
+          },
+          {
+            "text": "雷诺数"
+          },
+          {
+            "text": "传热三方式"
+          },
+          {
+            "text": "热阻网络"
+          }
+        ]
+      },
+      {
+        "text": "梁与构件",
+        "children": [
+          {
+            "text": "剪力图"
+          },
+          {
+            "text": "弯矩图"
+          },
+          {
+            "text": "梁挠度"
+          },
+          {
+            "text": "截面惯性矩"
+          },
+          {
+            "text": "压杆屈曲"
+          },
+          {
+            "text": "欧拉临界力"
+          }
+        ]
+      },
+      {
+        "text": "传动与机构",
+        "children": [
+          {
+            "text": "扭转与轴设计"
+          },
+          {
+            "text": "公差尺寸链"
+          },
+          {
+            "text": "机构自由度"
+          },
+          {
+            "text": "四连杆"
+          },
+          {
+            "text": "凸轮从动件"
+          },
+          {
+            "text": "齿轮传动比"
+          },
+          {
+            "text": "带链传动"
+          }
+        ]
+      },
+      {
+        "text": "振动与数值",
+        "children": [
+          {
+            "text": "机械振动"
+          },
+          {
+            "text": "隔振"
+          },
+          {
+            "text": "有限元思想"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -84,4 +228,14 @@ difficulty: 3
 # @tag: 论文
 # @desc: 「有限元」这个名字第一次被写下：把连续体切成小块拼刚度方程——有限元思想一课把整根梁切成小段就是它的思想雏形。
 # @page: https://en.wikipedia.org/wiki/Finite_element_method
+```
+
+```paper
+# @title: Strength of Materials
+# @authors: Stephen Timoshenko
+# @year: 1955
+# @venue: 材料力学奠基教材
+# @tag: 教材
+# @desc: 与「应力与应变」「梁的剪力图与弯矩图」「梁的挠度与刚度」相关。
+# @page: https://archive.org/details/strengthofmateri0000timo_x6e5
 ```

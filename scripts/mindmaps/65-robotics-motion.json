@@ -1,0 +1,123 @@
+{
+  "title": "机器人与无人机的运动数学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "机器人与无人机的运动数学",
+    "children": [
+      {
+        "text": "位姿与运动学",
+        "children": [
+          {
+            "text": "位姿与坐标系"
+          },
+          {
+            "text": "正运动学"
+          },
+          {
+            "text": "逆运动学"
+          },
+          {
+            "text": "速度雅可比"
+          },
+          {
+            "text": "奇异位形"
+          },
+          {
+            "text": "四元数姿态"
+          }
+        ]
+      },
+      {
+        "text": "动力学与控制",
+        "children": [
+          {
+            "text": "广义坐标"
+          },
+          {
+            "text": "拉格朗日方程"
+          },
+          {
+            "text": "机械臂动力学"
+          },
+          {
+            "text": "四旋翼动力学"
+          },
+          {
+            "text": "微分平坦"
+          },
+          {
+            "text": "计算力矩控制"
+          },
+          {
+            "text": "LQR 与 MPC"
+          }
+        ]
+      },
+      {
+        "text": "规划与状态估计",
+        "children": [
+          {
+            "text": "A* 路径规划"
+          },
+          {
+            "text": "RRT 采样规划"
+          },
+          {
+            "text": "卡尔曼滤波"
+          },
+          {
+            "text": "IMU/GNSS 融合"
+          }
+        ]
+      },
+      {
+        "text": "SLAM 与重建",
+        "children": [
+          {
+            "text": "粒子滤波 SLAM"
+          },
+          {
+            "text": "EKF-SLAM"
+          },
+          {
+            "text": "SfM 位姿估计"
+          },
+          {
+            "text": "位姿图优化"
+          },
+          {
+            "text": "ICP 配准"
+          },
+          {
+            "text": "视觉 SLAM"
+          },
+          {
+            "text": "3DGS-SLAM"
+          }
+        ]
+      },
+      {
+        "text": "交互与智能",
+        "children": [
+          {
+            "text": "视觉伺服"
+          },
+          {
+            "text": "阻抗控制"
+          },
+          {
+            "text": "模仿学习"
+          },
+          {
+            "text": "行为克隆"
+          },
+          {
+            "text": "VLA 机器人模型"
+          }
+        ]
+      }
+    ]
+  }
+}

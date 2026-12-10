@@ -2,7 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { NODES, DEPTH } from './full-graph-data.js';
-import { buildAtlas, chainOf, ancestorsOf, descendantsOf, searchChapters } from './atlasModel';
+import { buildAtlas, chainOf, ancestorsOf, descendantsOf, neighborhoodOf, searchChapters } from './atlasModel';
 import { DONE, READY, CURRENT, STATE_CLASS, STATE_NAME, INDEX_BY_ID, tally } from './learnState';
 import useLearnState from './useLearnState';
 
@@ -22,16 +22,18 @@ import useLearnState from './useLearnState';
  *   · 平时不画任何连线（77 章 312 条边画全就是一团毛线）；
  *   · 悬停 / 键盘聚焦一章：直接先修卡变绿、直接后续卡变橙，并只画这几条线；
  *     「全部来路」档再把祖先 / 后代闭包整片点亮；
- *   · 点击 = 钉住，右侧面板给出最长先修链、先修 / 后续、本章课表。
+ *   · 点击 = 钉住：版图只留这一章的**前后 N 步**（默认 1，工具条可加减），
+ *     并把它滚到视野中央；右侧面板给出最长先修链、先修 / 后续、本章课表。
  *     **课表从服务器拉 static/graph-chapters/NN.json**（断网 / 404 在面板里可见），
  *     缓存只做会话内去重；
- *   · Esc / 点版图空白处取消钉住。
+ *   · 「回到全图」/ Esc / 点版图空白处取消钉住。
  * 连线坐标在挂载后量 DOM 算（卡片尺寸随视口流动），ResizeObserver 触发重量。
  * ========================================================================= */
 
 const ATLAS = buildAtlas();
 const { model: M, cells: CELLS, volumes: VOLS, levels: LEVELS, edgeW: EDGE_W } = ATLAS;
 const TOTAL = M.chapters.reduce((s, c) => s + c.count, 0);
+const MAX_STEPS = 4;
 const volVar = (vi) => `var(--ml-vol${vi + 1})`;
 const treeHref = (id) => `/tree?l=${encodeURIComponent(id)}`;
 const useIsoLayoutEffect = typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
@@ -102,6 +104,7 @@ export default function KnowledgeAtlas() {
 
   const [hot, setHot] = React.useState(null);
   const [picked, setPicked] = React.useState(null);
+  const [steps, setSteps] = React.useState(1);
   const [mode, setMode] = React.useState('direct');
   const [query, setQuery] = React.useState('');
   const [drill, setDrill] = React.useState(null);
@@ -113,16 +116,31 @@ export default function KnowledgeAtlas() {
   const tileRefs = React.useRef(new Map());
 
   const focus = hot ?? picked;
+  /* 钉住一章时只留它的前后 steps 步：Map<章号, 有符号步数>，null = 看全图 */
+  const near = React.useMemo(
+    () => (picked == null ? null : neighborhoodOf(ATLAS, picked, steps)),
+    [picked, steps],
+  );
   const rel = React.useMemo(() => {
     if (focus == null) return null;
     const c = M.byN.get(focus);
-    return {
+    const out = {
       pred: new Set(c.pred),
       succ: new Set(c.succ),
       anc: mode === 'all' ? ancestorsOf(ATLAS, focus) : new Set(),
       desc: mode === 'all' ? descendantsOf(ATLAS, focus) : new Set(),
     };
-  }, [focus, mode]);
+    /* 邻域视图里按距离着色：-1 / +1 是直接先修 / 后续，更远的是 anc / desc。
+       悬停别的章时退回普通的关系预览。 */
+    if (near && focus === picked) {
+      near.forEach((d, m) => {
+        if (m === focus) return;
+        if (d < 0) (d === -1 ? out.pred : out.anc).add(m);
+        else (d === 1 ? out.succ : out.desc).add(m);
+      });
+    }
+    return out;
+  }, [focus, mode, near, picked]);
   const q = query.trim();
   const matches = React.useMemo(() => searchChapters(ATLAS, q), [q]);
   const matchSet = React.useMemo(() => new Set(matches), [matches]);
@@ -163,9 +181,22 @@ export default function KnowledgeAtlas() {
     const n = Number(new URLSearchParams(window.location.search).get('ch'));
     if (!M.byN.has(n)) return;
     setPicked(n);
-    const el = tileRefs.current.get(n);
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
   }, []);
+
+  /* ---- 钉住 / 改步数后：把这章滚到视野中央（宽屏滚页面，窄屏滚版图） ---- */
+  React.useEffect(() => {
+    if (picked == null) return undefined;
+    const el = tileRefs.current.get(picked);
+    if (!el) return undefined;
+    const raf = requestAnimationFrame(() => {
+      const reduce =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'center', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [picked, steps]);
 
   /* ---- Esc 取消 ---- */
   React.useEffect(() => {
@@ -243,10 +274,7 @@ export default function KnowledgeAtlas() {
 
   const onSearchKey = (e) => {
     if (e.key === 'Enter' && matches.length) {
-      const n = matches[0];
-      setPicked(n);
-      const el = tileRefs.current.get(n);
-      if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setPicked(matches[0]);
     } else if (e.key === 'Escape') {
       setQuery('');
     }
@@ -277,16 +305,47 @@ export default function KnowledgeAtlas() {
           />
           {q ? <span className="ml-gp-search__count">{matches.length} 章</span> : null}
         </label>
-        <div className="ml-gp-seg" role="group" aria-label="关系显示范围">
-          <button type="button" aria-pressed={mode === 'direct'} onClick={() => setMode('direct')}>
-            直接关系
-          </button>
-          <button type="button" aria-pressed={mode === 'all'} onClick={() => setMode('all')}>
-            全部来路与去向
-          </button>
-        </div>
+        {picked == null ? (
+          <div className="ml-gp-seg" role="group" aria-label="关系显示范围">
+            <button type="button" aria-pressed={mode === 'direct'} onClick={() => setMode('direct')}>
+              直接关系
+            </button>
+            <button type="button" aria-pressed={mode === 'all'} onClick={() => setMode('all')}>
+              全部来路与去向
+            </button>
+          </div>
+        ) : (
+          <>
+            <span className="ml-gp-stepper" role="group" aria-label="前后步数">
+              <button
+                type="button"
+                aria-label="少一步"
+                disabled={steps <= 1}
+                onClick={() => setSteps((s) => Math.max(1, s - 1))}
+              >
+                −
+              </button>
+              <span>
+                前后 <b>{steps}</b> 步
+              </span>
+              <button
+                type="button"
+                aria-label="多一步"
+                disabled={steps >= MAX_STEPS}
+                onClick={() => setSteps((s) => Math.min(MAX_STEPS, s + 1))}
+              >
+                +
+              </button>
+            </span>
+            <button type="button" className="ml-gp-btn ml-gp-btn--ghost" onClick={() => setPicked(null)}>
+              回到全图
+            </button>
+          </>
+        )}
         <span className="ml-atlas__stat">
-          {M.chapters.length} 章 · {TOTAL} 课 · {LEVELS.length} 级台阶
+          {near
+            ? `第 ${picked} 章 · 前后 ${steps} 步 · ${near.size} 章`
+            : `${M.chapters.length} 章 · ${TOTAL} 课 · ${LEVELS.length} 级台阶`}
         </span>
       </div>
 
@@ -304,25 +363,33 @@ export default function KnowledgeAtlas() {
                 <span>领域 ↓</span>
                 <span>台阶 →</span>
               </div>
-              {LEVELS.map((lv) => (
-                <div key={lv.ri} className="ml-atlas__colhead" style={{ '--lv': lv.ri }}>
-                  <b>{lv.name}</b>
-                  <small>
-                    {lv.label} · {lv.count} 章
-                  </small>
-                </div>
-              ))}
+              {LEVELS.map((lv) => {
+                const count = near
+                  ? M.chapters.filter((c) => near.has(c.n) && c.ring === lv.ri).length
+                  : lv.count;
+                return (
+                  <div key={lv.ri} className="ml-atlas__colhead" style={{ '--lv': lv.ri }}>
+                    <b>{lv.name}</b>
+                    <small>{near ? `${count} 章` : `${lv.label} · ${count} 章`}</small>
+                  </div>
+                );
+              })}
             </div>
 
             {VOLS.map((v) => {
-              const t = state ? tally(v.lessons, state) : null;
+              /* 邻域视图里整卷都不在前后 N 步内：这一行不占版面 */
+              const rowChs = near ? v.chapters.filter((n) => near.has(n)) : v.chapters;
+              if (near && !rowChs.length) return null;
+              const rowLessons = near ? rowChs.flatMap((n) => M.byN.get(n).lessons) : v.lessons;
+              const t = state ? tally(rowLessons, state) : null;
               return (
                 <div key={v.vi} className="ml-atlas__row" style={{ '--vol': volVar(v.vi) }}>
                   <div className="ml-atlas__rowhead">
                     <span className="ml-atlas__voln">{v.n}</span>
                     <span className="ml-atlas__volt">{v.title}</span>
                     <span className="ml-atlas__volm">
-                      {v.chapters.length} 章 · {t ? `${t.done}/${t.total}` : `${v.lessons.length} 课`}
+                      {near ? `${rowChs.length}/${v.chapters.length} 章` : `${v.chapters.length} 章`} ·{' '}
+                      {t ? `${t.done}/${t.total}` : `${rowLessons.length} 课`}
                     </span>
                     {t ? (
                       <span className="ml-atlas__volbar" aria-hidden="true">
@@ -330,25 +397,28 @@ export default function KnowledgeAtlas() {
                       </span>
                     ) : null}
                   </div>
-                  {CELLS[v.vi].map((list, ri) => (
-                    <div
-                      key={ri}
-                      className={'ml-atlas__cell' + (list.length ? '' : ' is-empty')}
-                      style={{ '--lv': ri }}
-                    >
-                      {list.map((n) => (
-                        <Tile
-                          key={n}
-                          n={n}
-                          cls={tileClass(n)}
-                          state={state}
-                          onHot={onHot}
-                          onPick={onPick}
-                          setRef={setRef}
-                        />
-                      ))}
-                    </div>
-                  ))}
+                  {CELLS[v.vi].map((list, ri) => {
+                    const shown = near ? list.filter((n) => near.has(n)) : list;
+                    return (
+                      <div
+                        key={ri}
+                        className={'ml-atlas__cell' + (shown.length ? '' : ' is-empty')}
+                        style={{ '--lv': ri }}
+                      >
+                        {shown.map((n) => (
+                          <Tile
+                            key={n}
+                            n={n}
+                            cls={tileClass(n)}
+                            state={state}
+                            onHot={onHot}
+                            onPick={onPick}
+                            setRef={setRef}
+                          />
+                        ))}
+                      </div>
+                    );
+                  })}
                 </div>
               );
             })}
@@ -394,7 +464,8 @@ export default function KnowledgeAtlas() {
 
 /* ---- 面板：没钉住任何章时 —— 读图说明 + 我的进度 ---- */
 function Overview({ ls, state, nextUp }) {
-  const cur = ls && ls.current >= 0 ? ls.current : -1;
+  /* 第 0 章（工具箱）不进版图：上次停在它那里时不显示「上次停在」 */
+  const cur = ls && ls.current >= 0 && NODES[ls.current].ch !== 0 ? ls.current : -1;
   return (
     <div className="ml-atlas__pbody">
       <p className="ml-gp-kicker">全站版图</p>
@@ -439,7 +510,8 @@ function Overview({ ls, state, nextUp }) {
               <b>往下</b>换领域，一行是一卷。
             </li>
             <li>
-              <b>悬停</b>一章，托起它的章变绿、被它托起的章变橙；<b>点击</b>钉住，看课表与来路。
+              <b>悬停</b>一章，托起它的章变绿、被它托起的章变橙；<b>点击</b>钉住：只留它的前后 N 步并居中，
+              步数可加减，「回到全图」还原。
             </li>
             <li>台阶由先修关系算出：一章的强先修永远不在它右边。</li>
           </ul>

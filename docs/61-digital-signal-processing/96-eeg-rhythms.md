@@ -331,6 +331,82 @@ print(round(mains * fs / N))
 
 </details>
 
+```lab
+{
+  "type": "mindmap",
+  "title": "脑电节律与伪迹地图 · 结构导图",
+  "root": {
+    "text": "脑电节律与伪迹地图",
+    "children": [
+      {
+        "text": "正式定义",
+        "children": [
+          {
+            "text": "桶宽",
+            "children": []
+          },
+          {
+            "text": "band",
+            "children": []
+          },
+          {
+            "text": "spectral line",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分步例题",
+        "children": [
+          {
+            "text": "1 Hz 以下的缓漂与大幅宽山",
+            "children": []
+          },
+          {
+            "text": "高频段一地毛刺",
+            "children": []
+          },
+          {
+            "text": "30 Hz 以上的窄峰或宽峰",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "一座乱麻，几根谱线与三种伪迹",
+            "children": []
+          },
+          {
+            "text": "亲手给合成脑电读峰",
+            "children": []
+          },
+          {
+            "text": "三种伪迹的谱画像",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "一位清醒睁眼的受试者，额区记录里出现 2 …",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 9. 下一站
 
 节律带认完了，伪迹也验明正身，处置单上却留着最后一行没划掉：眨眼与大脑在频率上抱团，滤波这把按频率切的刀够不着。要把它划掉，得换一把按「源」切的刀——下一课，去鸡尾酒会上学独立成分分析。

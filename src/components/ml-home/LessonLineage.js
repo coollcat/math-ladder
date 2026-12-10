@@ -55,7 +55,8 @@ function defaultFocus() {
   const last = readLast();
   if (last && last.path) {
     const i = INDEX_BY_TO.get(String(last.path).replace(/\/+$/, ''));
-    if (i != null) return i;
+    /* 第 0 章（工具箱）不进家谱：上次停在它那里也回落到默认课 */
+    if (i != null && NODES[i].ch !== 0) return i;
   }
   return INDEX_BY_ID.get(ROOT_ID) ?? 0;
 }
@@ -113,7 +114,7 @@ export default function LessonLineage() {
   const focus = React.useMemo(() => {
     const id = new URLSearchParams(location.search).get('l');
     const i = id ? INDEX_BY_ID.get(id) : undefined;
-    return i ?? fallback;
+    return i != null && NODES[i].ch !== 0 ? i : fallback;
   }, [location.search, fallback]);
 
   const [back, setBack] = React.useState(3);
@@ -172,7 +173,7 @@ export default function LessonLineage() {
             淡化已学
           </label>
         ) : null}
-        {ls && ls.current >= 0 && ls.current !== focus ? (
+        {ls && ls.current >= 0 && ls.current !== focus && NODES[ls.current].ch !== 0 ? (
           <button type="button" className="ml-gp-btn ml-gp-btn--ghost" onClick={() => goTo(ls.current)}>
             回到上次的课
           </button>

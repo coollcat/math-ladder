@@ -19,6 +19,275 @@ difficulty: 4
 
 17 门课按顺序学习：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "编码理论 · 全章导图",
+  "root": {
+    "text": "编码理论",
+    "children": [
+      {
+        "text": "通信模型与噪声",
+        "children": [
+          {
+            "text": "二元对称信道",
+            "children": []
+          },
+          {
+            "text": "拉长消息，看风险怎么长大",
+            "children": []
+          },
+          {
+            "text": "用固定种子模拟一条信道",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "冗余、检错与纠错",
+        "children": [
+          {
+            "text": "不加冗余",
+            "children": []
+          },
+          {
+            "text": "奇偶校验",
+            "children": []
+          },
+          {
+            "text": "冗余率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "重复码与多数表决",
+        "children": [
+          {
+            "text": "三重复读的错误率骤降",
+            "children": []
+          },
+          {
+            "text": "手写投票机",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "奇偶校验",
+        "children": [
+          {
+            "text": "校验子",
+            "children": []
+          },
+          {
+            "text": "二格钟面就是奇偶机器",
+            "children": []
+          },
+          {
+            "text": "编码与报警",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Hamming 距离",
+        "children": [
+          {
+            "text": "点几位，看星号长出来",
+            "children": []
+          },
+          {
+            "text": "枚举所有 3 位串的两两距离",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最近邻译码",
+        "children": [
+          {
+            "text": "译码平票",
+            "children": []
+          },
+          {
+            "text": "把八个串摆成立方体，看最近邻落谁家",
+            "children": []
+          },
+          {
+            "text": "给每个接收块列距离表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "线性码",
+        "children": [
+          {
+            "text": "两个基码字，摊开一整座码本",
+            "children": []
+          },
+          {
+            "text": "用基向量生成整座码本",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "生成矩阵与校验矩阵",
+        "children": [
+          {
+            "text": "一条流水线从消息走到校验子",
+            "children": []
+          },
+          {
+            "text": "\\mathbb F_2 矩阵流水线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Hamming(7,4) 码",
+        "children": [
+          {
+            "text": "角色",
+            "children": []
+          },
+          {
+            "text": "三条奇偶方程拼出一个门牌号",
+            "children": []
+          },
+          {
+            "text": "校验子地址机",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "纠错能力与最小距离",
+        "children": [
+          {
+            "text": "让程序找短板",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卷积码直观预告",
+        "children": [
+          {
+            "text": "把状态机画成网格图",
+            "children": []
+          },
+          {
+            "text": "一步步推进状态机",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "循环码与多项式视角",
+        "children": [
+          {
+            "text": "生成多项式",
+            "children": []
+          },
+          {
+            "text": "最高次",
+            "children": []
+          },
+          {
+            "text": "三格钟面模拟位置轮换",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "LDPC 思想预告",
+        "children": [
+          {
+            "text": "让检查节点互相传话，自己把错找出来",
+            "children": []
+          },
+          {
+            "text": "把校验子当线索指纹",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Reed-Solomon 码",
+        "children": [
+          {
+            "text": "不是",
+            "children": []
+          },
+          {
+            "text": "不要拿一套的 g 去配另一套的伴随式",
+            "children": []
+          },
+          {
+            "text": "求值码",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Polar 码与 Turbo 码：靠迭代逼近香农极限",
+        "children": [
+          {
+            "text": "码率",
+            "children": []
+          },
+          {
+            "text": "每比特信噪比",
+            "children": []
+          },
+          {
+            "text": "信道容量（BEC）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "信息论衔接：冗余与熵预告",
+        "children": [
+          {
+            "text": "二元熵的小山峰",
+            "children": []
+          },
+          {
+            "text": "用 math.log2 把熵算出来",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "编码理论方法地图",
+        "children": [
+          {
+            "text": "码率",
+            "children": []
+          },
+          {
+            "text": "最小距离",
+            "children": []
+          },
+          {
+            "text": "约束长度 / 图规模",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [通信模型与噪声](./10-channel-model.md)——噪声如何被建模成长期风险？
 2. [冗余、检错与纠错](./15-redundancy-detection.md)——备用线索要买多少，买到哪种能力？
 3. [重复码与多数表决](./20-repetition-code.md)——最朴素的纠错边界在哪里？
@@ -54,7 +323,7 @@ difficulty: 4
 
 :::note[生产状态]
 
-本章首批 16 门正式课已完成并通过课程闭环校验。
+本章 17 门正式课已全部完成并通过课程闭环校验。
 
 :::
 

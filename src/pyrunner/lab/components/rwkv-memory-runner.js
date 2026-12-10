@@ -67,7 +67,7 @@ export default function render(host, spec) {
         dur: 4.0,
       },
       {
-        caption: '第四幕：RWKV 的关键不是“只会按固定比例漏水”。token shift 与内容门控可以让重要信息获得更高保留权重，再通过可并行训练的重写保留效率。',
+        caption: '第四幕：RWKV 的关键不是“只会按固定比例漏水”。token shift 让门控看到相邻上下文，内容门控与数据相关衰减再决定重要信息保留多久，最后靠可并行训练的重写保住效率。',
         dur: 4.4,
       },
       {

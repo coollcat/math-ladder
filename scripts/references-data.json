@@ -46,6 +46,15 @@
       "g": "原著",
       "d": "把印度-阿拉伯数码与分数记法带进欧洲，四则运算从此摆脱算盘。",
       "p": "https://en.wikipedia.org/wiki/Liber_Abaci"
+    },
+    {
+      "t": "Brāhmasphuṭasiddhānta",
+      "a": "Brahmagupta（婆罗摩笈多）",
+      "y": "628",
+      "v": "7 世纪印度的算术与代数经典",
+      "g": "原著",
+      "d": "最早系统给出负数运算法则，与「减法与负数」「乘法与分配律」两课互通。",
+      "p": "https://en.wikipedia.org/wiki/Br%C4%81hmasphu%E1%B9%ADasiddh%C4%81nta"
     }
   ],
   "02-fractions": [
@@ -160,6 +169,15 @@
       "g": "论文",
       "d": "从「解析式」到「任意对应」：函数定义的三次扩容，本站第 6 章的直接脚注。",
       "p": "https://en.wikipedia.org/wiki/Function_(mathematics)"
+    },
+    {
+      "t": "Conics",
+      "a": "Apollonius of Perga（阿波罗尼奥斯）",
+      "y": "约公元前 200 年",
+      "v": "古希腊圆锥曲线集大成之作",
+      "g": "原著",
+      "d": "「圆锥曲线：椭圆、双曲线与抛物线」一课的源头，也滋养参数方程与轨迹方程。",
+      "p": "https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/"
     }
   ],
   "07-trigonometry": [
@@ -201,6 +219,15 @@
       "g": "原著",
       "d": "阿基里斯追不上乌龟？数列求和给出两千年后的答案。",
       "p": "https://en.wikipedia.org/wiki/Zeno%27s_paradoxes"
+    },
+    {
+      "t": "Traité du triangle arithmétique",
+      "a": "Blaise Pascal（帕斯卡）",
+      "y": 1654,
+      "v": "帕斯卡 1654 年的组合求和专著",
+      "g": "专著",
+      "d": "与「二项式定理与杨辉三角」「数学归纳法」直接相关，是递推求和的雏形。",
+      "p": "https://gallica.bnf.fr/ark:/12148/btv1b86262012.texteImage"
     }
   ],
   "09-probability": [
@@ -223,6 +250,15 @@
       "d": "正态曲线在抛硬币极限里首次现身，中心极限定理的序章。",
       "p": "https://en.wikipedia.org/wiki/The_Doctrine_of_Chances",
       "f": "https://archive.org/download/doctrinechances00moivgoog/doctrinechances00moivgoog.pdf"
+    },
+    {
+      "t": "Théorie analytique des probabilités",
+      "a": "Pierre-Simon Laplace（拉普拉斯）",
+      "y": 1812,
+      "v": "拉普拉斯概率论的公理化前身",
+      "g": "专著",
+      "d": "概率、大数定律与期望的经典源头，对应「概率与大数定律」「期望」两课。",
+      "p": "https://gallica.bnf.fr/ark:/12148/btv1b8625611h"
     }
   ],
   "10-numbertheory": [
@@ -281,6 +317,15 @@
       "g": "论文",
       "d": "任意矩阵都能拆成「旋转-缩放-旋转」，数据科学里最重要的分解。",
       "p": "https://en.wikipedia.org/wiki/Singular_value_decomposition"
+    },
+    {
+      "t": "Introduction to Linear Algebra",
+      "a": "Gilbert Strang",
+      "y": 1993,
+      "v": "MIT 线代名课配套教材",
+      "g": "教材",
+      "d": "贯穿「矩阵」「矩阵乘法」「逆矩阵」「投影」诸课，是本章的主干读本。",
+      "p": "https://wellesleycambridge.com/books/introduction-to-linear-algebra-6th-edition"
     }
   ],
   "12-complex": [
@@ -301,6 +346,15 @@
       "g": "原著",
       "d": "指数与圆周运动的相遇：e 的 i 次方等于余弦加 i 倍正弦。",
       "p": "https://en.wikipedia.org/wiki/Euler%27s_formula"
+    },
+    {
+      "t": "Visual Complex Analysis",
+      "a": "Tristan Needham",
+      "y": 1997,
+      "v": "几何直观派复分析教材",
+      "g": "教材",
+      "d": "把复数乘法讲成旋转＋伸缩，贴合「复平面与共轭」「欧拉公式」「单位根」诸课。",
+      "p": "http://usf.usfca.edu/vca/"
     }
   ],
   "13-derivatives": [
@@ -331,6 +385,15 @@
       "g": "论文",
       "d": "处处连续却处处不可导：直觉的失败逼出了 epsilon-delta 的严格语言。",
       "p": "https://en.wikipedia.org/wiki/Weierstrass_function"
+    },
+    {
+      "t": "Calculus",
+      "a": "Michael Spivak",
+      "y": 1967,
+      "v": "以证明为主的微积分经典",
+      "g": "教材",
+      "d": "从极限到求导法则的严格讲法，对应「无穷逼近与极限」「导数」「链式法则」等课。",
+      "p": "https://assets.cambridge.org/97805218/67443/frontmatter/9780521867443_frontmatter.pdf"
     }
   ],
   "14-integrals": [
@@ -351,6 +414,15 @@
       "g": "论文",
       "d": "「分割-求和-取极限」写成严格定义，积分第一次有了现代模样。",
       "p": "https://en.wikipedia.org/wiki/Riemann_integral"
+    },
+    {
+      "t": "Calculus, Vol. 1",
+      "a": "Tom M. Apostol",
+      "y": 1967,
+      "v": "含积分理论的经典微积分教材",
+      "g": "教材",
+      "d": "黎曼和与基本定理讲得最细，对应「面积与黎曼和」「微积分基本定理」「换元」「分部积分」。",
+      "p": "https://www.wiley.com/en-us/calculus-volume-1-2nd-edition-p-9781119496731"
     }
   ],
   "15-series-taylor": [
@@ -372,6 +444,15 @@
       "g": "论文",
       "d": "同一思想被多人反复逼近：级数展开从特殊技巧长成标准工具的过程。",
       "p": "https://en.wikipedia.org/wiki/Brook_Taylor"
+    },
+    {
+      "t": "Theorie und Anwendung der unendlichen Reihen",
+      "a": "Konrad Knopp",
+      "y": 1922,
+      "v": "无穷级数理论德文经典",
+      "g": "教材",
+      "d": "收敛判别与幂级数的标准读本，对应「收敛判别法」「幂级数」「泰勒级数」三课。",
+      "p": "https://link.springer.com/book/10.1007/978-3-662-41871-0"
     }
   ],
   "16-fourier": [
@@ -402,6 +483,15 @@
       "g": "论文",
       "d": "方波边缘那跳不过去的 9% 过冲：傅里叶级数逼近的诚实边界。",
       "p": "https://en.wikipedia.org/wiki/Gibbs_phenomenon"
+    },
+    {
+      "t": "Sur la convergence des séries trigonométriques qui servent à représenter une fonction arbitraire entre des limites données",
+      "a": "Peter Gustav Lejeune Dirichlet",
+      "y": 1829,
+      "v": "Crelle 杂志 1829 年原文",
+      "g": "论文",
+      "d": "首次严格讨论傅里叶级数收敛性，对应「傅里叶系数公式」「方波合成与吉布斯现象」。",
+      "p": "https://www.degruyterbrill.com/document/doi/10.1515/crll.1829.4.157/html"
     }
   ],
   "17-what-next": [
@@ -505,7 +595,7 @@
     {
       "t": "Implicit function theorem（隐函数定理）",
       "a": "Cauchy → Goursat 等严格化",
-      "y": "19 世纪",
+      "y": "19–20 世纪",
       "v": "多元分析基础",
       "g": "论文",
       "d": "什么时候方程组「暗中」定义了一个好函数：雅可比矩阵的判断力。",
@@ -534,11 +624,20 @@
     {
       "t": "Principal component analysis（主成分分析）",
       "a": "Pearson (1901), Hotelling (1933)",
-      "y": 1901,
+      "y": "1901 / 1933",
       "v": "统计与线性代数的交叉口",
       "g": "论文",
       "d": "找方差最大的投影方向：协方差矩阵特征值的杀手级应用。",
       "p": "https://en.wikipedia.org/wiki/Principal_component_analysis"
+    },
+    {
+      "t": "Matrix Computations",
+      "a": "Gene H. Golub、Charles F. Van Loan",
+      "y": 1983,
+      "v": "数值线代的权威手册",
+      "g": "教材",
+      "d": "覆盖「LU 分解」「QR 分解」「SVD 与低秩近似」「条件数与数值稳定性」等课。",
+      "p": "https://www.press.jhu.edu/books/title/10678/matrix-computations"
     }
   ],
   "22-ode-dynamics": [
@@ -597,6 +696,15 @@
       "g": "论文",
       "d": "一步不能跨得太远：数值稳定性与信息传播速度的匹配条件。",
       "p": "https://en.wikipedia.org/wiki/Courant%E2%80%93Friedrichs%E2%80%93Lewy_condition"
+    },
+    {
+      "t": "Partial Differential Equations",
+      "a": "Lawrence C. Evans",
+      "y": 1998,
+      "v": "研究生 PDE 标准教材",
+      "g": "教材",
+      "d": "热方程、波动方程与分离变量的系统来源，对应「一维热方程」「波动方程」「特征函数与边界」等课。",
+      "p": "http://www.ams.org/books/gsm/019/"
     }
   ],
   "24-complex-analysis": [
@@ -607,7 +715,8 @@
       "v": "复分析核心定理",
       "g": "论文",
       "d": "边界一圈定内部所有值：复函数的刚性第一次显形。",
-      "p": "https://en.wikipedia.org/wiki/Cauchy%27s_integral_formula"
+      "p": "https://en.wikipedia.org/wiki/Cauchy%27s_integral_formula",
+      "f": "https://www.numdam.org/item/AMPA_1825-1826__16__97_0.pdf"
     },
     {
       "t": "Riemann surface（黎曼面）",
@@ -626,6 +735,15 @@
       "g": "论文",
       "d": "允许负幂次的级数展开：孤立奇点分类的手术刀。",
       "p": "https://en.wikipedia.org/wiki/Laurent_series"
+    },
+    {
+      "t": "Complex Analysis",
+      "a": "Lars V. Ahlfors",
+      "y": 1953,
+      "v": "复分析学科奠基教材",
+      "g": "教材",
+      "d": "围道积分与留数的经典讲法，对应「围道积分」「Cauchy 积分公式」「留数定理」诸课。",
+      "p": "https://books.google.com/books/about/Complex_analysis.html?id=2MRuus-5GGoC"
     }
   ],
   "25-measure-lebesgue": [
@@ -655,6 +773,15 @@
       "g": "原著",
       "d": "用测度论为概率立宪：随机现象从此有严格的数学舞台。",
       "p": "https://en.wikipedia.org/wiki/Probability_axioms"
+    },
+    {
+      "t": "Measure Theory",
+      "a": "Paul R. Halmos",
+      "y": 1950,
+      "v": "Van Nostrand 1950 初版",
+      "g": "教材",
+      "d": "覆盖 σ-代数、外测度、可测函数与勒贝格积分，是收敛定理与 Fubini 的经典教材。",
+      "p": "https://archive.org/details/measuretheory0000paul_c1q7"
     }
   ],
   "26-functional-analysis": [
@@ -684,6 +811,15 @@
       "g": "论文",
       "d": "每个连续线性泛函都来自一个内积：空间与它的对偶可以互相翻译。",
       "p": "https://en.wikipedia.org/wiki/Riesz_representation_theorem"
+    },
+    {
+      "t": "Functional Analysis, Sobolev Spaces and Partial Differential Equations",
+      "a": "Haïm Brezis",
+      "y": 2010,
+      "v": "泛函分析与 Sobolev 标准教材",
+      "g": "教材",
+      "d": "Banach 与 Hilbert 空间的主干读本，对应「Lp 空间」「正交基与投影」等课。",
+      "p": "https://link.springer.com/book/10.1007/978-0-387-70914-7"
     }
   ],
   "27-logic-sets": [
@@ -714,6 +850,15 @@
       "g": "论文",
       "d": "足够强的自洽系统必有不可证的真命题：数学证明的边界第一次被画出来。",
       "p": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems"
+    },
+    {
+      "t": "Principia Mathematica",
+      "a": "Alfred North Whitehead, Bertrand Russell",
+      "y": 1910,
+      "v": "Cambridge 1910 年三卷本",
+      "g": "原著",
+      "d": "命题逻辑、谓词与集合运算的历史源头，也通向关系、函数与基数。",
+      "p": "https://archive.org/details/cu31924001575244"
     }
   ],
   "28-combinatorics": [
@@ -743,6 +888,15 @@
       "g": "论文",
       "d": "把数列装进幂级数里：计数问题变成代数运算的魔法。",
       "p": "https://en.wikipedia.org/wiki/Generating_function"
+    },
+    {
+      "t": "Enumerative Combinatorics, Volume 1",
+      "a": "Richard P. Stanley",
+      "y": 1986,
+      "v": "MIT 作者主页，可免费下载",
+      "g": "教材",
+      "d": "排列组合、容斥、递推、生成函数与 Catalan/Stirling 数的系统教材。",
+      "p": "https://math.mit.edu/~rstan/ec/"
     }
   ],
   "29-graph-theory": [
@@ -771,7 +925,17 @@
       "v": "随机图论奠基文献",
       "g": "论文",
       "d": "随机连边的图何时突然「连通」：网络科学的先声。",
-      "p": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model"
+      "p": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model",
+      "f": "https://www.renyi.hu/~p_erdos/1959-11.pdf"
+    },
+    {
+      "t": "Graph Theory",
+      "a": "Frank Harary",
+      "y": 1969,
+      "v": "Addison-Wesley 1969",
+      "g": "教材",
+      "d": "从图的定义到树、连通、着色、匹配与平面图，全章主干可对照。",
+      "p": "https://archive.org/details/graphtheory0000hara"
     }
   ],
   "30-algorithms": [
@@ -802,6 +966,15 @@
       "g": "论文",
       "d": "用取余直接算出存储位置：以空间换时间的经典交易。",
       "p": "https://en.wikipedia.org/wiki/Hash_function"
+    },
+    {
+      "t": "Introduction to Algorithms",
+      "a": "Cormen、Leiserson、Rivest、Stein",
+      "y": 2009,
+      "v": "算法领域最经典教材",
+      "g": "教材",
+      "d": "渐近记号、分治、动态规划、排序下界与图算法诸课的通用参考。",
+      "p": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
     }
   ],
   "31-automata": [
@@ -832,6 +1005,15 @@
       "g": "论文",
       "d": "语言强度分四级，每级对应一台能力递增的自动机。",
       "p": "https://en.wikipedia.org/wiki/Chomsky_hierarchy"
+    },
+    {
+      "t": "Introduction to Automata Theory, Languages, and Computation",
+      "a": "Hopcroft、Motwani、Ullman",
+      "y": 2006,
+      "v": "自动机理论标准教材",
+      "g": "教材",
+      "d": "DFA/NFA、泵引理、下推自动机与 CYK 的经典来源。",
+      "p": "https://www.pearson.com/en-us/subject-catalog/p/introduction-to-automata-theory-languages-and-computation/P200000003517/9780321455369"
     }
   ],
   "32-computability": [
@@ -861,6 +1043,15 @@
       "g": "论文",
       "d": "程序的一切「非平凡语义性质」都不可判定：静态分析的天然天花板。",
       "p": "https://en.wikipedia.org/wiki/Rice%27s_theorem"
+    },
+    {
+      "t": "The Complexity of Theorem-Proving Procedures",
+      "a": "Stephen A. Cook",
+      "y": 1971,
+      "v": "NP 完全性的奠基论文",
+      "g": "论文",
+      "d": "定义 P、NP 并证明 SAT 是 NP 完全的，对应「P 与 NP」「NP 完全性」「SAT 与 3-SAT」诸课。",
+      "p": "https://www.cs.toronto.edu/~sacook/homepage/1971.pdf"
     }
   ],
   "33-algebraic-structures": [
@@ -890,6 +1081,15 @@
       "g": "论文",
       "d": "环、理想、模的公理化：现代抽象代数的骨架出自她的手笔。",
       "p": "https://en.wikipedia.org/wiki/Emmy_Noether"
+    },
+    {
+      "t": "Théorèmes sur les groupes de substitutions",
+      "a": "Ludwig Sylow",
+      "y": 1872,
+      "v": "Springer《数学年刊》原文",
+      "g": "论文",
+      "d": "对应《Sylow 定理》与《子群与阶》两课：素数幂子群的存在与计数。",
+      "p": "https://link.springer.com/article/10.1007/BF01442913"
     }
   ],
   "34-cryptography": [
@@ -919,7 +1119,17 @@
       "v": "公钥加密经典方案",
       "g": "论文",
       "d": "「大数分解很难」这个假设撑起了互联网的保密通信。",
-      "p": "https://en.wikipedia.org/wiki/RSA_(cryptosystem)"
+      "p": "https://en.wikipedia.org/wiki/RSA_(cryptosystem)",
+      "f": "https://people.csail.mit.edu/rivest/Rsapaper.pdf"
+    },
+    {
+      "t": "Communication Theory of Secrecy Systems",
+      "a": "Claude E. Shannon",
+      "y": 1949,
+      "v": "BSTJ 1949 年论文",
+      "g": "论文",
+      "d": "完美保密与一次一密的理论源头，也支撑威胁模型和对称加密。",
+      "p": "https://archive.org/details/bstj28-4-656"
     }
   ],
   "35-coding-theory": [
@@ -946,10 +1156,19 @@
       "t": "Reed–Solomon error correction（里德-所罗门码）",
       "a": "Irving Reed, Gustave Solomon",
       "y": 1960,
-      "v": " Polynomial Codes over Certain Finite Fields",
+      "v": "Polynomial Codes over Certain Finite Fields",
       "g": "论文",
       "d": "用多项式插值思想造码：光盘、二维码与深空通信的共同保护伞。",
       "p": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction"
+    },
+    {
+      "t": "The Theory of Error-Correcting Codes",
+      "a": "F. J. MacWilliams、N. J. A. Sloane",
+      "y": 1977,
+      "v": "Elsevier 经典编码教材",
+      "g": "教材",
+      "d": "对应《线性码》《生成矩阵与校验矩阵》《循环码与多项式视角》三课。",
+      "p": "https://shop.elsevier.com/books/the-theory-of-error-correcting-codes/macwilliams/978-0-444-85193-2"
     }
   ],
   "36-probability-advanced": [
@@ -965,7 +1184,7 @@
     {
       "t": "Central limit theorem（中心极限定理）",
       "a": "de Moivre → Laplace → Lindeberg",
-      "y": "1718–1922 逐步完善",
+      "y": "1733–1922",
       "v": "概率论核心定理",
       "g": "论文",
       "d": "不管总体长什么样，均值都趋于正态：正态分布无处不在的原因。",
@@ -979,6 +1198,15 @@
       "g": "论文",
       "d": "频率如何一步步压向概率：弱收敛与强收敛的分界。",
       "p": "https://en.wikipedia.org/wiki/Law_of_large_numbers"
+    },
+    {
+      "t": "An Introduction to Probability Theory and Its Applications",
+      "a": "William Feller",
+      "y": 1950,
+      "v": "Wiley 概率论经典教材",
+      "g": "教材",
+      "d": "对应《大数定律与中心极限定理》《期望、方差与矩》《离散分布四大家族》。",
+      "p": "https://www.wiley.com/en-us/An+Introduction+to+Probability+Theory+and+Its+Applications%2C+Volume+1-p-9780471257080"
     }
   ],
   "37-stochastic-processes": [
@@ -1008,6 +1236,15 @@
       "g": "论文",
       "d": "正矩阵必有正主特征向量：马尔可夫链收敛性的幕后英雄。",
       "p": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem"
+    },
+    {
+      "t": "Differential-Space",
+      "a": "Norbert Wiener",
+      "y": 1923,
+      "v": "1923 年布朗运动奠基论文",
+      "g": "论文",
+      "d": "对应《布朗运动入门》一课：维纳过程作为连续弥漫的原型。",
+      "p": "https://onlinelibrary.wiley.com/doi/10.1002/sapm192321131"
     }
   ],
   "38-statistical-inference": [
@@ -1037,6 +1274,15 @@
       "g": "论文",
       "d": "用重抽样模拟「再来一次」：计算机时代的统计推断。",
       "p": "https://en.wikipedia.org/wiki/Bootstrapping_(statistics)"
+    },
+    {
+      "t": "The Probable Error of a Mean",
+      "a": "W. S. Gosset（Student）",
+      "y": 1908,
+      "v": "Biometrika 1908 原文",
+      "g": "论文",
+      "d": "对应《t 检验》一课：小样本均值分布与 t 分布的源头。",
+      "p": "https://www.york.ac.uk/depts/maths/histstat/student.pdf"
     }
   ],
   "39-bayesian-stats": [
@@ -1047,13 +1293,13 @@
       "v": "皇家学会哲学汇刊（遗作）",
       "g": "论文",
       "d": "逆概率的原始论证：从结果反推原因的数学首次成型。",
-      "p": "https://en.wikipedia.org/wiki/An_Essay_towards_Solving_a_Problem_in_the_Doctrine_of_Chances",
+      "p": "https://en.wikipedia.org/wiki/An_Essay_Towards_Solving_a_Problem_in_the_Doctrine_of_Chances",
       "f": "https://archive.org/download/philtrans09948070/09948070.pdf"
     },
     {
       "t": "Metropolis–Hastings algorithm（MH 算法）",
       "a": "Metropolis (1953), Hastings (1970)",
-      "y": 1953,
+      "y": "1953 / 1970",
       "v": "MCMC 采样奠基文献",
       "g": "论文",
       "d": "按接受概率随机游走：让 impossible 的积分变成可模拟的实验。",
@@ -1069,6 +1315,15 @@
       "d": "在「猜测-更新」循环里爬向极大似然：缺失数据的通用引擎。",
       "p": "https://en.wikipedia.org/wiki/Expectation%E2%80%93maximization_algorithm",
       "f": "https://web.mit.edu/6.435/www/Dempster77.pdf"
+    },
+    {
+      "t": "Theory of Probability",
+      "a": "Harold Jeffreys",
+      "y": 1939,
+      "v": "Oxford 贝叶斯经典专著",
+      "g": "专著",
+      "d": "对应《先验与后验》《频率派与贝叶斯》《边际似然与模型比较》三课。",
+      "p": "https://www.york.ac.uk/depts/maths/histstat/jeffreys.pdf"
     }
   ],
   "40-information-theory": [
@@ -1100,6 +1355,15 @@
       "g": "论文",
       "d": "用「最短描述长度」重新定义信息量：随机性与可压缩性的理论极限。",
       "p": "https://en.wikipedia.org/wiki/Kolmogorov_complexity"
+    },
+    {
+      "t": "Elements of Information Theory",
+      "a": "Thomas M. Cover、Joy A. Thomas",
+      "y": 2006,
+      "v": "Wiley 信息论标准教材",
+      "g": "教材",
+      "d": "对应《熵：不确定性的期望》《互信息》《信道与噪声》与《编码与压缩的下界》。",
+      "p": "https://www.wiley.com/en-us/Elements+of+Information+Theory%2C+2nd+Edition-p-9780471748823"
     }
   ],
   "41-learning-theory": [
@@ -1130,6 +1394,15 @@
       "d": "性能随参数、数据、算力的幂律展开：大模型时代的路线图。",
       "p": "https://arxiv.org/abs/2001.08361",
       "f": "https://arxiv.org/pdf/2001.08361"
+    },
+    {
+      "t": "Understanding Machine Learning: From Theory to Algorithms",
+      "a": "Shai Shalev-Shwartz、Shai Ben-David",
+      "y": 2014,
+      "v": "Cambridge 学习理论教材",
+      "g": "教材",
+      "d": "对应《学习问题的形式化：经验风险最小化》《VC 维与 shattering》《PAC 学习框架》。",
+      "p": "https://www.cambridge.org/core/books/understanding-machine-learning/3059695661405D25673058E43C8BE2A6"
     }
   ],
   "42-causal-inference": [
@@ -1159,6 +1432,15 @@
       "g": "论文",
       "d": "因果效应 = 两种潜在结果的差：随机对照试验的数学骨架。",
       "p": "https://en.wikipedia.org/wiki/Rubin_causal_model"
+    },
+    {
+      "t": "Causal Inference: What If",
+      "a": "Miguel A. Hernán, James M. Robins",
+      "y": 2020,
+      "v": "作者官网免费公开全书",
+      "g": "教材",
+      "d": "系统覆盖因果图、do 算子、后门调整、反事实与工具变量的教材。",
+      "p": "https://miguelhernan.org/whatifbook"
     }
   ],
   "43-optimization": [
@@ -1199,6 +1481,15 @@
       "g": "论文",
       "d": "沿多面体棱边走向最优：规划论的诞生与运筹学的开端。",
       "p": "https://en.wikipedia.org/wiki/Simplex_algorithm"
+    },
+    {
+      "t": "Numerical Optimization",
+      "a": "Jorge Nocedal、Stephen J. Wright",
+      "y": 2006,
+      "v": "Springer 数值优化标准教材",
+      "g": "教材",
+      "d": "对应《梯度下降、学习率与收敛》《牛顿法与拟牛顿》《KKT 条件与对偶问题》三课。",
+      "p": "https://link.springer.com/book/10.1007/978-0-387-40065-5"
     }
   ],
   "44-numerical-analysis": [
@@ -1228,6 +1519,15 @@
       "g": "论文",
       "d": "用随机撒点逼近积分与期望：曼哈顿计划里长出的计算哲学。",
       "p": "https://en.wikipedia.org/wiki/Monte_Carlo_method"
+    },
+    {
+      "t": "Numerical Linear Algebra",
+      "a": "Lloyd N. Trefethen、David Bau",
+      "y": 1997,
+      "v": "SIAM 数值线性代数经典",
+      "g": "教材",
+      "d": "对应《直接法：LU 分解与 Cholesky》《正交化：QR 分解与最小二乘》《特征值的数值解法》。",
+      "p": "https://people.maths.ox.ac.uk/~trefethen/text.html"
     }
   ],
   "45-ml-math": [
@@ -1257,6 +1557,15 @@
       "g": "论文",
       "d": "给分类器的打分再过一层 sigmoid：概率校准的起点。",
       "p": "https://en.wikipedia.org/wiki/Platt_scaling"
+    },
+    {
+      "t": "The Elements of Statistical Learning",
+      "a": "Hastie、Tibshirani、Friedman",
+      "y": 2009,
+      "v": "Springer 统计学习经典教材",
+      "g": "教材",
+      "d": "对应《线性回归：从数据到预测线》《L1、L2 正则化与稀疏性》《核技巧与 SVM 大间隔》。",
+      "p": "https://hastie.su.domains/ElemStatLearn/aboutbook.html"
     }
   ],
   "46-deep-learning": [
@@ -1267,7 +1576,8 @@
       "v": "Nature",
       "g": "论文",
       "d": "链式法则逐层传误差：多层网络真正能训练的开端。",
-      "p": "https://en.wikipedia.org/wiki/Backpropagation"
+      "p": "https://en.wikipedia.org/wiki/Backpropagation",
+      "f": "http://www.cs.toronto.edu/~hinton/absps/naturebp.pdf"
     },
     {
       "t": "Deep Residual Learning（ResNet）",
@@ -1298,6 +1608,15 @@
       "d": "训练时随机关掉一部分神经元：集成思想防过拟合。",
       "p": "https://en.wikipedia.org/wiki/Dropout_(neural_networks)",
       "f": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+    },
+    {
+      "t": "Deep Learning",
+      "a": "Goodfellow、Bengio、Courville",
+      "y": 2016,
+      "v": "MIT Press「花书」",
+      "g": "教材",
+      "d": "对应《反向传播：梯度的回传流水线》《初始化、对称性与梯度尺度》《BatchNorm 与 LayerNorm》。",
+      "p": "https://www.deeplearningbook.org/"
     }
   ],
   "47-transformer": [
@@ -1430,6 +1749,24 @@
       "d": "RWKV 后续世代把标量状态扩展到矩阵值状态，并强化动态递推与数据相关门控。",
       "p": "https://arxiv.org/abs/2404.05892",
       "f": "https://arxiv.org/pdf/2404.05892"
+    },
+    {
+      "t": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "a": "MiniMax 团队",
+      "y": 2026,
+      "v": "arXiv:2612.11484（技术报告）",
+      "g": "论文",
+      "d": "2.74T 总参数、66B 激活的原生多模态 MoE，1M token 上下文窗口：讲 MoE、注意力与长上下文效率时可直接对照。",
+      "p": "https://arxiv.org/abs/2612.11484"
+    },
+    {
+      "t": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "a": "Bahdanau、Cho、Bengio",
+      "y": 2014,
+      "v": "ICLR 2015 注意力原论文",
+      "g": "论文",
+      "d": "对应《注意力：查询、键、值》与《自注意力手算》：注意力机制的起点。",
+      "p": "https://arxiv.org/abs/1409.0473"
     }
   ],
   "48-embeddings-geometry": [
@@ -1461,7 +1798,16 @@
       "g": "论文",
       "d": "共现矩阵 + 降维：词向量的另一条统计路线。",
       "p": "https://en.wikipedia.org/wiki/GloVe",
-      "f": "https://nlp.stanford.edu/pubs/glove.pdf"
+      "f": "https://aclanthology.org/D14-1162.pdf"
+    },
+    {
+      "t": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
+      "a": "Yu. A. Malkov、D. A. Yashunin",
+      "y": 2016,
+      "v": "HNSW 分层图检索原论文",
+      "g": "论文",
+      "d": "对应《近似最近邻：十亿向量里毫秒级找邻居》一课：分层图索引。",
+      "p": "https://arxiv.org/abs/1603.09320"
     }
   ],
   "49-generative-models": [
@@ -1533,6 +1879,15 @@
       "g": "论文",
       "d": "「把土堆搬成规划后的形状」的最优方案：Wasserstein 距离的源头。",
       "p": "https://en.wikipedia.org/wiki/Leonid_Kantorovich"
+    },
+    {
+      "t": "Probabilistic Machine Learning: Advanced Topics",
+      "a": "Kevin P. Murphy",
+      "y": 2023,
+      "v": "MIT Press 2023 教材",
+      "g": "教材",
+      "d": "对应《变分推断、ELBO 与 VAE》《Normalizing Flow》《Score matching 直觉》三课。",
+      "p": "https://mitpress.ublish.com/book/probabilistic-machine-learning-advanced-topics"
     }
   ],
   "50-reinforcement-learning": [
@@ -1593,6 +1948,15 @@
       "d": "证明语言模型自己就是隐式奖励模型：偏好对齐省掉 RL 的复杂管线。",
       "p": "https://arxiv.org/abs/2305.18290",
       "f": "https://arxiv.org/pdf/2305.18290"
+    },
+    {
+      "t": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+      "a": "Ronald J. Williams",
+      "y": 1992,
+      "v": "机器学习期刊 1992 论文",
+      "g": "论文",
+      "d": "对应《REINFORCE 策略梯度》《Baseline 与方差降低》两课。",
+      "p": "https://link.springer.com/doi/10.1007/BF00992696"
     }
   ],
   "51-game-theory": [
@@ -1632,6 +1996,15 @@
       "d": "按平均边际贡献分蛋糕：合作博弈的公平分配唯一解。",
       "p": "https://en.wikipedia.org/wiki/Shapley_value",
       "f": "https://www.rand.org/content/dam/rand/pubs/papers/2021/P295.pdf"
+    },
+    {
+      "t": "Theory of Games and Economic Behavior",
+      "a": "John von Neumann、Oskar Morgenstern",
+      "y": 1944,
+      "v": "Princeton 博弈论奠基专著",
+      "g": "专著",
+      "d": "对应《收益矩阵与占优策略》《纳什均衡》《零和博弈与 minimax》三课。",
+      "p": "https://press.princeton.edu/books/paperback/9780691130613/theory-of-games-and-economic-behavior"
     }
   ],
   "52-control": [
@@ -1670,6 +2043,15 @@
       "g": "论文",
       "d": "连续时间最优性的必要条件：变分法在控制里的化身。",
       "p": "https://en.wikipedia.org/wiki/Pontryagin%27s_maximum_principle"
+    },
+    {
+      "t": "Feedback Systems: An Introduction for Scientists and Engineers",
+      "a": "Åström & Murray（奥斯特罗姆、默里）",
+      "y": 2008,
+      "v": "反馈系统入门经典教材",
+      "g": "教材",
+      "d": "开环/闭环、PID、可控性、LQR 与卡尔曼滤波多课的理论母本。",
+      "p": "https://authors.library.caltech.edu/records/yzs24-xsx88"
     }
   ],
   "53-graphs-networks": [
@@ -1711,6 +2093,15 @@
       "d": "给邻居分配注意力权重：重要的邻居多听几句。",
       "p": "https://arxiv.org/abs/1710.10903",
       "f": "https://arxiv.org/pdf/1710.10903"
+    },
+    {
+      "t": "Spectral Graph Theory",
+      "a": "Fan R. K. Chung",
+      "y": 1997,
+      "g": "专著",
+      "v": "美国数学会谱图论专著",
+      "d": "与「Laplacian 矩阵」「特征值与谱布局」「谱聚类直觉」相关。",
+      "p": "https://fanchung.ucsd.edu/research/outline.html"
     }
   ],
   "54-trustworthy-ai": [
@@ -1753,6 +2144,15 @@
       "d": "沙普利值走进机器学习：特征贡献的统一度量框架。",
       "p": "https://arxiv.org/abs/1705.07874",
       "f": "https://arxiv.org/pdf/1705.07874"
+    },
+    {
+      "t": "On Calibration of Modern Neural Networks",
+      "a": "Guo、Pleiss、Sun、Weinberger",
+      "y": 2017,
+      "v": "现代神经网络校准研究经典",
+      "g": "论文",
+      "d": "第 10 课可靠性图与 ECE、第 50 课分布偏移、第 80 课监控清单的原始出处。",
+      "p": "https://arxiv.org/abs/1706.04599"
     }
   ],
   "55-scientific-ml": [
@@ -1785,6 +2185,15 @@
       "d": "在傅里叶空间学积分核：学「解算子」而非单个解，快三个数量级。",
       "p": "https://arxiv.org/abs/2010.08895",
       "f": "https://arxiv.org/pdf/2010.08895"
+    },
+    {
+      "t": "Data-Driven Science and Engineering",
+      "a": "Steven L. Brunton、J. Nathan Kutz",
+      "y": 2019,
+      "g": "教材",
+      "v": "数据驱动科学的开源教材",
+      "d": "与「PINN：把物理方程写进损失函数」「替代模型与降阶」「Neural ODE 与连续深度」相关。",
+      "p": "https://www.databookuw.com"
     }
   ],
   "56-ai-for-math": [
@@ -1813,7 +2222,16 @@
       "v": "IMO 银牌级系统",
       "g": "论文",
       "d": "强化学习 + 形式化验证冲击奥数：自动定理证明的路线图。",
-      "p": "https://en.wikipedia.org/wiki/AlphaProof"
+      "p": "https://en.wikipedia.org/wiki/Google_DeepMind"
+    },
+    {
+      "t": "Generative Language Modeling for Automated Theorem Proving",
+      "a": "Stanislas Polu、Ilya Sutskever",
+      "y": 2020,
+      "g": "论文",
+      "v": "arXiv 神经定理证明论文",
+      "d": "与「搜索制导的证明：从穷举到神经引导」「MCTS 与证明策略」相关。",
+      "p": "https://arxiv.org/abs/2009.03393"
     }
   ],
   "57-differential-geometry": [
@@ -1824,7 +2242,7 @@
       "v": "哥廷根就职演讲",
       "g": "原著",
       "d": "「弯曲空间的度量由内蕴决定」：黎曼几何从此开始。",
-      "p": "https://en.wikipedia.org/wiki/On_the_Hypotheses_which_lie_at_the_Bases_of_Geometry",
+      "p": "https://en.wikipedia.org/wiki/Bernhard_Riemann",
       "f": "https://archive.org/download/paper-doi-10_1038_008014a0/paper-doi-10_1038_008014a0.pdf"
     },
     {
@@ -1835,6 +2253,15 @@
       "g": "论文",
       "d": "高斯曲率只由内蕴度量决定：生活在曲面上的生物也能测出曲率。",
       "p": "https://en.wikipedia.org/wiki/Theorema_Egregium"
+    },
+    {
+      "t": "Differential Geometry of Curves and Surfaces",
+      "a": "Manfredo P. do Carmo",
+      "y": 1976,
+      "g": "教材",
+      "v": "经典微分几何教材",
+      "d": "与「参数曲线：速度与弧长」「曲面参数化与切空间」「Gauss 曲率」相关。",
+      "p": "https://books.google.com/books?id=1v0YAQAAIAAJ"
     }
   ],
   "58-topology-data-geometry": [
@@ -1905,6 +2332,15 @@
       "g": "教材",
       "d": "量子信息领域的「圣经」：从量子比特到量子错误纠正的全景。",
       "p": "https://en.wikipedia.org/wiki/Quantum_Computation_and_Quantum_Information"
+    },
+    {
+      "t": "Mathematische Grundlagen der Quantenmechanik",
+      "a": "John von Neumann",
+      "y": 1932,
+      "g": "原著",
+      "v": "量子力学数学公理化原著",
+      "d": "与「测量与玻恩规则」「密度矩阵：混合态的账本」「Dirac 记号」相关。",
+      "p": "https://en.wikipedia.org/wiki/Mathematische_Grundlagen_der_Quantenmechanik"
     }
   ],
   "60-engineering-cybernetics": [
@@ -1934,6 +2370,15 @@
       "g": "论文",
       "d": "对数频率图上的增益与相位：控制工程师的日常语言。",
       "p": "https://en.wikipedia.org/wiki/Bode_plot"
+    },
+    {
+      "t": "Cybernetics: Or Control and Communication in the Animal and the Machine",
+      "a": "Norbert Wiener",
+      "y": 1948,
+      "v": "MIT 出版社开放获取原著",
+      "g": "原著",
+      "d": "与《从反馈控制到工程控制论》《信息反馈在组织系统中的作用》互通。",
+      "p": "https://direct.mit.edu/books/oa-monograph/4581/Cybernetics-or-Control-and-Communication-in-the"
     }
   ],
   "61-digital-signal-processing": [
@@ -1972,6 +2417,15 @@
       "g": "论文",
       "d": "边跑边调权重的滤波器：降噪与回声消除的祖师爷。",
       "p": "https://en.wikipedia.org/wiki/Least_mean_squares_filter"
+    },
+    {
+      "t": "Discrete-Time Signal Processing",
+      "a": "Alan V. Oppenheim、Ronald W. Schafer",
+      "y": 1989,
+      "v": "MIT OCW 课程资料",
+      "g": "教材",
+      "d": "与《采样与混叠：连续世界的数字快照》《Z 变换与零极点图入门》《FIR 滤波器：加权滑动平均》有关。",
+      "p": "https://ocw.mit.edu/courses/res-6-dtsp-discrete-time-signal-processing/"
     }
   ],
   "62-communication-systems": [
@@ -2002,6 +2456,15 @@
       "g": "论文",
       "d": "幅度与相位同时上货：Wi-Fi 与 5G 星座图的骨架。",
       "p": "https://en.wikipedia.org/wiki/Quadrature_amplitude_modulation"
+    },
+    {
+      "t": "Digital Communications",
+      "a": "John G. Proakis",
+      "y": 1983,
+      "v": "通信系统经典教材",
+      "g": "教材",
+      "d": "与《匹配滤波器与最大似然接收》《QAM 星座图》《ASK、FSK 与 PSK》互通。",
+      "p": "https://highered.mheducation.com/sites/0072957166/"
     }
   ],
   "63-radio-wireless": [
@@ -2031,6 +2494,15 @@
       "g": "论文",
       "d": "多天线并行传数据：4G/5G 频谱效率的功臣。",
       "p": "https://en.wikipedia.org/wiki/MIMO"
+    },
+    {
+      "t": "A Note on a Simple Transmission Formula",
+      "a": "Harald T. Friis",
+      "y": 1946,
+      "v": "Friis 传输公式原始论文",
+      "g": "论文",
+      "d": "与《Friis 公式与链路预算》《天线方向图与增益》直接相关。",
+      "p": "https://ieeexplore.ieee.org/document/1697062"
     }
   ],
   "64-computer-graphics": [
@@ -2070,6 +2542,15 @@
       "g": "论文",
       "d": "把光传播写成积分方程：现代离线渲染器全部在解它。",
       "p": "https://en.wikipedia.org/wiki/Rendering_equation"
+    },
+    {
+      "t": "Computer Graphics: Principles and Practice",
+      "a": "James D. Foley、Andries van Dam、Steven K. Feiner、John F. Hughes",
+      "y": 1990,
+      "v": "图形学奠基教材",
+      "g": "教材",
+      "d": "与《齐次坐标与仿射变换》《三角形光栅化与重心坐标》《Phong 光照直觉》有关。",
+      "p": "https://www.informit.com/store/computer-graphics-principles-practice-9780201121100"
     }
   ],
   "65-robotics-motion": [
@@ -2109,6 +2590,15 @@
       "g": "论文",
       "d": "「我在哪」和「地图长啥样」互为鸡与蛋：概率估计同时解出两者。",
       "p": "https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping"
+    },
+    {
+      "t": "Probabilistic Robotics",
+      "a": "Sebastian Thrun、Wolfram Burgard、Dieter Fox",
+      "y": 2005,
+      "g": "教材",
+      "v": "MIT Press 概率机器人教材",
+      "d": "与「状态估计：卡尔曼滤波与 IMU/GNSS 融合直觉」「SLAM：边建图边找自己」「位姿图优化与 ICP」相关。",
+      "p": "https://mitpress.mit.edu/9780262201629/probabilistic-robotics/"
     }
   ],
   "66-stochastic-analysis": [
@@ -2128,7 +2618,8 @@
       "v": "物理与随机的经典交汇",
       "g": "论文",
       "d": "花粉的无规则运动被原子论解释：维纳过程的物理出身。",
-      "p": "https://en.wikipedia.org/wiki/Brownian_motion"
+      "p": "https://en.wikipedia.org/wiki/Brownian_motion",
+      "f": "http://www.physik.uni-augsburg.de/annalen/history/einstein-papers/1905_17_549-560.pdf"
     },
     {
       "t": "Itô calculus（伊藤积分）",
@@ -2157,6 +2648,15 @@
       "g": "论文",
       "d": "给随机微分方程配一个「欧拉法」：随机模拟的第一课。",
       "p": "https://en.wikipedia.org/wiki/Euler%E2%80%93Maruyama_method"
+    },
+    {
+      "t": "Stochastic Differential Equations: An Introduction with Applications",
+      "a": "Bernt Øksendal",
+      "y": 2003,
+      "g": "教材",
+      "v": "Springer 随机微分方程标准教材",
+      "d": "与「Itō 积分直觉」「Itō 引理与几何布朗运动」「SDE 与 Euler-Maruyama 数值格式」相关。",
+      "p": "https://link.springer.com/book/10.1007/978-3-642-14394-6"
     }
   ],
   "67-category-theory": [
@@ -2176,7 +2676,7 @@
       "v": "研究生标准教材",
       "g": "教材",
       "d": "范畴论创始人亲自写的入门书：函子、自然变换、极限的源头。",
-      "p": "https://en.wikipedia.org/wiki/Saunders_Mac_Lane"
+      "p": "https://en.wikipedia.org/wiki/Categories_for_the_Working_Mathematician"
     },
     {
       "t": "nLab",
@@ -2186,6 +2686,15 @@
       "g": "资源",
       "d": "范畴论与高阶结构 wiki：查概念来龙去脉的利器。",
       "p": "https://ncatlab.org/nlab/show/HomePage"
+    },
+    {
+      "t": "Basic Category Theory",
+      "a": "Tom Leinster",
+      "y": 2014,
+      "g": "教材",
+      "v": "Cambridge 范畴论入门教材",
+      "d": "与「对象与态射：只保留箭头的世界」「函子：结构之间的翻译官」「Yoneda 与伴随函子」相关。",
+      "p": "https://webhomes.maths.ed.ac.uk/~tl/bct/"
     }
   ],
   "68-electronics": [
@@ -2233,7 +2742,7 @@
       "v": "Bell System Technical Journal 28(3)",
       "g": "论文",
       "d": "把 0.7 V 这个数字从实验台算了出来：二极管与双极型晶体管的定量理论起点，第 11、12 课的理论底座。",
-      "p": "https://en.wikipedia.org/wiki/Point-contact_transistor",
+      "p": "https://en.wikipedia.org/wiki/P%E2%80%93n_junction",
       "f": "https://archive.org/download/bstj28-3-435/bstj28-3-435.pdf"
     },
     {
@@ -2245,6 +2754,15 @@
       "d": "采样定理的原始出处：第 68 章第 170 课 ADC 那把「把时间切段」的刀，是从这里递过来的。",
       "p": "https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem",
       "f": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"
+    },
+    {
+      "t": "The Art of Electronics",
+      "a": "Paul Horowitz、Winfield Hill",
+      "y": 1980,
+      "g": "教材",
+      "v": "电子学圣经级教材",
+      "d": "与「晶体管：开关与放大」「运算放大器：虚短与负反馈」「有源滤波器设计」相关。",
+      "p": "https://artofelectronics.net/"
     }
   ],
   "70-computer-systems": [
@@ -2283,7 +2801,8 @@
       "v": "IRE Transactions on Information Theory",
       "g": "论文",
       "d": "文法分层的源头：为什么 3 + 4 × 5 是 23 而不是 35，答案写在文法的层级里，而不是运算符优先级表里。",
-      "p": "https://en.wikipedia.org/wiki/Chomsky_hierarchy"
+      "p": "https://en.wikipedia.org/wiki/Chomsky_hierarchy",
+      "f": "https://chomsky.info/wp-content/uploads/195609-.pdf"
     },
     {
       "t": "A Relational Model of Data for Large Shared Data Banks（大型共享数据库的关系模型）",
@@ -2334,6 +2853,15 @@
       "d": "把 Paxos 的晦涩拆成选主、日志复制、安全性三块：五台机器坏两台，凭什么还能对真相达成一致。",
       "p": "https://en.wikipedia.org/wiki/Raft_(algorithm)",
       "f": "https://raft.github.io/raft.pdf"
+    },
+    {
+      "t": "Operating Systems: Three Easy Pieces",
+      "a": "Remzi H. Arpaci-Dusseau、Andrea C. Arpaci-Dusseau",
+      "y": 2018,
+      "g": "教材",
+      "v": "免费在线操作系统教材",
+      "d": "与「进程与线程」「虚拟内存与分页」「文件系统与持久化」相关。",
+      "p": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
     }
   ],
   "71-mechanical-engineering": [
@@ -2399,6 +2927,15 @@
       "g": "论文",
       "d": "「有限元」这个名字第一次被写下：把连续体切成小块拼刚度方程——有限元思想一课把整根梁切成小段就是它的思想雏形。",
       "p": "https://en.wikipedia.org/wiki/Finite_element_method"
+    },
+    {
+      "t": "Strength of Materials",
+      "a": "Stephen Timoshenko",
+      "y": 1955,
+      "g": "教材",
+      "v": "材料力学奠基教材",
+      "d": "与「应力与应变」「梁的剪力图与弯矩图」「梁的挠度与刚度」相关。",
+      "p": "https://archive.org/details/strengthofmateri0000timo_x6e5"
     }
   ],
   "72-mechatronics": [
@@ -2455,6 +2992,15 @@
       "g": "资源",
       "d": "四个开关摆成 H 形就能让电机正反转：H 桥一课的换向、刹车、滑行三态都从这张拓扑图读出来。",
       "p": "https://en.wikipedia.org/wiki/H_bridge"
+    },
+    {
+      "t": "Electric Machinery",
+      "a": "A. E. Fitzgerald、Charles Kingsley",
+      "y": 1952,
+      "g": "教材",
+      "v": "电机学经典教材",
+      "d": "与「直流电机原理与机械特性」「无刷直流与电子换向」「步进电机与细分驱动」相关。",
+      "p": "https://highered.mheducation.com/sites/0073380466/information_center_view0/"
     }
   ],
   "69-digital-systems": [
@@ -2511,6 +3057,15 @@
       "g": "资源",
       "d": "中断请求、屏蔽、优先级与嵌套的标准术语表——170 课时间线上每一个动作都能在这对上正式名字。",
       "p": "https://en.wikipedia.org/wiki/Interrupt"
+    },
+    {
+      "t": "First Draft of a Report on the EDVAC",
+      "a": "John von Neumann（冯·诺依曼）",
+      "y": 1945,
+      "v": "互联网档案馆馆藏扫描件",
+      "g": "原著",
+      "d": "存储程序思想贯穿单周期数据通路、指令集与译码、流水线等课。",
+      "p": "https://archive.org/details/firstdraftofrepo00vonn"
     }
   ],
   "73-audio-acoustics": [
@@ -2567,6 +3122,15 @@
       "g": "资源",
       "d": "ITD 与 ILD 两种定位线索的人头录音实践——140 课声像实验的双耳版本。",
       "p": "https://en.wikipedia.org/wiki/Binaural_recording"
+    },
+    {
+      "t": "The Theory of Sound",
+      "a": "Lord Rayleigh（J. W. Strutt）",
+      "y": 1877,
+      "g": "专著",
+      "v": "声学理论奠基之作",
+      "d": "与「声音是空气的压强波」「共振与房间模式」「谐波、音色与频谱」相关。",
+      "p": "https://www.cambridge.org/core/books/theory-of-sound/63A09A27C9F93C4ECD8C195544C14D57"
     }
   ],
   "74-speech-audio": [
@@ -2623,6 +3187,15 @@
       "g": "资源",
       "d": "掩蔽、临界频带与绝对听阈的通用综述——100 课掩蔽实验背后的全部听觉现象。",
       "p": "https://en.wikipedia.org/wiki/Psychoacoustics"
+    },
+    {
+      "t": "Digital Processing of Speech Signals",
+      "a": "Lawrence R. Rabiner、Ronald W. Schafer",
+      "y": 1978,
+      "v": "互联网档案馆馆藏",
+      "g": "教材",
+      "d": "与源-滤波器模型、LPC、MFCC、基频提取等课相关。",
+      "p": "https://archive.org/details/digitalprocessin00rabi_0"
     }
   ],
   "75-image-video": [
@@ -2679,6 +3252,15 @@
       "g": "论文",
       "d": "率失真理论的起点：40 章香农信息论的应用收口——140 课 R(D) 曲线的理论出身。",
       "p": "https://en.wikipedia.org/wiki/Rate%E2%80%93distortion_theory"
+    },
+    {
+      "t": "Overview of the H.264/AVC Video Coding Standard",
+      "a": "Thomas Wiegand、Gary J. Sullivan、Gisle Bjøntegaard、Ajay Luthra",
+      "y": 2003,
+      "g": "论文",
+      "v": "IEEE 2003 视频编码综述",
+      "d": "与「现代视频编码：H.264 到 AV1 的共同套路」「I/P/B 帧与 GOP」「块匹配与运动估计」相关。",
+      "p": "https://ieeexplore.ieee.org/document/1218189/"
     }
   ],
   "76-relativity": [
@@ -2744,6 +3326,15 @@
       "g": "资源",
       "d": "高度差直接改变钟速：等效原理最省力的可检验后果——80 课的定量公式与 Pound–Rebka 实验背景。",
       "p": "https://en.wikipedia.org/wiki/Gravitational_redshift"
+    },
+    {
+      "t": "Spacetime Physics",
+      "a": "Edwin F. Taylor、John A. Wheeler",
+      "y": 1963,
+      "g": "教材",
+      "v": "狭义相对论经典教材",
+      "d": "与「光速不变：为什么同时是相对的」「洛伦兹变换」「时间膨胀与长度收缩」相关。",
+      "p": "https://eftaylor.com/spacetimephysics/"
     }
   ],
   "77-hamiltonian-mechanics": [
@@ -2818,6 +3409,15 @@
       "g": "教材",
       "d": "分析力学几十年的标准教科书：勒让德变换、正则变换与诺特定理一章一章讲透——本章 10 到 70 课的深造去处。",
       "p": "https://en.wikipedia.org/wiki/Classical_Mechanics_(Goldstein)"
+    },
+    {
+      "t": "Mathematical Methods of Classical Mechanics",
+      "a": "V. I. Arnold",
+      "y": 1978,
+      "g": "教材",
+      "v": "Springer 经典力学教材",
+      "d": "与「勒让德变换：从速度换到动量」「哈密顿正则方程」「辛结构与辛积分」相关。",
+      "p": "https://link.springer.com/book/10.1007/978-1-4757-2063-1"
     }
   ],
   "78-brain-computer-interface": [
@@ -2828,7 +3428,7 @@
       "v": "The Journal of Physiology",
       "g": "论文",
       "d": "动作电位的定量模型（1963 年诺奖）：膜电导动力学如何长出脉冲——10 课的生物出身。",
-      "p": "https://en.wikipedia.org/wiki/Hodgkin%E2%80%93Huxley_model"
+      "p": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/"
     },
     {
       "t": "Biological neuron model（生物神经元模型）",
@@ -2892,6 +3492,15 @@
       "g": "资源",
       "d": "神经数据的隐私、知情同意与增强边界。",
       "p": "https://en.wikipedia.org/wiki/Neuroethics"
+    },
+    {
+      "t": "Theoretical Neuroscience",
+      "a": "Peter Dayan、L. F. Abbott",
+      "y": 2001,
+      "g": "教材",
+      "v": "MIT Press 神经科学教材",
+      "d": "与「神经元为什么放电：膜电位与积分点火」「神经解码 I：贝叶斯解码」「神经编码能传多少比特」相关。",
+      "p": "https://mitpress.mit.edu/9780262041997/theoretical-neuroscience/"
     }
   ]
 }

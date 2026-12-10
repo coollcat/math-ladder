@@ -13,6 +13,94 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "学习理论 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "学习理论",
+    "children": [
+      {
+        "text": "学习问题的形式化",
+        "children": [
+          {
+            "text": "经验风险最小化"
+          },
+          {
+            "text": "泛化误差与鸿沟"
+          },
+          {
+            "text": "训练误差的虚高"
+          }
+        ]
+      },
+      {
+        "text": "偏差、方差与评估",
+        "children": [
+          {
+            "text": "偏差平方"
+          },
+          {
+            "text": "方差"
+          },
+          {
+            "text": "不可约噪声"
+          },
+          {
+            "text": "k 折交叉验证"
+          }
+        ]
+      },
+      {
+        "text": "容量与一致性",
+        "children": [
+          {
+            "text": "假设类容量"
+          },
+          {
+            "text": "一致泛化界"
+          },
+          {
+            "text": "VC 维与打碎"
+          },
+          {
+            "text": "PAC 样本复杂度"
+          }
+        ]
+      },
+      {
+        "text": "正则化与过参数化",
+        "children": [
+          {
+            "text": "L2 罚与收缩"
+          },
+          {
+            "text": "双下降曲线"
+          },
+          {
+            "text": "过参数化的新大陆"
+          }
+        ]
+      },
+      {
+        "text": "Scaling Laws",
+        "children": [
+          {
+            "text": "双对数坐标直线"
+          },
+          {
+            "text": "算力与数据配比"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -44,4 +132,14 @@ difficulty: 4
 # @desc: 性能随参数、数据、算力的幂律展开：大模型时代的路线图。
 # @page: https://arxiv.org/abs/2001.08361
 # @pdf64: aHR0cHM6Ly9hcnhpdi5vcmcvcGRmLzIwMDEuMDgzNjE=
+```
+
+```paper
+# @title: Understanding Machine Learning: From Theory to Algorithms
+# @authors: Shai Shalev-Shwartz、Shai Ben-David
+# @year: 2014
+# @venue: Cambridge 学习理论教材
+# @tag: 教材
+# @desc: 对应《学习问题的形式化：经验风险最小化》《VC 维与 shattering》《PAC 学习框架》。
+# @page: https://www.cambridge.org/core/books/understanding-machine-learning/3059695661405D25673058E43C8BE2A6
 ```

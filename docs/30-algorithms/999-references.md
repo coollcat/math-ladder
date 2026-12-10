@@ -13,6 +13,111 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "算法与数据结构数学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "算法与数据结构数学",
+    "children": [
+      {
+        "text": "复杂度分析",
+        "children": [
+          {
+            "text": "大 O 上界"
+          },
+          {
+            "text": "大 Θ 紧界"
+          },
+          {
+            "text": "大 Ω 下界"
+          },
+          {
+            "text": "主定理"
+          }
+        ]
+      },
+      {
+        "text": "算法正确性",
+        "children": [
+          {
+            "text": "循环不变式"
+          },
+          {
+            "text": "初始化保持终止"
+          },
+          {
+            "text": "贪心正确性"
+          }
+        ]
+      },
+      {
+        "text": "算法范式",
+        "children": [
+          {
+            "text": "分治"
+          },
+          {
+            "text": "动态规划"
+          },
+          {
+            "text": "贪心选择"
+          }
+        ]
+      },
+      {
+        "text": "排序与哈希",
+        "children": [
+          {
+            "text": "排序下界"
+          },
+          {
+            "text": "决策树"
+          },
+          {
+            "text": "哈希冲突"
+          },
+          {
+            "text": "期望分析"
+          }
+        ]
+      },
+      {
+        "text": "数据结构",
+        "children": [
+          {
+            "text": "栈与队列"
+          },
+          {
+            "text": "堆"
+          },
+          {
+            "text": "图遍历"
+          },
+          {
+            "text": "二叉搜索树"
+          }
+        ]
+      },
+      {
+        "text": "字符串算法",
+        "children": [
+          {
+            "text": "KMP"
+          },
+          {
+            "text": "Trie"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -44,4 +149,14 @@ difficulty: 3
 # @tag: 论文
 # @desc: 用取余直接算出存储位置：以空间换时间的经典交易。
 # @page: https://en.wikipedia.org/wiki/Hash_function
+```
+
+```paper
+# @title: Introduction to Algorithms
+# @authors: Cormen、Leiserson、Rivest、Stein
+# @year: 2009
+# @venue: 算法领域最经典教材
+# @tag: 教材
+# @desc: 渐近记号、分治、动态规划、排序下界与图算法诸课的通用参考。
+# @page: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
 ```

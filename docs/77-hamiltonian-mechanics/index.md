@@ -19,6 +19,158 @@ difficulty: 4
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "哈密顿力学与对称性 · 全章导图",
+  "root": {
+    "text": "哈密顿力学与对称性",
+    "children": [
+      {
+        "text": "勒让德变换：从速度换到动量",
+        "children": [
+          {
+            "text": "速度（广义速度）",
+            "children": []
+          },
+          {
+            "text": "共轭动量",
+            "children": []
+          },
+          {
+            "text": "函数与它的共轭",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "哈密顿正则方程：二阶方程降成一阶对",
+        "children": [
+          {
+            "text": "广义坐标",
+            "children": []
+          },
+          {
+            "text": "共轭动量",
+            "children": []
+          },
+          {
+            "text": "哈密顿量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相空间与刘维尔定理：密度不可压",
+        "children": [
+          {
+            "text": "相空间密度",
+            "children": []
+          },
+          {
+            "text": "哈密顿量",
+            "children": []
+          },
+          {
+            "text": "泊松括号",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泊松括号与守恒量",
+        "children": [
+          {
+            "text": "与哈密顿量的括号",
+            "children": []
+          },
+          {
+            "text": "克罗内克符号",
+            "children": []
+          },
+          {
+            "text": "与动力学的关系",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "诺特定理：对称就是守恒",
+        "children": [
+          {
+            "text": "时间平移",
+            "children": []
+          },
+          {
+            "text": "空间平移（ 方向）",
+            "children": []
+          },
+          {
+            "text": "空间旋转",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "辛结构与辛积分：能量为什么不漂",
+        "children": [
+          {
+            "text": "辛形式",
+            "children": []
+          },
+          {
+            "text": "辛矩阵",
+            "children": []
+          },
+          {
+            "text": "一步积分映射",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "哈密顿–雅可比方程与可积系统",
+        "children": [
+          {
+            "text": "主函数 / 特征函数",
+            "children": []
+          },
+          {
+            "text": "作用量",
+            "children": []
+          },
+          {
+            "text": "角变量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "从粒子到场：作用量语言的门口",
+        "children": [
+          {
+            "text": "回望本章与下一站",
+            "children": []
+          },
+          {
+            "text": "波数",
+            "children": []
+          },
+          {
+            "text": "色散关系",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [勒让德变换：从速度换到动量](./10-legendre-transform.md)——把凸函数的信息从"逐点清单"换成"切线族清单"，斜率就是动量。
 2. [哈密顿正则方程：二阶方程降成一阶对](./20-canonical-equations.md)——运动变成沿能量等高线走，方向处处垂直于梯度。
 3. [相空间与刘维尔定理：密度不可压](./30-liouville.md)——一团初始条件的形状可以任意扭曲，面积一寸不让。

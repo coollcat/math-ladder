@@ -17,6 +17,278 @@ difficulty: 4
 
 本章你会学到：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "ODE 与动力系统 · 全章导图",
+  "root": {
+    "text": "ODE 与动力系统",
+    "children": [
+      {
+        "text": "微分方程与方向场",
+        "children": [
+          {
+            "text": "自变量",
+            "children": []
+          },
+          {
+            "text": "未知函数",
+            "children": []
+          },
+          {
+            "text": "变化率规则",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "解的存在与唯一：什么时候一个初值只定一条路",
+        "children": [
+          {
+            "text": "连续",
+            "children": []
+          },
+          {
+            "text": "无解",
+            "children": []
+          },
+          {
+            "text": "多解",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可分离与一阶线性方程",
+        "children": [
+          {
+            "text": "解族与平衡线",
+            "children": []
+          },
+          {
+            "text": "方向场对照",
+            "children": []
+          },
+          {
+            "text": "Python 验证解",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Laplace 变换求解 ODE",
+        "children": [
+          {
+            "text": "（脉冲）",
+            "children": []
+          },
+          {
+            "text": "卷积性质",
+            "children": []
+          },
+          {
+            "text": "常用变换对",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "常数变易法",
+        "children": [
+          {
+            "text": "一阶线性方程",
+            "children": []
+          },
+          {
+            "text": "与叠加原理的关系",
+            "children": []
+          },
+          {
+            "text": "二阶线性方程",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平衡点与稳定性",
+        "children": [
+          {
+            "text": "相线探针",
+            "children": []
+          },
+          {
+            "text": "方向场对照",
+            "children": []
+          },
+          {
+            "text": "Python 判断稳定性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相图与线性化",
+        "children": [
+          {
+            "text": "两个负实数",
+            "children": []
+          },
+          {
+            "text": "两个正实数",
+            "children": []
+          },
+          {
+            "text": "一正一负",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "振动、阻尼与共振",
+        "children": [
+          {
+            "text": "共振实验室",
+            "children": []
+          },
+          {
+            "text": "阻尼振动的相图",
+            "children": []
+          },
+          {
+            "text": "Python 计算振幅",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "同一个二阶方程的三种外衣",
+        "children": [
+          {
+            "text": "特征根",
+            "children": []
+          },
+          {
+            "text": "质量",
+            "children": []
+          },
+          {
+            "text": "阻尼系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Euler 法与 Runge-Kutta",
+        "children": [
+          {
+            "text": "三种方法赛跑",
+            "children": []
+          },
+          {
+            "text": "方向场里的折线",
+            "children": []
+          },
+          {
+            "text": "Python 手算 Euler 一步",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "刚性方程：快慢两个时钟的折衷",
+        "children": [
+          {
+            "text": "衰减速率",
+            "children": []
+          },
+          {
+            "text": "时间常数",
+            "children": []
+          },
+          {
+            "text": "显式放大系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "从牛顿到拉格朗日",
+        "children": [
+          {
+            "text": "应用速通版",
+            "children": []
+          },
+          {
+            "text": "拉格朗日函数",
+            "children": []
+          },
+          {
+            "text": "欧拉–拉格朗日方程",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "混沌：logistic 映射与倍周期分岔",
+        "children": [
+          {
+            "text": "不动点",
+            "children": []
+          },
+          {
+            "text": "两点轮换",
+            "children": []
+          },
+          {
+            "text": "周期 2 吸引子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "SIR 与 Lotka-Volterra：相互作用的种群建模",
+        "children": [
+          {
+            "text": "Lotka-Volterra 捕食模型",
+            "children": []
+          },
+          {
+            "text": "SIR 模型",
+            "children": []
+          },
+          {
+            "text": "基本再生数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Sturm-Liouville：边值问题为什么只有离散答案",
+        "children": [
+          {
+            "text": "系数函数（权重）",
+            "children": []
+          },
+          {
+            "text": "势函数",
+            "children": []
+          },
+          {
+            "text": "权函数（密度）",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [微分方程与方向场](./10-ode-slope-fields.md)——你不知道明天的确切人口，只知道“人口越多，增长越快”；
 2. [解的存在与唯一：什么时候一个初值只定一条路](./15-existence-uniqueness.md)——“初值选出一条轨迹”是方向场的承诺，本课审计这份合同何时生效、何时作废；皮卡迭代把解从积分里一层层榨出来；
 3. [可分离与一阶线性方程](./20-separable-linear.md)——热咖啡变凉、药物被身体清除、电容放电，都常说“变化率与当前差距成正比”；

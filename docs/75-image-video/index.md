@@ -18,6 +18,294 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "图像与视频 · 全章导图",
+  "root": {
+    "text": "图像与视频",
+    "children": [
+      {
+        "text": "图像是二元函数",
+        "children": [
+          {
+            "text": "分辨率",
+            "children": []
+          },
+          {
+            "text": "像素坐标",
+            "children": []
+          },
+          {
+            "text": "灰度值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "帧间差分与运动检测",
+        "children": [
+          {
+            "text": "差分图",
+            "children": []
+          },
+          {
+            "text": "阈值",
+            "children": []
+          },
+          {
+            "text": "运动掩膜",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "块匹配与运动估计",
+        "children": [
+          {
+            "text": "当前帧",
+            "children": []
+          },
+          {
+            "text": "参考帧",
+            "children": []
+          },
+          {
+            "text": "块边长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "帧间预测与残差",
+        "children": [
+          {
+            "text": "当前帧",
+            "children": []
+          },
+          {
+            "text": "参考帧",
+            "children": []
+          },
+          {
+            "text": "运动矢量场",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "I/P/B 帧与 GOP",
+        "children": [
+          {
+            "text": "不到三分之一",
+            "children": []
+          },
+          {
+            "text": "它后面的那个锚点",
+            "children": []
+          },
+          {
+            "text": "相对码率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "码率控制与率失真",
+        "children": [
+          {
+            "text": "原始像素",
+            "children": []
+          },
+          {
+            "text": "重建像素",
+            "children": []
+          },
+          {
+            "text": "均方误差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "现代视频编码：H.264 到 AV1 的共同套路",
+        "children": [
+          {
+            "text": "失真",
+            "children": []
+          },
+          {
+            "text": "码率",
+            "children": []
+          },
+          {
+            "text": "拉格朗日乘子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图像与视频方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "空域（单张图内）",
+            "children": []
+          },
+          {
+            "text": "频域（单张图内）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "采样与量化：分辨率的两副面孔",
+        "children": [
+          {
+            "text": "采样步长",
+            "children": []
+          },
+          {
+            "text": "量化级数",
+            "children": []
+          },
+          {
+            "text": "位深",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "色彩空间与色度子采样",
+        "children": [
+          {
+            "text": "三原色",
+            "children": []
+          },
+          {
+            "text": "亮度",
+            "children": []
+          },
+          {
+            "text": "色度（蓝向）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图像卷积：模糊与锐化",
+        "children": [
+          {
+            "text": "卷积核",
+            "children": []
+          },
+          {
+            "text": "输出像素",
+            "children": []
+          },
+          {
+            "text": "核系数和为 1",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "边缘检测与梯度",
+        "children": [
+          {
+            "text": "水平 / 垂直差分",
+            "children": []
+          },
+          {
+            "text": "梯度方向",
+            "children": []
+          },
+          {
+            "text": "Sobel 算子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图像的二维傅里叶",
+        "children": [
+          {
+            "text": "像素值",
+            "children": []
+          },
+          {
+            "text": "频谱",
+            "children": []
+          },
+          {
+            "text": "幅度谱",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "DCT 与 8×8 块：能量集中",
+        "children": [
+          {
+            "text": "像素行",
+            "children": []
+          },
+          {
+            "text": "DCT 系数",
+            "children": []
+          },
+          {
+            "text": "直流系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "量化矩阵与 JPEG 取舍",
+        "children": [
+          {
+            "text": "DCT 系数",
+            "children": []
+          },
+          {
+            "text": "量化系数",
+            "children": []
+          },
+          {
+            "text": "保真度怎么量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "视频是图像序列：帧率",
+        "children": [
+          {
+            "text": "奈奎斯特频率",
+            "children": []
+          },
+          {
+            "text": "运动频率",
+            "children": []
+          },
+          {
+            "text": "符号为负就是倒转",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [图像是二元函数](./10-image-pixels.md)——放大再放大，像素浮出水面：每个位置一个数，整张图一张曲面。
 2. [采样与量化](./20-sampling-quantize.md)——空间上切格子、亮度上分级：61 章的采样定理在空间域重演。
 3. [色彩空间与色度子采样](./30-color-space.md)——RGB 换成 YUV 是一次基变换，人眼放过色度的理由是进化给的。

@@ -167,7 +167,7 @@ PWM 开关频率从 20 kHz 降到 5 kHz，电流纹波会变成几倍？
 Vbus = 24
 D = 0.6
 R = 2
-E = D * Vbus
+E = Vbus          # ← 有错：制动时的反电动势是 D * Vbus
 P = E ** 2 / R
 print(f"{P:.2f}")
 ```

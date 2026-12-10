@@ -9,6 +9,312 @@ description: 函数是机器，图像是它的长相：绝对值、一次、反�
 
 前五章我们一直在"算数"；从这一章起，数学第一次**看得见**。函数是一台机器——投进一个数，吐出一个数——而它的长相，就是图像。本章也是全书 plot 组件的主场：几乎每个概念都配一个可以拖动的滑块。
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "函数与图像：给数学装上眼睛 · 全章导图",
+  "root": {
+    "text": "函数与图像：给数学装上眼睛",
+    "children": [
+      {
+        "text": "函数是机器",
+        "children": [
+          {
+            "text": "三台经典机器",
+            "children": []
+          },
+          {
+            "text": "函数名",
+            "children": []
+          },
+          {
+            "text": "自变量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "绝对值方程与不等式",
+        "children": [
+          {
+            "text": "小于",
+            "children": []
+          },
+          {
+            "text": "大于",
+            "children": []
+          },
+          {
+            "text": "之外",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "一次函数与斜率",
+        "children": [
+          {
+            "text": "两个旋钮",
+            "children": []
+          },
+          {
+            "text": "截距",
+            "children": []
+          },
+          {
+            "text": "一族直线同框",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反比例函数：y=k/x 的双分支",
+        "children": [
+          {
+            "text": "反比例系数",
+            "children": []
+          },
+          {
+            "text": "定义域",
+            "children": []
+          },
+          {
+            "text": "图像的名字",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二次函数与抛物线",
+        "children": [
+          {
+            "text": "对称的 U 形",
+            "children": []
+          },
+          {
+            "text": "拖动 b 和 c",
+            "children": []
+          },
+          {
+            "text": "暴力扫描找最低点，再跟公式对质",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "图像变换三件事",
+        "children": [
+          {
+            "text": "上移 k 格",
+            "children": []
+          },
+          {
+            "text": "右移 h 格",
+            "children": []
+          },
+          {
+            "text": "上下翻折",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "复合函数与反函数",
+        "children": [
+          {
+            "text": "数值验证流水线",
+            "children": []
+          },
+          {
+            "text": "换序的两条流水线，画出两条平行线",
+            "children": []
+          },
+          {
+            "text": "倒带回到出发点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "圆锥曲线：椭圆、双曲线与抛物线",
+        "children": [
+          {
+            "text": "半长轴 / 实半轴",
+            "children": []
+          },
+          {
+            "text": "半短轴 / 虚半轴",
+            "children": []
+          },
+          {
+            "text": "半焦距",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "参数方程：用时间描述曲线",
+        "children": [
+          {
+            "text": "两个分量函数",
+            "children": []
+          },
+          {
+            "text": "参数范围",
+            "children": []
+          },
+          {
+            "text": "0 秒",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "直线与圆：给图形发身份证",
+        "children": [
+          {
+            "text": "点斜式",
+            "children": []
+          },
+          {
+            "text": "斜截式",
+            "children": []
+          },
+          {
+            "text": "一般式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "直线与圆锥曲线：设而不求",
+        "children": [
+          {
+            "text": "判别式",
+            "children": []
+          },
+          {
+            "text": "韦达和",
+            "children": []
+          },
+          {
+            "text": "韦达积",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "中点弦与点差法",
+        "children": [
+          {
+            "text": "内部",
+            "children": []
+          },
+          {
+            "text": "回代联立验 \\Delta > 0",
+            "children": []
+          },
+          {
+            "text": "适用边界",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "定点、定值与定直线",
+        "children": [
+          {
+            "text": "取值范围与最值",
+            "children": []
+          },
+          {
+            "text": "取等条件",
+            "children": []
+          },
+          {
+            "text": "绕着焦点转的弦",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "轨迹方程：给动点上户口",
+        "children": [
+          {
+            "text": "直接法",
+            "children": []
+          },
+          {
+            "text": "定义法",
+            "children": []
+          },
+          {
+            "text": "相关点法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "函数的三个脾气",
+        "children": [
+          {
+            "text": "的情形",
+            "children": []
+          },
+          {
+            "text": "偶函数",
+            "children": []
+          },
+          {
+            "text": "奇函数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "零点与二分法",
+        "children": [
+          {
+            "text": "猜价格游戏",
+            "children": []
+          },
+          {
+            "text": "图像与 x 轴交点的横坐标",
+            "children": []
+          },
+          {
+            "text": "连续",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "含参函数的图像",
+        "children": [
+          {
+            "text": "图像族",
+            "children": []
+          },
+          {
+            "text": "值域",
+            "children": []
+          },
+          {
+            "text": "判别式",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [函数是机器](./10-machine.md)——输入、加工、输出；顺便见证 abs、floor、ceil 三兄弟的诞生；
 2. [绝对值方程与不等式](./15-abs-equations.md)——把 abs 的距离语义升级成解方程的尺子：两解、夹中间、奔两头；
 3. [一次函数与斜率](./20-linear.md)——y=ax+b 的两个旋钮：倾斜与升降；

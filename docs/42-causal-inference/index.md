@@ -16,6 +16,193 @@ difficulty: 5
 
 这一章十门正式课全部上线，沿下面的路线图推进：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "因果推断 · 全章导图",
+  "root": {
+    "text": "因果推断",
+    "children": [
+      {
+        "text": "相关会撒谎：辛普森悖论",
+        "children": [
+          {
+            "text": "小石头（小于 2 cm）",
+            "children": []
+          },
+          {
+            "text": "大石头（不小于 2 cm）",
+            "children": []
+          },
+          {
+            "text": "合计",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "因果之梯：看见、动手、假如当初",
+        "children": [
+          {
+            "text": "1 关联",
+            "children": []
+          },
+          {
+            "text": "2 干预",
+            "children": []
+          },
+          {
+            "text": "3 反事实",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "混杂与因果图入门",
+        "children": [
+          {
+            "text": "对撞",
+            "children": []
+          },
+          {
+            "text": "后门调整",
+            "children": []
+          },
+          {
+            "text": "混杂因子",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反事实思维：平行世界里的那个你",
+        "children": [
+          {
+            "text": "潜在结果",
+            "children": []
+          },
+          {
+            "text": "个体处理效应",
+            "children": []
+          },
+          {
+            "text": "基本问题",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "结构因果模型 SCM：把因果写进方程",
+        "children": [
+          {
+            "text": "外生变量",
+            "children": []
+          },
+          {
+            "text": "内生变量",
+            "children": []
+          },
+          {
+            "text": "结构方程组",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "DAG、路径与 d-分离",
+        "children": [
+          {
+            "text": "链 / 叉（至多一边箭头指入）",
+            "children": []
+          },
+          {
+            "text": "对撞（两边箭头都指入）",
+            "children": []
+          },
+          {
+            "text": "d-分离定义",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "do 算子与干预分布",
+        "children": [
+          {
+            "text": "划掉属于 X 的那个因子",
+            "children": []
+          },
+          {
+            "text": "图手术版",
+            "children": []
+          },
+          {
+            "text": "外生指定",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "后门准则与前门准则",
+        "children": [
+          {
+            "text": "正性",
+            "children": []
+          },
+          {
+            "text": "一个数字，四种抵达方式",
+            "children": []
+          },
+          {
+            "text": "128 人账本的三种算法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "工具变量与断点回归直觉",
+        "children": [
+          {
+            "text": "相关性",
+            "children": []
+          },
+          {
+            "text": "排他性",
+            "children": []
+          },
+          {
+            "text": "Wald 估计量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "中介分析：直接效应与间接效应",
+        "children": [
+          {
+            "text": "自然直接效应",
+            "children": []
+          },
+          {
+            "text": "自然间接效应",
+            "children": []
+          },
+          {
+            "text": "一笔三分的成绩单",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [相关会撒谎：辛普森悖论](./10-simpson-paradox.md)——1986 年，《英国医学杂志》刊登了一项肾结石治疗对比（Charig 等，1986）：350 名患者…；
 2. [因果之梯：看见、动手、假如当初](./20-ladder-of-causation.md)——村里公鸡一打鸣，天就亮了；
 3. [混杂与因果图入门](./30-confounders-dags.md)——健身房老板翻会员卡发现：常喝蛋白粉的会员，受伤率反而更高；

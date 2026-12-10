@@ -17,6 +17,205 @@ difficulty: 4
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "通信系统 · 全章导图",
+  "root": {
+    "text": "通信系统",
+    "children": [
+      {
+        "text": "通信链路与收发模型",
+        "children": [
+          {
+            "text": "电平数/符号集大小",
+            "children": []
+          },
+          {
+            "text": "每符号比特数",
+            "children": []
+          },
+          {
+            "text": "波特率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "通信系统方法地图",
+        "children": [
+          {
+            "text": "先分诊，再翻课本",
+            "children": []
+          },
+          {
+            "text": "一次五微缩的全流程过关",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "基带脉冲与码型",
+        "children": [
+          {
+            "text": "NRZ",
+            "children": []
+          },
+          {
+            "text": "Manchester",
+            "children": []
+          },
+          {
+            "text": "时钟恢复",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "ASK、FSK 与 PSK",
+        "children": [
+          {
+            "text": "2-ASK",
+            "children": []
+          },
+          {
+            "text": "2-FSK",
+            "children": []
+          },
+          {
+            "text": "2-PSK",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "QAM 星座图",
+        "children": [
+          {
+            "text": "星座点数",
+            "children": []
+          },
+          {
+            "text": "每符号比特数",
+            "children": []
+          },
+          {
+            "text": "同相/正交分量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "AWGN、SNR 与眼图",
+        "children": [
+          {
+            "text": "噪声标准差",
+            "children": []
+          },
+          {
+            "text": "信号功率",
+            "children": []
+          },
+          {
+            "text": "噪声功率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "匹配滤波器与最大似然接收",
+        "children": [
+          {
+            "text": "模板能量",
+            "children": []
+          },
+          {
+            "text": "干净得分",
+            "children": []
+          },
+          {
+            "text": "摇晃量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "载波同步与符号定时",
+        "children": [
+          {
+            "text": "载波相位差",
+            "children": []
+          },
+          {
+            "text": "符号定时偏差",
+            "children": []
+          },
+          {
+            "text": "已知训练段",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "信道编码与差错控制回望",
+        "children": [
+          {
+            "text": "分组长 、信息位",
+            "children": []
+          },
+          {
+            "text": "码率",
+            "children": []
+          },
+          {
+            "text": "最小汉明距离",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "信道容量与香农极限",
+        "children": [
+          {
+            "text": "带宽",
+            "children": []
+          },
+          {
+            "text": "线性信噪比",
+            "children": []
+          },
+          {
+            "text": "线性功率比",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "扩频与跳频：蓝牙的抗干扰术",
+        "children": [
+          {
+            "text": "频道总数",
+            "children": []
+          },
+          {
+            "text": "跳频序列",
+            "children": []
+          },
+          {
+            "text": "处理增益",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [通信链路与收发模型](./10-link-model.md)——按下微信的语音键，1 秒的声音开始了它的奇幻漂流：变成数字、打包、调制到高频、从天线射进空气，撞上墙…；
 2. [基带脉冲与码型](./20-line-coding.md)——把比特直接变成导线上的高低电平（不驮载波），叫基带传输——USB、老式以太网、门禁卡都是这么干的；
 3. [ASK、FSK 与 PSK](./30-ask-fsk-psk.md)——基带信号跑不远：频率太低的天线得有山那么高，而且直流成分一路衰减；

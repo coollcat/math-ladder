@@ -19,6 +19,328 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "机电系统与嵌入式 · 全章导图",
+  "root": {
+    "text": "机电系统与嵌入式",
+    "children": [
+      {
+        "text": "机电系统概貌：机、电、控怎样咬合成一台机器",
+        "children": [
+          {
+            "text": "设定值",
+            "children": []
+          },
+          {
+            "text": "输出",
+            "children": []
+          },
+          {
+            "text": "控制量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "采样率与控制周期",
+        "children": [
+          {
+            "text": "离散化系数",
+            "children": []
+          },
+          {
+            "text": "离散闭环极点",
+            "children": []
+          },
+          {
+            "text": "一阶对象的精确离散化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "嵌入式与实时任务调度",
+        "children": [
+          {
+            "text": "协作式",
+            "children": []
+          },
+          {
+            "text": "固定优先级",
+            "children": []
+          },
+          {
+            "text": "RMS",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "状态机与事件驱动",
+        "children": [
+          {
+            "text": "事件驱动架构",
+            "children": []
+          },
+          {
+            "text": "拖着看（lab 组件）",
+            "children": []
+          },
+          {
+            "text": "自己算（Python）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "通信总线：UART、I2C、SPI 与 CAN",
+        "children": [
+          {
+            "text": "CAN 非破坏性仲裁",
+            "children": []
+          },
+          {
+            "text": "位时间与速率",
+            "children": []
+          },
+          {
+            "text": "帧结构与开销",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "电源完整性与去耦",
+        "children": [
+          {
+            "text": "允许纹波",
+            "children": []
+          },
+          {
+            "text": "动态电流",
+            "children": []
+          },
+          {
+            "text": "目标阻抗",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "EMC 与抗干扰设计",
+        "children": [
+          {
+            "text": "30–230 MHz",
+            "children": []
+          },
+          {
+            "text": "230–1000 MHz",
+            "children": []
+          },
+          {
+            "text": "辐射电场强度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "从需求到样机：设计闭环",
+        "children": [
+          {
+            "text": "1 需求",
+            "children": []
+          },
+          {
+            "text": "2 指标分解",
+            "children": []
+          },
+          {
+            "text": "3 方案",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "机电与嵌入式方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "动力层",
+            "children": []
+          },
+          {
+            "text": "感知层",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "直流电机原理与机械特性",
+        "children": [
+          {
+            "text": "电磁转矩",
+            "children": []
+          },
+          {
+            "text": "转矩常数",
+            "children": []
+          },
+          {
+            "text": "反电动势",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "电机的传递函数模型",
+        "children": [
+          {
+            "text": "转动惯量",
+            "children": []
+          },
+          {
+            "text": "粘性阻尼系数",
+            "children": []
+          },
+          {
+            "text": "电枢电感",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "无刷直流与电子换向",
+        "children": [
+          {
+            "text": "转矩角",
+            "children": []
+          },
+          {
+            "text": "最大电磁转矩",
+            "children": []
+          },
+          {
+            "text": "极对数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "磁场定向控制：把交流电机当直流电机开",
+        "children": [
+          {
+            "text": "电角度",
+            "children": []
+          },
+          {
+            "text": "两相静止电流",
+            "children": []
+          },
+          {
+            "text": "d 轴电流",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "步进电机与细分驱动",
+        "children": [
+          {
+            "text": "m 细分",
+            "children": []
+          },
+          {
+            "text": "整步",
+            "children": []
+          },
+          {
+            "text": "电角度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PWM 与 H 桥驱动",
+        "children": [
+          {
+            "text": "反转",
+            "children": []
+          },
+          {
+            "text": "拖着看（lab 组件）",
+            "children": []
+          },
+          {
+            "text": "自己算（Python）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "编码器与测速",
+        "children": [
+          {
+            "text": "编码器线数",
+            "children": []
+          },
+          {
+            "text": "闸门时间",
+            "children": []
+          },
+          {
+            "text": "计数时钟",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "传感器与信号调理",
+        "children": [
+          {
+            "text": "传感器输出幅值",
+            "children": []
+          },
+          {
+            "text": "仪表放大器增益",
+            "children": []
+          },
+          {
+            "text": "低通截止频率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "PID 的数字实现",
+        "children": [
+          {
+            "text": "控制周期",
+            "children": []
+          },
+          {
+            "text": "积分项",
+            "children": []
+          },
+          {
+            "text": "执行机构限幅",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [机电系统概貌：机+电+控](./10-mechatronics-intro.md)——一台 3D 打印机里同时跑着电机、编码器、传感器、控制环，它们怎么串成一条线？
 2. [直流电机原理与机械特性](./20-dc-motor.md)——左手定则把磁场里的电流变成力，可电机转起来之后自己变成了发电机，这个"反电动势"决定了它的全部特性。
 3. [电机的传递函数模型](./30-motor-model.md)——从电压到转速，中间隔着一个电感和一个惯量，Bode 图上画出的是一阶低通。

@@ -1,0 +1,87 @@
+{
+  "title": "科学计算与神经算子 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "科学计算与神经算子",
+    "children": [
+      {
+        "text": "物理约束学习",
+        "children": [
+          {
+            "text": "PINN"
+          },
+          {
+            "text": "物理残差"
+          },
+          {
+            "text": "损失函数"
+          }
+        ]
+      },
+      {
+        "text": "逆问题与正则",
+        "children": [
+          {
+            "text": "逆问题"
+          },
+          {
+            "text": "吉洪诺夫正则"
+          },
+          {
+            "text": "正则强度"
+          }
+        ]
+      },
+      {
+        "text": "降阶与替身",
+        "children": [
+          {
+            "text": "基模式"
+          },
+          {
+            "text": "模态坐标"
+          },
+          {
+            "text": "截断阶数"
+          }
+        ]
+      },
+      {
+        "text": "微分与连续深度",
+        "children": [
+          {
+            "text": "自动微分"
+          },
+          {
+            "text": "计算图"
+          },
+          {
+            "text": "Neural ODE"
+          },
+          {
+            "text": "SDE 网络"
+          }
+        ]
+      },
+      {
+        "text": "辨识与算子",
+        "children": [
+          {
+            "text": "参数辨识"
+          },
+          {
+            "text": "观测设计"
+          },
+          {
+            "text": "神经算子"
+          },
+          {
+            "text": "频率卷积"
+          }
+        ]
+      }
+    ]
+  }
+}

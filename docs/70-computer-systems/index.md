@@ -20,6 +20,294 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "计算机系统 · 全章导图",
+  "root": {
+    "text": "计算机系统",
+    "children": [
+      {
+        "text": "程序是怎么跑起来的",
+        "children": [
+          {
+            "text": "128 TiB（约 140 TB）",
+            "children": []
+          },
+          {
+            "text": "可重定位",
+            "children": []
+          },
+          {
+            "text": "地址空间（address space）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "索引与 B 树",
+        "children": [
+          {
+            "text": "键数上限",
+            "children": []
+          },
+          {
+            "text": "键数下限",
+            "children": []
+          },
+          {
+            "text": "平衡性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "事务与 ACID",
+        "children": [
+          {
+            "text": "脏读",
+            "children": []
+          },
+          {
+            "text": "不可重复读",
+            "children": []
+          },
+          {
+            "text": "幻读",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "网络分层与协议栈",
+        "children": [
+          {
+            "text": "应用层",
+            "children": []
+          },
+          {
+            "text": "表示层",
+            "children": []
+          },
+          {
+            "text": "会话层",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可靠传输与拥塞控制",
+        "children": [
+          {
+            "text": "慢启动",
+            "children": []
+          },
+          {
+            "text": "拥塞避免",
+            "children": []
+          },
+          {
+            "text": "超时重传",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "路由与转发",
+        "children": [
+          {
+            "text": "RIP",
+            "children": []
+          },
+          {
+            "text": "OSPF",
+            "children": []
+          },
+          {
+            "text": "BGP",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分布式一致性",
+        "children": [
+          {
+            "text": "一致性（Agreement）",
+            "children": []
+          },
+          {
+            "text": "有效性（Validity）",
+            "children": []
+          },
+          {
+            "text": "终止性（Termination）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "计算机系统方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "资源争抢",
+            "children": []
+          },
+          {
+            "text": "内存/存储",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "进程与线程",
+        "children": [
+          {
+            "text": "PCB（进程控制块）",
+            "children": []
+          },
+          {
+            "text": "TCB（线程控制块）",
+            "children": []
+          },
+          {
+            "text": "CR3",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "调度算法与权衡",
+        "children": [
+          {
+            "text": "到达时刻",
+            "children": []
+          },
+          {
+            "text": "服务时间（burst）",
+            "children": []
+          },
+          {
+            "text": "完成时刻",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "同步、互斥与死锁",
+        "children": [
+          {
+            "text": "持有并等待",
+            "children": []
+          },
+          {
+            "text": "不可抢占",
+            "children": []
+          },
+          {
+            "text": "P0",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "虚拟内存与分页",
+        "children": [
+          {
+            "text": "PTE",
+            "children": []
+          },
+          {
+            "text": "FIFO",
+            "children": []
+          },
+          {
+            "text": "LRU",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "文件系统与持久化",
+        "children": [
+          {
+            "text": "直接块",
+            "children": []
+          },
+          {
+            "text": "一级间接",
+            "children": []
+          },
+          {
+            "text": "二级间接",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "编译原理：词法与语法",
+        "children": [
+          {
+            "text": "非终结符集",
+            "children": []
+          },
+          {
+            "text": "产生式集",
+            "children": []
+          },
+          {
+            "text": "读的方向",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "中间表示与优化",
+        "children": [
+          {
+            "text": "常量折叠",
+            "children": []
+          },
+          {
+            "text": "代数化简",
+            "children": []
+          },
+          {
+            "text": "公共子表达式消除",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "关系代数与 SQL 数学",
+        "children": [
+          {
+            "text": "选择",
+            "children": []
+          },
+          {
+            "text": "投影",
+            "children": []
+          },
+          {
+            "text": "笛卡尔积",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [程序是怎么跑起来的](./10-program-lifecycle.md)——`gcc hello.c` 一行命令，背后其实排着七道工序。
 2. [进程与线程](./20-process-thread.md)——浏览器开了 30 个标签，一个崩了为什么别的还活着？
 3. [调度算法与权衡](./30-scheduler-lab.md)——SJF 平均等待最短，为什么没有操作系统真的用它？

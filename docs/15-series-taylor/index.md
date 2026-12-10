@@ -11,6 +11,124 @@ $1+2+3+\cdots$ 越加越大，天经地义。可有一类求和偏偏不守规�
 
 本章六课：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "无穷级数与泰勒展开：无穷多个数，加出一个有限的数 · 全章导图",
+  "root": {
+    "text": "无穷级数与泰勒展开：无穷多个数，加出一个有限的数",
+    "children": [
+      {
+        "text": "收敛与发散：给无穷求和发准入证",
+        "children": [
+          {
+            "text": "无穷级数",
+            "children": []
+          },
+          {
+            "text": "通项",
+            "children": []
+          },
+          {
+            "text": "部分和",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "收敛判别法：比较、比值与 p-级数分水岭",
+        "children": [
+          {
+            "text": "发散",
+            "children": []
+          },
+          {
+            "text": "什么也判不了",
+            "children": []
+          },
+          {
+            "text": "比值判别法",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "幂级数：把变量装进无穷求和",
+        "children": [
+          {
+            "text": "系数",
+            "children": []
+          },
+          {
+            "text": "原型与标尺",
+            "children": []
+          },
+          {
+            "text": "边界永远单独审",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泰勒级数：把函数翻译成多项式",
+        "children": [
+          {
+            "text": "在 0 点的 n 阶导数",
+            "children": []
+          },
+          {
+            "text": "第 n 次项系数",
+            "children": []
+          },
+          {
+            "text": "泰勒多项式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泰勒余项：多项式差多远",
+        "children": [
+          {
+            "text": "n 次泰勒多项式",
+            "children": []
+          },
+          {
+            "text": "中间点",
+            "children": []
+          },
+          {
+            "text": "上保险推论",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "手搓三大函数：不用 math 库复现 sin、cos、exp",
+        "children": [
+          {
+            "text": "term（当前项）",
+            "children": []
+          },
+          {
+            "text": "递推",
+            "children": []
+          },
+          {
+            "text": "阈值",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [收敛与发散：给无穷求和发准入证](./10-convergence.md)——什么样的和有资格等于一个数；
 2. [收敛判别法：比较、比值与 p-级数分水岭](./15-convergence-tests.md)——三件判官工具：1/n^p 的分水岭、跟跑判决与衰减倍率；
 3. [幂级数：把变量装进无穷求和](./20-power-series.md)——同一个式子，不同的 $x$，命运截然不同；

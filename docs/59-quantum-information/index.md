@@ -17,6 +17,260 @@ difficulty: 5
 
 十四门正式课已全部按下列路线图上线：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "量子信息 · 全章导图",
+  "root": {
+    "text": "量子信息",
+    "children": [
+      {
+        "text": "量子比特与叠加",
+        "children": [
+          {
+            "text": "振幅",
+            "children": []
+          },
+          {
+            "text": "因子",
+            "children": []
+          },
+          {
+            "text": "全局相位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "测量与玻恩规则",
+        "children": [
+          {
+            "text": "结果为 0 的概率",
+            "children": []
+          },
+          {
+            "text": "投影",
+            "children": []
+          },
+          {
+            "text": "归一化保证合法性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "单比特门与矩阵表示",
+        "children": [
+          {
+            "text": "原则上不丢失信息",
+            "children": []
+          },
+          {
+            "text": "酉矩阵",
+            "children": []
+          },
+          {
+            "text": "量子门",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "纠缠与贝尔不等式一瞥",
+        "children": [
+          {
+            "text": "经典隐变量（事前约定）",
+            "children": []
+          },
+          {
+            "text": "量子力学",
+            "children": []
+          },
+          {
+            "text": "关联函数与 CHSH 组合",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "密度矩阵：混合态的账本",
+        "children": [
+          {
+            "text": "外积",
+            "children": []
+          },
+          {
+            "text": "纯度",
+            "children": []
+          },
+          {
+            "text": "纯态判据",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "复内积空间回顾与 Dirac 记号",
+        "children": [
+          {
+            "text": "右矢（ket）",
+            "children": []
+          },
+          {
+            "text": "左矢（bra）",
+            "children": []
+          },
+          {
+            "text": "内积（bra+ket 扣合）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "量子信息论：von Neumann 熵与被限定的信道",
+        "children": [
+          {
+            "text": "密度矩阵",
+            "children": []
+          },
+          {
+            "text": "特征值",
+            "children": []
+          },
+          {
+            "text": "Holevo 界",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Bloch 球：单量子比特的几何地图",
+        "children": [
+          {
+            "text": "半角",
+            "children": []
+          },
+          {
+            "text": "布洛赫球参数化",
+            "children": []
+          },
+          {
+            "text": "布洛赫矢量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "干涉直觉与 Hadamard 实验",
+        "children": [
+          {
+            "text": "干涉条件",
+            "children": []
+          },
+          {
+            "text": "每个个体的振幅账本",
+            "children": []
+          },
+          {
+            "text": "移相器",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "张量积：维数爆炸从哪里来",
+        "children": [
+          {
+            "text": "联合基",
+            "children": []
+          },
+          {
+            "text": "n 比特态维数",
+            "children": []
+          },
+          {
+            "text": "并行威力",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "量子傅里叶变换与相位估计：Shor 算法的引擎",
+        "children": [
+          {
+            "text": "空间维数",
+            "children": []
+          },
+          {
+            "text": "次单位根",
+            "children": []
+          },
+          {
+            "text": "未知相位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Grover 与 Shor：量子加速的样板间",
+        "children": [
+          {
+            "text": "Oracle",
+            "children": []
+          },
+          {
+            "text": "扩散算子",
+            "children": []
+          },
+          {
+            "text": "Grover 角",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "量子纠错：不能克隆怎么备份",
+        "children": [
+          {
+            "text": "Pauli 算符",
+            "children": []
+          },
+          {
+            "text": "逻辑算符",
+            "children": []
+          },
+          {
+            "text": "稳定子生成元",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "应用展望：隐形传态选讲与量子机器学习接口",
+        "children": [
+          {
+            "text": "CNOT 门",
+            "children": []
+          },
+          {
+            "text": "隐形传态协议",
+            "children": []
+          },
+          {
+            "text": "四条分支只取两个值，平均恒为 0.5",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [量子比特与叠加](./10-qubit-superposition.md)——抛一枚硬币，落定前用手掌盖住——它是正面还是反面？；
 2. [测量与玻恩规则](./20-measurement-born.md)——一台制备机器，每次都吐出一模一样的状态，读数却像掷骰子：玻恩规则给概率立账；
 3. [单比特门与矩阵表示](./30-single-qubit-gates.md)——经典计算机靠逻辑门干活：与、或、非，把比特搅来搅去算出答案；

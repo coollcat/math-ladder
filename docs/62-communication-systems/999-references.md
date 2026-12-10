@@ -14,6 +14,97 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "通信系统 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "通信系统",
+    "children": [
+      {
+        "text": "链路与基带",
+        "children": [
+          {
+            "text": "收发链路模型"
+          },
+          {
+            "text": "基带码型"
+          },
+          {
+            "text": "时钟恢复"
+          },
+          {
+            "text": "波特率与符号集"
+          }
+        ]
+      },
+      {
+        "text": "调制与星座",
+        "children": [
+          {
+            "text": "ASK/FSK/PSK"
+          },
+          {
+            "text": "QAM 星座"
+          },
+          {
+            "text": "星距与误码率"
+          }
+        ]
+      },
+      {
+        "text": "噪声与接收",
+        "children": [
+          {
+            "text": "AWGN 与眼图"
+          },
+          {
+            "text": "匹配滤波"
+          },
+          {
+            "text": "最大似然判决"
+          }
+        ]
+      },
+      {
+        "text": "同步与纠错",
+        "children": [
+          {
+            "text": "载波同步"
+          },
+          {
+            "text": "符号定时"
+          },
+          {
+            "text": "信道编码"
+          },
+          {
+            "text": "差错控制"
+          }
+        ]
+      },
+      {
+        "text": "容量与扩展",
+        "children": [
+          {
+            "text": "香农极限"
+          },
+          {
+            "text": "扩频跳频"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -45,4 +136,14 @@ difficulty: 4
 # @tag: 论文
 # @desc: 幅度与相位同时上货：Wi-Fi 与 5G 星座图的骨架。
 # @page: https://en.wikipedia.org/wiki/Quadrature_amplitude_modulation
+```
+
+```paper
+# @title: Digital Communications
+# @authors: John G. Proakis
+# @year: 1983
+# @venue: 通信系统经典教材
+# @tag: 教材
+# @desc: 与《匹配滤波器与最大似然接收》《QAM 星座图》《ASK、FSK 与 PSK》互通。
+# @page: https://highered.mheducation.com/sites/0072957166/
 ```

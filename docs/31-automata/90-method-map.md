@@ -166,6 +166,79 @@ PDA 只有一根栈；图灵机有可来回移动的工作带，因此能模拟�
 
 第 31 章从字母表出发，经过 DFA、NFA、子集构造、正则表达式的等价三角形，用泵引理划界；随后加入栈，进入上下文无关文法、解析树与 CYK。你带走的不是一个名词表，而是“记忆形状决定语言能力”的设计直觉。
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "自动机方法地图 · 结构导图",
+  "root": {
+    "text": "自动机方法地图",
+    "children": [
+      {
+        "text": "方法对照表",
+        "children": [
+          {
+            "text": "DFA",
+            "children": []
+          },
+          {
+            "text": "NFA",
+            "children": []
+          },
+          {
+            "text": "正则表达式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "三道题选三种机",
+        "children": [
+          {
+            "text": "题 A",
+            "children": []
+          },
+          {
+            "text": "题 B",
+            "children": []
+          },
+          {
+            "text": "题 C",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "把问题映射到方法",
+            "children": []
+          },
+          {
+            "text": "自动给出建议标签",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "下面哪个任务最适合普通 DFA？",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 9. 下一站
 
 → [第 32 章 · 可计算性与复杂度](../32-computability/index.md)

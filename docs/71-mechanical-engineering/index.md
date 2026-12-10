@@ -19,6 +19,379 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "机械工程与力学 · 全章导图",
+  "root": {
+    "text": "机械工程与力学",
+    "children": [
+      {
+        "text": "力、力矩与静力平衡",
+        "children": [
+          {
+            "text": "位置向量",
+            "children": []
+          },
+          {
+            "text": "力臂",
+            "children": []
+          },
+          {
+            "text": "力的作用线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "疲劳与 S-N 曲线",
+        "children": [
+          {
+            "text": "（MPa，Basquin 值）",
+            "children": []
+          },
+          {
+            "text": "应力幅",
+            "children": []
+          },
+          {
+            "text": "平均应力",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "公差配合与尺寸链",
+        "children": [
+          {
+            "text": "极值法合成公差",
+            "children": []
+          },
+          {
+            "text": "统计法合成公差",
+            "children": []
+          },
+          {
+            "text": "允许的封闭环公差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "平面机构与自由度",
+        "children": [
+          {
+            "text": "构件数",
+            "children": []
+          },
+          {
+            "text": "低副数",
+            "children": []
+          },
+          {
+            "text": "高副数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "四连杆机构运动学",
+        "children": [
+          {
+            "text": "输入杆（曲柄）",
+            "children": []
+          },
+          {
+            "text": "输出杆（摇杆）",
+            "children": []
+          },
+          {
+            "text": "Grashof 判据（曲柄存在条件）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "凸轮与从动件",
+        "children": [
+          {
+            "text": "等速",
+            "children": []
+          },
+          {
+            "text": "等加速等减速",
+            "children": []
+          },
+          {
+            "text": "简谐",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "齿轮传动与传动比",
+        "children": [
+          {
+            "text": "齿圈",
+            "children": []
+          },
+          {
+            "text": "太阳",
+            "children": []
+          },
+          {
+            "text": "行星架",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "带传动与链传动",
+        "children": [
+          {
+            "text": "紧边 / 松边拉力",
+            "children": []
+          },
+          {
+            "text": "初拉力",
+            "children": []
+          },
+          {
+            "text": "摩擦系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "机械振动与隔振",
+        "children": [
+          {
+            "text": "速度",
+            "children": []
+          },
+          {
+            "text": "质量",
+            "children": []
+          },
+          {
+            "text": "阻尼",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "有限元思想：把连续切成小块",
+        "children": [
+          {
+            "text": "单元数",
+            "children": []
+          },
+          {
+            "text": "单元刚度",
+            "children": []
+          },
+          {
+            "text": "整体刚度矩阵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "机械工程方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "静力/强度",
+            "children": []
+          },
+          {
+            "text": "刚度/变形",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自由体图与约束反力",
+        "children": [
+          {
+            "text": "柔索 / 拉杆",
+            "children": []
+          },
+          {
+            "text": "光滑接触面",
+            "children": []
+          },
+          {
+            "text": "辊支座",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "桁架与杆件内力",
+        "children": [
+          {
+            "text": "单位方向向量",
+            "children": []
+          },
+          {
+            "text": "杆数、反力数、节点数",
+            "children": []
+          },
+          {
+            "text": "杆与水平轴夹角",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "应力与应变",
+        "children": [
+          {
+            "text": "正应力",
+            "children": []
+          },
+          {
+            "text": "截面积",
+            "children": []
+          },
+          {
+            "text": "正应变",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "材料本构与弹性模量",
+        "children": [
+          {
+            "text": "比例极限",
+            "children": []
+          },
+          {
+            "text": "屈服强度",
+            "children": []
+          },
+          {
+            "text": "屈服平台",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "流体基础：连续性、伯努利与雷诺数",
+        "children": [
+          {
+            "text": "压强",
+            "children": []
+          },
+          {
+            "text": "动压",
+            "children": []
+          },
+          {
+            "text": "静压",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "热传递：导热、对流与辐射三条路",
+        "children": [
+          {
+            "text": "热流率",
+            "children": []
+          },
+          {
+            "text": "导热系数",
+            "children": []
+          },
+          {
+            "text": "对流系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "梁的剪力图与弯矩图",
+        "children": [
+          {
+            "text": "分布载荷集度",
+            "children": []
+          },
+          {
+            "text": "斜率",
+            "children": []
+          },
+          {
+            "text": "突跳",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "梁的挠度与刚度",
+        "children": [
+          {
+            "text": "简支 · 跨中集中力",
+            "children": []
+          },
+          {
+            "text": "简支 · 全长均布",
+            "children": []
+          },
+          {
+            "text": "悬臂 · 自由端集中力",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "压杆稳定与屈曲",
+        "children": [
+          {
+            "text": "两端铰支",
+            "children": []
+          },
+          {
+            "text": "一端固定、一端自由",
+            "children": []
+          },
+          {
+            "text": "两端固定",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "扭转与轴设计",
+        "children": [
+          {
+            "text": "实心圆，直径",
+            "children": []
+          },
+          {
+            "text": "扭矩",
+            "children": []
+          },
+          {
+            "text": "极惯性矩",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [力、力矩与静力平衡](./10-force-moment.md)——塔吊的配重只有几吨，凭什么压得住几十吨的吊重？答案藏在"力臂"里。
 2. [自由体图与约束反力](./20-free-body.md)——桥梁为什么一端要放在滚轴上故意"站不稳"？约束不是越多越安全。
 3. [桁架与杆件内力](./30-truss.md)——屋顶桁架全是三角形，不是因为好看，而是因为四边形会塌。

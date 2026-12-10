@@ -262,6 +262,94 @@ print(recommend('两个小区为什么互相打架'))          # reuse-plan
 
 </details>
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "无线系统方法地图 · 结构导图",
+  "root": {
+    "text": "无线系统方法地图",
+    "children": [
+      {
+        "text": "正式定义",
+        "children": [
+          {
+            "text": "覆盖够不够、半径多远",
+            "children": []
+          },
+          {
+            "text": "平均信号随距离怎么掉",
+            "children": []
+          },
+          {
+            "text": "阴影导致的位置概率",
+            "children": []
+          },
+          {
+            "text": "信号秒级忽强忽弱",
+            "children": []
+          },
+          {
+            "text": "信噪比逐级恶化",
+            "children": []
+          },
+          {
+            "text": "频率打架、同频干扰",
+            "children": []
+          },
+          {
+            "text": "移动导致频移",
+            "children": []
+          },
+          {
+            "text": "一点多个天线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "先分诊，再翻课本",
+            "children": []
+          },
+          {
+            "text": "把分诊台写成代码",
+            "children": []
+          },
+          {
+            "text": "五道关各扣多少 dB",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "「信号忽强忽弱、秒级抖动」应该从哪门课找工…",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "先分大尺度还是小尺度",
+        "children": []
+      },
+      {
+        "text": "dB 记账贯穿一切",
+        "children": []
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 10. 下一站
 
 方法地图能在故障现场指路，但它默认你手上有一份"我在哪"的答案——蜂窝用小区号定位，误差以公里计。最后收官的一课把这个问题交还几何本身：天上四盏灯，伪距方程、钟差未知数与 DOP 精度因子，用第 21 章的最小二乘收网。

@@ -5,4 +5,5 @@
    路径必须是字面量，webpack 靠静态分析分包。 */
 export default {
   'see-function': () => import('../components/see-function.js'),
+  'mindmap': () => import('../components/mindmap.js'),
 };

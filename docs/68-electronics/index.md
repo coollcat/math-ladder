@@ -19,6 +19,392 @@ difficulty: 3
 
 ## 路线图
 
+```lab
+{
+  "type": "mindmap",
+  "title": "电子电路与电子设计 · 全章导图",
+  "root": {
+    "text": "电子电路与电子设计",
+    "children": [
+      {
+        "text": "电荷、电流与电压",
+        "children": [
+          {
+            "text": "水压（水泵给的）",
+            "children": []
+          },
+          {
+            "text": "水流量（每秒流过多少升）",
+            "children": []
+          },
+          {
+            "text": "伏特",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "交流功率与功率因数",
+        "children": [
+          {
+            "text": "有功功率",
+            "children": []
+          },
+          {
+            "text": "无功功率",
+            "children": []
+          },
+          {
+            "text": "视在功率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二极管与整流",
+        "children": [
+          {
+            "text": "反向饱和电流",
+            "children": []
+          },
+          {
+            "text": "理想因子",
+            "children": []
+          },
+          {
+            "text": "热电压",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "晶体管：开关与放大",
+        "children": [
+          {
+            "text": "直流电流放大倍数",
+            "children": []
+          },
+          {
+            "text": "基极导通压降",
+            "children": []
+          },
+          {
+            "text": "饱和压降",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "运算放大器：虚短与负反馈",
+        "children": [
+          {
+            "text": "反相放大",
+            "children": []
+          },
+          {
+            "text": "同相放大",
+            "children": []
+          },
+          {
+            "text": "电压跟随器",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "生物电位放大：仪表放大器、CMRR 与驱动右腿",
+        "children": [
+          {
+            "text": "差模电压",
+            "children": []
+          },
+          {
+            "text": "共模电压",
+            "children": []
+          },
+          {
+            "text": "差分增益",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "有源滤波器设计",
+        "children": [
+          {
+            "text": "Butterworth（最平坦）",
+            "children": []
+          },
+          {
+            "text": "Bessel",
+            "children": []
+          },
+          {
+            "text": "Chebyshev 型",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "振荡器与时钟",
+        "children": [
+          {
+            "text": "放大器增益",
+            "children": []
+          },
+          {
+            "text": "反馈网络传输系数",
+            "children": []
+          },
+          {
+            "text": "环路增益",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "电源、稳压与纹波",
+        "children": [
+          {
+            "text": "AMS1117-5.0",
+            "children": []
+          },
+          {
+            "text": "MCP1700",
+            "children": []
+          },
+          {
+            "text": "Buck 转换器",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "DC-DC 变换器：开关 + 储能如何改电压",
+        "children": [
+          {
+            "text": "占空比",
+            "children": []
+          },
+          {
+            "text": "开关频率",
+            "children": []
+          },
+          {
+            "text": "电感纹波电流",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "ADC 与 DAC",
+        "children": [
+          {
+            "text": "分辨率",
+            "children": []
+          },
+          {
+            "text": "量化步长（1 LSB）",
+            "children": []
+          },
+          {
+            "text": "量化噪声有效值",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "从原理图到 PCB",
+        "children": [
+          {
+            "text": "网表检查",
+            "children": []
+          },
+          {
+            "text": "DRC",
+            "children": []
+          },
+          {
+            "text": "几条硬规则",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "电子设计方法地图",
+        "children": [
+          {
+            "text": "症状对照表",
+            "children": []
+          },
+          {
+            "text": "静态/直流",
+            "children": []
+          },
+          {
+            "text": "动态/时域",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "传输线：当导线比波长还长",
+        "children": [
+          {
+            "text": "特征阻抗",
+            "children": []
+          },
+          {
+            "text": "传播速度",
+            "children": []
+          },
+          {
+            "text": "线上波长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "欧姆定律与电阻",
+        "children": [
+          {
+            "text": "电压",
+            "children": []
+          },
+          {
+            "text": "电流",
+            "children": []
+          },
+          {
+            "text": "功率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "基尔霍夫定律与节点分析",
+        "children": [
+          {
+            "text": "第 k 条支路电流",
+            "children": []
+          },
+          {
+            "text": "节点 j 的电压",
+            "children": []
+          },
+          {
+            "text": "节点 j 与 k 之间的电阻",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分压、分流与戴维南等效",
+        "children": [
+          {
+            "text": "戴维南电压",
+            "children": []
+          },
+          {
+            "text": "戴维南电阻",
+            "children": []
+          },
+          {
+            "text": "负载电阻",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "电容：电压的惯性",
+        "children": [
+          {
+            "text": "储存电荷",
+            "children": []
+          },
+          {
+            "text": "电流",
+            "children": []
+          },
+          {
+            "text": "水位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "电感：电流的惯性",
+        "children": [
+          {
+            "text": "电压",
+            "children": []
+          },
+          {
+            "text": "顶住的量",
+            "children": []
+          },
+          {
+            "text": "定义式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "RC 一阶响应与时间常数",
+        "children": [
+          {
+            "text": "自然常数",
+            "children": []
+          },
+          {
+            "text": "阶跃幅值",
+            "children": []
+          },
+          {
+            "text": "RC 一阶电路",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "RLC 二阶与阻尼振荡",
+        "children": [
+          {
+            "text": "无阻尼自然角频率",
+            "children": []
+          },
+          {
+            "text": "自然频率",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相量法与阻抗",
+        "children": [
+          {
+            "text": "电阻（实部）",
+            "children": []
+          },
+          {
+            "text": "感抗",
+            "children": []
+          },
+          {
+            "text": "三种基本元件的阻抗",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 640,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [电荷、电流与电压](./10-charge-current.md)——手机壳上印着"4000 mAh"，可"毫安时"既不是电流也不是能量，它到底是什么？
 2. [欧姆定律与电阻](./20-ohm-lab.md)——5 V 电源点一颗 LED，为什么直连就烧、串一颗 150 Ω 就活？
 3. [基尔霍夫定律与节点分析](./30-kcl-kvl.md)——一张电路图有十几个节点，凭什么列几个方程就能全部解出？

@@ -13,6 +13,129 @@ difficulty: 4
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "优化 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "优化",
+    "children": [
+      {
+        "text": "问题语言：目标与凸性",
+        "children": [
+          {
+            "text": "可行域"
+          },
+          {
+            "text": "全局最优与局部最优"
+          },
+          {
+            "text": "凸集与凸函数"
+          },
+          {
+            "text": "局部即全局"
+          }
+        ]
+      },
+      {
+        "text": "无约束方法与最优性",
+        "children": [
+          {
+            "text": "梯度下降"
+          },
+          {
+            "text": "学习率与收敛"
+          },
+          {
+            "text": "一阶驻点条件"
+          },
+          {
+            "text": "Hessian 二阶判定"
+          },
+          {
+            "text": "牛顿法一步"
+          },
+          {
+            "text": "拟牛顿 BFGS"
+          }
+        ]
+      },
+      {
+        "text": "随机与自适应优化器",
+        "children": [
+          {
+            "text": "动量与 RMSProp"
+          },
+          {
+            "text": "Adam 自适应步长"
+          },
+          {
+            "text": "SGD 噪声"
+          }
+        ]
+      },
+      {
+        "text": "约束优化与对偶",
+        "children": [
+          {
+            "text": "拉格朗日乘子"
+          },
+          {
+            "text": "影子价格"
+          },
+          {
+            "text": "KKT 条件"
+          },
+          {
+            "text": "对偶问题"
+          },
+          {
+            "text": "线性规划与单纯形"
+          },
+          {
+            "text": "内点法与中心路径"
+          },
+          {
+            "text": "锥规划"
+          },
+          {
+            "text": "Fenchel 对偶"
+          }
+        ]
+      },
+      {
+        "text": "非光滑与分解算法",
+        "children": [
+          {
+            "text": "次梯度与 L1 稀疏"
+          },
+          {
+            "text": "EM 坐标上升"
+          },
+          {
+            "text": "ADMM 分布式"
+          }
+        ]
+      },
+      {
+        "text": "黑箱搜索：贝叶斯优化",
+        "children": [
+          {
+            "text": "高斯过程代理"
+          },
+          {
+            "text": "采集函数权衡"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -55,4 +178,14 @@ difficulty: 4
 # @tag: 论文
 # @desc: 沿多面体棱边走向最优：规划论的诞生与运筹学的开端。
 # @page: https://en.wikipedia.org/wiki/Simplex_algorithm
+```
+
+```paper
+# @title: Numerical Optimization
+# @authors: Jorge Nocedal、Stephen J. Wright
+# @year: 2006
+# @venue: Springer 数值优化标准教材
+# @tag: 教材
+# @desc: 对应《梯度下降、学习率与收敛》《牛顿法与拟牛顿》《KKT 条件与对偶问题》三课。
+# @page: https://link.springer.com/book/10.1007/978-0-387-40065-5
 ```

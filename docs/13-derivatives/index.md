@@ -17,6 +17,239 @@ description: 极限与导数：称量"一瞬间"的变化率，求导法则、�
 
 本章十三课，一级一级往上爬：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "极限与导数：变化率的科学 · 全章导图",
+  "root": {
+    "text": "极限与导数：变化率的科学",
+    "children": [
+      {
+        "text": "无穷逼近与极限",
+        "children": [
+          {
+            "text": "始终不等于",
+            "children": []
+          },
+          {
+            "text": "附近",
+            "children": []
+          },
+          {
+            "text": "一条缺了针孔的直线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "导数：瞬时变化率",
+        "children": [
+          {
+            "text": "步长",
+            "children": []
+          },
+          {
+            "text": "平均变化率",
+            "children": []
+          },
+          {
+            "text": "导数（读\"f 一撇\"）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "求导法则：告别硬算",
+        "children": [
+          {
+            "text": "常数规则",
+            "children": []
+          },
+          {
+            "text": "幂规则",
+            "children": []
+          },
+          {
+            "text": "常数倍",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "链式法则：剥洋葱",
+        "children": [
+          {
+            "text": "内层",
+            "children": []
+          },
+          {
+            "text": "外层",
+            "children": []
+          },
+          {
+            "text": "里面的 g(x) 原样照抄",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "隐函数求导",
+        "children": [
+          {
+            "text": "② 整理",
+            "children": []
+          },
+          {
+            "text": "③ 解出",
+            "children": []
+          },
+          {
+            "text": "拖着面具舞伴走圈，切线自己转",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "sin、cos 与 e^x 的导数",
+        "children": [
+          {
+            "text": "前提声明",
+            "children": []
+          },
+          {
+            "text": "弧度",
+            "children": []
+          },
+          {
+            "text": "三组对照，f 蓝 f' 橙",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对数的导数：ln x 的坡度是 1/x",
+        "children": [
+          {
+            "text": "中心差分对拍 1/x",
+            "children": []
+          },
+          {
+            "text": "ln 的切线长廊",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "相关变化率",
+        "children": [
+          {
+            "text": "① 建关系方程",
+            "children": []
+          },
+          {
+            "text": "③ 代入瞬时值",
+            "children": []
+          },
+          {
+            "text": "④ 解出目标",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "极值、凹凸与曲线描绘",
+        "children": [
+          {
+            "text": "临界点",
+            "children": []
+          },
+          {
+            "text": "驻点",
+            "children": []
+          },
+          {
+            "text": "极大值点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "切线方程：从切点到公切线",
+        "children": [
+          {
+            "text": "切点已知",
+            "children": []
+          },
+          {
+            "text": "切点未知",
+            "children": []
+          },
+          {
+            "text": "三种问法对照",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "用导数求单调区间",
+        "children": [
+          {
+            "text": "驻点",
+            "children": []
+          },
+          {
+            "text": "分界点",
+            "children": []
+          },
+          {
+            "text": "两根比大小",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "恒成立问题：三种通法",
+        "children": [
+          {
+            "text": "取等条件",
+            "children": []
+          },
+          {
+            "text": "区间端点",
+            "children": []
+          },
+          {
+            "text": "四种命题的等价条件",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "双变量问题：极值点偏移与构造法",
+        "children": [
+          {
+            "text": "对称化构造",
+            "children": []
+          },
+          {
+            "text": "比值换元",
+            "children": []
+          },
+          {
+            "text": "一侧",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [无穷逼近与极限](./10-limits.md)——芝诺悖论的解药："想多近有多近"；
 2. [导数：瞬时变化率](./20-derivative.md)——割线一步步滑成切线，瞬间有了速度；
 3. [求导法则：告别硬算](./30-diff-rules.md)——幂、和、差、积、商五件套，不必每次回到定义硬算；

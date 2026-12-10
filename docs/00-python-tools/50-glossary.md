@@ -134,3 +134,12 @@ introduces_import: []
 | **傅里叶级数**（Fourier series） | 在适当条件下，把周期信号拆成一堆不同频率正弦波的叠加——"波形鸡尾酒" |
 | **DFT**（discrete Fourier transform） | 离散傅里叶变换：把 N 个采样点换算成各频率成分的配料表 |
 | **频谱**（spectrum） | 信号的配方清单：每种频率成分各占多少份量，一眼看出信号由什么组成 |
+
+```quiz
+"从 n 个里挑 k 个，只看选了谁、不看队形"对应术语表里的哪个词？
+- 排列（permutation）
+- 组合（combination） [*]
+- 阶乘（factorial）
+- 标准差（standard deviation）
+? 组合（combination）的定义就是"不排顺序，只看选了谁不看队形"；排列（permutation）恰恰讲究"谁第一谁第二"，是它的有顺序版本。
+```

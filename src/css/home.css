@@ -502,6 +502,7 @@
 
 .ml-ht__canvas {
   width: max-content;
+  margin-inline: auto; /* 缩放到比容器窄时水平居中，宽时照常横向滚动 */
   transition: padding-right 0.25s ease;
 }
 
@@ -1612,4 +1613,3 @@
     margin-top: 0.7rem;
   }
 }
-

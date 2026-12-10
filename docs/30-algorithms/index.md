@@ -16,6 +16,192 @@ difficulty: 3
 
 ## 学习路线
 
+```lab
+{
+  "type": "mindmap",
+  "title": "算法与数据结构数学 · 全章导图",
+  "root": {
+    "text": "算法与数据结构数学",
+    "children": [
+      {
+        "text": "渐近记号与增长率",
+        "children": [
+          {
+            "text": "大 O（上界）",
+            "children": []
+          },
+          {
+            "text": "大 Θ（紧贴）",
+            "children": []
+          },
+          {
+            "text": "大 Ω（下界）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "循环不变式与正确性",
+        "children": [
+          {
+            "text": "初始化",
+            "children": []
+          },
+          {
+            "text": "保持",
+            "children": []
+          },
+          {
+            "text": "终止",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分治与主定理直觉",
+        "children": [
+          {
+            "text": "叶子重",
+            "children": []
+          },
+          {
+            "text": "两边同阶",
+            "children": []
+          },
+          {
+            "text": "根重（多项式级更重）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动态规划：从递推到记忆化",
+        "children": [
+          {
+            "text": "定义状态",
+            "children": []
+          },
+          {
+            "text": "写转移方程",
+            "children": []
+          },
+          {
+            "text": "定计算顺序",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "贪心算法：只做当下最好的选择",
+        "children": [
+          {
+            "text": "最优子结构",
+            "children": []
+          },
+          {
+            "text": "必要",
+            "children": []
+          },
+          {
+            "text": "某个",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "排序下界与决策树",
+        "children": [
+          {
+            "text": "最坏情况",
+            "children": []
+          },
+          {
+            "text": "某输入",
+            "children": []
+          },
+          {
+            "text": "比较排序的决策树",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "哈希、冲突与期望分析",
+        "children": [
+          {
+            "text": "哈希函数",
+            "children": []
+          },
+          {
+            "text": "成功查找",
+            "children": []
+          },
+          {
+            "text": "网页里的哈希钟",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "栈、队列、堆与图遍历",
+        "children": [
+          {
+            "text": "二叉堆",
+            "children": []
+          },
+          {
+            "text": "上浮",
+            "children": []
+          },
+          {
+            "text": "下沉",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "二叉搜索树：有序数据的家",
+        "children": [
+          {
+            "text": "两条直接推论",
+            "children": []
+          },
+          {
+            "text": "中序有序定理",
+            "children": []
+          },
+          {
+            "text": "二叉搜索树性质",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "字符串算法：KMP 与 Trie 为什么能省时间",
+        "children": [
+          {
+            "text": "模式",
+            "children": []
+          },
+          {
+            "text": "文本",
+            "children": []
+          },
+          {
+            "text": "KMP 的两条规则",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [渐近记号与增长率](./10-asymptotic-growth.md)：大 O 三兄弟与主项吞噬定律；
 2. [循环不变式与正确性](./20-loop-invariants.md)：给循环立字据的三步曲；
 3. [分治与主定理直觉](./30-divide-and-conquer.md)：递归树上的层数×每层总账；

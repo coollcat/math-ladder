@@ -294,6 +294,99 @@ return has_cover([e for e in edges if v not in e], k - 1)  # 分支二：选 v
 
 </details>
 
+```lab
+{
+  "type": "mindmap",
+  "title": "随机化、计数与参数化：三张新的复杂度地图 · 结构导图",
+  "root": {
+    "text": "随机化、计数与参数化：三张新的复杂度地图",
+    "children": [
+      {
+        "text": "正式定义",
+        "children": [
+          {
+            "text": "RP",
+            "children": []
+          },
+          {
+            "text": "co-RP",
+            "children": []
+          },
+          {
+            "text": "BPP",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分步例题",
+        "children": [
+          {
+            "text": "n 是合数",
+            "children": []
+          },
+          {
+            "text": "把合数说成素数",
+            "children": []
+          },
+          {
+            "text": "永远是对的",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "把\"k 轮抽样取多数\"做成一台状态机",
+            "children": []
+          },
+          {
+            "text": "蒙特卡洛地判素数，错误率自己会掉下去",
+            "children": []
+          },
+          {
+            "text": "参数化——顶点覆盖的分支搜索",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "常见误区",
+        "children": [
+          {
+            "text": "严格更难",
+            "children": []
+          },
+          {
+            "text": "别被系统性欺骗",
+            "children": []
+          },
+          {
+            "text": "核化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "Miller–Rabin 素性测试属于哪一…",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 9. 下一站
 
 复杂度的三张新地图到这里收束：本章一直在问“这个问题算得动吗”。下一站换一个角度——先问“这些运算本身有什么结构”。同一套加法、乘法，换一个集合就长出完全不同的性质：有的地方除法处处可做，有的地方连 3 乘 4 都会撞回 0。这个角度叫代数结构，也是密码学与编码理论的共同地基。

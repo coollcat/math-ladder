@@ -16,6 +16,291 @@ difficulty: 4
 
 本章你会学到：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "形式语言与自动机 · 全章导图",
+  "root": {
+    "text": "形式语言与自动机",
+    "children": [
+      {
+        "text": "语言、字母表与字符串",
+        "children": [
+          {
+            "text": "空串",
+            "children": []
+          },
+          {
+            "text": "连接",
+            "children": []
+          },
+          {
+            "text": "用集合映射看“规则挑出字符串”",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "有限状态机直觉",
+        "children": [
+          {
+            "text": "正式直觉版定义",
+            "children": []
+          },
+          {
+            "text": "闸机",
+            "children": []
+          },
+          {
+            "text": "状态集",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "DFA 正式定义",
+        "children": [
+          {
+            "text": "偶数个 a",
+            "children": []
+          },
+          {
+            "text": "有限状态集",
+            "children": []
+          },
+          {
+            "text": "输入字母表",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "NFA 与猜测",
+        "children": [
+          {
+            "text": "每个状态读一个符号",
+            "children": []
+          },
+          {
+            "text": "空串转移",
+            "children": []
+          },
+          {
+            "text": "接受条件",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "子集构造",
+        "children": [
+          {
+            "text": "正式定义与构造",
+            "children": []
+          },
+          {
+            "text": "当前可能处于若干状态",
+            "children": []
+          },
+          {
+            "text": "多条边产生多个落点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正则语言",
+        "children": [
+          {
+            "text": "正式定义与封闭性",
+            "children": []
+          },
+          {
+            "text": "乘积机判交集",
+            "children": []
+          },
+          {
+            "text": "连接",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正则表达式与有限自动机",
+        "children": [
+          {
+            "text": "翻译 a(b\\mid c)^*d",
+            "children": []
+          },
+          {
+            "text": "字符",
+            "children": []
+          },
+          {
+            "text": "空串",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泵引理与非正则语言",
+        "children": [
+          {
+            "text": "把反证链钉在轨迹上",
+            "children": []
+          },
+          {
+            "text": "看见泵动后的失衡",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "最小 DFA 直觉",
+        "children": [
+          {
+            "text": "状态从起点不可达",
+            "children": []
+          },
+          {
+            "text": "用短串找区分证据",
+            "children": []
+          },
+          {
+            "text": "手工合并等价状态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "CFL 泵引理",
+        "children": [
+          {
+            "text": "拆法",
+            "children": []
+          },
+          {
+            "text": "限制",
+            "children": []
+          },
+          {
+            "text": "泵动",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "下推自动机与栈",
+        "children": [
+          {
+            "text": "正式直觉定义",
+            "children": []
+          },
+          {
+            "text": "识别 a^n b^n",
+            "children": []
+          },
+          {
+            "text": "盯着栈顶看 a^n b^n 怎么被吃掉",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "CFL 的封闭性",
+        "children": [
+          {
+            "text": "正式定义与定理",
+            "children": []
+          },
+          {
+            "text": "连接",
+            "children": []
+          },
+          {
+            "text": "星号",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "上下文无关文法",
+        "children": [
+          {
+            "text": "平衡括号与 a^n b^n",
+            "children": []
+          },
+          {
+            "text": "开始变量",
+            "children": []
+          },
+          {
+            "text": "终结符",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "解析树与歧义",
+        "children": [
+          {
+            "text": "表达式文法",
+            "children": []
+          },
+          {
+            "text": "歧义的",
+            "children": []
+          },
+          {
+            "text": "证明轨迹当树链骨架",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "CYK 与 DP 解析选讲",
+        "children": [
+          {
+            "text": "正式定义与递推",
+            "children": []
+          },
+          {
+            "text": "把三角表从斜边一格一格填到顶",
+            "children": []
+          },
+          {
+            "text": "只看关键合并",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "自动机方法地图",
+        "children": [
+          {
+            "text": "方法对照表",
+            "children": []
+          },
+          {
+            "text": "三道题选三种机",
+            "children": []
+          },
+          {
+            "text": "DFA",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [语言、字母表与字符串](./10-alphabet-language.md)——密码锁只认一串按键：7-3-7-3 能开门，3-7-3-7 可能报警；
 2. [有限状态机直觉](./20-fsm-intuition.md)——地铁闸机只有两种心情：锁住和放开；
 3. [DFA 正式定义](./30-dfa-formal.md)——一台安检门承诺：不管队伍怎么排，每个人走到入口时，门都只有一个明确决定；
@@ -53,25 +338,6 @@ NFA 转 DFA 可视化与接受路径高亮已由 `aut-subset-build`（45 课）�
 16 门正式课草案已完成：每门都有判题练习、选择题和浮窗实验。专属状态图组件尚未实现，生产侧需求集中在 `UNIT_GUIDES/31-automata.md`。本章当前按“草案完成”进入集成审查，不冒充已实现全部理想教具。
 
 :::
-
-## 课程入口
-
-1. [语言、字母表与字符串](./10-alphabet-language.md)
-2. [有限状态机直觉](./20-fsm-intuition.md)
-3. [DFA 正式定义](./30-dfa-formal.md)
-4. [NFA 与猜测](./40-nfa-guessing.md)
-5. [子集构造](./45-subset-construction.md)
-6. [正则语言](./50-regular-languages.md)
-7. [正则表达式与有限自动机](./55-regex-to-automata.md)
-8. [泵引理与非正则语言](./60-pumping-lemma.md)
-9. [最小 DFA 直觉](./65-minimal-dfa.md)
-10. [CFL 泵引理](./67-cfl-pumping.md)
-11. [下推自动机与栈](./70-pda-stack.md)
-12. [CFL 的封闭性](./72-cfl-closure.md)
-13. [上下文无关文法](./75-context-free-grammar.md)
-14. [解析树与歧义](./80-parse-trees.md)
-15. [CYK 与 DP 解析选讲](./85-cyk-parsing.md)
-16. [自动机方法地图](./90-method-map.md)
 
 ## 实战挑战 · 教学串口协议的状态机
 

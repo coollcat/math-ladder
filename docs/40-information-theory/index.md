@@ -16,6 +16,192 @@ difficulty: 3
 
 这一章按下面的路线图推进：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "信息论 · 全章导图",
+  "root": {
+    "text": "信息论",
+    "children": [
+      {
+        "text": "什么是信息：惊讶可以度量",
+        "children": [
+          {
+            "text": "先验概率",
+            "children": []
+          },
+          {
+            "text": "自信息",
+            "children": []
+          },
+          {
+            "text": "以 2 为底的对数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "熵：不确定性的期望",
+        "children": [
+          {
+            "text": "分布",
+            "children": []
+          },
+          {
+            "text": "自信息",
+            "children": []
+          },
+          {
+            "text": "香农熵",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "编码与压缩的下界",
+        "children": [
+          {
+            "text": "码长",
+            "children": []
+          },
+          {
+            "text": "信源的熵",
+            "children": []
+          },
+          {
+            "text": "信源编码定理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "典型序列：熵的下界为何可达",
+        "children": [
+          {
+            "text": "正面概率",
+            "children": []
+          },
+          {
+            "text": "典型序列单价",
+            "children": []
+          },
+          {
+            "text": "典型集条数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "信道与噪声：在有干扰的世界里通信",
+        "children": [
+          {
+            "text": "翻转概率",
+            "children": []
+          },
+          {
+            "text": "二元熵函数",
+            "children": []
+          },
+          {
+            "text": "信道容量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "交叉熵与对数损失：说错话的代价",
+        "children": [
+          {
+            "text": "真实分布",
+            "children": []
+          },
+          {
+            "text": "假设分布",
+            "children": []
+          },
+          {
+            "text": "谷底永远在\"说实话\"的位置",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "KL 散度：不对称的信息距离",
+        "children": [
+          {
+            "text": "双竖线读法",
+            "children": []
+          },
+          {
+            "text": "定价比",
+            "children": []
+          },
+          {
+            "text": "冤枉钱视角",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "互信息：两个变量共享多少信息",
+        "children": [
+          {
+            "text": "联合概率",
+            "children": []
+          },
+          {
+            "text": "独立性参照",
+            "children": []
+          },
+          {
+            "text": "逐格共享度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "无损编码与 Huffman 编码",
+        "children": [
+          {
+            "text": "符号驻地",
+            "children": []
+          },
+          {
+            "text": "虚拟字符",
+            "children": []
+          },
+          {
+            "text": "码长",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "困惑度与信道容量：语言模型和通信的共同标尺",
+        "children": [
+          {
+            "text": "测试集交叉熵",
+            "children": []
+          },
+          {
+            "text": "理论下限",
+            "children": []
+          },
+          {
+            "text": "每省一比特，候选少一半",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [什么是信息：惊讶可以度量](./10-self-information.md)——两条消息摆在一起："明天太阳从东边升起"和"明天彩票中了头奖"；
 2. [熵：不确定性的期望](./20-entropy.md)——两个频道任你订阅：甲频道每小时播一次"一切正常"（概率 0.999），乙频道滚动播报地震、股市熔断、…；
 3. [编码与压缩的下界](./30-coding-compression.md)——一份 100 MB 的原始传感器日志，ZIP 一压只剩 30 MB；

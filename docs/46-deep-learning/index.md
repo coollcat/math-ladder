@@ -16,6 +16,294 @@ difficulty: 4
 
 这一章按下面的路线推进，16 门主干全部上线：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "深度学习基础 · 全章导图",
+  "root": {
+    "text": "深度学习基础",
+    "children": [
+      {
+        "text": "神经元、线性层与激活函数",
+        "children": [
+          {
+            "text": "两位拍板器同台对比",
+            "children": []
+          },
+          {
+            "text": "手写一个神经元",
+            "children": []
+          },
+          {
+            "text": "没有激活函数会怎样？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "万能逼近的几何直觉",
+        "children": [
+          {
+            "text": "连续函数",
+            "children": []
+          },
+          {
+            "text": "存在权重",
+            "children": []
+          },
+          {
+            "text": "足够多单元",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "前向传播：数据流过网络",
+        "children": [
+          {
+            "text": "左邻的列数必须等于右邻的行数",
+            "children": []
+          },
+          {
+            "text": "线性层是一台空间变形机",
+            "children": []
+          },
+          {
+            "text": "手写完整的前向传播",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "损失函数与梯度下降",
+        "children": [
+          {
+            "text": "在等高线图上感受下山",
+            "children": []
+          },
+          {
+            "text": "学习率滑块——步子大了扯着蛋",
+            "children": []
+          },
+          {
+            "text": "两个参数的下山与损失曲线",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "计算图与自动微分",
+        "children": [
+          {
+            "text": "平方",
+            "children": []
+          },
+          {
+            "text": "\"+=\"",
+            "children": []
+          },
+          {
+            "text": "前向传播",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反向传播：梯度的回传流水线",
+        "children": [
+          {
+            "text": "三项连乘",
+            "children": []
+          },
+          {
+            "text": "拖动当前参数，看局部斜率指挥方向",
+            "children": []
+          },
+          {
+            "text": "数值梯度检查——给链式法则对答案",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "初始化、对称性与梯度尺度",
+        "children": [
+          {
+            "text": "Xavier/Glorot",
+            "children": []
+          },
+          {
+            "text": "He(Kaiming)",
+            "children": []
+          },
+          {
+            "text": "太大（如 ）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "卷积与权值共享",
+        "children": [
+          {
+            "text": "−1",
+            "children": []
+          },
+          {
+            "text": "参数账单",
+            "children": []
+          },
+          {
+            "text": "互相关",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "池化、步长与填充",
+        "children": [
+          {
+            "text": "感受野的堆叠",
+            "children": []
+          },
+          {
+            "text": "两个旋钮怎么改账单",
+            "children": []
+          },
+          {
+            "text": "手写 2×2 平均池化，再算三层感受野",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "过拟合初见",
+        "children": [
+          {
+            "text": "训练误差",
+            "children": []
+          },
+          {
+            "text": "测试误差（泛化误差）",
+            "children": []
+          },
+          {
+            "text": "拖动数据点，体会\"趋势派\"的克制",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "CNN 图像分类：从像素到预测",
+        "children": [
+          {
+            "text": "① 卷积",
+            "children": []
+          },
+          {
+            "text": "② 池化",
+            "children": []
+          },
+          {
+            "text": "全连接打分",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "BatchNorm 与 LayerNorm",
+        "children": [
+          {
+            "text": "根号里面",
+            "children": []
+          },
+          {
+            "text": "滑动平均",
+            "children": []
+          },
+          {
+            "text": "除以 d（有偏口径）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "RNN 与 LSTM：把时间卷进网络",
+        "children": [
+          {
+            "text": "遗忘门",
+            "children": []
+          },
+          {
+            "text": "输入门",
+            "children": []
+          },
+          {
+            "text": "输出门",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "GRU 门控循环单元",
+        "children": [
+          {
+            "text": "更新门",
+            "children": []
+          },
+          {
+            "text": "重置门",
+            "children": []
+          },
+          {
+            "text": "候选隐藏状态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "残差连接与深路梯度流",
+        "children": [
+          {
+            "text": "残差块（residual block）",
+            "children": []
+          },
+          {
+            "text": "纵深",
+            "children": []
+          },
+          {
+            "text": "起跑",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "学习率调度与训练诊断",
+        "children": [
+          {
+            "text": "锯齿剧烈、来回乱蹦",
+            "children": []
+          },
+          {
+            "text": "光滑下降但迟迟不到",
+            "children": []
+          },
+          {
+            "text": "前快后僵、平台高企",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [神经元、线性层与激活函数](./10-neuron-layer.md)——你的邮箱每秒都在做一道判断题：新来的这封邮件，是垃圾邮件吗？；
 2. [万能逼近的几何直觉](./15-universal-approximation.md)——一道道坡坎如何折纸般拼出任意形状；
 3. [前向传播：数据流过网络](./20-forward-pass.md)——一张手写数字图片有 … 个像素；
@@ -53,7 +341,7 @@ difficulty: 4
 - 链式法则切线对照图（《反向传播》，plot 组件）与最小二乘拟合演示（《过拟合初见》，fit 组件）；
 - 卷积核滑动打分与互相关手写实验——双重循环逐格算 9 格加权和 + 参数账单随图像尺寸对账（《卷积与权值共享》，浮窗 Python：纯列表实现 + matplotlib 边缘探测对照图）；
 - 保留率指数曲线 s^t 滑块、RNN 前向四步手算对拍与 20 步梯度连乘实测、LSTM 三扇门一帧走账（《RNN 与 LSTM：把时间卷进网络》，plot 组件 + 浮窗 Python）；
-- 初始化方差传播、残差连接对比、学习率诊断等实验由浮窗 Python 承载；判题式练习 16 课全覆盖（多数另有选择题）。
+- 初始化方差传播、残差连接对比、学习率诊断等实验由浮窗 Python 承载；判题式练习与选择题 16 课全覆盖。
 
 待实现：专属的反向传播梯度流动画与残差连接对比训练器，登记择期。
 

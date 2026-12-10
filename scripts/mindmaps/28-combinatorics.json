@@ -1,0 +1,84 @@
+{
+  "title": "组合数学 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "组合数学",
+    "children": [
+      {
+        "text": "计数原理",
+        "children": [
+          {
+            "text": "加法原理"
+          },
+          {
+            "text": "乘法原理"
+          },
+          {
+            "text": "不重不漏"
+          }
+        ]
+      },
+      {
+        "text": "排列与组合",
+        "children": [
+          {
+            "text": "全排列"
+          },
+          {
+            "text": "组合数"
+          },
+          {
+            "text": "多重集排列"
+          }
+        ]
+      },
+      {
+        "text": "容斥与鸽笼",
+        "children": [
+          {
+            "text": "容斥原理"
+          },
+          {
+            "text": "鸽笼原理"
+          },
+          {
+            "text": "加强形式"
+          }
+        ]
+      },
+      {
+        "text": "递推与母函数",
+        "children": [
+          {
+            "text": "特征方程"
+          },
+          {
+            "text": "斐波那契增长"
+          },
+          {
+            "text": "普通生成函数"
+          }
+        ]
+      },
+      {
+        "text": "特殊数列",
+        "children": [
+          {
+            "text": "Catalan 数"
+          },
+          {
+            "text": "Stirling 数"
+          },
+          {
+            "text": "二项式系数"
+          },
+          {
+            "text": "杨辉三角"
+          }
+        ]
+      }
+    ]
+  }
+}

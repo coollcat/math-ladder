@@ -153,6 +153,72 @@ print("value=" + str(value))   # 0.36787944117144233
 函数空间提供点；范数与完备化提供距离；内积提供角度；有界算子搬运点；对偶负责测量；伴随平衡内外账本；谱列出固有参数；紧性与弱收敛处理无穷维；[三大定理](./58-three-big-theorems.md)托住地基；Lax-Milgram、[Sobolev 空间](./92-sobolev-spaces.md)与分布把语言推向 PDE。傅里叶分析正是这条链上最亮的实例。
 </details>
 
+```lab
+{
+  "type": "mindmap",
+  "title": "泛函分析回望傅里叶与 PDE · 结构导图",
+  "root": {
+    "text": "泛函分析回望傅里叶与 PDE",
+    "children": [
+      {
+        "text": "动手实验",
+        "children": [
+          {
+            "text": "听见/看见频率基",
+            "children": []
+          },
+          {
+            "text": "观察谱衰减",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "练习",
+        "children": [
+          {
+            "text": "为什么热方程的高频细节消失最快？",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "热方程 u_t = u_xx：二阶导数是算子",
+        "children": []
+      },
+      {
+        "text": "正弦模态是特征方向，特征值 -n²",
+        "children": []
+      },
+      {
+        "text": "形式解 Σ c_n e^(-μ_n t) e_n(x)",
+        "children": []
+      },
+      {
+        "text": "μ_n = n²：高频最先消失",
+        "children": []
+      },
+      {
+        "text": "第三号高频衰减最快",
+        "children": []
+      },
+      {
+        "text": "能量从细节流向更简单的低频形态",
+        "children": []
+      },
+      {
+        "text": "形式级数不自动是经典解",
+        "children": []
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 520,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 ## 10. 下一站
 
 理论终点不是结束，而是新的入口：数值分析会把这里的算子和谱变成稳定算法，优化与学习则会继续借用对偶与能量语言。

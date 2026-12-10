@@ -42,6 +42,7 @@
 | 加 / 删一门课 | 该章 `index.md` 课表 → `npm run gen:graph` → `npm run gen:chapters` → `ROADMAP.md` 门数 → `BACKFILL_LOG.md` |
 | 加 lab 组件 | `src/components/lab/<kebab>.js` → `registries/chNN.js` 字面量 import → `node scripts/check-lab-syntax.mjs` |
 | 参考资料 / PDF | `scripts/references-data.json` → `gen-references.mjs`；有 PDF 先 `fetch-papers.mjs`（顺序不能反） |
+| 参考资料导图 | `scripts/mindmaps/<章>.json` → `gen-references.mjs` → 重新生成 `999-references` |
 | 顶栏导航 | `src/theme/Navbar/index.js` 的 `LINKS`（不是 `docusaurus.config.js` 的 `navbar.items`） |
 | 七卷配色 | 只改 `src/css/custom.css` 的 `--ml-vol1…7`（亮/暗各一份） |
 | 进度 / 练习存储 | `src/learning/progress.js`（唯一存储层），enhancer、右栏挂件、图谱的 `learnState.js` 都从它 import |

@@ -13,6 +13,105 @@ difficulty: 3
 
 本章涉及的核心论文、原著与延伸阅读，按课程推进顺序整理。
 
+```lab
+{
+  "type": "mindmap",
+  "title": "逻辑与集合 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "逻辑与集合",
+    "children": [
+      {
+        "text": "命题逻辑与演绎",
+        "children": [
+          {
+            "text": "命题联结词"
+          },
+          {
+            "text": "自然演绎规则"
+          },
+          {
+            "text": "假言三段论"
+          }
+        ]
+      },
+      {
+        "text": "谓词与模型",
+        "children": [
+          {
+            "text": "论域"
+          },
+          {
+            "text": "量词"
+          },
+          {
+            "text": "反例"
+          }
+        ]
+      },
+      {
+        "text": "集合运算与证明",
+        "children": [
+          {
+            "text": "并交差补"
+          },
+          {
+            "text": "双包含法"
+          },
+          {
+            "text": "特征向量表示"
+          }
+        ]
+      },
+      {
+        "text": "关系与序",
+        "children": [
+          {
+            "text": "等价关系"
+          },
+          {
+            "text": "偏序与全序"
+          },
+          {
+            "text": "集合的划分"
+          }
+        ]
+      },
+      {
+        "text": "函数与双射",
+        "children": [
+          {
+            "text": "单射"
+          },
+          {
+            "text": "满射"
+          },
+          {
+            "text": "可逆判据"
+          }
+        ]
+      },
+      {
+        "text": "可数与基数",
+        "children": [
+          {
+            "text": "可数无穷"
+          },
+          {
+            "text": "Cantor 对角线"
+          },
+          {
+            "text": "基数比较"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 文献页面对所有人开放；带归档副本的条目，未登录点「原站下载」前往出处，登录后点「本地下载」直接取本站副本。
 
 ```paper
@@ -44,4 +143,14 @@ difficulty: 3
 # @tag: 论文
 # @desc: 足够强的自洽系统必有不可证的真命题：数学证明的边界第一次被画出来。
 # @page: https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems
+```
+
+```paper
+# @title: Principia Mathematica
+# @authors: Alfred North Whitehead, Bertrand Russell
+# @year: 1910
+# @venue: Cambridge 1910 年三卷本
+# @tag: 原著
+# @desc: 命题逻辑、谓词与集合运算的历史源头，也通向关系、函数与基数。
+# @page: https://archive.org/details/cu31924001575244
 ```

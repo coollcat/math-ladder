@@ -1,0 +1,87 @@
+{
+  "title": "通信系统 · 知识点导图",
+  "layout": "tree",
+  "collapsible": true,
+  "height": 640,
+  "root": {
+    "text": "通信系统",
+    "children": [
+      {
+        "text": "链路与基带",
+        "children": [
+          {
+            "text": "收发链路模型"
+          },
+          {
+            "text": "基带码型"
+          },
+          {
+            "text": "时钟恢复"
+          },
+          {
+            "text": "波特率与符号集"
+          }
+        ]
+      },
+      {
+        "text": "调制与星座",
+        "children": [
+          {
+            "text": "ASK/FSK/PSK"
+          },
+          {
+            "text": "QAM 星座"
+          },
+          {
+            "text": "星距与误码率"
+          }
+        ]
+      },
+      {
+        "text": "噪声与接收",
+        "children": [
+          {
+            "text": "AWGN 与眼图"
+          },
+          {
+            "text": "匹配滤波"
+          },
+          {
+            "text": "最大似然判决"
+          }
+        ]
+      },
+      {
+        "text": "同步与纠错",
+        "children": [
+          {
+            "text": "载波同步"
+          },
+          {
+            "text": "符号定时"
+          },
+          {
+            "text": "信道编码"
+          },
+          {
+            "text": "差错控制"
+          }
+        ]
+      },
+      {
+        "text": "容量与扩展",
+        "children": [
+          {
+            "text": "香农极限"
+          },
+          {
+            "text": "扩频跳频"
+          },
+          {
+            "text": "方法地图"
+          }
+        ]
+      }
+    ]
+  }
+}

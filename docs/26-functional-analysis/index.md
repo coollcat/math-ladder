@@ -24,6 +24,305 @@ difficulty: 5
 
 ## 课程清单
 
+```lab
+{
+  "type": "mindmap",
+  "title": "泛函分析选讲 · 全章导图",
+  "root": {
+    "text": "泛函分析选讲",
+    "children": [
+      {
+        "text": "从向量空间到函数空间",
+        "children": [
+          {
+            "text": "函数向量空间",
+            "children": []
+          },
+          {
+            "text": "把波当作向量",
+            "children": []
+          },
+          {
+            "text": "修改函数向量的系数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泛函分析回望傅里叶与 PDE",
+        "children": [
+          {
+            "text": "听见/看见频率基",
+            "children": []
+          },
+          {
+            "text": "观察谱衰减",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "范数与完备化",
+        "children": [
+          {
+            "text": "单位球的形状随 p 改变",
+            "children": []
+          },
+          {
+            "text": "给离散信号量三种误差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Banach 空间",
+        "children": [
+          {
+            "text": "看压缩距离缩水",
+            "children": []
+          },
+          {
+            "text": "追踪 Cauchy 尾巴",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Lp 空间：可积函数的家",
+        "children": [
+          {
+            "text": "尖峰与平缓的同框对照",
+            "children": []
+          },
+          {
+            "text": "Lp 排序随 p 翻转",
+            "children": []
+          },
+          {
+            "text": "L1 尺子下，连续函数的“失踪案”",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "内积与 Hilbert 空间",
+        "children": [
+          {
+            "text": "点积读出角度",
+            "children": []
+          },
+          {
+            "text": "用积分定义函数内积",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正交基与投影",
+        "children": [
+          {
+            "text": "正交系",
+            "children": []
+          },
+          {
+            "text": "投影是最短影子",
+            "children": []
+          },
+          {
+            "text": "逐项保留能量",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "线性算子与有界性",
+        "children": [
+          {
+            "text": "算子范数",
+            "children": []
+          },
+          {
+            "text": "看方向如何被拉伸",
+            "children": []
+          },
+          {
+            "text": "扫描方向找最大增益",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对偶空间",
+        "children": [
+          {
+            "text": "改变测量器的敏感方向",
+            "children": []
+          },
+          {
+            "text": "计算单位球上的最大得分",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "泛函三大定理：承重墙巡礼",
+        "children": [
+          {
+            "text": "Hahn-Banach",
+            "children": []
+          },
+          {
+            "text": "开映射 / 闭图像",
+            "children": []
+          },
+          {
+            "text": "一致有界原理",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "伴随算子",
+        "children": [
+          {
+            "text": "对照正向搬运和回送测量",
+            "children": []
+          },
+          {
+            "text": "数值核对伴随恒等式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "谱与特征值",
+        "children": [
+          {
+            "text": "预解集",
+            "children": []
+          },
+          {
+            "text": "拖到特征方向吸附",
+            "children": []
+          },
+          {
+            "text": "数值迭代找主特征方向",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "紧算子选讲",
+        "children": [
+          {
+            "text": "截断误差的退场速度",
+            "children": []
+          },
+          {
+            "text": "观察高频衰减",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "弱收敛与强收敛",
+        "children": [
+          {
+            "text": "高频没有消失",
+            "children": []
+          },
+          {
+            "text": "分别记录测量值和长度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Lax-Milgram 选读",
+        "children": [
+          {
+            "text": "投影就是找能量最低点",
+            "children": []
+          },
+          {
+            "text": "从刚度矩阵求平衡点",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Arzelà–Ascoli：函数族什么时候能抽出收敛子列",
+        "children": [
+          {
+            "text": "紧度量空间",
+            "children": []
+          },
+          {
+            "text": "连续函数空间",
+            "children": []
+          },
+          {
+            "text": "一致有界常数",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分布初步",
+        "children": [
+          {
+            "text": "峰变窄而面积不变",
+            "children": []
+          },
+          {
+            "text": "用窄矩形逼近冲激",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Sobolev 空间：弱导数的家",
+        "children": [
+          {
+            "text": "光滑函数",
+            "children": []
+          },
+          {
+            "text": "V 形折线",
+            "children": []
+          },
+          {
+            "text": "折线与弱导数同框",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "变分法选讲：Euler-Lagrange 与最速降线",
+        "children": [
+          {
+            "text": "与端点条件",
+            "children": []
+          },
+          {
+            "text": "候选解",
+            "children": []
+          },
+          {
+            "text": "比较工具",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 - [从向量空间到函数空间](./10-function-spaces.md)——傅里叶级数把一段声音拆成一串系数，只是这次被分解的“点”不是箭头，而是整条波形；配套 sine 波形合成实验；
 - [范数与完备化](./20-norm-completion.md)——两条曲线都逼近同一段信号，一条误差处处均匀、另一条只在多数点上小：先选尺子再谈接近；配套 plot 曲线对比；
 - [Banach 空间](./30-banach-spaces.md)——数值迭代不断修正近似解 $x_{n+1}=T(x_n)$，何时敢断言它停在真解旁边？关键不是公式漂亮，而是空间里没有洞；配套 plot 迭代观察；

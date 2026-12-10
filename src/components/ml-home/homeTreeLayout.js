@@ -6,7 +6,8 @@
  *
  * 1. 章间边 = 课级先修边投到章上去重，权重 = 投上来的课级边条数（越粗越「离不开」）。
  * 2. 代（层）= 从根（第 1 章 算术四则）出发的**最长**先修链长度：
- *    第 n 代的章，至少要先走完 n 步先修。工具箱（第 0 章）不依赖任何课，和根并排在第 0 代。
+ *    第 n 代的章，至少要先走完 n 步先修。第 0 章（Python 工具箱）是工具附录，
+ *    不参与数学先修链，也不进这棵知识树（见 TREE_CHAPTERS）。
  * 3. 骨架 = 传递约简：A→B 若还能经别的章绕到 B，这条边就是「推得出来的」，默认不画。
  *    313 条边约简后剩一半左右，图一下子能读了；「全部依赖」开关可以切回去。
  * 4. 层内排序：重心法上下来回扫 24 遍，按（直线近似的）交叉数挑最好的一次；
@@ -29,6 +30,11 @@ export const GEOM = {
 };
 
 const ROOT_CH = 1;
+
+/* 第 0 章（Python 工具箱）不进知识树：它是工具附录，不参与数学先修链。
+   过滤放在这里而不是生成数据里——full-graph-data 仍是全站数据源，/graph、/tree、
+   首页各取所需。 */
+const TREE_CHAPTERS = CHAPTER_INFO.filter((c) => c.n !== 0);
 
 /** 保序回归（非降），等权。返回拟合值数组 */
 function pav(ys) {
@@ -66,7 +72,7 @@ export function buildHomeTree(opts) {
   const { W, H, SLOT, ROW, TOP } = G;
 
   /* ---------- 章与课 ---------- */
-  const chapters = CHAPTER_INFO.map((c, i) => ({
+  const chapters = TREE_CHAPTERS.map((c, i) => ({
     i,
     n: c.n,
     title: c.title,
@@ -279,6 +285,20 @@ export function buildHomeTree(opts) {
       place(L, L.map((v) => desiredOf(v, 'both')));
     });
   }
+  /* 视觉收中：布局目标是「边竖直、交叉少」，各代整行会左右漂，看着像一棵歪树。
+     这里只平移整行（行内顺序与间距不动），把每一代的中点对到同一条轴心上；
+     轴心随后由下面的正坐标平移统一落到画布中间。 */
+  layers.forEach((L) => {
+    if (!L.length) return;
+    let lo = Infinity;
+    let hi = -Infinity;
+    L.forEach((v) => {
+      lo = Math.min(lo, x[v]);
+      hi = Math.max(hi, x[v]);
+    });
+    const mid = (lo + hi) / 2;
+    L.forEach((v) => { x[v] -= mid; });
+  });
   const finalCross = crossings();
 
   /* 平移到正坐标：左边留出代标尺 */
@@ -350,8 +370,8 @@ export function buildHomeTree(opts) {
     geom: G,
     stats: {
       chapters: N,
-      lessons: NODES.length,
-      lessonEdges: EDGES.length,
+      lessons: chapters.reduce((sum, c) => sum + c.lessons.length, 0),
+      lessonEdges: EDGES.filter(([a, b]) => idxOf.has(NODES[a].ch) && idxOf.has(NODES[b].ch)).length,
       edges: edges.length,
       skeleton: edges.filter((e) => e.red).length,
       crossings: finalCross,

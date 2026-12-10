@@ -17,6 +17,210 @@ introduces_math:
 
 前六章的图形都是静止的——画一条直线、一条抛物线，它们就停在那里。这一章，数学第一次**动起来**：让一个点沿单位圆匀速转圈，再把它的影子摊平，就得到一条永不停歇的波浪线。别小看它——声音是空气在这样振动，潮汐是月亮带着海水这样起落，家里的交流电每秒就这样起伏 50 次。
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "三角函数与振动：会转圈的数学 · 全章导图",
+  "root": {
+    "text": "三角函数与振动：会转圈的数学",
+    "children": [
+      {
+        "text": "单位圆上的 sin 与 cos",
+        "children": [
+          {
+            "text": "角度",
+            "children": []
+          },
+          {
+            "text": "半径为 1 的圆",
+            "children": []
+          },
+          {
+            "text": "余弦",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "正切：影子之比与坡度",
+        "children": [
+          {
+            "text": "前提",
+            "children": []
+          },
+          {
+            "text": "工程写法",
+            "children": []
+          },
+          {
+            "text": "没有定义",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "弧度制",
+        "children": [
+          {
+            "text": "弧度角",
+            "children": []
+          },
+          {
+            "text": "弧长",
+            "children": []
+          },
+          {
+            "text": "半径",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "波的解剖学",
+        "children": [
+          {
+            "text": "振幅",
+            "children": []
+          },
+          {
+            "text": "角频率",
+            "children": []
+          },
+          {
+            "text": "相位",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "和角公式",
+        "children": [
+          {
+            "text": "正弦和/差角公式",
+            "children": []
+          },
+          {
+            "text": "余弦和/差角公式",
+            "children": []
+          },
+          {
+            "text": "异名乘积对",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "倍角公式与降幂",
+        "children": [
+          {
+            "text": "正弦倍角公式",
+            "children": []
+          },
+          {
+            "text": "余弦倍角·减形态",
+            "children": []
+          },
+          {
+            "text": "余弦倍角·余弦形态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "解三角形：正弦定理与余弦定理",
+        "children": [
+          {
+            "text": "主打句式",
+            "children": []
+          },
+          {
+            "text": "掰一个任意三角形，给\"任意\"盖章",
+            "children": []
+          },
+          {
+            "text": "拧夹角旋钮，看第三边如何呼吸",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "波的叠加与拍音",
+        "children": [
+          {
+            "text": "波的第一法则",
+            "children": []
+          },
+          {
+            "text": "两列波的频率",
+            "children": []
+          },
+          {
+            "text": "频率差",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "反三角函数：arcsin、arccos 与 atan2",
+        "children": [
+          {
+            "text": "弧度",
+            "children": []
+          },
+          {
+            "text": "盯着影子重演，理解\"必须剪一刀\"",
+            "children": []
+          },
+          {
+            "text": "拖动输入，读两位查询键的答复",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "从波到音",
+        "children": [
+          {
+            "text": "基频",
+            "children": []
+          },
+          {
+            "text": "倍频关系",
+            "children": []
+          },
+          {
+            "text": "谐波",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "极坐标：平面的第二套门牌号",
+        "children": [
+          {
+            "text": "圆心在原点、半径 5",
+            "children": []
+          },
+          {
+            "text": "从原点出发、仰角 60° 的半支线",
+            "children": []
+          },
+          {
+            "text": "玫瑰线（半径随角起伏的花）",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [单位圆上的 sin 与 cos](./10-unit-circle.md)——转圈转出坐标；见证 math.sin、math.cos 的诞生；
 2. [正切：影子之比与坡度](./15-tangent.md)——纵影子 ÷ 横影子：坡度、斜率与 90° 处的爆炸；见证 math.tan 的诞生；
 3. [弧度制](./20-radian.md)——数学家量角的方式：拿弧长当量角器；

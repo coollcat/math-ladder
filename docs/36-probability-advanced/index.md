@@ -18,6 +18,311 @@ difficulty: 3
 
 全部十七门课按顺序学习：
 
+```lab
+{
+  "type": "mindmap",
+  "title": "概率进阶 · 全章导图",
+  "root": {
+    "text": "概率进阶",
+    "children": [
+      {
+        "text": "样本空间、事件与概率公理化",
+        "children": [
+          {
+            "text": "空集",
+            "children": []
+          },
+          {
+            "text": "两颗骰子的样本空间长什么样",
+            "children": []
+          },
+          {
+            "text": "用枚举机器验证容斥公式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "条件概率、独立性与贝叶斯",
+        "children": [
+          {
+            "text": "联合概率",
+            "children": []
+          },
+          {
+            "text": "先验概率",
+            "children": []
+          },
+          {
+            "text": "乘法公式",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "随机变量与分布函数",
+        "children": [
+          {
+            "text": "取值",
+            "children": []
+          },
+          {
+            "text": "分布列",
+            "children": []
+          },
+          {
+            "text": "分布函数（CDF）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "期望、方差与矩",
+        "children": [
+          {
+            "text": "标准差",
+            "children": []
+          },
+          {
+            "text": "线性性",
+            "children": []
+          },
+          {
+            "text": "蒙特卡洛验证\"重心公式\"",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "条件期望：随信息更新的均值",
+        "children": [
+          {
+            "text": "条件期望（一个数）",
+            "children": []
+          },
+          {
+            "text": "条件期望（随机变量）",
+            "children": []
+          },
+          {
+            "text": "条件期望的期望",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "联合分布：把两个随机变量摆上同一张表",
+        "children": [
+          {
+            "text": "边缘分布",
+            "children": []
+          },
+          {
+            "text": "条件分布",
+            "children": []
+          },
+          {
+            "text": "独立性",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "离散分布四大家族",
+        "children": [
+          {
+            "text": "伯努利",
+            "children": []
+          },
+          {
+            "text": "二项",
+            "children": []
+          },
+          {
+            "text": "几何",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Gamma 分布与 Beta 分布",
+        "children": [
+          {
+            "text": "Gamma 函数",
+            "children": []
+          },
+          {
+            "text": "卡方分布",
+            "children": []
+          },
+          {
+            "text": "Gamma 分布族的形状",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "协方差与相关性：度量“一起动”",
+        "children": [
+          {
+            "text": "相关系数",
+            "children": []
+          },
+          {
+            "text": "双线性",
+            "children": []
+          },
+          {
+            "text": "反之不成立",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "随机变量的四种收敛：强弱有别",
+        "children": [
+          {
+            "text": "几乎处处收敛",
+            "children": []
+          },
+          {
+            "text": "依概率收敛",
+            "children": []
+          },
+          {
+            "text": "没有强弱关系",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "连续分布：均匀、指数与正态",
+        "children": [
+          {
+            "text": "无记忆性",
+            "children": []
+          },
+          {
+            "text": "概率密度函数",
+            "children": []
+          },
+          {
+            "text": "两枚滑块捏出全世界所有的钟形",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "矩母函数：把矩打包成一个函数",
+        "children": [
+          {
+            "text": "伯努利",
+            "children": []
+          },
+          {
+            "text": "指数一族（率参数 ）",
+            "children": []
+          },
+          {
+            "text": "正态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "特征函数：矩生成武器的完全体",
+        "children": [
+          {
+            "text": "起跑线",
+            "children": []
+          },
+          {
+            "text": "护身符",
+            "children": []
+          },
+          {
+            "text": "取矩口诀",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "概率不等式",
+        "children": [
+          {
+            "text": "Markov",
+            "children": []
+          },
+          {
+            "text": "Chebyshev",
+            "children": []
+          },
+          {
+            "text": "Chernoff",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "大数定律与中心极限定理",
+        "children": [
+          {
+            "text": "样本均值",
+            "children": []
+          },
+          {
+            "text": "均值标准误",
+            "children": []
+          },
+          {
+            "text": "标准正态",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "随机变量函数的分布",
+        "children": [
+          {
+            "text": "万能保底（CDF 法）",
+            "children": []
+          },
+          {
+            "text": "雅可比汇率",
+            "children": []
+          },
+          {
+            "text": "面积汇率机",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "逆变换采样：从均匀分布制造随机性",
+        "children": [
+          {
+            "text": "定理（逆变换采样）",
+            "children": []
+          },
+          {
+            "text": "查表法",
+            "children": []
+          },
+          {
+            "text": "CDF 反向刷卡机",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 600,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [样本空间、事件与概率公理化](./10-axioms.md)——柯尔莫哥洛夫三公理：给随机世界立宪法；
 2. [条件概率、独立性与贝叶斯](./20-bayes.md)——信息如何改写判断，基率谬误现形记；
 3. [随机变量与分布函数](./30-random-variable.md)——把结果翻译成数的贴价签机器；

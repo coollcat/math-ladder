@@ -16,6 +16,176 @@ difficulty: 5
 
 这一章按下面的路线图推进：
 
+
+```lab
+{
+  "type": "mindmap",
+  "title": "可信 AI · 全章导图",
+  "root": {
+    "text": "可信 AI",
+    "children": [
+      {
+        "text": "校准与过度自信：置信度要诚实",
+        "children": [
+          {
+            "text": "总样本数",
+            "children": []
+          },
+          {
+            "text": "箱内准确率",
+            "children": []
+          },
+          {
+            "text": "箱内平均置信度",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "对抗样本：一步之差的欺骗",
+        "children": [
+          {
+            "text": "扰动",
+            "children": []
+          },
+          {
+            "text": "分类器",
+            "children": []
+          },
+          {
+            "text": "鲁棒优化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "AI 安全：从提示注入到模型投毒",
+        "children": [
+          {
+            "text": "对抗样本",
+            "children": []
+          },
+          {
+            "text": "数据投毒",
+            "children": []
+          },
+          {
+            "text": "（1）提示注入的形式化",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "公平性指标的冲突",
+        "children": [
+          {
+            "text": "群体公平",
+            "children": []
+          },
+          {
+            "text": "机会均等",
+            "children": []
+          },
+          {
+            "text": "校准公平",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "可解释性：归因与反事实",
+        "children": [
+          {
+            "text": "反事实解释",
+            "children": []
+          },
+          {
+            "text": "留一法归因",
+            "children": []
+          },
+          {
+            "text": "三分贡献一图看清",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "分布内、分布外与分布偏移",
+        "children": [
+          {
+            "text": "标签偏移 label shift",
+            "children": []
+          },
+          {
+            "text": "概念漂移 concept drift",
+            "children": []
+          },
+          {
+            "text": "训练期",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "Conformal prediction 的覆盖保证",
+        "children": [
+          {
+            "text": "基础预测器",
+            "children": []
+          },
+          {
+            "text": "分数函数",
+            "children": []
+          },
+          {
+            "text": "校准集大小",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "差分隐私与隐私预算",
+        "children": [
+          {
+            "text": "随机化机制",
+            "children": []
+          },
+          {
+            "text": "相邻数据集",
+            "children": []
+          },
+          {
+            "text": "输出集合",
+            "children": []
+          }
+        ]
+      },
+      {
+        "text": "监控、审计与失败模式清单",
+        "children": [
+          {
+            "text": "自报置信度直方图右移",
+            "children": []
+          },
+          {
+            "text": "一批\"合法输入\"连续骗过模型",
+            "children": []
+          },
+          {
+            "text": "组间通过率/误伤率劈叉",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "layout": "radial",
+  "collapsible": true,
+  "height": 560,
+  "note": "点节点可折叠分支；Ctrl/⌘ + 滚轮缩放，拖动平移。"
+}
+```
+
 1. [校准与过度自信：置信度要诚实](./10-calibration-overconfidence.md)——医生助手说："这个肿瘤 92% 是恶性的；
 2. [对抗样本：一步之差的欺骗](./20-adversarial-examples.md)——2016 年，CMU 的研究团队在 ACM CCS 会议（计算机安全顶会）上发表了一个令人脊背发凉的…；
 3. [AI 安全：从提示注入到模型投毒](./25-ai-security.md)——数据与指令在 token 序列里无结构之分，间接注入因此防不胜防；配套看清投毒的后门机制与纵深防御的乘法效应
