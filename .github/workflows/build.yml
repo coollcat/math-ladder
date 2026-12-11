@@ -51,9 +51,9 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     concurrency:
       group: deploy-math-deeplab
       cancel-in-progress: false
@@ -73,13 +73,21 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
 
+      - name: SSH reachability
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15 \
+            "$DEPLOY_USER@$DEPLOY_HOST" 'echo ssh-ok; id'
+
       - name: Rsync to server
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
         run: |
-          rsync -az --delete --chmod=D755,F644 \
-            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
+          rsync -avz --stats --delete --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4" \
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/math.deeplab.icu/"
 
       - name: Smoke check
