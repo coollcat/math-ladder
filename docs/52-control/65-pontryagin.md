@@ -198,8 +198,8 @@ print(round(T_line, 4))
 x1 = 1.0
 T = 2 * (x1 ** 0.5)     # 最短时间：距离开根号再乘 2（这行是对的）
 switch = T              # ← 错在这儿：制动被安排在了起点
-first_u = 1.0           # ← 错在这儿：往左走却先踩了正推力
-second_u = -1.0         # ← 错在这儿：末段该用正推力把速度抹平
+first_u = 1            # ← 错在这儿：往左走却先踩了正推力
+second_u = -1         # ← 错在这儿：末段该用正推力把速度抹平
 print(switch)
 print(round(T, 1))
 print(first_u)

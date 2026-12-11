@@ -64,7 +64,7 @@ export default function render(host, spec) {
     (v) => { s.mode = v; reset(); draw(); },
   ));
 
-  const st = { buf: [], delay: [], t: 0, peak: 0, est: null, sumXY: 0, sumX: 0, sumY: 0, sumXX: 0, cnt: 0 };
+  const st = { buf: [], delay: [], t: 0, t0: 0, peak: 0, est: null, sumXY: 0, sumX: 0, sumY: 0, sumXX: 0, cnt: 0 };
   let map = [];
 
   const rand = lcg(4242, true);
@@ -84,6 +84,9 @@ export default function render(host, spec) {
     st.est = null;
     st.sumXY = 0; st.sumX = 0; st.sumY = 0; st.sumXX = 0; st.cnt = 0;
     for (let i = 0; i < 120; i += 1) step();   // 预热，先跑出一段波形
+    /* 预热不算进辨识窗口：从预热结束处重新起算，并清掉预热期间累积的和 */
+    st.t0 = st.t;
+    st.sumXY = 0; st.sumX = 0; st.sumY = 0; st.sumXX = 0; st.cnt = 0; st.est = null;
   }
 
   function step() {
@@ -97,7 +100,7 @@ export default function render(host, spec) {
     st.buf.push(nxt);
     if (st.buf.length > 320) st.buf.shift();
     /* 开环辨识：对 ln|y| 与 t 做最小二乘，斜率就是 ln a */
-    if (s.mode === 'ident' && st.t <= 80 && Math.abs(nxt) > 1e-4) {
+    if (s.mode === 'ident' && st.t - st.t0 <= 80 && Math.abs(nxt) > 1e-4) {
       const yy = Math.log(Math.abs(nxt));
       st.sumX += st.t; st.sumY += yy; st.sumXY += st.t * yy; st.sumXX += st.t * st.t; st.cnt += 1;
       if (st.cnt > 3) {
@@ -221,9 +224,10 @@ export default function render(host, spec) {
     },
     (v) => {
       const aChanged = v.a !== s.a;
+      const noiseChanged = v.noise !== s.noise;
       s.g = v.g; s.tau = Math.round(v.tau); s.a = v.a; s.noise = v.noise;
       if (aChanged) rebuildMap();
-      if (Math.round(v.tau) !== st.delay.length - 1) reset();
+      if (aChanged || noiseChanged || Math.round(v.tau) !== st.delay.length - 1) reset();
       draw();
     },
   );

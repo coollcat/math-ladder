@@ -172,7 +172,7 @@ print(f"精确 p 值 = {round(hits / worlds, 5)}")
 
 ### 实验 3（viz）：世界越少，p 值的地板越高
 
-拖滑块调样本量，看「精确 p 值的最低可能值」$1/\binom{n}{n/2}$ 怎么塌下去；橙色水平线是 $\alpha=0.05$。
+沿横轴移动样本量，看「精确 p 值的最低可能值」$1/\binom{n}{n/2}$ 怎么塌下去；橙色水平线是 $\alpha=0.05$。
 
 ```viz
 { "type": "plot", "xmin": 4, "xmax": 40, "expr": "gamma(x/2+1)^2/gamma(x+1)", "expr2": "0.05", "label": "1/C(n,n/2)", "label2": "α = 0.05", "color2": "#e8833a" }

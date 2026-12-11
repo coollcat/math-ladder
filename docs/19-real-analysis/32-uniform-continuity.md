@@ -83,15 +83,15 @@ $$\forall \epsilon>0,\ \exists \delta>0,\ \forall x,y\in D:\ \left|x-y\right|<\d
   "type": "epsilon-delta-probe",
   "title": "在 x^2 上拖动中心点：同一个 epsilon，delta 随位置缩水",
   "expr": "x^2",
-  "a": 10,
-  "limit": 100,
-  "epsilon": 0.5,
+  "a": 2,
+  "limit": 4,
+  "epsilon": 1,
   "xmin": 0,
-  "xmax": 40
+  "xmax": 6
 }
 ```
 
-把中心点从 $a=10$ 挪向 $a=20$：橙色输入半径肉眼可见地减半。理论上 $\delta(\epsilon,a)\approx\frac{\epsilon}{2a}$——$a$ 翻倍，$\delta$ 腰斩，永远缩、没有下限。这就是"不一致"的现场。
+把中心点从 $a=2$ 挪向 $a=4$：橙色输入半径肉眼可见地减半。理论上 $\delta(\epsilon,a)\approx\frac{\epsilon}{2a}$——$a$ 翻倍，$\delta$ 腰斩，永远缩、没有下限。这就是"不一致"的现场。
 
 ### 实验 2：坡度对照图
 

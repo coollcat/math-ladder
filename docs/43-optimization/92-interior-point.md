@@ -141,9 +141,10 @@ while mu > 0.001:
     path.append((x1, x2))
     mu = mu * 0.5            # mu 每次减半
 
-print("中心路径轨迹（每个 mu 一个点）:")
+print("中心路径轨迹（起点 + 每个 mu 一个点）:")
 for i, (a, b) in enumerate(path):
-    print(f"  mu≈{2 * (0.5 ** i):.4f}: x=({a:.3f}, {b:.3f})  目标={-3 * a - 2 * b:.3f}")
+    mu_i = 2.0 if i == 0 else 2 * (0.5 ** (i - 1))   # path[0] 是起点；第 i 点由 mu = 2·0.5^(i-1) 解出
+    print(f"  mu≈{mu_i:.4f}: x=({a:.3f}, {b:.3f})  目标={-3 * a - 2 * b:.3f}")
 print(f"终点: x=({x1:.3f}, {x2:.3f})")
 print(f"目标值: {-3 * x1 - 2 * x2:.3f}")  # 应接近 -12
 ```

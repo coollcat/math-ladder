@@ -167,17 +167,18 @@ plt.xlabel("n")
   "type": "plot",
   "title": "数列的 limsup 与 liminf",
   "expr": "(-1)^floor(x) * (1 + a/floor(x))",
+  "expr2": "1",
+  "label": "a_n",
+  "label2": "limsup 上界 1",
   "xmin": 1,
   "xmax": 30,
-  "ymin": -2.5,
-  "ymax": 2.5,
   "sliders": [
     {"name": "a", "min": 0.5, "max": 5, "step": 0.5, "value": 1}
   ]
 }
 ```
 
-数列 a_n = (-1)^n (1 + a/n) 的项在上下两条水平线之间振荡。红线趋向 limsup=1，蓝线趋向 liminf=-1。拖动滑块 a 改变振荡幅度，但极限不变。
+数列 a_n = (-1)^n (1 + a/n) 的项在 ±(1+a/n) 两条包络之间振荡（蓝线，阶梯状）。包络随 x 增大贴向 ±1：橙虚线是上界 1，也就是 limsup；下半部分对称，liminf = -1。拖动滑块 a 改变振荡幅度，但极限不变。
 
 ## 6. 练习
 

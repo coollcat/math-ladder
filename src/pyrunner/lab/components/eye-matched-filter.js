@@ -222,21 +222,13 @@ function eyeScene(bits, code, beta, sigma, phase, seed) {
 function carrierData(bits, code, carrier, cycles, seed) {
   if (carrier === 'qam') {
     const q = [];
-    for (let i = 0; i < bits.length; i += 2) {
-      const b0 = bits[i] || 0;
-      const b1 = bits[i + 1] || 0;
-      const v = (b0 << 1) | b1;
-      const table = [
-        [-3, -3], [-1, -3], [1, -3], [3, -3],
-        [-3, -1], [-1, -1], [1, -1], [3, -1],
-        [-3, 1], [-1, 1], [1, 1], [3, 1],
-        [-3, 3], [-1, 3], [1, 3], [3, 3],
-      ];
-      q.push({
-        i: table[v][0],
-        q: table[v][1],
-        bits: LEVEL_BITS[table[v][0]] + LEVEL_BITS[table[v][1]],
-      });
+    /* 16-QAM：一个符号驮 4 比特，两两按格雷映射定 I/Q
+       （00 → −3，01 → −1，11 → +1，10 → +3），标签就是输入的四位 */
+    const grayLevel = (a, b) => (a ? (b ? 1 : 3) : (b ? -1 : -3));
+    for (let i = 0; i < bits.length; i += 4) {
+      const I = grayLevel(bits[i] || 0, bits[i + 1] || 0);
+      const Q = grayLevel(bits[i + 2] || 0, bits[i + 3] || 0);
+      q.push({ i: I, q: Q, bits: LEVEL_BITS[I] + LEVEL_BITS[Q] });
     }
     const sps = SPS * 2;
     const total = Math.round((q.length + 2 * SPAN) * sps);
@@ -720,7 +712,7 @@ export default function render(host, spec) {
        = 0000 并被判「误判」。下方 drawSync() 一直是对的，可对照。 */
     const cleanP = q
       ? { x: q[pi].i, y: q[pi].q, bits: q[pi].bits }
-      : pts[active < pts.length ? active : 0];
+      : pts[bits[active] ? Math.min(1, pts.length - 1) : 0];
     const noisePair = gaussianPair(s.seed + 17, 1)[0];
     const obs = {
       x: cleanP.x + noisePair[0] * s.noise,

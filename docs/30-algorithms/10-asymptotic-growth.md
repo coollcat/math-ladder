@@ -90,7 +90,7 @@ $$f(n) \le c \cdot g(n)$$
   "expr": "x * x",
   "expr2": "c * x * log(x)",
   "xmin": 1,
-  "xmax": 64,
+  "xmax": 128,
   "sliders": [
     { "name": "c", "min": 1, "max": 20, "step": 1, "value": 4 }
   ]

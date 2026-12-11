@@ -93,7 +93,7 @@ $$\Lambda(K)=\frac{0.8^K\,0.2^{5-K}}{0.5^5}=1.6^K\cdot 0.4^{5-K}$$
   "xmin": 0,
   "xmax": 5,
   "sliders": [
-    { "name": "h1", "min": 0.55, "max": 0.95, "step": 0.05, "value": 0.8 }
+    { "name": "h1", "min": 0.5, "max": 0.95, "step": 0.05, "value": 0.8 }
   ]
 }
 ```

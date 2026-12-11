@@ -87,7 +87,7 @@ $$x_{new} = x_{near} + \varepsilon \cdot \frac{x_{rand} - x_{near}}{\lVert x_{ra
   "label": "二维配置空间",
   "expr2": "1/(x^6)",
   "label2": "六维配置空间",
-  "xmin": 0.2,
+  "xmin": 0.5,
   "xmax": 1,
   "sliders": []
 }

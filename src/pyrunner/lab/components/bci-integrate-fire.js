@@ -192,8 +192,8 @@ export default function render(host, spec) {
     }
     polyline(ctx, curve, C.named('teal'), 2);
 
-    /* 渐近线 r ≈ I/(CΔV)：斜率截距 */
-    const slope = 1000 / (s.tau * s.dV);   // Hz per nA
+    /* 渐近线 r ≈ I·RM/(τΔV)（C = τ/RM）：斜率截距 */
+    const slope = (1000 * RM) / (s.tau * s.dV);   // Hz per nA
     polyline(ctx, [[Ib(rheo()), Yb(0)], [Ib(4), Yb((4 - rheo()) * slope)]], C.named('gray'), 1.2, [4, 4]);
 
     /* 雷奥巴斯竖线 + 当前工作点 */

@@ -149,7 +149,7 @@ print(round(area, 4))                   # ≈ 1.0 说明两支相加没有漏也
 ```exercise
 # @title: 练习：功率 Y=X² 的两条账本必须对得上
 # @check: 0.3333
-# @check: 0.5000
+# @check: 0.5000 0.5000
 # @hint: P(X² ≤ t) = P(X ≤ 根号t)——先开方再查均匀分布；生存概率记得用 1 减去它。
 import math                             # 第 03 章登场的自然库，这里只用 sqrt
 
@@ -164,7 +164,7 @@ survival_direct = 1 - math.sqrt(math.sqrt(t))   # ← 多套了一层根号
 survival_formula = 1 - t                # ← 把 X² 的反函数错当成了线性
 
 print(f"{total:.4f}")
-print(f"{survival_direct * 0 + survival_formula:.4f}")
+print(f"{survival_direct:.4f} {survival_formula:.4f}")
 ```
 
 <details>
@@ -175,8 +175,7 @@ print(f"{survival_direct * 0 + survival_formula:.4f}")
 ```py
 survival_direct  = 1 - math.sqrt(t)     # 去掉多余的那层 sqrt
 survival_formula = 1 - math.sqrt(t)     # 平方的反函数是根号，不是恒等
-print(f"{survival_direct:.4f}")         # 0.5000
-print(f"{survival_formula:.4f}")        # 0.5000 —— 两本账合拢
+print(f"{survival_direct:.4f} {survival_formula:.4f}")   # 0.5000 0.5000 —— 两本账合拢
 ```
 
 均值账页不必改：中点矩形和恰好算的是 $\int_0^1 x^2\,dx=\dfrac13\approx0.3333$。换元公式给出第三方解释：$f_Y(y)=\dfrac{1}{2\sqrt{y}}$，尾部 $\int_{0.25}^{1}\dfrac{dy}{2\sqrt y}=1-\sqrt{0.25}=0.5$——三条路一分不差。初版代码里 `1 - t` 错得自然：它回答的其实是线性世界的另一个问题（"$X$ 超过 0.25"）。变换世界里，**每一个字母都要想清楚活在谁的坐标系**。

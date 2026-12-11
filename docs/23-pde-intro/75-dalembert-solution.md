@@ -79,10 +79,10 @@ $$u(x,t)=\frac{f(x-at)+f(x+at)}{2}+\frac{1}{2a}\int_{x-at}^{x+at}g(s)\,ds.$$
 {
   "type": "plot",
   "title": "f=sin x、g=0 的达朗贝尔解（滑块当时间）",
-  "expr": "0.5*(sin(x-a)+sin(x+a))",
+  "expr": "0.5*(sin(x-t)+sin(x+t))",
   "xmin": 0, "xmax": 12,
   "sliders": [
-    { "name": "a", "min": 0, "max": 3, "step": 0.02, "value": 0.6 }
+    { "name": "t", "min": 0, "max": 3, "step": 0.02, "value": 0.6 }
   ]
 }
 ```

@@ -203,7 +203,7 @@ print(round(residual, 6))
 <details>
 <summary>点开查看逐步解答</summary>
 
-z 更新是 $\min_z\;\lambda\|z\|_1+\frac\rho2\|x^{k+1}-z+u^k/\rho\|^2$。这是 L1 正则项加二次项的复合，解析解就是**软阈值算子**：$z^{k+1}=S_{\lambda/\rho}(x^{k+1}+u^k/\rho)$，其中 $S_\kappa(v)=\operatorname{sign}(v)\max(|v|-\kappa,0)$。这正是第 55 课 L1 正则化的老朋友——ADMM 把不可分的 Lasso 拆成了可分的二次子问题加软阈值，两者都有闭式解。
+z 更新是 $\min_z\;\lambda\|z\|_1+\frac\rho2\|x^{k+1}-z+u^k/\rho\|^2$。这是 L1 正则项加二次项的复合，解析解就是**软阈值算子**：$z^{k+1}=S_{\lambda/\rho}(x^{k+1}+u^k/\rho)$，其中 $S_\kappa(v)=\operatorname{sign}(v)\max(|v|-\kappa,0)$。这正是第 95 课软阈值算子的老朋友——ADMM 把不可分的 Lasso 拆成了可分的二次子问题加软阈值，两者都有闭式解。
 </details>
 
 ## 7. 选读：ADMM 的收敛性保证

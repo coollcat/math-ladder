@@ -91,7 +91,7 @@ $$\frac{\ln(4\times 10^{7})}{0.005} = \frac{17.504}{0.005} \approx 3500.9 \;\Rig
   "title": "余量 b(n) = s / sqrt(n)：样本越多，兜底越便宜",
   "expr": "s/sqrt(x)",
   "xmin": 1,
-  "xmax": 50,
+  "xmax": 2000,
   "sliders": [
     { "name": "s", "min": 0.3, "max": 3.2, "step": 0.05, "value": 2.54 }
   ]
@@ -121,14 +121,18 @@ def make_dataset(n, rng):
 def fit_threshold(pts):
     # 库 = 全体"门槛规则"，ERM 就是枚举相邻样本间的门缝挑错最少的
     srt = sorted(pts)                              # sorted：按 x 排队
-    cand = [min(p[0] for p in srt) - 1.0]          # min：最小值；极端门槛先入候选
-    for i in range(len(srt) - 1):
-        cand.append((srt[i][0] + srt[i + 1][0]) / 2)  # 每条相邻缝隙一个候选门槛
-    best_err = None
-    best_t = None
-    for t in cand:
-        err = sum(1 for p in srt if int(p[0] >= t) != p[1])  # int：布尔转 0/1 计错
-        if best_err is None or err < best_err:
+    ones_pref = [0]                                # 前缀和：前 k 个样本里有几个标签 1
+    for p in srt:
+        ones_pref.append(ones_pref[-1] + p[1])
+    total_ones = ones_pref[-1]
+    n = len(srt)
+    best_t = srt[0][0] - 1.0                       # 极端门槛：比最小值还小，全部判 1
+    best_err = n - total_ones                     # 此时只错在标签 0 的样本上
+    for i in range(n - 1):
+        t = (srt[i][0] + srt[i + 1][0]) / 2        # 每条相邻缝隙一个候选门槛
+        # 门槛左边判 0、右边判 1：错误 = 左边标签 1 的个数 + 右边标签 0 的个数
+        err = ones_pref[i + 1] + (n - i - 1) - (total_ones - ones_pref[i + 1])
+        if err < best_err:
             best_err = err
             best_t = t
     return best_t
@@ -143,7 +147,7 @@ for n in [50, 200, 800]:
         t = fit_threshold(tr)
         te = sum(1 for p in tr if int(p[0] >= t) != p[1]) / n        # 训练错误率
         train_errs.append(te)
-        fresh = make_dataset(1000, rng)                               # 全新考生当测试集
+        fresh = make_dataset(500, rng)                                # 全新考生当测试集
         terr = sum(1 for p in fresh if int(p[0] >= t) != p[1]) / len(fresh)
         test_errs.append(terr)
     trm = statistics.mean(train_errs)
@@ -155,9 +159,9 @@ for n in [50, 200, 800]:
 
 | n | train | test | gap |
 | --- | --- | --- | --- |
-| 50 | 0.097 | 0.116 | 0.019 |
-| 200 | 0.100 | 0.104 | 0.004 |
-| 800 | 0.099 | 0.101 | 0.002 |
+| 50 | 0.095 | 0.114 | 0.019 |
+| 200 | 0.099 | 0.104 | 0.005 |
+| 800 | 0.100 | 0.101 | 0.001 |
 
 三条曲线一起走向 0.10 附近的噪声地板——训练误差不再下降（它早被噪声托底），但**鸿沟稳定收缩**：这正是余量项 $n^{-1/2}$ 的肉身形态，也回应实验 1 里"坡度不变"的观察。
 

@@ -109,6 +109,7 @@ $$G = \frac{A}{1 + A\beta_f} \;\xrightarrow{A\to\infty}\; \frac{1}{\beta_f}$$
 {
   "type": "opamp-lab",
   "title": "运放：虚短、虚断与四种经典拓扑",
+  "Vsat": 3.5,
   "sliders": [
     { "name": "R1", "label": "R1", "min": 1000, "max": 100000, "step": 1000, "value": 1000 },
     { "name": "R2", "label": "R2（反馈）", "min": 1000, "max": 100000, "step": 1000, "value": 47000 },

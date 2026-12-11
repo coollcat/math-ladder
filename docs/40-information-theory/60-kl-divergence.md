@@ -75,6 +75,7 @@ $$D_{KL}(p\,\Vert\,q)=\sum_{i=1}^{n}p_i\log_2\frac{p_i}{q_i}=H(p,q)-H(p)$$
   "title": "D(a‖x) 的山谷与绝对差 |x-a| 的直线参照",
   "expr": "a*log(a/x)/log(2)+(1-a)*log((1-a)/(1-x))/log(2)",
   "expr2": "abs(x-a)",
+  "color2": "#2f9e44",
   "xmin": 0.02,
   "xmax": 0.98,
   "sliders": [

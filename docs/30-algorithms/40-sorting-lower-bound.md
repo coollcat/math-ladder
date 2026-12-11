@@ -78,7 +78,7 @@ $$2^h \ge n! \quad\Longrightarrow\quad h \ge \lceil \log_2 (n!) \rceil$$
   "type": "plot",
   "title": "log2(n!) 的上下夹逼：上界与下界",
   "expr": "x * log(x) / log(2)",
-  "expr2": "(x / 2) * (log(x) - 1) / log(2)",
+  "expr2": "(x / 2) * (log(x) / log(2) - 1)",
   "xmin": 2,
   "xmax": 30,
   "sliders": []

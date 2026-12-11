@@ -133,7 +133,7 @@ import math
 r, h = 2, 3                        # 一柱一锥共享的底半径和高
 picks = [0.25, 0.5, 0.75]          # 抽查三个相对高度：25%、50%、75%
 ratios = []
-for t in picks:                    # t 是“已爬到全高的比例”
+for t in picks:                    # t 是从锥尖量起的比例：0 在尖顶、1 在底面
     cone_area = math.pi * (r * t) ** 2      # 锥在该层的截面面积
     prism_area = math.pi * r ** 2           # 柱在此处截面面积永远不变
     ratios.append(round(cone_area / prism_area, 4))   # round(x, 4)：保留四位小数

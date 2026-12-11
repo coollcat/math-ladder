@@ -125,7 +125,8 @@ export default function render(host, spec) {
     }
     polyline(ctx, an, C.named('gray'), 1.4, [5, 4]);
     /* 数值解 */
-    if (pts.length > 1) polyline(ctx, pts.map((p) => [TX(p.t), VY(p.v)]), C.accent, 2.4);
+    const tOff = mode === 'discharge' ? 6 * T : 0;   // 放电档预充了 6τ，横轴按放电起点起算
+    if (pts.length > 1) polyline(ctx, pts.map((p) => [TX(p.t - tOff), VY(p.v)]), C.accent, 2.4);
 
     /* 图例 + 当前点 */
     const lx = gx + gw + 12;
@@ -136,7 +137,7 @@ export default function render(host, spec) {
     if (cur) {
       ctx.fillStyle = C.named('amber');
       ctx.beginPath();
-      ctx.arc(TX(cur.t), VY(cur.v), 5, 0, Math.PI * 2);
+      ctx.arc(TX(cur.t - tOff), VY(cur.v), 5, 0, Math.PI * 2);
       ctx.fill();
     }
 

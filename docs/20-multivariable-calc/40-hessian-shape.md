@@ -72,8 +72,8 @@ $$f(x,y)=2x^2+3y^2+xy.$$
 {
   "type": "hessian-curvature",
   "title": "碗底、山顶与马鞍",
-  "a": 2,
-  "b": 3,
+  "a": 1.5,
+  "b": 1.5,
   "c": 1
 }
 ```
@@ -86,7 +86,7 @@ $$f(x,y)=2x^2+3y^2+xy.$$
 {
   "type": "quadratic-form",
   "title": "Hessian 的二次型",
-  "matrix": [4, 1, 1, 6]
+  "matrix": [3, 1, 1, 3]
 }
 ```
 

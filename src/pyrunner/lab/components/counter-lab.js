@@ -217,17 +217,24 @@ export default function render(host, spec) {
       + '，DIV = ' + (Math.floor(kNow / s.div) & 1)
       + '，RCO = ' + (cNow === s.mod - 1 ? 1 : 0), x0, yy, C.fg, { size: 10 });
     yy += 16;
-    label(ctx, '分频链：' + Array.from({ length: n }, (_, i) => 'Q' + i + ' = ' + fmt(s.fclk / 2 ** (i + 1), 3) + ' MHz').join('　')
+    const pow2 = (s.mod & (s.mod - 1)) === 0;
+    label(ctx, (pow2
+      ? '分频链：' + Array.from({ length: n }, (_, i) => 'Q' + i + ' = ' + fmt(s.fclk / 2 ** (i + 1), 3) + ' MHz').join('　')
+      : '分频链：模 ' + s.mod + ' 不是 2 的幂，Q_i 的周期被截断、占空比不等（见波形）')
       + '　DIV = ' + fmt(s.fclk / s.div, 3) + ' MHz', x0, yy, C.grid, { size: 9 });
 
     ro.set('当前计数值', cNow + ' / ' + (s.mod - 1) + '（模 ' + s.mod + '）');
     ro.set('二进制', Array.from({ length: n }, (_, i) => (cNow >> (n - 1 - i)) & 1).join(''));
     ro.set('已回零', Math.floor(kNow / s.mod) + ' 次（第 ' + (kNow % s.mod) + ' 拍是本次循环的第 ' + (kNow % s.mod + 1) + ' 个状态）');
     ro.set('分频输出', 'CLK ÷ ' + s.div + ' = ' + fmt(s.fclk / s.div, 4) + ' MHz，占空比 50%');
-    ro.set('各级频率', Array.from({ length: n }, (_, i) => 'Q' + i + ' ' + fmt(s.fclk / 2 ** (i + 1), 3)).join(' / ') + ' MHz');
+    ro.set('各级频率', pow2
+      ? Array.from({ length: n }, (_, i) => 'Q' + i + ' ' + fmt(s.fclk / 2 ** (i + 1), 3)).join(' / ') + ' MHz'
+      : '非 2 的幂模值：各位占空比不等，平均频率见波形');
     ro.set('说明', s.mod === 10
       ? '十进制计数器：计到 9 后回零，浪费了 10–15 这六个状态'
-      : 'n 位二进制计数器自由跑就是天然的 ÷2ⁿ 分频器，模值 = 2^' + n + ' = ' + s.mod);
+      : pow2
+        ? 'n 位二进制计数器自由跑就是天然的 ÷2ⁿ 分频器，模值 = 2^' + n + ' = ' + s.mod
+        : '模值 = ' + s.mod + '：不是 2 的幂，回零会截断最高位，分频链不再是干净的 ÷2ⁿ');
   }
 
   bindPointer(cv.canvas, {

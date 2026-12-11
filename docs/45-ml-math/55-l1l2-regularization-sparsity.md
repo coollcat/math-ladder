@@ -82,7 +82,7 @@ $$E(w)=\frac{(1-w)^2+(2-2w)^2}{2}+\lambda w^2$$
   "label": "L2 scaling",
   "label2": "L1 soft-clamp",
   "xmin": 0,
-  "xmax": 1.5,
+  "xmax": 3.2,
   "sliders": [
     { "name": "w", "min": 0.5, "max": 3, "step": 0.05, "value": 1.0 }
   ]

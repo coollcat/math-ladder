@@ -178,7 +178,12 @@ export default function render(host, spec) {
       dot(ctx, px, py, 4, col, C.bg);
       label(ctx, txt, px + 6, py + (col === C.bad ? -5 : 13), col, { size: 10 });
     };
-    arrive(tPlat, 0, C.fg, `站台收到 A、B：ct = ${fmt(tPlat, 2)}`);
+    if (Math.abs(off) < 1e-9) {
+      arrive(tPlat, 0, C.fg, `站台收到 A、B：ct = ${fmt(tPlat, 2)}`);
+    } else {
+      arrive(tPlat, 0, C.fg, `站台收到 A：ct = ${fmt(tPlat, 2)}`);
+      arrive(tPlat + off, 0, C.named('blue'), `站台收到 B：ct = ${fmt(tPlat + off, 2)}`);
+    }
     arrive(tTrainA, beta * tTrainA, C.bad, `车先收到 A：ct = ${fmt(tTrainA, 2)}`);
     arrive(tTrainB, beta * tTrainB, C.named('blue'), `车后收到 B：ct = ${fmt(tTrainB, 2)}`);
 

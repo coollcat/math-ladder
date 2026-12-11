@@ -117,7 +117,7 @@ for mod, tbl in modules.items():
 
 for mod, at, sym, how in relocs:          # 元组解包：一次领出四个字段
     addend = -4                            # x86 的 call 是相对下一条指令的偏移
-    value = final[sym] + addend - (base[mod] + at + 4)
+    value = final[sym] + addend - (base[mod] + at)
     print(f"{mod}+0x{at:04x}  {sym}  →  写入 {value}（{how}，相对寻址）")
 
 print("符号最终地址:", {k: hex(v) for k, v in final.items()})

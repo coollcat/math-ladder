@@ -64,11 +64,11 @@ $$a(u,v)=\ell(v).$$
   "type": "plot",
   "title": "能量碗 E(x)=0.5*k*x^2-f*x",
   "expr": "(k*x*x)/2 - f*x",
-  "xmin": -1,
+  "xmin": -3,
   "xmax": 3,
   "sliders": [
-    { "name": "k", "min": 0.5, "max": 6, "step": 0.5, "value": 3 },
-    { "name": "f", "min": -9, "max": 9, "step": 1, "value": 6 }
+    { "name": "k", "min": 2, "max": 6, "step": 0.5, "value": 3 },
+    { "name": "f", "min": -6, "max": 6, "step": 1, "value": 6 }
   ]
 }
 ```

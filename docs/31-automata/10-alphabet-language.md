@@ -44,8 +44,8 @@ $$L \subseteq \Sigma^*$$
 | 记号 | 名字 | 例子 |
 | --- | --- | --- |
 | $\Sigma$ | 字母表 | $\lbrace a,b\rbrace$ |
-| $|w|$ | 字符串长度 | $|abba|=4$ |
-| $\varepsilon$ | 空串 | $|\varepsilon|=0$ |
+| $\lvert w\rvert$ | 字符串长度 | $\lvert abba\rvert=4$ |
+| $\varepsilon$ | 空串 | $\lvert\varepsilon\rvert=0$ |
 | $xy$ | 连接 | 若 $x=ab,y=ba$，则 $xy=abba$ |
 | $L$ | 语言 | 所有偶数长度的串 |
 

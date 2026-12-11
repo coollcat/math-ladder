@@ -97,7 +97,7 @@ $$\mathrm{Var}(\hat{\theta}) \ \ge\ \frac{1}{n\,I_1(\theta)}$$
 ```viz
 {
   "type": "plot",
-  "title": "标准误下界 sqrt(p*(1-p)/m)：两端下垂的 U 形地板",
+  "title": "标准误下界 sqrt(p*(1-p)/m)：两端下垂的拱形地板",
   "expr": "sqrt(x*(1-x)/m)",
   "xmin": 0.05,
   "xmax": 0.95,

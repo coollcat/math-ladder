@@ -81,7 +81,7 @@ $$x_{n+1} = x_n + \mu(x_n)\,\Delta t + \sigma\,\sqrt{\Delta t}\; z_n, \qquad z_n
 {
   "type": "plot",
   "title": "SDE 走廊中心线：趋势终将回归，抖动终将环绕",
-  "expr": "x0 + (m - x0)*exp(-k*x)",
+  "expr": "m + (x0 - m)*exp(-k*x)",
   "label": "中心线",
   "xmin": 0,
   "xmax": 5,

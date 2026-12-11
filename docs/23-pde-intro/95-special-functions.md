@@ -51,7 +51,7 @@ exits:
 
 ## 3. 正式定义
 
-**圆域径向方程**。设圆盘半径 $a$，分离变量后令 $s=\lambda r$，径向方程化成 **$n$ 阶 Bessel 方程**：
+**圆域径向方程**。设圆盘半径 $a$，分离变量后令 $s=\sqrt{\lambda}\,r$，径向方程化成 **$n$ 阶 Bessel 方程**：
 
 $$s^2J''+sJ'+(s^2-n^2)J=0,\qquad J_n(s)=\frac{1}{\pi}\int_0^{\pi}\cos\big(n\tau-s\sin\tau\big)\,d\tau .$$
 
@@ -119,7 +119,7 @@ $$\int_0^a J_n\!\Big(\frac{j_{n,m}r}{a}\Big)J_n\!\Big(\frac{j_{n,k}r}{a}\Big)r\,
 ```viz
 {
   "type": "plot",
-  "title": "生成函数 1/√(1−2xt+t²)：t 越小越接近 P₁",
+  "title": "生成函数 1/√(1−2xt+t²)：t 越小越接近 P₀=1",
   "expr": "1/sqrt(1 - 2*x*t + t^2)",
   "xmin": -0.95, "xmax": 0.95,
   "sliders": [
@@ -128,7 +128,7 @@ $$\int_0^a J_n\!\Big(\frac{j_{n,m}r}{a}\Big)J_n\!\Big(\frac{j_{n,k}r}{a}\Big)r\,
 }
 ```
 
-$\dfrac{1}{\sqrt{1-2xt+t^2}}=\sum_n P_n(x)t^n$：把 $t$ 拖小，曲线越来越像直线 $P_1=x$；拖大则 $P_2,P_3$ 的高次项开始说话。**一整族 Legendre 多项式被挤进了一个初等表达式**，这是它们的"出生证明"。
+$\dfrac{1}{\sqrt{1-2xt+t^2}}=\sum_n P_n(x)t^n$：把 $t$ 拖小，曲线越来越平，收敛到 $P_0=1$；拖大则 $P_1t+P_2t^2+\cdots$ 这些高次项开始说话。**一整族 Legendre 多项式被挤进了一个初等表达式**，这是它们的"出生证明"。
 
 ### 实验 3：泊松积分算出 Bessel 与其零点
 

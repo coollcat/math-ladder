@@ -135,6 +135,7 @@ print(f"f({v}) = {f(v)}，倒带回 {inverse_f(f(v))}")   # 先加工再倒带�
   "label": "原函数 y = a*x",
   "expr2": "x/a",
   "label2": "反函数 y = x/a",
+  "refline": "y=x",
   "xmin": -6,
   "xmax": 6,
   "sliders": [

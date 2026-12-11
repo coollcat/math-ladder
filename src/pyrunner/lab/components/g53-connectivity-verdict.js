@@ -137,12 +137,16 @@ export default function render(host, spec) {
     const st = cur();
     const comps = compCount();
     const { zeros, values } = epsCount();
-    const compOf = new Array(n).fill(-1);
-    if (st) st.visited.forEach((v, i) => { if (v) compOf[i] = -1; });
-    /* 用当前帧已经「完成」的分量数给节点上色：颜色只表达「同一块」 */
+    /* 每个点是哪一块：看它第一次被访问时属于哪个分量，之后不再覆盖 */
     const colorIdx = new Array(n).fill(-1);
     if (st) {
-      st.visited.forEach((v, i) => { if (v) colorIdx[i] = Math.min(st.comp, COMP_COLORS.length - 1); });
+      for (let k = 0; k <= Math.min(cursor, trace.length - 1); k += 1) {
+        const e = trace[k];
+        if (!e.visited) continue;
+        e.visited.forEach((v, i) => {
+          if (v && colorIdx[i] < 0) colorIdx[i] = Math.min(e.comp, COMP_COLORS.length - 1);
+        });
+      }
     }
 
     drawGraph(ctx, r.graph, C, st, colorIdx);

@@ -84,7 +84,10 @@ $$s_k = I_k + \mathrm{j}Q_k, \qquad I_k, Q_k \in \lbrace -(m-1),\ \ldots,\ -3,\ 
 ### 实验 2（python）：画出 16-QAM 星座并撒上噪声
 
 ```python title="16-QAM 星座图：合法星位与噪声云"
+import random                     # 随机数库：给每颗星撒一层噪声
 import matplotlib.pyplot as plt   # 绘图库（本站浮窗标配）
+
+random.seed(7)                    # 固定种子：每次运行同一片噪声云
 
 lvls = [-3, -1, 1, 3]            # 每根轴上允许的四个电平
 xs = []                          # 星座的横坐标集合
@@ -96,6 +99,9 @@ for i in lvls:
 
 plt.figure(figsize=(5.2, 5.2))
 plt.scatter(xs, ys, s=260, color="steelblue", zorder=3)   # s=点的大小，zorder=图层次序（星压住雾）
+for k in range(len(xs)):         # 红点：每颗星被高斯噪声推歪后的接收位置
+    plt.scatter(xs[k] + random.gauss(0, 0.6), ys[k] + random.gauss(0, 0.6),
+                s=36, color="tomato", alpha=0.5, zorder=2)   # gauss(mu,sd)：正态噪声；alpha=透明度
 for k in range(len(xs)):         # 给每颗星标注它驮的四位比特
     bits_x = "00" if xs[k] == -3 else ("01" if xs[k] == -1 else ("11" if xs[k] == 1 else "10"))
     bits_y = "00" if ys[k] == -3 else ("01" if ys[k] == -1 else ("11" if ys[k] == 1 else "10"))

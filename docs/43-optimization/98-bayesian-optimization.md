@@ -104,7 +104,7 @@ $$\mathrm{EI}(x)=\big(\mu(x)-f^{+}\big)\Phi\!\big(z\big)+\sigma(x)\varphi\big(z\
 
 ### 实验 1（viz）：UCB 的旋钮怎么把最优候选推来推去
 
-蓝线是代理模型的预测均值（在 $x\approx1$ 附近有个已知的好峰），橙线是 $\mu+\kappa\sigma$：在 $x\approx3.5$ 那里 $\mu$ 几乎为 0，但 $\sigma$ 很大。拖动 $\kappa$ 从小到大，看橙线的最高峰**从好峰滑向荒原**——那正是采集函数换冠军的瞬间。
+橙线是代理模型的预测均值（在 $x\approx1$ 附近有个已知的好峰），蓝线是 $\mu+\kappa\sigma$：在 $x\approx3.5$ 那里 $\mu$ 几乎为 0，但 $\sigma$ 很大。拖动 $\kappa$ 从小到大，看蓝线的最高峰**从好峰滑向荒原**——那正是采集函数换冠军的瞬间。
 
 ```viz
 {

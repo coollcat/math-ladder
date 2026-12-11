@@ -100,7 +100,7 @@ $t=(7-3)/2=2$,最多可纠正 2 个符号错误--恰好是 MDS 码 $d_{\min}=5$ 
   "title": "RS(n,k):可纠正符号数 t = (n-k)/2",
   "expr": "(n - x) / 2",
   "xmin": 1,
-  "xmax": 15,
+  "xmax": 5,
   "sliders": [
     { "name": "n", "min": 5, "max": 20, "step": 1, "value": 15 }
   ]

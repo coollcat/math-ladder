@@ -100,9 +100,6 @@ async function createConfig() {
         title: '数学阶梯',
         items: [],
       },
-      footer: {
-        style: 'dark',
-      },
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,

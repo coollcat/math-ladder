@@ -106,7 +106,7 @@ $$L = \mathbb{E}\big[\lVert \varepsilon - \varepsilon_\theta(\sqrt{\bar{\alpha}_
   "type": "plot",
   "title": "信号存留率 abar(t)：线性 vs 余弦调度",
   "expr": "(1 - (b0 + (b1 - b0) * (x - 1) / (2 * (T - 1)))) ^ x",
-  "expr2": "cos(((x / T + 0.008) / 1.008) * pi / 2) ^ 2",
+  "expr2": "cos((((x + T - abs(x - T)) / 2 / T + 0.008) / 1.008) * pi / 2) ^ 2",
   "label": "线性（平均 β 近似）",
   "label2": "余弦（精确）",
   "xmin": 1,

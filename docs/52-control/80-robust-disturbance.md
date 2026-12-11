@@ -81,15 +81,14 @@ $$\lvert S(i\omega)\rvert = \frac{\sqrt{1+\omega^2}}{\sqrt{(k+1)^2+\omega^2}}$$
 {
   "type": "plot",
   "title": "灵敏度水床：k 抬高低频折扣，|S| 在高频段爬回 1",
-  "expr": "sqrt(1 + (tau*x)^2) / sqrt((k + 1)^2 + (tau*x)^2)",
-  "expr2": "k / sqrt((k + 1)^2 + (tau*x)^2)",
+  "expr": "sqrt(1 + x^2) / sqrt((k + 1)^2 + x^2)",
+  "expr2": "k / sqrt((k + 1)^2 + x^2)",
   "label": "|S|",
   "label2": "|T|",
   "xmin": 0,
   "xmax": 20,
   "sliders": [
-    { "name": "k", "min": 1, "max": 30, "step": 1, "value": 9 },
-    { "name": "tau", "min": 0.05, "max": 0.5, "step": 0.05, "value": 0.2 }
+    { "name": "k", "min": 1, "max": 30, "step": 1, "value": 9 }
   ]
 }
 ```

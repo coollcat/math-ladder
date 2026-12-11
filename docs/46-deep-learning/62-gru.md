@@ -234,7 +234,7 @@ print("新状态 h =", [round(v, 3) for v in h_new])
 
 ```quiz
 GRU 相比 LSTM 减少了哪个组件？
-- 遗忘门
+- 候选隐藏状态
 - 输出门（cell state 独立通道） [*]
 - 更新门
 - sigmoid 激活函数

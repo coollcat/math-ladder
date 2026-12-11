@@ -79,8 +79,8 @@ $$X \perp_d Y \mid Z \;\Longleftrightarrow\; \text{每条连接 } X \text{ 与 }
 {
   "type": "datachart",
   "title": "X–Y 之间仍开着的路径条数（共 3 条候选路径）",
-  "labels": ["不控制", "控 Z 能力", "控 M 刷题", "控 Z 和 M", "控 W 讨论度"],
-  "values": [2, 1, 1, 0, 3]
+  "labels": ["不控制", "控 Z 能力", "控 M 刷题", "控 Z 和 M", "控 W 讨论度", "控 Z 和 W"],
+  "values": [2, 1, 1, 0, 3, 2]
 }
 ```
 

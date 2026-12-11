@@ -94,7 +94,7 @@ $$t_i=E[T\mid X_0=i]=1+\sum_{k\ \text{暂过}} p_{ik}\,t_k, \qquad h_i=\sum_{k}p
 ### 实验 2（python）：三千名赌徒的命运档案
 
 ```python title="蒙特卡洛赌徒破产：胜率与平均时长"
-# sliders: money=2 [1:4:1], goal=5 [3:6:1]
+# sliders: money=2 [1:4:1], goal=5 [5:6:1]
 import random
 
 wins = 0

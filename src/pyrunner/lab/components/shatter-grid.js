@@ -285,6 +285,7 @@ export default function render(host, spec) {
   host.appendChild(sl.box);
 
   refresh();
+  cv.redraw = draw;
 
   return {
     destroy() {

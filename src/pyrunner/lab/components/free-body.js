@@ -168,9 +168,9 @@ export default function render(host, spec) {
     const kinds = [s.left, s.right];
     const hasX = kinds.some((k) => k === 'pin' || k === 'fixed');
     const hasY = kinds.some((k) => k !== 'none');
-    const hasRot = kinds.some((k) => k === 'fixed');
     const nU = KINDS[s.left].r + KINDS[s.right].r;
-    const locked = (hasX ? 1 : 0) + (hasY ? 1 : 0) + (hasRot ? 1 : 0);
+    const hasRot = nU >= 3;   // 三个及以上反力分量才同时锁住转动
+    const locked = Math.min(3, nU);
     const dy = gy + 30;
     const glyph = [
       { t: '↔ 平移 x', on: !hasX },

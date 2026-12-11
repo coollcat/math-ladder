@@ -84,7 +84,7 @@ $$\text{FFN}(x) = W_2\,\sigma\!\left(W_1 x\right)$$
   "xmin": -6,
   "xmax": 6,
   "sliders": [
-    { "name": "c", "min": 0, "max": 2, "step": 0.25, "value": 0.5 }
+    { "name": "c", "min": 0, "max": 1, "step": 0.25, "value": 0.5 }
   ]
 }
 ```

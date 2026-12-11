@@ -81,8 +81,8 @@ $$E[\theta \mid D]\approx \sum_{i=0}^{N-1} W_i\,\theta_i, \qquad P(\theta > c \m
 ```viz
 {
   "type": "plot",
-  "title": "蓝实线：未归一化后验；橙虚线：钟形先验",
-  "expr": "exp(-((x-0.4)/w)^2)*x^k*(1-x)^(m-k)",
+  "title": "蓝实线：未归一化后验（似然峰归一到 1）；橙虚线：钟形先验",
+  "expr": "exp(-((x-0.4)/w)^2)*x^k*(1-x)^(m-k)/((k/m)^k*((m-k)/m)^(m-k))",
   "expr2": "exp(-((x-0.4)/w)^2)",
   "xmin": 0,
   "xmax": 1,

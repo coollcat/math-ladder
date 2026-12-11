@@ -150,7 +150,7 @@ $a^nb^nc^n$ 的成员可以枚举验证，但关键事实是：没有任何 CFG 
     { "id": "intersect", "text": "交: 不封闭 ✗" },
     { "id": "complement", "text": "补: 不封闭 ✗" }
   ],
-  "edges": [["union", "concat"], ["concat", "star"]]
+  "edges": [["union", "concat"], ["concat", "star"], ["intersect", "complement"]]
 }
 ```
 

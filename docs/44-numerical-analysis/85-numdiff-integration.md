@@ -55,7 +55,7 @@ exits:
   "label": "sin(x)",
   "label2": "三点插值抛物线",
   "xmin": 0,
-  "xmax": 1.4
+  "xmax": 1
 }
 ```
 

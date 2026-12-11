@@ -124,6 +124,7 @@ export default function render(host, spec) {
     const r = rects();
     ensurePos(r.graph);
     const { W: Wm, P, colSum } = transfer();
+    const rowSum = Wm.map((row) => row.reduce((s, w) => s + w, 0));
     const shown = normalized ? P : Wm;
     const f = hover;
 
@@ -135,7 +136,7 @@ export default function render(host, spec) {
       hoverRow: f.kind === 'cell' ? f.i : -1,
       hoverCol: f.kind === 'cell' ? f.j : -1,
       focus: f.kind === 'cell' ? { i: f.i, j: f.j } : null,
-      rowSums: normalized ? null : colSum,
+      rowSums: normalized ? null : rowSum,
       small: r.narrow,
     });
     mxRect = mr;

@@ -172,7 +172,7 @@ def mag(k):                      # 第 k 桶的幅度
 
 best_k = 0                       # 目前最强桶的编号
 best_v = 0.0                     # 目前最强桶的幅度
-for k in range(N // 2, N):       # 注意扫描的起点
+for k in range(N // 2, N):       # ← 问题在这：只扫了后半段，报出的是镜像峰
     if mag(k) > best_v:
         best_k = k
         best_v = mag(k)

@@ -54,7 +54,7 @@ $$p\in U,\quad q\in V,\quad U\cap V=\varnothing$$
 {
   "type": "numberline",
   "title": "两点的有向差",
-  "min": -2,
+  "min": -4,
   "max": 4,
   "op": "-",
   "sliders": [

@@ -30,8 +30,10 @@ export default function render(host, spec) {
 
   function compute() {
     if (!mech) return;
-    const loads = [{ type: 'udl', w: -s.w, x0: 0, x1: s.L }];
-    if (s.P > 0) loads.push({ type: 'point', P: -s.P, x: clamp(s.a, 0.05, s.L - 0.05) });
+    /* mech 引擎的约定：载荷取正数表示向下。传负数会把反力与 V/M 整体反号，
+       与课文「V(0⁺) = +25 kN、M 跨中为正」的约定相反。 */
+    const loads = [{ type: 'udl', w: s.w, x0: 0, x1: s.L }];
+    if (s.P > 0) loads.push({ type: 'point', P: s.P, x: clamp(s.a, 0.05, s.L - 0.05) });
     res = mech.beamAnalysis({ L: s.L, EI: 1e7, loads, support: s.support, n: 301 });
   }
 
@@ -190,7 +192,10 @@ export default function render(host, spec) {
       : '固定端 ' + fmt(res.reactions.R0 / 1000, 2) + ' kN');
     ro.set('Vmax', fmt(Vmax / 1000, 2) + ' kN');
     ro.set('Mmax', fmt(Mmax / 1000, 2) + ' kN·m');
-    ro.set('M 极值处 V', fmt(res.V[iM] / 1000, 3) + ' kN（应 ≈ 0，即 dM/dx = V）');
+    /* 集中力正好落在极值处时 V 是跳变的，单点值不等于 0；给出左右两侧更诚实 */
+    const vL = res.V[Math.max(0, iM - 1)];
+    const vR = res.V[Math.min(res.V.length - 1, iM)];
+    ro.set('M 极值处 V', fmt(vL / 1000, 3) + ' / ' + fmt(vR / 1000, 3) + ' kN（左/右，跨零即 dM/dx = V）');
   }
 
   const sliders = buildSliders(

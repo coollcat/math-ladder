@@ -195,7 +195,7 @@ export default function render(host, spec) {
     ro.set('输入', b.io.split('→')[0].trim());
     ro.set('输出', b.io.split('→')[1].trim());
     ro.set('典型参数', b.par);
-    ro.set('稳态误差', fmt(1 - steadyY(), 3) + '（' + (s.mode === 'closed' ? '闭环 ≈ Td/(1+Kp)' : '开环 = Td') + '）');
+    ro.set('稳态误差', fmt(1 - steadyY(), 3) + '（' + (s.mode === 'closed' ? '闭环 ≈ (1+Td)/(1+Kp)' : '开环 = Td') + '）');
   }
 
   bindPointer(cv.canvas, {

@@ -28,7 +28,7 @@ exits:
 
 ## 1. 从一个场景开始
 
-你有一个方程组 $u = x^2 - y$，$v = x + y^2$。在某点附近，能不能把 $x, y$ 反过来表示成 $u, v$ 的函数？直觉上，如果变换"足够不退化"，局部应该可逆。反函数定理精确回答了"什么时候可逆"以及"逆函数的导数是什么"。
+你有一个方程组 $u = x^2 + y$，$v = x + y^2$。在某点附近，能不能把 $x, y$ 反过来表示成 $u, v$ 的函数？直觉上，如果变换"足够不退化"，局部应该可逆。反函数定理精确回答了"什么时候可逆"以及"逆函数的导数是什么"。
 
 ## 2. 直觉解释
 
@@ -97,7 +97,17 @@ for (x, y) in points:
     print(f"({x},{y}): det(J) = {det:.2f}, 局部可逆 = {inv_ok}")
 ```
 
-在 $(0,0)$ 处 $\det = -1 \neq 0$，局部可逆；你需要找到 $\det = 0$ 的点来观察"不可逆"的样子。
+在 $(0,0)$ 处 $\det = -1 \neq 0$，局部可逆；你需要找到 $\det = 0$ 的点来观察"不可逆"的样子。也可以直接拖：白点是源平面上的输入，橙色方块是 Jacobian 给出的一阶近似；把点拖到 $(0.5,0.5)$，$\det J$ 归零，网格当场被压扁。
+
+```viz
+{
+  "type": "jacobian-grid",
+  "title": "网格变形机：拖动白点，看 det J 何时归零",
+  "fx": "u^2 + v",
+  "fy": "u + v^2",
+  "point": [0, 0]
+}
+```
 
 ### 实验 2：隐函数的数值求解
 
@@ -118,7 +128,7 @@ ys = []
 x, y = 0.7071, 0.7071         # 初始点
 dx = 0.01                     # x 步长
 
-for _ in range(40):
+for _ in range(25):            # x 只走到 0.9571：越过 1 圆上就没有实解，Newton 会发散
     xs.append(x)
     ys.append(y)
     x_new = x + dx
@@ -150,7 +160,7 @@ det = np.exp(2 * X)           # det(J) = e^{2x} 对这个映射
 
 plt.contourf(X, Y, det, levels=20, cmap="viridis")
 plt.colorbar(label="det(J)")
-plt.contour(X, Y, det, levels=[0.01], colors="red", linewidths=2)
+plt.contour(X, Y, det, levels=[0.05], colors="red", linewidths=2)
 plt.xlabel("x")
 plt.ylabel("y")
 plt.title("det(J) 热力图：红色线附近行列式接近 0")
