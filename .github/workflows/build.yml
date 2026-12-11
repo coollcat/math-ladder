@@ -53,7 +53,7 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     concurrency:
       group: deploy-math-deeplab
       cancel-in-progress: false
@@ -86,7 +86,7 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
         run: |
-          rsync -avz --stats --delete --chmod=D755,F644 \
+          rsync -avz --partial --stats --delete --chmod=D755,F644 \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4" \
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/math.deeplab.icu/"
 
