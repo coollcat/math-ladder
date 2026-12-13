@@ -3,6 +3,7 @@ title: 初值与边界条件
 lesson_id: pde/initial-boundary-data
 prereqs:
   - pde/flux-conservation
+  - ode/existence-uniqueness
 volume: 2
 layer: L9
 track:

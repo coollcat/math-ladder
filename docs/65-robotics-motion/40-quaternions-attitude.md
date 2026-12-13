@@ -3,6 +3,7 @@ title: 四元数选讲：免奇异的姿态语言
 lesson_id: robotics-motion/quaternions-attitude
 prereqs:
   - robotics-motion/pose-frames
+  - graphics/rotation-quaternion
 volume: 5
 layer: L9
 track:

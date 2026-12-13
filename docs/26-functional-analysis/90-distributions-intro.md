@@ -3,6 +3,7 @@ title: 分布初步
 lesson_id: functional-analysis/distributions-intro
 prereqs:
   - functional-analysis/dual-spaces
+  - integrals/partial-integration
 volume: 2
 layer: L8
 track:

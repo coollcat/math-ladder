@@ -3,6 +3,8 @@ title: 贪心算法：只做当下最好的选择
 lesson_id: algorithms/greedy
 prereqs:
   - algorithms/dynamic-programming
+  - graph-theory/shortest-path
+  - graph-theory/spanning-mst
 volume: 3
 layer: L4
 track:

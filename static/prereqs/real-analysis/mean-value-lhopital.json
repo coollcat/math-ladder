@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"real-analysis/epsilon-delta-continuity","to":"/docs/real-analysis/epsilon-delta-continuity","title":"函数极限与连续性"}]}
+{"prereqs":[{"id":"real-analysis/epsilon-delta-continuity","to":"/docs/real-analysis/epsilon-delta-continuity","title":"函数极限与连续性"},{"id":"series/taylor-remainder","to":"/docs/series-taylor/taylor-remainder","title":"泰勒余项：多项式差多远"}]}

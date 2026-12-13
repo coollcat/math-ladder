@@ -4,6 +4,7 @@ lesson_id: ode/phase-portraits
 prereqs:
   - ode/equilibrium-stability
   - linalg-advanced/eigenvalues
+  - linalg-advanced/jordan-form
 volume: 2
 layer: L9
 track:

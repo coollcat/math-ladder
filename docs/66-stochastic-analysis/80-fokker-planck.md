@@ -4,6 +4,7 @@ lesson_id: stochastic-analysis/fokker-planck
 prereqs:
   - stochastic-analysis/sde-euler-maruyama
   - pde/heat-equation-1d
+  - integrals/partial-integration
 volume: 5
 layer: L9
 track:

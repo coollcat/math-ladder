@@ -4,6 +4,7 @@ lesson_id: robotics-motion/kalman-imu-gnss
 prereqs:
   - robotics-motion/lqr-mpc-trajectory
   - linalg-advanced/least-squares
+  - control/kalman-filter
 volume: 5
 layer: L9
 track:

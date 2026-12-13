@@ -4,6 +4,7 @@ lesson_id: stochastic-processes/martingale-intuition
 prereqs:
   - stochastic-processes/markov-chain
   - probability-advanced/expectation
+  - probability-advanced/conditional-expectation
 volume: 4
 layer: L5
 track:

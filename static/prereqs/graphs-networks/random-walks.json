@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"graphs-networks/spectral-clustering","to":"/docs/graphs-networks/spectral-clustering","title":"谱聚类直觉"}]}
+{"prereqs":[{"id":"graphs-networks/spectral-clustering","to":"/docs/graphs-networks/spectral-clustering","title":"谱聚类直觉"},{"id":"stochastic-processes/markov-chain","to":"/docs/stochastic-processes/markov-chain","title":"马尔可夫链：状态与转移"}]}

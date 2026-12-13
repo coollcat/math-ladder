@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"ode/equilibrium-stability","to":"/docs/ode-dynamics/equilibrium-stability","title":"平衡点与稳定性"},{"id":"linalg-advanced/eigenvalues","to":"/docs/linear-algebra-advanced/eigenvalues","title":"特征值与不变方向"}]}
+{"prereqs":[{"id":"ode/equilibrium-stability","to":"/docs/ode-dynamics/equilibrium-stability","title":"平衡点与稳定性"},{"id":"linalg-advanced/eigenvalues","to":"/docs/linear-algebra-advanced/eigenvalues","title":"特征值与不变方向"},{"id":"linalg-advanced/jordan-form","to":"/docs/linear-algebra-advanced/jordan-form","title":"Jordan 标准形：不可对角化时的第二套坐标"}]}

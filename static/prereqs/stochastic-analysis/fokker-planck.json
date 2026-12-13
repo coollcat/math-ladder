@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"stochastic-analysis/sde-euler-maruyama","to":"/docs/stochastic-analysis/sde-euler-maruyama","title":"SDE 与 Euler-Maruyama 数值格式"},{"id":"pde/heat-equation-1d","to":"/docs/pde-intro/heat-equation-1d","title":"一维热方程"}]}
+{"prereqs":[{"id":"stochastic-analysis/sde-euler-maruyama","to":"/docs/stochastic-analysis/sde-euler-maruyama","title":"SDE 与 Euler-Maruyama 数值格式"},{"id":"pde/heat-equation-1d","to":"/docs/pde-intro/heat-equation-1d","title":"一维热方程"},{"id":"integrals/partial-integration","to":"/docs/integrals/partial-integration","title":"分部积分：乘积法则的逆运算"}]}

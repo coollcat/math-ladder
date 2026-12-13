@@ -5,6 +5,7 @@ prereqs:
   - fourier/signals
   - linalg/dot-product
   - trig/radian
+  - trig/double-angle
 introduces_math: []
 introduces_builtin: []
 introduces_import: []

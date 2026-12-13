@@ -3,6 +3,7 @@ title: 图上的随机游走
 lesson_id: graphs-networks/random-walks
 prereqs:
   - graphs-networks/spectral-clustering
+  - stochastic-processes/markov-chain
 volume: 5
 layer: L11
 track:

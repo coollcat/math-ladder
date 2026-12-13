@@ -4,6 +4,7 @@ lesson_id: geometry/congruence
 prereqs:
   - geometry/angle-triangle
   - geometry/pythagoras
+  - algebra/combine-expand
 introduces_math: []
 introduces_builtin: []
 introduces_import: []

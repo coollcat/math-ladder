@@ -4,6 +4,7 @@ lesson_id: robotics-motion/generalized-lagrangian
 prereqs:
   - robotics-motion/jacobian-singularities
   - ode/newton-to-lagrange
+  - functional-analysis/calculus-of-variations
 volume: 5
 layer: L9
 track:

@@ -4,6 +4,8 @@ lesson_id: functional-analysis/calculus-of-variations
 prereqs:
   - functional-analysis/function-spaces
   - integrals/techniques
+  - integrals/partial-integration
+  - ode/newton-to-lagrange
 volume: 2
 layer: L8
 track:

@@ -6,6 +6,7 @@ prereqs:
   - fractions/ratio-proportion
   - fractions/fraction-arithmetic
   - geometry/coordinate-plane
+  - algebra/factoring
 introduces_math: []
 introduces_builtin: []
 introduces_import: []

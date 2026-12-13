@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"graphs-networks/connected-components","to":"/docs/graphs-networks/connected-components","title":"连通分量与代数判据"}]}
+{"prereqs":[{"id":"graphs-networks/connected-components","to":"/docs/graphs-networks/connected-components","title":"连通分量与代数判据"},{"id":"linalg-advanced/pca-compression","to":"/docs/linear-algebra-advanced/pca-compression","title":"PCA 与高维压缩"}]}

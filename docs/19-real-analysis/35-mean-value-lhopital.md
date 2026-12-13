@@ -3,6 +3,7 @@ title: 中值定理与洛必达法则
 lesson_id: real-analysis/mean-value-lhopital
 prereqs:
   - real-analysis/epsilon-delta-continuity
+  - series/taylor-remainder
 volume: 2
 layer: L8
 track:

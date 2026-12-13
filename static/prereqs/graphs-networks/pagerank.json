@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"graphs-networks/stationary-distribution","to":"/docs/graphs-networks/stationary-distribution","title":"平稳分布"}]}
+{"prereqs":[{"id":"graphs-networks/stationary-distribution","to":"/docs/graphs-networks/stationary-distribution","title":"平稳分布"},{"id":"stochastic-processes/pagerank","to":"/docs/stochastic-processes/pagerank","title":"PageRank：互联网上的马尔可夫链"}]}

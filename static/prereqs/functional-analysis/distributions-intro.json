@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"functional-analysis/dual-spaces","to":"/docs/functional-analysis/dual-spaces","title":"对偶空间"}]}
+{"prereqs":[{"id":"functional-analysis/dual-spaces","to":"/docs/functional-analysis/dual-spaces","title":"对偶空间"},{"id":"integrals/partial-integration","to":"/docs/integrals/partial-integration","title":"分部积分：乘积法则的逆运算"}]}

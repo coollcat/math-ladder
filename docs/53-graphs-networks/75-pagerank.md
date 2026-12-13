@@ -3,6 +3,7 @@ title: PageRank 与阻尼
 lesson_id: graphs-networks/pagerank
 prereqs:
   - graphs-networks/stationary-distribution
+  - stochastic-processes/pagerank
 volume: 5
 layer: L11
 track:

@@ -3,6 +3,7 @@ title: 谱聚类直觉
 lesson_id: graphs-networks/spectral-clustering
 prereqs:
   - graphs-networks/connected-components
+  - linalg-advanced/pca-compression
 volume: 5
 layer: L11
 track:

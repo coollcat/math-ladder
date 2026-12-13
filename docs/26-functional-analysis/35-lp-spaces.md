@@ -5,6 +5,7 @@ prereqs:
   - functional-analysis/norm-completion
   - functional-analysis/banach-spaces
   - measure-lebesgue/lebesgue-integral
+  - measure-lebesgue/probability-as-measure
 volume: 2
 layer: L8
 track:

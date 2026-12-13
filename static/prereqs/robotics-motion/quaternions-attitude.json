@@ -1,1 +1,1 @@
-{"prereqs":[{"id":"robotics-motion/pose-frames","to":"/docs/robotics-motion/pose-frames","title":"位姿与坐标系"}]}
+{"prereqs":[{"id":"robotics-motion/pose-frames","to":"/docs/robotics-motion/pose-frames","title":"位姿与坐标系"},{"id":"graphics/rotation-quaternion","to":"/docs/computer-graphics/rotation-quaternion","title":"四元数：三维旋转的省心写法"}]}
