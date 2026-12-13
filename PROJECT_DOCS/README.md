@@ -10,7 +10,15 @@
 
 其他文档：
 
-- [README.md](../README.md)：一页看懂项目与发布流程。
-- [AGENTS.md](../AGENTS.md)：红线、影响面、并发与收尾清单。
-- [UNIT_GUIDES/](../UNIT_GUIDES/)：各章实现细节与坑档案。
-- [LESSON_TEMPLATE.md](../LESSON_TEMPLATE.md)：写课模板。
+| 文档 | 用途 |
+| --- | --- |
+| [README.md](../README.md) | 一页看懂项目与发布流程 |
+| [AGENTS.md](../AGENTS.md) | 红线、影响面、并发与收尾清单 |
+| [LESSON_TEMPLATE.md](../LESSON_TEMPLATE.md) | 写课模板 |
+| [UNIT_GUIDES/](../UNIT_GUIDES/) | 各章实现细节与坑档案（状态行是写作时快照，不作进度依据） |
+| [VISION.md](../VISION.md) | 长期路线与分层架构 |
+| [ROADMAP.md](../ROADMAP.md) | 课程进度台账 |
+| [CONTENT_AUDIT.md](../CONTENT_AUDIT.md) | 内容审计口径与长期缺口 |
+| [BACKFILL_LOG.md](../BACKFILL_LOG.md) | 未完成缺口台账 |
+| [REGISTRATION.md](../REGISTRATION.md) | 账号与同步服务运维 |
+| [scripts/knowledge-audit/README.md](../scripts/knowledge-audit/README.md) | 知识核验记录协议与页面标记 |

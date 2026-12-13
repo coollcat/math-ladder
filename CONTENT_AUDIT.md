@@ -14,6 +14,7 @@
 | 单课实跑（python 块 / 判题链 / MDX 三坑） | `python scripts/run-lesson.py <课.md>` |
 | 站内相对链接断链 | `node scripts/check-links.mjs docs` |
 | 章首页是否漏收本章课 | `node scripts/check-index-links.mjs docs` |
+| 知识正确性核验 | `npm run check:knowledge-review`；记录协议与状态含义见 `scripts/knowledge-audit/README.md` |
 
 ## 长期待改善方向（不设日期，做完即删行）
 
@@ -22,10 +23,11 @@
 - **首现中文注释**：Python 里第一次出现的语法/函数/参数必须有中文注释，校验器管不到，属写作纪律，靠审查兜底。
 - **组件规格落地**：各章 `COMPONENT_SPEC.md` 里登记过、尚无实现的组件，按落点课逐个实现或明确废弃。
 - **登记但未排期的整章空白**：见 `ROADMAP.md` 同名小节。
+- **知识核验存量**：覆盖率与需修正课程以 `static/knowledge-review/summary.json` 为准；按章复核并更新 `scripts/knowledge-audit/reviews/`，不把「已核验」当成全部交互已验证。
 
 ## 发布自检纪律（每轮收尾必须执行）
 
-- `npm run validate` 绿 + `npm run check:sync` 绿 + `npm run build` 绿（含 `mechanical-audit` 的 h2 比对）；
+- `npm run validate` 绿 + `npm run check:sync` 绿 + `npm run check:knowledge-review` 绿 + `npm run build` 绿（含 `mechanical-audit` 的 h2 比对）；
 - exercise 初始代码「可运行、必不通过」，独立解法可通过；
 - 新增 lab / viz 组件逐个抽测画布非空白；路由往返无重复注入；
 - MDX 双坑自查：行内公式无字面 `\{` `\}`、显示公式 `$$` 一律单行、quiz 里无 `$`。

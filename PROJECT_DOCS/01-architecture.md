@@ -15,7 +15,7 @@ Docusaurus 3.10 负责把 `docs/` 编译成静态页；`src/pyrunner/enhancer.js
 | `/function` | `src/pages/function.js` | 「看见函数」画布工具 |
 | `/login` | `src/pages/login.js` | 登录页（后端不在时提示本地模式） |
 
-`src/theme/` 只覆写四处：`Root`（全局挂载）、`Navbar`（整条顶栏）、`DocItem/Layout`（先修面板插槽）、`TOCItems`（右栏挂件）。
+`src/theme/` 只覆写四处：`Root`（全局挂载）、`Navbar`（整条顶栏）、`DocItem/Layout`（先修面板与知识核验卡插槽）、`TOCItems`（右栏挂件）。
 
 ## 运行时分层
 
@@ -29,7 +29,7 @@ enhancer.js 扫描 + MutationObserver
    ├── exercise → 判题卡（@check 实跑比对）
    ├── quiz     → 测验卡
    ├── viz      → src/pyrunner/viz.js（冻结，约 60 个渲染器）
-   ├── lab      → src/pyrunner/lab/（284 个组件 + 按章注册表）
+   ├── lab      → src/pyrunner/lab/（实验组件 + 按章注册表）
    └── paper    → 文献卡（本站归档 PDF 需登录）
 ```
 
@@ -46,6 +46,7 @@ enhancer.js 扫描 + MutationObserver
 | `src/auth/index.js` | 登录态与 `POST /api/login`；不打包任何账号库 |
 | `src/sync/index.js` | 云同步客户端，与服务端 `mergeBundles` 保持同一合并语义 |
 | `src/components/ml-home/` | 首页数据：`full-graph-data.js`、`lesson-count.js` 为生成物 |
+| `src/components/doc-widgets/KnowledgeReview.js` | 按 `lesson_id` 读取 `static/knowledge-review/<章>/<课>.json`，展示核验状态、依据与问题；默认折叠 |
 
 ## 数据与生成物
 
@@ -55,6 +56,7 @@ enhancer.js 扫描 + MutationObserver
 | `src/components/ml-home/lesson-count.js` | `gen-graph.mjs` | 是 | 否 |
 | `static/prereqs/*.json`（1031 份） | `gen-graph.mjs` | 是 | 否 |
 | `static/graph-chapters/*.json`（78 份） | `gen-chapters-data.mjs` | 是 | 是（每次构建重写） |
+| `static/knowledge-review/*.json`（1031 课 + `summary.json`） | `scripts/knowledge-audit/generate.mjs` | 随构建生成 | 是（build 前重写） |
 | `docs/**/999-references.md` | `gen-references.mjs` | 是 | 否 |
 
 `gen-graph` 的输出里含人工补充的 `kind/why/recall`，直接重跑会覆盖成裸先修表；改动章节元数据后必须核对 diff 再提交。

@@ -56,11 +56,14 @@ introduces_import: []
 
 `mechanical-audit.cjs` 再比对源码 h2 与产物 h2、缺页，并把 Python 围栏整体 compile 一遍。
 
+`npm run check:knowledge-review` 另行校验知识核验记录与当前课文 hash 是否同步；记录协议与状态含义见 `scripts/knowledge-audit/README.md`。
+
 ## 常见坑
 
 - **行内公式里的 `\{` / `\}`** 会让 MDX 整段塌成纯文本；用 `\lbrace` / `\rbrace` 并注意空格。
 - **显示公式必须单行** `$$…$$`，跨行同样塌。
 - **不许手改生成物**（`999-references.md`、`full-graph-data.js`、`prereqs/*.json` 等）；改数据源再跑生成器。
+- **改课文后刷新知识核验**：`npm run gen:knowledge-review`；`static/knowledge-review/` 是生成物，记录源在 `scripts/knowledge-audit/reviews/`。
 - **加删课之后**要跑 `gen:graph` 与 `gen:chapters`，并同步 `ROADMAP.md`、`BACKFILL_LOG.md` 的计数。
 - **`@check` 必须实跑**，不能心算；`round` 是银行家舍入，`1` 与 `1.0` 打印不同。
 - **前向指引要 grep**：写「第 N 章会讲 X」前确认那章真讲了。

@@ -16,7 +16,7 @@
 2. **`docs/` 禁用 `.mdx`**，只用纯 Markdown + 自定义围栏。
 3. **MDX 双坑**（构建不报错，页面会整段塌成纯文本）：行内公式里不能出现字面 `\{` / `\}`（改 `\lbrace` / `\rbrace`，注意补空格）；显示公式 `$$…$$` 一律单行。
 4. **不许删 React 管的 DOM**。quiz/viz/lab/paper 一律「隐藏原容器 + 把卡片插在其后」；python/exercise 只往 buttonGroup 加按钮。所有注入必须有 `dataset.mlBound` 守卫，否则 MutationObserver 死循环。
-5. **生成物勿手改**：`src/components/ml-home/full-graph-data.js`、`lesson-count.js`、`static/prereqs/*.json`、`static/graph-chapters/*.json`、`docs/**/999-references.md`、`scripts/papers-local.json`。只改生成器或数据源。
+5. **生成物勿手改**：`src/components/ml-home/full-graph-data.js`、`lesson-count.js`、`static/prereqs/*.json`、`static/graph-chapters/*.json`、`static/knowledge-review/*.json`、`docs/**/999-references.md`、`scripts/papers-local.json`。只改生成器或数据源。
 6. **章节元数据只有一个源头**：各章 `index.md` 的 front matter `title / short / volume`。改完跑 `npm run gen:graph`（注意：会丢 `prereqs` 里人工补的 `kind/why/recall`，跑前先 `git diff` 核对）；`check:sync` 会拦「忘了跑生成器」和「`src/` 里又长出 `CH_TITLES` / `CH_SHORT` 手写表」。
 7. **`src/pyrunner/viz.js` 冻结只读**（527 KB、约 60 个渲染器）；新交互走 `src/pyrunner/lab/`（lab 围栏），两套系统的归属不能换。
 8. **判题 `@check` 必须实跑抄录**，不许心算；正文「初始代码会输出 X」必须与实跑一致（`round` 是银行家舍入，`1` 与 `1.0` 打印不同）。
@@ -40,9 +40,10 @@
 | --- | --- |
 | 章名 / 短名 / 卷号 | 各章 `index.md` → `npm run gen:graph` → `npm run gen:references`（`999-references` 抄 volume）→ `check:sync`、`validate` |
 | 加 / 删一门课 | 该章 `index.md` 课表 → `npm run gen:graph` → `npm run gen:chapters` → `ROADMAP.md` 门数 → `BACKFILL_LOG.md` |
-| 加 lab 组件 | `src/components/lab/<kebab>.js` → `registries/chNN.js` 字面量 import → `node scripts/check-lab-syntax.mjs` |
+| 加 lab 组件 | `src/pyrunner/lab/components/<kebab>.js` → `src/pyrunner/lab/registries/chNN.js` 字面量 import → `node scripts/check-lab-syntax.mjs` |
 | 参考资料 / PDF | `scripts/references-data.json` → `gen-references.mjs`；有 PDF 先 `fetch-papers.mjs`（顺序不能反） |
 | 参考资料导图 | `scripts/mindmaps/<章>.json` → `gen-references.mjs` → 重新生成 `999-references` |
+| 知识核验记录 / 改课文 | `scripts/knowledge-audit/reviews/*.json` → `npm run gen:knowledge-review` → `npm run check:knowledge-review`（`static/knowledge-review/` 是生成物） |
 | 顶栏导航 | `src/theme/Navbar/index.js` 的 `LINKS`（不是 `docusaurus.config.js` 的 `navbar.items`） |
 | 七卷配色 | 只改 `src/css/custom.css` 的 `--ml-vol1…7`（亮/暗各一份） |
 | 进度 / 练习存储 | `src/learning/progress.js`（唯一存储层），enhancer、右栏挂件、图谱的 `learnState.js` 都从它 import |
@@ -67,6 +68,7 @@
 
 - [ ] `npm run validate` 通过（课程闭环、front matter、先修顺序、viz/quiz/exercise 结构）
 - [ ] `npm run check:sync` 通过（章名/短名/卷号与 index.md 一致）
+- [ ] `npm run check:knowledge-review` 通过（改课文或核验记录后先跑 `gen:knowledge-review`）
 - [ ] 推 main 后 CI build 成功（artifact `math-ladder-build` 生成）
 - [ ] 改动涉及生成物时，`git diff` 里没有意外丢失的人工字段
 - [ ] 线上抽查：首页、一章课文、一个 `viz`/`quiz`/`exercise`、`/graph`、`/tree`
