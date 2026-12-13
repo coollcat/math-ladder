@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computer-systems/routing-lab",
+  "file": "docs/70-computer-systems/140-routing-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:22.520388+00:00",
+  "summary": "全文已读；Dijkstra与同步初始距离向量均复现给定距离；把V−1轮收敛泛化到拓扑故障后的旧表不成立，且“天然无环”须限制到拓扑一致且已收敛。",
+  "checked_claims": [
+    "非负权Dijkstra结果0/2/3/5/7/9/9",
+    "RIP无穷为16、正常跳数最多15",
+    "断链后旧距离可能计数到无穷，不能套初始Bellman-Ford V−1轮界"
+  ],
+  "sources": [
+    {
+      "title": "RFC 2453: RIP Version 2",
+      "url": "https://www.rfc-editor.org/rfc/rfc2453.html",
+      "supports": "距离向量更新、计数到无穷、15跳限制及触发更新"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "用正文三节点断链例检验轮数上界",
+      "result": "|V|-1=2，但断A-B后B/C距离3、4、5、6…明显超过2次更新仍未到16；需额外静态初始化/同步轮假设。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=Dijkstra（一次算完）： {'A': 0, 'B': 2, 'C': 3, 'D': 5, 'E': 7, 'F': 9, 'G': 9}\n距离向量（逐轮交换）：\n  第 1 轮： {'A': 0, 'B': 2, 'C': 5, 'D': 1000000000, 'E': 1000000000, 'F': 1000000000, 'G': 1000000000}\n  第 2 轮： {'A': 0, 'B': 2, 'C': 3, 'D': 5, 'E': 9, 'F': 1000000000, 'G': 1000000000}\n  第 3 轮： {'A': 0, 'B': 2, 'C': 3, 'D': 5, 'E': 7, 'F': 9, 'G': 11}\n  第 4 轮： {'A': 0, 'B': 2, 'C': 3, 'D': 5, 'E': 7, 'F': 9, 'G': 9}\n  第 5 轮： {'A': 0, 'B': 2, 'C': 3, 'D': 5, 'E': 7, 'F': 9, 'G': 9}\n两者一致： True\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的exercise块1，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=999\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 47,
+      "claim": "它收敛（边权非负时最多 $|V|-1$ 轮），但**坏消息传得极慢**。",
+      "reason": "V−1轮界依赖从正确基值/无穷开始、静态拓扑的同步Bellman-Ford；故障后的旧路由计数到无穷可远超该界，正是后文例子。",
+      "suggestion": "将上界限定为本课静态初始化同步模型；动态协议不作该轮数保证。"
+    }
+  ]
+}

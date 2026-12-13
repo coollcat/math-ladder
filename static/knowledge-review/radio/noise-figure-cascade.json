@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "radio/noise-figure-cascade",
+  "file": "docs/63-radio-wireless/60-noise-figure-cascade.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:33.692292+00:00",
+  "summary": "已全文读取；kTB、NF转换、级联公式及练习3.6dB正确；交换器件例题/程序未交换对应增益，算出的“同两个器件”比较有误。",
+  "checked_claims": [
+    "290K的可用热噪声kTB，约−174dBm/Hz。",
+    "Friis级联每个后级项除以前级实际增益乘积。",
+    "20MHz热噪声−101.0dBm；NF3/G10后NF6级联3.6047dB。"
+  ],
+  "sources": [
+    {
+      "title": "Michael Steer / North Carolina State University, Fundamentals of Microwave and RF Design, §11.5 Noise",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Fundamentals_of_Microwave_and_RF_Design_(Steer)/11%3A_RF_and_Microwave_Modules/11.05%3A_Noise",
+      "supports": "已抓取正文式1、3、14；噪声因子、kT0B及Friis公式中分母是实际前级的功率增益。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑级联、热噪声、练习3",
+      "result": "正常NF2.24dB，代码所谓调换10.0dB；热噪声−101.0dBm；练习3输出3.6。"
+    },
+    {
+      "kind": "calculation",
+      "description": "按混频器增益忽略=0dB重新交换",
+      "result": "Fbad=10+(10^0.2−1)/1=10.584893，NF10.2469dB；若混频器增益未指定则不能唯一计算。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 81,
+      "claim": "4. 调换顺序（混频器在前）：$F_{\\text{总}} = 10 + \\dfrac{1.58-1}{100} \\approx 10.01$，即 $NF \\approx 10$ dB；",
+      "reason": "交换后分母应为混频器增益，不是原LNA的100；题面“增益忽略”按0dB取1时分母应1。",
+      "suggestion": "给两个器件各自增益并随器件一起交换，计算10+(F_LNA−1)/G_mixer。"
+    },
+    {
+      "severity": "error",
+      "line": 122,
+      "claim": "ft_bad = f2 + (f1 - 1) / g1           # 错误顺序：把混频器放最前面",
+      "reason": "ft_bad仍除以g1，即LNA增益，未按“交换同两个器件”重排；滑块曲线不能代表所述物理交换。",
+      "suggestion": "分设g_lna和g_mixer，交换时只用g_mixer稀释后面的LNA噪声。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/bus-interrupt",
+  "file": "docs/69-digital-systems/170-bus-interrupt.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.368678+00:00",
+  "summary": "已全文读取；总线仲裁、嵌套和轮询率公式在明确模型下成立；把等待当前指令完成的时间算ISR占用混淆延迟与处理器工作，实时响应保证也未成立。",
+  "checked_claims": [
+    "轮询c/g为固定周期g中每次花c的简化负载。",
+    "中断response latency含阻塞/保存/分派；ISR处理器占用应计实际被用于处理中断的执行时间。",
+    "高优先级抢占及缓存一致DMA依赖具体体系结构，不能只凭平均事件间隔保证deadline。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.004 / Chris Terman, Devices and Interrupts",
+      "url": "https://computationstructures.org/lectures/interrupts/interrupts.html",
+      "supports": "已抓取完整正文，分别讨论中断延迟、服务时间、优先级抢占与deadline，不把正在执行主程序的等待时间当ISR占用。"
+    },
+    {
+      "title": "MIT 6.004 / Chris Terman, Pipelining the Beta",
+      "url": "https://computationstructures.org/lectures/pbeta/pbeta.html",
+      "supports": "已抓取完整正文：单周期内组合阶段、流水吞吐、RAW、转发及load-use、保持程序行为的调度、精确异常；Beta具体时延不同，不直接照抄其周期数。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑题设简化账单及练习",
+      "result": "deadline100/50/20/5轮询2/4/10/40%，其80拍模型中断4%；练习4.0，与模型一致但不证明CPU占用定义正确。"
+    },
+    {
+      "kind": "calculation",
+      "description": "分解80拍占用",
+      "result": "4拍等待时主程序当前指令仍做有效工作；保存18+服务40+恢复18=76拍才是中断执行，2000拍周期负载3.8%；响应要求还需worst-case非仅平均4。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 72,
+      "claim": "$t_{\\text{响应}}$ 是请求到达后等**当前指令执行完**的时间（平均约半条指令）。若事件平均每 $G$ 拍来一次，中断占用比例 = 一次开销 $/ G$——**它只取决于事件多少，与响应要求多苛刻无关**。轮询与中断正好互补：一个怕\"响应急\"，一个怕\"事件多\"。",
+      "reason": "这里t响应定义为等当前指令完成时间，期间仍在执行主程序，不是中断占用CPU；另外平均约半条不能保证最坏响应。",
+      "suggestion": "分离响应延迟/服务延迟/ISR执行负载；若4拍为硬件entry开销则重命名并说明，deadline按最坏阻塞检查。"
+    },
+    {
+      "severity": "error",
+      "line": 169,
+      "claim": "3. **屏蔽策略**：只在\"同时改两个设备共享数据\"的临界区里短暂屏蔽低优先级的键盘；定时器几乎不屏蔽；",
+      "reason": "若高优先级定时器也访问同一共享数据，屏蔽低优先级键盘不能防定时器打断临界更新。",
+      "suggestion": "按实际共享者屏蔽相应优先级或用原子操作/无锁协议，并把临界区长度计入高优先级响应上界。"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "functional-analysis/calculus-of-variations",
+  "file": "docs/26-functional-analysis/95-calculus-of-variations.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:55:39.661678+00:00",
+  "summary": "已全文核对泛函、固定端点一阶变分、Euler–Lagrange必要条件、直线与摆线和离散加权练习；各数值吻合。导语把分析力学的同一变分方程说成仅同名的独立工具有误。",
+  "checked_claims": [
+    "J[y]=∫F(x,y,y′)dx的固定端点驻值经分部积分得d(F_y′)/dx−F_y=0；并非充分最优条件。",
+    "弧长F=sqrt(1+y′²)得y′常数；最速降线满足摆线参数x=r(θ−sinθ)、y=r(1−cosθ)。",
+    "理想匀加速分段计时忽略转弯损耗；154候选内最佳拐点(0.5,1.25)。",
+    "离散∫y′²必须按段宽加权，正确最优k=.7、能量1；漏权重最优格点.85。"
+  ],
+  "sources": [
+    {
+      "title": "Andrew Hodges, Calculus of Variations, Oxford (2016)",
+      "url": "https://maths.ox.ac.uk/system/files/attachments/CV2016_0.pdf",
+      "supports": "§2推导Euler–Lagrange并区分极值/驻值；§3给直线和摆线；Hamilton原则段说明分析力学由同一变分方程得到运动方程。"
+    },
+    {
+      "title": "MacTutor, The brachistochrone problem, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Brachistochrone/",
+      "supports": "1696公开问题、Galileo圆弧误猜、Newton晚间解题与摆线/等时性质的大学史料。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "实际下载/提取Oxford讲义，读取§2、§3、Hamilton原则，并抓取St Andrews史料。",
+      "result": "主公式与边界说明一致；Hamilton原理正是对作用量运用变分法，不是仅有名字相同。"
+    },
+    {
+      "kind": "calculation",
+      "description": "用端点(4,3)、g=1解(θ−sinθ)/(1−cosθ)=4/3并算T=θsqrt(r)。",
+      "result": "θ≈2.879953797，r≈1.525966330，T≈3.557607205秒，取整3558ms，与课文摆线数字一致；未实测lab交互。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '冠军拐点 = (0.5, 1.25)\\n冠军用时(ms) = 3645\\n直线用时(ms) = 4082\\n省下(ms) = 438'；更正练习输出 '70\\n1000'，逐行匹配 @check"
+    },
+    {
+      "kind": "source",
+      "description": "并发先修元数据变动后回读当前全文与diff，核对依赖及原结论",
+      "result": "新增integrals/partial-integration和ode/newton-to-lagrange已全文回读：Euler–Lagrange推导使用分部积分、结尾承接机械应用；先修在14/22章，正文未变，导语关系错误仍保留。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 31,
+      "claim": "本课是**变分法**（Euler-Lagrange 方程，求的是最优函数）；它和 [约束优化的拉格朗日乘数法](../43-optimization/40-lagrange-multipliers.md)、[分析力学的拉格朗日方程](../65-robotics-motion/70-generalized-lagrangian.md) 是三个不同的工具，只是共用 Euler-Lagrange 这个名字。",
+      "reason": "分析力学的拉格朗日方程是对作用量泛函应用Euler–Lagrange条件的结果，与变分法有直接数学关系；有限维约束优化的拉格朗日乘数法也不叫Euler–Lagrange方程。",
+      "suggestion": "表述为变分法是总框架，分析力学是其应用；拉格朗日乘数法用于约束极值，名称相近但公式/对象不同。"
+    }
+  ]
+}

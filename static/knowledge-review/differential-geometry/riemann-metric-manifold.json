@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "lesson_id": "differential-geometry/riemann-metric-manifold",
+  "file": "docs/57-differential-geometry/60-riemann-metric-manifold.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:29:43.923925+00:00",
+  "summary": "全文已读；核对正定光滑度量、换图与上半平面模型，修正判题13/60。边界尺度方向、球面经纬图册和一般合同变换的谱不变说法均错误。",
+  "checked_claims": [
+    "Riemann度量为光滑正定双线性型场",
+    "换坐标G′=JᵀGJ；长度角度不变但矩阵谱一般不变不了",
+    "上半平面尺度为1/v，v→0时发散"
+  ],
+  "sources": [
+    {
+      "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+      "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+      "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行本地尺子示例和修正exercise",
+      "result": "默认y0=1长sqrt2；修正exercise13/60"
+    },
+    {
+      "kind": "counterexample",
+      "description": "G=I，J=diag(2,1)作坐标缩放",
+      "result": "G′=diag(4,1)，特征值从(1,1)变(4,1)，表明合同变换不保普通特征值"
+    },
+    {
+      "kind": "calculation",
+      "description": "比较v=.5和v=4时同参数微位移",
+      "result": "长度因子分别2与.25；越靠v=0边界越昂贵，正文说反"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 107,
+      "claim": "离边界越近，同样的参数格子代表越短的真实路。",
+      "reason": "ds=||du,dv||/v，趋近边界v=0时放大而非缩水。",
+      "suggestion": "改越靠边界越长、越远离边界越短，同步修120行免费描述。"
+    },
+    {
+      "severity": "error",
+      "line": 83,
+      "claim": "把单位球的东、西两半球各设一页图（经纬度坐标）",
+      "reason": "经纬度在两极退化，两个闭半球也不是开坐标邻域；如此不能得到覆盖整个球面的光滑图册。",
+      "suggestion": "用删去南极/北极的两张球极投影图，并写出重叠过渡，或使用含极区的更多坐标图。"
+    },
+    {
+      "severity": "error",
+      "line": 205,
+      "claim": "矩阵的对称性与特征值方向在这一路乘法中原封不动",
+      "reason": "一般JᵀGJ保持对称和正定性，不保持普通特征值或特征方向；缩放反例直接否定。",
+      "suggestion": "改保对称性、正定性及几何二次型本身；谱需相对于指定背景内积比较。"
+    }
+  ]
+}

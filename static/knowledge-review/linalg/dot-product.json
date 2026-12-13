@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg/dot-product",
+  "file": "docs/11-linear-algebra/20-dot-product.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:40:23.895932+00:00",
+  "summary": "全文核对点积的分量与几何式、非零垂直判定、夹角计算、余弦定理推导和测验；数值实验及修正练习11吻合。方向比较按固定模长或归一化理解，光照比例为简化漫反射模型。",
+  "checked_claims": [
+    "u·v=Σuivi=|u||v|cosθ，结果标量",
+    "非零向量点积0当且仅当夹角直角",
+    "(2,3)·(4,1)=11、夹角42.2737度",
+    "|m|5、|n|3、点积−7.5给夹角120度"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech ILA §6.1 Dot Products and Orthogonality",
+      "url": "https://textbooks.math.gatech.edu/ila/dot-product.html",
+      "supports": "点积、长度、单位向量、正交及余弦定理推导"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "原始实验与11-checks.json修正题",
+      "result": "分量与几何式均9.1925；三对点积0/10/1；修正11，反算夹角42.273689度"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/11-linear-algebra-code.json",
+      "result": "L81: 分量式: 9.1925\n几何式: 9.1925；L101: [1, 2]·[-2, 1] = 0\n[1, 2]·[2, 4] = 10\n[3, -1]·[2, 5] = 1；L152: 8"
+    }
+  ],
+  "issues": []
+}

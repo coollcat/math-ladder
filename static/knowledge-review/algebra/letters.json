@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algebra/letters",
+  "file": "docs/04-algebra/10-letters.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:54:11.937680+00:00",
+  "summary": "已读全文，核对变量代入、省略乘号、连加与乘方区别、线性表达式增量以及例题与练习。历史背景未作为数学依据。",
+  "checked_claims": [
+    "2x与xy表示乘法，求值需按运算次序代入",
+    "x=3,y=5时2x+3y=21",
+    "8+3×12=44；3×6+2×4=26",
+    "2x+3在x每增1时增2，车费多5km增加15元"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Algebra Key Concepts",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+      "supports": "代数运算记号、表达式求值和同类项语言"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行全部5个代码块并改正x/y赋值练习。",
+      "result": "滑块默认值1；批量输出-1/1/3/5/7；初始求值19，修正21；出租车44、购物26。"
+    }
+  ],
+  "issues": []
+}

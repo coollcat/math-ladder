@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/method-map",
+  "file": "docs/75-image-video/150-method-map.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；域分诊、裸RGB1.49Gbps/373倍数量级、程序与练习核对。要求文件变小却沿以码率为横轴的RD曲线右移，方向反了；马赛克样例也被错误标成播放故障，程序返回错误科室。",
+  "checked_claims": [
+    "1080p30 RGB24bit=1492992000bit/s，/4Mbps=373.248",
+    "固定方案在R为横轴时文件更小应向左移动或换更优曲线",
+    "程序病例标签与布尔标志必须一致，块效应应触发blocky"
+  ],
+  "sources": [
+    {
+      "title": "scikit-image: A crash course on NumPy for images",
+      "url": "https://scikit-image.org/docs/stable/user_guide/numpy_images.html",
+      "supports": "图像作为数组、灰度可为uint8的0..255、按row/col索引且左上为原点，彩色多一通道维；视频为时间轴图像序列"
+    },
+    {
+      "title": "Bernd Girod, Stanford EE368b: Rate Distortion Theory",
+      "url": "https://web.stanford.edu/class/ee368b/Handouts/04-RateDistortionTheory.pdf",
+      "supports": "实际下载126303字节PDF并提取、读取讲义第9–11页；R(D)定义与J=D+λR；同方差非高斯信源R(D)在高斯曲线以下，不能把高斯式当所有图像编码器普适下界"
+    },
+    {
+      "title": "Bernd Girod, Stanford EE398A: Interframe Coding",
+      "url": "https://web.stanford.edu/class/ee398a/handouts/lectures/11-InterframeCoding.pdf",
+      "supports": "实际下载1077961字节PDF并提取、阅读第13页模式代价与运动补偿部分；每块最小化D+λR，总码率不只残差，差分只能检测变化区域"
+    },
+    {
+      "title": "libjpeg-turbo original source: jcparam.c",
+      "url": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/main/src/jcparam.c",
+      "supports": "实际抓源码：质量缩放是optional default/recommended curve，不是JPEG规范强制；Annex K亮度示例表Q00=16,Q77=99；默认YCbCr色度2×2降采样"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑分诊和裸码流两段及修正优先级练习",
+      "result": "马赛克病例实际输出gop而非jpeg-quant；裸1.49Gbps/4Mbps/373；练习gop/gop/gop/color/image"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查RD横轴与目标文件体积",
+      "result": "140课明确横轴R；右移增加bit/s与文件体积，不能用来省码率"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 86,
+      "claim": "3. 处方：按[帧间预测](./120-inter-predict.md)确认预测链健康，再用[率失真](./140-rate-distortion.md)把工作点沿曲线右移——**同样的画质，通常能省一半**；最后查 GOP 长度（[GOP](./130-gop-structure.md)）。",
+      "reason": "以码率为横轴，沿同一条曲线右移增加文件大小；同画质省码率要换更优编码曲线并向左，不能由单一工作点平移保证省一半。",
+      "suggestion": "改为选择更优编码/预处理，在可接受失真下向左降低码率，效果实测。"
+    },
+    {
+      "severity": "error",
+      "line": 155,
+      "claim": "    (\"暗部一大块块的马赛克\", False, False, True, False),",
+      "reason": "元组把马赛克病例的playback_jumps设True、blocky设False，路由误入gop，与症状表相反。",
+      "suggestion": "把第三个布尔改False、第四个改True，输出应jpeg-quant。"
+    }
+  ]
+}

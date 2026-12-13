@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sequences/telescoping-sum",
+  "file": "docs/08-sequences/40-telescoping-sum.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:12:05.222010+00:00",
+  "summary": "全文核对裂项系数、跨度清点、精确175/264、根式和9、倒序和499.5及测验；图像中心对称对象混淆与M奇偶中点说明错误，应改正文。",
+  "checked_claims": [
+    "1/[k(k+m)]=(1/m)(1/k−1/(k+m))",
+    "跨度1和99/100、跨度2和175/264；有理化和9",
+    "f(x)+f(1−x)=1，999项总和499.5",
+    "三因子裂项和=1/4−1/[2(N+1)(N+2)]"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 2e 第11章公式",
+      "url": "https://openstax.org/books/precalculus-2e/pages/11-key-equations",
+      "supports": "有限求和与等差配对原则"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "08-checks.json：精确分数及对称性反例",
+      "result": "跨度2精确175/264；修正练习0.99；f(.2)=g(.8)=.397501，而中心对称应为.602499"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/08-sequences-code.json",
+      "result": "L132: (1/1 - 1/2) + (1/2 - 1/3) + (1/3 - 1/4) + ... + (1/6 - 1/7)\n活下来的项: ['1.0 (分母 1)', '-0.1429 (分母 7)']\n公式 1 - 1/(N+1) = 0.8571；L160: 硬加: 0.662879\n活下来的项: ['0.5 (分母 1)', '0.25 (分母 2)', '-0.0455 (分母 11)', '-0.0417 (分母 12)']\n公式 (1/2)(1 + 1/2 - 1/(N+1) - 1/(N+2)) = 0.662879；L186: 有理化型 硬加  : 2.162278\n有理化型 公式  : 2.162278\n首尾配对之和   : 1.0 （恒为 1 才能用倒序相加）\n倒序相加 硬加  : 4.5\n倒序相加 公式  : 4.5；L240: 1.07"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 116,
+      "claim": "$f(x)$ 与 $f(1-x)$ 的图像关于中点",
+      "reason": "两图互为x=.5（也互为y=.5）反射；中心对称变换把f图变回f自身，通常不变成g图。",
+      "suggestion": "改为两图关于直线y=1/2对称；f自身关于(1/2,1/2)中心对称。"
+    },
+    {
+      "severity": "error",
+      "line": 214,
+      "claim": "$M$ 取奇数也一样成立（中间的 $x=0.5$ 那项自己等于 0.5",
+      "reason": "采样点是k/M；M为奇数时k=M/2不是整数，没有x=.5项；M偶数才有此落单中项。",
+      "suggestion": "改为M偶数时有中间x=.5项，M奇数时全部成对。"
+    }
+  ]
+}

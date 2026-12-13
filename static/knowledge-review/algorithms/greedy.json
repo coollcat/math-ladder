@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/greedy",
+  "file": "docs/30-algorithms/37-greedy.md",
+  "status": "stale",
+  "reviewed_at": "2026-12-11T18:34:11.587663+00:00",
+  "summary": "全文已读；零钱反例、区间最早结束交换论证与背包反例正确，程序实跑。例2按开始最早称只能选一场，与给定时间表矛盾；末尾又把其他局部规则一概排除出贪心。",
+  "checked_claims": [
+    "1/3/4凑6贪心3枚最优2；凑10贪心4最优3",
+    "区间最早结束得到(1,3),(4,6),(6,9)共3",
+    "0-1背包密度贪心160，枚举最优220"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Analysis of Algorithms",
+      "url": "https://algs4.cs.princeton.edu/14analysis/",
+      "supports": "增长率、成本模型、最坏/期望/均摊的区别"
+    },
+    {
+      "title": "Sedgewick & Wayne, Mergesort",
+      "url": "https://algs4.cs.princeton.edu/22mergesort/",
+      "supports": "归并nlogn、比较排序lg(n!)下界及非二幂规模边界"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行零钱/调度/背包及额外开始最早反例",
+      "result": "三组主例与正文数值一致；按给定列表开始最早同样选甲/丙/戊3场，非1"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查贪心失败与不可行性",
+      "result": "coins=[4,3],amount6贪心返回−1却有3+3；不可把贪心失败解释为面额不可行"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 70,
+      "claim": "乙丙丁戊全与甲冲突——只听到 1 场。",
+      "reason": "甲1–3不冲突丙4–6、丁5–8或戊6–9；开始最早在当前例也选甲丙戊3场。",
+      "suggestion": "换成甲1–9的真实反例，或如实说当前输入开始最早恰好也最优。"
+    },
+    {
+      "severity": "error",
+      "line": 256,
+      "claim": "放弃\"拿最大\"就不再是贪心而是别的算法",
+      "reason": "贪心由局部选择且不回头定义，选择标准不必拿最大；本课最早结束就是另一种贪心。",
+      "suggestion": "改为放弃当前“最大面额优先”策略；其他贪心规则仍须单独证明。"
+    }
+  ]
+}

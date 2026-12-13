@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ode/stiff-equations",
+  "file": "docs/22-ode-dynamics/62-stiff-equations.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
+  "summary": "刚性双时钟、显/隐式稳定函数、解析解、RK4实轴边界与例题均核对；所有数值主例及修正练习实跑相符，图像渲染不在本轮验证范围。",
+  "checked_claims": [
+    "显式R(z)=1+z，本例0<h<.04",
+    "隐式R(z)=1/(1−z)，负实λ任意h>0衰减",
+    "强迫余弦精确解的两系数",
+    "RK4 z=−5放大13.7083，边界约−2.785"
+  ],
+  "sources": [
+    {
+      "title": "SDSU Computational Methods for Scientists 36 Stiff Equations",
+      "url": "https://sdsu-comp526.github.io/fall24/slides/module10-2_stiff_equations.html",
+      "supports": "测试方程Euler稳定函数1+z、RK4多项式与隐式Euler1/(1−z)、A/L稳定性与刚性"
+    },
+    {
+      "title": "SciPy官方文档 solve_ivp",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html",
+      "supports": "显式RK适用于非刚性，Radau/BDF隐式用于刚性；本机缺scipy不作课程错误"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
+      "result": "显式R(z)=1+z，本例0<h<.04；隐式R(z)=1/(1−z)，负实λ任意h>0衰减；强迫余弦精确解的两系数；RK4 z=−5放大13.7083，边界约−2.785"
+    },
+    {
+      "kind": "code",
+      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
+      "result": "L133 example: h = 0.05\n最大 |y| = 3.68e+10\nt=3 的 y = -36772147005.359；L165 example: h = 0.1\nt=3 的 y = -0.986；L193 example: 显式 t=1 的 y = -3325.032  峰值 = 3.33e+03\n隐式 t=1 的 y = 0.557\n精确 t=1 的 y = 0.557；L243 corrected_exercise: 0.829\n0.99；L276 example: 0.829\n0.99"
+    }
+  ],
+  "issues": []
+}

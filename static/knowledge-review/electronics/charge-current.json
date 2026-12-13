@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/charge-current",
+  "file": "docs/68-electronics/10-charge-current.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.012140Z",
+  "summary": "全文已读；核对电流与电压单位、电荷/安时换算、电子数、例题和测验及两段Python；Q(t)斜率的解释有明确二阶导数错误。",
+  "checked_claims": [
+    "电流平均值 ΔQ/Δt，瞬时值应取 dQ/dt；1 A=1 C/s，1 V=1 J/C。",
+    "2 A×1800 s=3600 C，约2.247×10^22个电子；4000 mAh=14400 C，3.7 V下约14.8 Wh。",
+    "常规电流方向与金属电子漂移方向相反；NIST确认2019-05-20安培改定义。",
+    "恒定V和R时Q(t)为直线，电阻影响一阶斜率I=V/R。"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics 2 §9.1 Electrical Current",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+      "supports": "电流定义、平均/瞬时区别及方向约定。"
+    },
+    {
+      "title": "NIST Ampere: Introduction",
+      "url": "https://www.nist.gov/si-redefinition/ampere-introduction",
+      "supports": "安培历史定义与2019-05-20改定义。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "固定电压6 V，将R从200Ω改为400Ω。",
+      "result": "dQ/dt由0.03 A变0.015 A；两种情况下d²Q/dt²均为0，电阻不决定所谓斜率的斜率。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第111行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=电荷 Q = 3600 C\n电子数 n = 2.247e+22 个\n每秒电子数 = 1.248e+19 个/s"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第128行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=4000 mAh = 14400 C\n平均可输出 2000 mA"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第166行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=1.5"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 107,
+      "claim": "上半部是水箱、阀门和粒子流：水位 = 电压，阀门间隙 = 电阻的倒数，粒子推进速度 = 电流。下半部是电荷累积曲线 $Q(t)$——注意那条琥珀色的**割线**，它的斜率就是电流：把电压调大一倍，水粒子变快，曲线变陡；把阀门关小，曲线变平。**电压决定斜率，电阻决定斜率的斜率。** 点一下播放，看 $Q$ 如何线性爬升：直线上升对应恒定电流。",
+      "reason": "这里的曲线是Q(t)，电压和电阻共同决定其一阶斜率I=V/R；恒压恒阻时二阶斜率为0。",
+      "suggestion": "改为“电压和电阻共同决定Q(t)的斜率I=V/R”。"
+    },
+    {
+      "severity": "warning",
+      "line": 61,
+      "claim": "$$I = \\frac{\\Delta Q}{\\Delta t}$$",
+      "reason": "有限时间段的ΔQ/Δt是平均电流；对变化电流需要dQ/dt。",
+      "suggestion": "标明平均电流，补充瞬时极限形式。"
+    },
+    {
+      "severity": "warning",
+      "line": 79,
+      "claim": "**参考方向**：电流是有方向的量，但导线里真正移动的是**带负电的电子**，它从负极流向正极；而电路图上标的电流方向（**常规电流方向**）习惯上取反——从正极流向负极。这个历史上的约定错误沿用至今，全世界的电路图都在用\"反的\"方向，却丝毫不影响计算，因为所有公式只要**前后一致**就成立。",
+      "reason": "常规电流是正电荷运动方向的定义，存在正载流子时与载流子同向；把参考约定称作错误易误导。",
+      "suggestion": "删除“历史上的约定错误”和“全世界反的方向”，明确金属电子与常规方向相反。"
+    }
+  ]
+}

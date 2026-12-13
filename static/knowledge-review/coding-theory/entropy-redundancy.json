@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "coding-theory/entropy-redundancy",
+  "file": "docs/35-coding-theory/75-entropy-redundancy.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T17:50:08.789049+00:00",
+  "summary": "已读全文，核对离散熵、0log0约定、二元端点和最大值、信源编码与信道编码分工；例题与练习计算一致。",
+  "checked_claims": [
+    "H=-Σp log2p，零概率项按极限记0",
+    "二元熵端点0，p=1/2时1bit",
+    "0.5,0.25,0.125,0.125熵1.75；练习1.5，节省0.5"
+  ],
+  "sources": [
+    {
+      "title": "Komm — entropy 官方文档",
+      "url": "https://komm.dev/ref/entropy/",
+      "supports": "已抓取；离散熵Σp log(1/p)，默认底2及bit单位。"
+    },
+    {
+      "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+      "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+      "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+      "result": "Komm给熵公式及bit单位；CMU导论说明信源去冗余与信道纠错存在性边界。实跑熵和解答吻合。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+      "result": "L89 python: entropy = 1.75\nfixed   = 2.0\nsaving  = 0.25；L121 exercise: entropy=-1.5\nsaving=1.5；L151 py: entropy=1.5\nsaving=0.5"
+    }
+  ],
+  "issues": []
+}

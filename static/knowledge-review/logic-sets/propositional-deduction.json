@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "logic-sets/propositional-deduction",
+  "file": "docs/27-logic-sets/10-propositional-deduction.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:13.760456+00:00",
+  "summary": "已全文核对语义有效性、MP/MT/HS、两类形式谬误、反例搜索及完整自然演绎系统的可靠性/完备性；实际运行的数值例和练习正确，但证明图中存在不保真的一步。",
+  "checked_claims": [
+    "Γ⊨φ等价于无前提全真结论假的赋值。",
+    "MP、MT、HS有效；肯定后件和否定前件无效。",
+    "HS结论是p⇒r，不是无条件r；p为假时p⇒r真但r可假。",
+    "可靠性为推导蕴含语义有效，完备性是反方向；这些性质针对完整演绎系统。"
+  ],
+  "sources": [
+    {
+      "title": "forall x: Calgary, Chapter 9, Characteristic truth tables",
+      "url": "https://forallx.openlogicproject.org/html/Ch9.html",
+      "supports": "条件句仅真前件/假后件时为假；可据此逐赋值核对所有规则。"
+    },
+    {
+      "title": "forall x: Calgary, Chapter 22, Soundness and completeness",
+      "url": "https://forallx.openlogicproject.org/html/Ch22.html",
+      "supports": "区分完整自然演绎系统的语义/推导与可靠性、完备性，并说明所有开放假设必须保留。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "Python穷举p、q、r八种赋值检验MP、MT、HS及图中E。",
+      "result": "MP/MT/HS均无反例；仅给p⇒q、q⇒r时，p=q=r=False使两条前提真而r假，反驳图E。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '无反例，论证有效'；更正练习输出 'p=0 q=1'，逐行匹配 @check"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 101,
+      "claim": "    { \"id\": \"E\", \"text\": \"无论哪种情况 r 都成立\" },",
+      "reason": "图A仅列p⇒q、q⇒r；p为假时无法推出r，无论哪种情况r成立不是有效步骤，会给proof-trail内置错误证明。",
+      "suggestion": "E改为无论p真或假，p⇒r都成立；p真分支用MP两次得r，p假分支直接得条件句为真。"
+    },
+    {
+      "severity": "warning",
+      "line": 198,
+      "claim": "这两条合起来（哥德尔 1930 年证明）意味着：**\"能一步步推出来\"与\"事实上必然真\"在命题逻辑里是同一件事**。你在本课练的每一次小步跳跃，都在这座大桥上。",
+      "reason": "本段把1930归于命题逻辑可靠性与完备性的合并结果，混淆了通常称为哥德尔1930一阶完备性定理的历史范围；已抓取的教材支持逻辑结论，未支持此历史归属。",
+      "suggestion": "删去该历史括注，或另用可靠史料区分命题演算完备性与哥德尔一阶完备性。"
+    }
+  ]
+}

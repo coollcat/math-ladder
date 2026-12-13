@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "category-theory/products-coproducts-exponentials",
+  "file": "docs/67-category-theory/55-products-coproducts-exponentials.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:45:32.209954+00:00",
+  "summary": "已全文读取；正式定义、6/5/8计数和指数柯里化正确；数论练习把积的投影与余积的注入方向完全反写。",
+  "checked_claims": [
+    "积投影P→A/B；余积注入A/B→Q。",
+    "整除偏序中箭头a→b表示a|b，故gcd→a/b，a/b→lcm。",
+    "Set积大小乘、余积不交并大小加、指数函数集大小幂。"
+  ],
+  "sources": [
+    {
+      "title": "Emily Riehl, Category Theory in Context",
+      "url": "https://emilyriehl.github.io/files/context-v1.pdf",
+      "supports": "已下载1471006字节PDF并pdftotext；实际读取定义1.1.1、1.3.1、1.4.1、定理2.2.4、定义3.1.2/3.1.5/3.1.6及5.1.1，核对范畴/函子/自然变换、Yoneda、极限余极限和Monad。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑数量例题及生长式练习最小修复",
+      "result": "6/5/8；四输入到二值函数枚举16/True。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "gcd(6,10)=2、lcm=30逐方向验证",
+      "result": "2|6、2|10给2→6、2→10；6|30、10|30给6→30、10→30；反向整除均不成立。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 187,
+      "claim": "该世界中箭头方向是\"由小到大\"（因指向倍数）。作为候选积，需要两支进入自身的投影箭头：$\\gcd$ 既整除两数，正好各收一支（ $2\\mid 6$、$2\\mid 10$）；又因为凡能同时整除二者者必整除 $\\gcd$，中介由\"更小的那个公因数\"的这笔关系直接顶替——收编成立。反观余积要求自身向两数发出箭头：$\\mathrm{lcm}$ 同时是两者的倍数，恰好充当出发枢纽，\"既是 $6$ 又是 $10$ 的公共倍数则必是 $\\mathrm{lcm}$ 的倍数\"完成唯一性。一句话总结：**方向感决定分工**，同族数论事实不过是泛性质在该小世界里的方言发音。",
+      "reason": "前半“进入自身的投影”和后半“余积自身向两数发出”都反了；与第49/53行正式定义直接冲突。",
+      "suggestion": "改积向两数发投影，余积收两数注入；把收/发的类比同时调正。"
+    }
+  ]
+}

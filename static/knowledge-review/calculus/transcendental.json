@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "lesson_id": "calculus/transcendental",
+  "file": "docs/13-derivatives/40-sin-cos-exp.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:25:59.715064+00:00",
+  "summary": "全文核对三种基本导数、弧度与角度因子、正弦差商推导、一般指数底条件及测验；三段数值结果和修正0.5吻合。一般a^x按正实底理解。",
+  "checked_claims": [
+    "sin导cos、cos导−sin、exp导自身",
+    "角度变量sin(x°)导(π/180)cos(x°)",
+    "xπ/3处sin坡度1/2；x²+e^x在1导2+e",
+    "sin h/h趋1与(1−cosh)/h趋0支持正弦公式"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus 1 第3章核心公式",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-equations",
+      "supports": "三角与自然/一般指数导数"
+    },
+    {
+      "title": "OpenStax Calculus 1 第3章核心概念",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-concepts",
+      "supports": "三角导数与指数导数"
+    },
+    {
+      "title": "Python 官方 math 文档",
+      "url": "https://docs.python.org/3/library/math.html",
+      "supports": "sin/cos必须弧度和exp实数输入"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "原实验与13-checks.json修正",
+      "result": "三路0.8776、−0.4794、2.7183；修正nd(sin,π/3)舍入.5"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/13-derivatives-code.json",
+      "result": "L100: sin 在 0.5: 数值 0.8776 / 公式 0.8776\ncos 在 0.5: 数值 -0.4794 / 公式 -0.4794\nexp 在 1.0: 数值 2.7183 / 公式 2.7183；L139: -0.866"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/beam-deflection",
+  "file": "docs/71-mechanical-engineering/70-beam-deflection.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.627648+00:00",
+  "summary": "全文已读；EI曲率方程、四个常用梁挠度式及默认5.357mm计算核对；把I∝h³外推至仅加高腹板的工字梁且据此选型无依据，八倍测验未限定集中载荷。",
+  "checked_claims": [
+    "简支跨中P挠度PL³/48EI、均布w挠度5wL⁴/384EI",
+    "I=8000cm⁴=8e-5m⁴，δ=5.357mm",
+    "矩形固定b才有I=bh³/12",
+    "一般组合截面I要按各部分平行轴定理重算"
+  ],
+  "sources": [
+    {
+      "title": "Baker and Haynes: Loading, Shear and Moment",
+      "url": "https://engineeringstatics.org/VM_relations.html",
+      "supports": "向下正载荷时dV/dx=-q，dM/dx=V；受力平衡和积分链"
+    },
+    {
+      "title": "MIT/Roylance: Introduction to Elastic Response",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/01%3A_Tensile_Response_of_Materials/1.01%3A_Introduction_to_Elastic_Response",
+      "supports": "σ=P/A，ε=δ/L，σ=Eε，杆件弹簧刚度AE/L，强度与刚度不同"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "构造翼缘b=.15m,t=.015m、腹板t=.01m不变的工字梁",
+      "result": "总高.3→.4m，I从1.07865e-4→2.090483e-4m⁴，仅1.938倍，非(4/3)^3=2.370倍；加翼缘10mm能否补12%还需原翼缘宽厚。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值'L=6\\n'，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=跨中挠度 = 5.357 mm\n数值极值 = 5.357 mm  位置 x = 3.00 m\n解析公式 = 5.357 mm\n挠跨比 = L/1120\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=0.0\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 93,
+      "claim": "6. **改法**：换钢材无效（$E$ 不变），只能加 $I$。主承弯的是腹板高度 $h$，$I \\propto h^3$。把 $h$ 从 300 mm 加到 400 mm，$I$ 变成 $(400/300)^3 = 2.37$ 倍，$\\delta = 5.36 / 2.37 = 2.26$ mm；",
+      "reason": "该h³比例来自固定宽矩形，不自动适用于只改变腹板高度的工字截面；未给翼缘/腹板尺寸无法推出2.37倍。",
+      "suggestion": "给完整工字截面参数并计算组合I或明确使用矩形替代模型。"
+    },
+    {
+      "severity": "error",
+      "line": 171,
+      "claim": "一根简支钢梁，跨度从 4 m 加到 8 m，其他条件完全不变，跨中挠度变成原来的几倍？",
+      "reason": "问题未说明载荷型式；同样保持均布强度w时跨度翻倍挠度16倍，只有固定集中力模型是8倍。",
+      "suggestion": "在测验题干明确“跨中集中力P保持不变”。"
+    }
+  ]
+}

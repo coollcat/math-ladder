@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex-analysis/power-series",
+  "file": "docs/24-complex-analysis/40-power-series.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:54.679670+00:00",
+  "summary": "全文审读，收敛半径的比值/根值公式、边界须另查与紧子圆盘一致收敛均核对；e^{2z} 的练习输出实跑正确。",
+  "checked_claims": [
+    "R=1/lim|a_(n+1)/a_n|（极限存在）及 Cauchy–Hadamard limsup 公式",
+    "开收敛盘内解析、可逐项微积分，边界不可由半径判定",
+    "指数级数全平面收敛，几何级数只在|z|<1表示1/(1-z)"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.04 Complex Analysis §9.1–9.3",
+      "url": "https://math.mit.edu/~dunkel/Teach/18.04_2019S/notes/1804_Main.pdf",
+      "supports": "幂级数收敛盘、比值根值判别、逐项导数积分和边界例外"
+    },
+    {
+      "title": "Jiří Lebl：Results from one Complex Variable",
+      "url": "https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/07%3A_Appendix/7.02%3A_B-_Results_from_one_Complex_Variable",
+      "supports": "泰勒系数与紧集一致绝对收敛"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照收敛半径定理与局部一致收敛范围",
+      "result": "正文明确边界单独检查，且只在闭子圆盘保证一致收敛"
+    },
+    {
+      "kind": "code",
+      "description": "实跑三点几何部分和和修复练习",
+      "result": "两个圆内点模约0.71、0.5；圆外点模约1.70且部分和大；修复输出 R = inf"
+    }
+  ],
+  "issues": []
+}

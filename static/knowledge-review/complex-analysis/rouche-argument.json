@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex-analysis/rouche-argument",
+  "file": "docs/24-complex-analysis/85-rouche-argument.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:15:54.688699+00:00",
+  "summary": "全文审读并核实辐角原理、Rouché严格不等式及1/5个根的例题，三个数值段和修复练习实跑正确；轨迹绘图缺matplotlib，卷绕数实现漏闭合一条边的通用适用性仍待核验。",
+  "checked_claims": [
+    "解析且边界无零点时f′/f积分给出计重零点数，亚纯版本为N-P",
+    "Rouché的|f-g|<|f|与交换f/g后的条件各自充分，但不等价",
+    "z⁵+3z+1在单位盘1个根、半径2盘5个根；等号不能替代严格小于",
+    "e^z=4z在单位盘1个解"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl：Results from one Complex Variable",
+      "url": "https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/07%3A_Appendix/7.02%3A_B-_Results_from_one_Complex_Variable",
+      "supports": "辐角原理、Rouché及其解析/边界前提"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照辐角原理和Rouché的计重零点条件",
+      "result": "解析无极点时N-P简化成N；两个例题估计2<3与7<32正确"
+    },
+    {
+      "kind": "code",
+      "description": "实跑np.roots、卷绕估计和修复min上界练习",
+      "result": "根模约0.3320、1.2629(二个)、1.3743(二个)；半径0.5、1、1.5、2计数1、1、5、5；练习1.0、8.0、True匹配；轨迹图因无matplotlib未执行"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 144,
+      "claim": "d_angles = np.diff(angles)",
+      "reason": "endpoint=False后仅取相邻差分，遗漏末点回首点的闭合边；当前例题四个半径数值恰好仍正确，未验证此实现对一般围道/近边界零点的可靠性。",
+      "suggestion": "补末点到首点的差分并检测边界零点/采样不足，避免把固定采样的估计当作严格计数。"
+    }
+  ]
+}

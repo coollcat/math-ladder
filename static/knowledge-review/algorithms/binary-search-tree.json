@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/binary-search-tree",
+  "file": "docs/30-algorithms/65-binary-search-tree.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:11.599862+00:00",
+  "summary": "全文已读；全子树BST序、O(h)、中序和退化链及程序按显式依赖顺序运行正确。严格BST定义与insert对重复值的处理不一致，未声明输入互异。",
+  "checked_claims": [
+    "查6经8→3→6三节点；中序1,3,4,6,8,10,13,14",
+    "顺序插入退化高度n，平衡树高O(logn)",
+    "实验2→3→4按提示共享变量成功，不将单块NameError误报错误"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Binary Search Trees",
+      "url": "https://algs4.cs.princeton.edu/32bst/",
+      "supports": "整棵子树严格有序，查找插入依树高，中序有序与形状依插入顺序"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "按顺序运行三块程序、另跑故障练习",
+      "result": "中序与sorted相等True，search6=3、缺5=−1；平衡高4/链高8；故障反序程序与描述吻合"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查相同键再次insert的分支",
+      "result": "严格定义要求右子树>根；else会把相等键插右侧，违背定义"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 118,
+      "claim": "else:                             # 比根大 → 归右子树管",
+      "reason": "else包含value==node[value]，但本课正式定义右子树必须严格大于根；未说明互异键前提。",
+      "suggestion": "加elif value>node[value]并为相等返回原节点/更新值，或明确全课输入键互异与重复策略。"
+    }
+  ]
+}

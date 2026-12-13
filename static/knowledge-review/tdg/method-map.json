@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "tdg/method-map",
+  "file": "docs/58-topology-data-geometry/90-method-map.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:15.460940+00:00",
+  "summary": "全文已读；方法与对象匹配、过滤/采样报告以及案例输出核对。复杂度把任意连通性问题都说成线性，遗漏图边数及点云建图成本；硬点数门槛无通用保证。",
+  "checked_claims": [
+    "表示、度量和过滤参数决定TDA结果",
+    "固定维数单形数可多项式、无维数截断最坏指数",
+    "给定邻接表图的可达判定O(V+E)，点云构图不含在内"
+  ],
+  "sources": [
+    {
+      "title": "Otter等：A roadmap for the computation of persistent homology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+      "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+    },
+    {
+      "title": "GUDHI 官方：Rips complex user manual",
+      "url": "https://gudhi.inria.fr/python/latest/rips_complex_user.html",
+      "supports": "Rips为邻接图团复形，滤值为直径，尺度约定可能差2倍及规模限制"
+    },
+    {
+      "title": "KeplerMapper 官方：Background / Mapper",
+      "url": "https://kepler-mapper.scikit-tda.org/en/latest/theory.html",
+      "supports": "镜头→重叠覆盖→原像聚类，只有簇成员相交时才连边"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行保守方法标签与完整答案表",
+      "result": "coverage cech-first，embedding sample-and-mapper-first；解答connectivity/euler-ledger/mapper"
+    },
+    {
+      "kind": "counterexample",
+      "description": "n点全连接图以边表输入",
+      "result": "边数n(n-1)/2，遍历为O(V+E)=O(n²)；任意距离点云还可需全点对计算"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 152,
+      "claim": "而连通性在任何规模下都是线性时间。",
+      "reason": "只能说相对于显式图输入V+E线性，不能说相对于点数总是线性；点云邻接构造和稠密边表是平方规模。",
+      "suggestion": "明确给定邻接表图时O(V+E)，另报距离建图/近邻搜索开销。"
+    }
+  ]
+}

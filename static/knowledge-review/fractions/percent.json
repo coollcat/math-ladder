@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "lesson_id": "fractions/percent",
+  "file": "docs/02-fractions/40-percent.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:27.038550+00:00",
+  "summary": "已读全文，核对百分数/千分数定义、互化、同基数与复合折扣、占比互斥补集以及练习答案；数学与代码结果一致。百分号词源与历史解释未作为核验结论，绘图未实测。",
+  "checked_claims": [
+    "p%=p/100；p‰=p/1000",
+    "80的45%=36；240的45%=108",
+    "连涨10%两次累计21%",
+    "320先减25%再返10%为216",
+    "40人其余25%为10人"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Percent and Proportions Key Concepts",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/6-key-concepts",
+      "supports": "百分数定义互化、以原量为基数的增减和折扣计算"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行互化及判题初始/修正代码，使用精确分数复核折扣和补集例题。",
+      "result": "互化0.45/6.0/75.0%，公交108人；初始百分比练习3，修正36；精确复算最终216元与高度近视10人。绘图缺matplotlib未执行。"
+    }
+  ],
+  "issues": []
+}

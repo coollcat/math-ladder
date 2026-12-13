@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ode/newton-to-lagrange",
+  "file": "docs/22-ode-dynamics/65-newton-to-lagrange.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
+  "summary": "理想完整约束保守系统的L=T−V、Euler–Lagrange、单摆能量及练习算术正确；把两种半隐式Euler先后顺序对立为有界/单调漂移是错误。",
+  "checked_claims": [
+    "L=T−V与d/dt∂L/∂qdot−∂L/∂q=0",
+    "单摆θ′′+(g/l)sinθ=0",
+    "I=ml²/3、T=Iω²/2，练习27/30/57",
+    "两种先后顺序均可构成辛Euler"
+  ],
+  "sources": [
+    {
+      "title": "Caltech CS171 Assignment 6 Notes, Lagrangian Mechanics",
+      "url": "https://courses.cms.caltech.edu/cs171/assignments/hw6/hw6-notes/notes-hw6.html",
+      "supports": "L=T−V、Euler–Lagrange、单摆方程和半隐式Euler；不采纳网页把近似能量当精确守恒的简化"
+    },
+    {
+      "title": "Stuart Brorson, Northeastern ODE text §7 Symplectic integrators",
+      "url": "https://math.libretexts.org/Bookshelves/Differential_Equations/Numerically_Solving_Ordinary_Differential_Equations_(Brorson)/07%3A_Symplectic_integrators",
+      "supports": "7.7和7.8明确写两种先后顺序均为半隐式Euler，原能量小幅有界摆动并非严格常数"
+    },
+    {
+      "title": "Jiří Lebl, Notes on Diffy Qs §8.3 Applications of nonlinear systems",
+      "url": "https://jirka.org/diffyqs/html/nlinapps_section.html",
+      "supports": "LV正参数与正象限平衡、纯虚根仍须额外证明、首次积分与闭轨道"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
+      "result": "L=T−V与d/dt∂L/∂qdot−∂L/∂q=0；单摆θ′′+(g/l)sinθ=0；I=ml²/3、T=Iω²/2，练习27/30/57；两种先后顺序均可构成辛Euler"
+    },
+    {
+      "kind": "code",
+      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
+      "result": "L97 example: A 小幅摆 十秒后末角 = 0.527\nB 大摆铃 十秒后末角 = -2.183\nC 旋转 十秒后末角 = 82.612；L134 example: t = 2.0 s, 能量偏差 0.139 %\nt = 4.0 s, 能量偏差 -0.093 %\nt = 6.0 s, 能量偏差 -0.068 %\nt = 8.0 s, 能量偏差 0.101 %\nt = 10.0 s, 能量偏差 0.033 %；L167 corrected_exercise: 27\n30\n57"
+    },
+    {
+      "kind": "counterexample",
+      "description": "相同步长.001、水平静止初值，分别运行速度优先/位置优先辛Euler和同时旧值显式Euler10000步",
+      "result": "前二者能量误差均约[−.138588%,+.138865%]，分别有3997/6001个上升步与6002/3998个下降步；旧值显式Euler9999步单调上升至+6.74594%。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 153,
+      "claim": "若把更新顺序反过来（先角度后速度），偏差会开始单调爬坡",
+      "reason": "若速度用新角度更新，位置优先同样是辛Euler。按原步长初值实跑，原能量误差在−.138588%至+.138865%间摆动，非单调；单调漂移的是两式都取旧状态的显式Euler。",
+      "suggestion": "明确对照为旧角度/旧速度同时计算的显式Euler；若仅交换顺序并用更新角度，仍属另一种辛Euler。"
+    }
+  ]
+}

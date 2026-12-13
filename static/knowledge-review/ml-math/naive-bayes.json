@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/naive-bayes",
+  "file": "docs/45-ml-math/60-naive-bayes.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；条件独立乘积、取对数与加性平滑和对称邮件例实跑正确。快问称全生词必退化先验，未区分OOV忽略、Bernoulli缺词证据及类别分母差异，结论不成立。",
+  "checked_claims": [
+    "NB需给定类别条件独立，不能只假设边际独立",
+    "离散平滑(count+α)/(Nc+αV)且α1为Laplace",
+    "玩具两类未归一后验各0.09375、严格>平局判正常"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：Naive Bayes",
+      "url": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "supports": "条件独立、离散平滑以及Bernoulli特征缺失仍贡献似然"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "用当前加性平滑公式，两个全新类别特征均计数0、V3、α1；类样本10与2。",
+      "result": "大类未归一分数=(10/12)/13²≈0.004931，小类=(2/12)/5²≈0.006667，平滑后反判小类，不能说只依赖先验。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第118行；单块限7秒），滑块按默认值。",
+      "result": "P(垃圾) 未归一化: 0.09375\nP(正常) 未归一化: 0.09375\n判定: 正常"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 170,
+      "claim": "各特征贡献近似相同，后验退化为先验之比",
+      "reason": "平滑概率分母含各类样本数，生词似然不必相同；本课Bernoulli模型全0也有类别相关缺词证据。只有明确忽略所有OOV且无其他特征时才能只留先验。",
+      "suggestion": "说明所用文本事件模型、OOV处理规则；将正确答案限定为特征向量无有效事件的MultinomialNB。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/fsm-lab",
+  "file": "docs/69-digital-systems/90-fsm-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.361789+00:00",
+  "summary": "已全文读取；1101重叠Mealy状态表及下一态方程正确，穷举4096串一致；“相邻编码译码门少一半”没有普遍成立依据。",
+  "checked_claims": [
+    "Moore输出λ:S→O、Mealy λ:S×I→O。",
+    "重叠1101在S3收1转S1，输入1101101输出0001001。",
+    "文中D1/D0/Z方程逐8行与状态表一致。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.004, Sequential Logic",
+      "url": "https://computationstructures.org/videos/sequential/lecture.pdf",
+      "supports": "已下载并提取全文，实际读slide16–18：透明锁存器、主从边沿触发器、tPD最大/tCD最小、setup与hold分别用max/min。"
+    },
+    {
+      "title": "MIT 6.111, Combinational Logic",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
+      "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "穷举全部长度12二进制串与窗口检测比对",
+      "result": "4096串全一致；下一态方程8行全匹配；exercise0001001。"
+    },
+    {
+      "kind": "source",
+      "description": "编码优化结论的范围检查",
+      "result": "门数由完整转移/输出真值表和门库决定；仅两状态相邻不推出固定50%减门比例。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 180,
+      "claim": "你以为编码只是取名——其实编码决定组合逻辑的形状。两个「总是接连出现」的状态若编码只差一位（相邻编码），译码门就少一半；一种叫**独热编码**（每个状态一位、只热一个）的方案更是用「浪费位」换来了极简的转移逻辑。FPGA 里独热常常更快，卡诺图里相邻编码更省——涂表之前先想编码。",
+      "reason": "相邻编码不保证译码门固定少一半；若输出只辨认某一状态，仍需所有k位条件；完整逻辑可因编码改善或恶化。",
+      "suggestion": "改为相邻/独热编码可能简化特定逻辑，应综合后比较，删固定比例。"
+    }
+  ]
+}

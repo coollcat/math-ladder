@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/cayley-hamilton",
+  "file": "docs/21-linear-algebra-advanced/42-cayley-hamilton.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "定理符号、逆矩阵推论与主例实跑吻合；证明恒等式漏写A−λI，特征方向论证也只适用于有特征基的情形。",
+  "checked_claims": [
+    "det(A−λI)符号约定下p(A)=0",
+    "可逆时A⁻¹由p(A)降次得到",
+    "随机2/3/4阶残差5.55e−17/3.35e−15/2.41e−14"
+  ],
+  "sources": [
+    {
+      "title": "Paul Garrett, Abstract Algebra §28.10 Cayley-Hamilton Theorem",
+      "url": "https://www-users.cse.umn.edu/~garrett/m/algebra/notes_2023-24/28.pdf",
+      "supports": "实际下载271675字节PDF并提取全文：PT(T)=0及对xI−T取伴随的恒等式；不是adj(T)(T−xI)"
+    },
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §5.4 Diagonalization",
+      "url": "https://textbooks.math.gatech.edu/ila/diagonalization.html",
+      "supports": "可对角化等价于n个独立特征向量；A^k=PD^kP⁻¹；代数/几何重数"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "det(A−λI)符号约定下p(A)=0; 可逆时A⁻¹由p(A)降次得到; 随机2/3/4阶残差5.55e−17/3.35e−15/2.41e−14"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L92: 2×2 矩阵: ||p(A)|| = 5.55e-17\n3×3 矩阵: ||p(A)|| = 3.35e-15\n4×4 矩阵: ||p(A)|| = 2.41e-14；L118: numpy 求逆:\n[[ 0.5        -0.16666667  0.04166667]\n [ 0.          0.33333333 -0.08333333]\n [ 0.          0.          0.25      ]]\nCayley-Hamilton 求逆:\n[[ 0.5        -0.16666667  0.04166667]\n [ 0.          0.33333333 -0.08333333]\n [ 0.          0.          0.25      ]]\n差异: 0.00e+00；L143: A^10 误差: 0.00e+00"
+    },
+    {
+      "kind": "counterexample",
+      "description": "实算错误伴随恒等式在A=[[2,1],[0,3]],λ=1的值",
+      "result": "adj(A)(A−I)=[[3,1],[0,4]]，而p(1)I=[[2,0],[0,2]]，不相等。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 245,
+      "claim": "$\\text{adj}(A)(A - \\lambda I) = \\det(A - \\lambda I) \\cdot I = p(\\lambda) I$",
+      "reason": "应为adj(A−λI)(A−λI)；取A=[[2,1],[0,3]]、λ=1，原式左边[[3,1],[0,4]]而右边2I。",
+      "suggestion": "伴随对象统一改为A−λI；该恒等式本身不要求A可逆。"
+    },
+    {
+      "severity": "error",
+      "line": 88,
+      "claim": "所有方向都被压成 0，$p(A)$ 只能是零矩阵。",
+      "reason": "仅知每个特征向量被压为0不能推出所有方向，亏损矩阵没有特征基。例N=[[0,1],[0,0]]的q(t)=t消去所有特征向量但q(N)≠0。",
+      "suggestion": "标明此段仅为可对角化矩阵的证明直觉，一般情形使用正确伴随证明。"
+    }
+  ]
+}

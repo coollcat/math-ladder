@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/logic-gates",
+  "file": "docs/69-digital-systems/20-logic-gates.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.355817+00:00",
+  "summary": "已全文读取；六种门真值表、德摩根与功能完备性成立，练习输出3；但报警例题把C定义为“窗没关”，公式却取not C，物理语义反转。",
+  "checked_claims": [
+    "AND/OR/XOR/NAND/NOR/XNOR四输入组合逐行成立。",
+    "AB+not C真值1/0/1/0/1/0/1/1，五个1。",
+    "仅NAND或仅NOR可实现NOT/AND/OR，功能完备不代表实际综合一定只用NAND。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.111, Combinational Logic",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
+      "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑全部门表与报警练习修复",
+      "result": "门表符合正文；修括号后输出3（按not C公式），但与C窗未关的语义冲突。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "报警语义反例A1/B0/C1",
+      "result": "题设有人且窗没关应报警1；A and (B or not C)给0。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 164,
+      "claim": "    C = i & 1                 # C 窗没关",
+      "reason": "C被标为窗没关，正确语义是A and (B or C)，课程公式/提示却使用not C。",
+      "suggestion": "将C定义为“窗已关”，或把公式统一改为A and (B or C)；现计数@check3巧合不区分这两个公式。"
+    }
+  ]
+}

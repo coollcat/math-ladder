@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "lesson_id": "fractions/fraction-as-division",
+  "file": "docs/02-fractions/10-fraction-as-division.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:27.035822+00:00",
+  "summary": "已读全文，核对分数与除法、非零分母、披萨平分、假分数转带分数及同分子正分数比较；代码与答案一致。",
+  "checked_claims": [
+    "a/b表示a÷b，分母b≠0",
+    "3张披萨四人平分每人3/4，7/2=3+1/2",
+    "3/4>3/5，5/6>5/7（本课正分数）",
+    "a=bq+r推出a/b=q+r/b"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Fractions Key Concepts",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/4-key-concepts",
+      "supports": "分数、假分数与带分数转换、非零分母"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行披萨编号、刻度尺、练习初始与解答。",
+      "result": "每人3块且块号不重不漏；3/4与7/2输出0.75/3.5；初始5/8输出0.625，解答按整数对输出5/8。"
+    }
+  ],
+  "issues": []
+}

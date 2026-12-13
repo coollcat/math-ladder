@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/discrete-distributions",
+  "file": "docs/36-probability-advanced/50-discrete-distributions.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.753570+00:00",
+  "summary": "已读全文，核对伯努利/二项/几何/泊松公式、几何计次约定、泊松极限及练习；“均值方差相等是泊松独有”不成立。",
+  "checked_claims": [
+    "Bin(n,p)均值np方差np(1-p)",
+    "Geometric从1计次，均值1/p、方差(1-p)/p²",
+    "Poisson均值方差均λ；不构成唯一分布鉴别",
+    "B(5,.1)三次次品0.0081；Poisson(2)零次0.1353"
+  ],
+  "sources": [
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "MIT分布汇总支持公式；反例P(X=0)=P(X=2)=1/2有均值1方差1但非Poisson。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L96 python: ModuleNotFoundError: No module named 'matplotlib'；L127 python: 5000 回合平均尝试 5.033 次\n理论期望 1/p = 5.0；L171 exercise: 0.2707"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"binom5_3\": 0.008100000000000001, \"exercise1\": 0.1353, \"non_poisson_equal_mean_variance\": {\"support\": [0, 2], \"p\": [0.5, 0.5], \"mean\": 1, \"variance\": 1}}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 69,
+      "claim": "这是它独有的指纹",
+      "reason": "均值=方差只是泊松的必要矩特征，并不能唯一辨认泊松；两点0和2等概率即反例。",
+      "suggestion": "改为“泊松的一个必要特征，可作排除检查；相等不证明服从泊松”。"
+    }
+  ]
+}

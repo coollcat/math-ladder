@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/frame-window",
+  "file": "docs/74-speech-audio/20-frame-window.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；完整帧公式、STFT定义、三套配置、窗旁瓣和COLA约定已核对并实跑。S<N的边界、两音可分辨判据与一般重建条件尚需补足，不能仅由频点间距/半窗帧移保证。",
+  "checked_claims": [
+    "S≥N时K=1+floor((S-N)/H)",
+    "16kHz/512点频点间距31.25Hz，帧长32ms",
+    "周期Hann在50%重叠满足COLA，对称Hann只近似"
+  ],
+  "sources": [
+    {
+      "title": "SciPy: check_COLA",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.check_COLA.html",
+      "supports": "周期Hann在50%重叠等条件满足COLA，对称Hann不严格满足；加权逆STFT仅需更弱NOLA，不能把重叠百分比当一般充要条件"
+    },
+    {
+      "title": "librosa: feature.mfcc (official documentation)",
+      "url": "https://librosa.org/doc/1.0.0/api/generated/librosa.feature.mfcc.html",
+      "supports": "对数功率Mel谱经DCT-II，阶数/归一化/滤波组参数可选；并非所有特征必取固定13维"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑三配置及修正练习",
+      "result": "97/124/30完整帧；修正400/160得98帧"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查S<N的完整帧计数边界",
+      "result": "S100,N512,H160代式得-2，应先截为0；两音分辨还依赖主瓣宽、幅度差、窗型和相位"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 54,
+      "claim": "$$K = 1 + \\left\\lfloor \\frac{S - N}{H} \\right\\rfloor$$",
+      "reason": "公式没有显式给S≥N前提；任意短输入会产生负完整帧数。频点间距不能单独作为严格双音分辨能力。",
+      "suggestion": "补S≥N或max(0,...)；说明Δf是bin间距，实际分辨力还取决窗函数。"
+    }
+  ]
+}

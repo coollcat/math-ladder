@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/modes-of-convergence",
+  "file": "docs/36-probability-advanced/58-modes-of-convergence.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.771842+00:00",
+  "summary": "已读全文，核对四种收敛关系与反例、Borel–Cantelli；实验将未标准化二项列当依分布趋正态，强律四次矩证明未声明额外矩条件。",
+  "checked_claims": [
+    "a.s.与Lp各推出概率，概率推出分布；a.s.与Lp不可比",
+    "分布收敛仅要求极限CDF连续点",
+    "尖峰概率1/n但二阶矩n；1/n²命中版a.s.却非L2",
+    "未标准化Bin(n,.5)均值n/2趋∞，不收敛到固定正态"
+  ],
+  "sources": [
+    {
+      "title": "Aditya Mahajan (McGill) — Convergence of random variables",
+      "url": "https://adityam.github.io/probability-and-random-signals/convergence-of-random-variables.html",
+      "supports": "已抓取大学课程讲义：a.s./概率/分布/Lp的定义关系、反例、Borel–Cantelli及四次矩证明明确额外假设。"
+    },
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "McGill完整定义、滑窗与四次矩证明对照：标准化不可少，四次矩证明注明M4<∞；课文表格关系正确，示例/证明适用范围需改。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L119 python: n            命中概率         E[X²]\n       1        1.000000           1.0\n      10        0.100000          10.0\n     100        0.010000         100.0\n    1000        0.001000        1000.0\n   10000        0.000100       10000.0；L138 python: 最少被覆盖次数： 6\n最多被覆盖次数： 6\n区间总宽度递减，但每个点都被反复扫到 → 不收敛，只是概率趋于 0；L168 python: n =   10：中心处概率 0.24609，分布宽度约 1.58\nn =   40：中心处概率 0.12537，分布宽度约 3.16\nn =  160：中心处概率 0.06298，分布宽度约 6.32；L212 exercise: 10000 0.000100 1.0；L237 python: n=   10  1/n = 0.10000   1/n^2 = 0.0100000\nn=  100  1/n = 0.01000   1/n^2 = 0.0001000\nn= 1000  1/n = 0.00100   1/n^2 = 0.0000010\n1/n 的和发散、1/n^2 的和收敛 → Borel-Cantelli 给出 a.s. 结论"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise1\": \"10000 0.000100 10000.0\", \"unstandardized_binomial\": [{\"n\": 10, \"mean\": 5.0, \"variance\": 2.5}, {\"n\": 40, \"mean\": 20.0, \"variance\": 10.0}, {\"n\": 160, \"mean\": 80.0, \"variance\": 40.0}]}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 180,
+      "claim": "这正是依分布收敛的图景",
+      "reason": "实验只画未中心化/标准化的Bin(n,.5)，其均值n/2及方差n/4都发散，不向任何固定正态分布依分布收敛。",
+      "suggestion": "改为Z_n=(Bin(n,.5)-n/2)/√(n/4)，并说明原始计数钟形化仅是正态近似。"
+    },
+    {
+      "severity": "error",
+      "line": 265,
+      "claim": "先证明 $E|\\bar X_n - \\mu|^4 = O(1/n^2)$",
+      "reason": "一般有限均值/有限方差的IID强律并不保证四阶矩有限，不能无条件使用该衰减式。",
+      "suggestion": "补“在额外E|X|⁴<∞时的一种简化证明”；一般强律另述。"
+    }
+  ]
+}

@@ -1,0 +1,2329 @@
+{
+  "schema_version": 1,
+  "reviewer": "knowledge-42-48",
+  "scope": "42-48",
+  "reviews": [
+    {
+      "file": "docs/42-causal-inference/10-simpson-paradox.md",
+      "lesson_id": "causal-inference/simpson-paradox",
+      "sha256": "c73f7452f759464ee9154aa3b9263f3db2e8f355741814c437d381ffb6a92aad",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文并复算六格成功率、加权平均与练习目标；肾结石表与已抓取学术文献一致。历史段的尤尔年份与伯克利个案解释尚未回到原论文核实，故不标完整核实。",
+      "checked_claims": [
+        "两组成功率的权重分别是组内条件分布，权重不同可使合并方向逆转",
+        "肾结石六格为93.1%、86.7%、73.0%、68.8%、78.0%、82.6%",
+        "迷你表目标90、50、85、40、58、81；应按处理前混杂结构而非一概按第三变量分层"
+      ],
+      "sources": [
+        {
+          "title": "Bonovas & Piovani (2023), Simpson’s Paradox in Clinical Research, Table 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960320/",
+          "supports": "成功数、总数、2cm分层与混杂机制"
+        },
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "因果结构决定协变量调整是否有效"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "直接复算两组轻重症及合并率，并核对表格加法。",
+          "result": "29/50=0.58；89/110=0.8090909；所有六个整数练习目标一致。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第110行；单块限7秒），滑块按默认值。",
+          "result": "小石头  微创 86.7% vs 开刀 93.1%\n大石头  微创 68.8% vs 开刀 73.0%\n合计    微创 82.6% vs 开刀 78.0%\n82.6"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 216,
+          "claim": "尤尔（Yule, 1900）与辛普森（Simpson, 1951）先后从代数上刻画了这种现象",
+          "reason": "已抓取2023文献引用的是Yule 1903；尚未抓取Yule原论文和伯克利1975论文，历史段不能据此判定全部正确。",
+          "suggestion": "核对Yule具体作品及年份、伯克利研究结论的范围，区分总体歧视与院系内录取差异。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/20-ladder-of-causation.md",
+      "lesson_id": "causal-inference/ladder-of-causation",
+      "sha256": "cb017633e9c5287629276b2a402445a355f4d15581762f50e589f77cbccd8a58",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；关联/干预/反事实三层区分和冰淇淋计数可复现，但将观察表直接推出干预不变，且用“所有干预概率截然不同”概括层级定理，缺少模型前提且过强。",
+      "checked_claims": [
+        "条件化与替换结构方程的干预不同",
+        "代码给出0.108、0.000、0.028，但最后一个数依赖预设事故机制保持不变",
+        "同一观察分布可兼容不同干预分布，不等于每个干预查询都必然不同"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, §§2–3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "因果结论须以明确结构假设支持；仅观察分布不能一般识别干预"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "区分数据约束和机制假设：保持原观察表，分别构造事故由天气/噪声生成、或由冰淇淋及潜变量生成的模型。",
+          "result": "两类模型均能重现原观察计数，禁售下事故可不变也可改变；0.028不是观察表单独识别的答案。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第82行；单块限7秒），滑块按默认值。",
+          "result": "看见卖冰淇淋的事故率: 0.108\n看见没卖冰淇淋的事故率: 0.000\n干预 do(禁售) 后的事故率: 0.028"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 61,
+          "claim": "禁售改变的是\"谁吃冰淇淋\"，**不改变天气构成**——热天照样 200 天，该来的 28 起事故照样来",
+          "reason": "天气构成不变不足以推出事故数不变；若冰淇淋具有直接效应仍可改变事故。该结论需要先声明事故生成方程不依赖冰淇淋，当前例题把待证明因果假设当观察表的推论。",
+          "suggestion": "在计数前明确这是给定无冰淇淋→事故箭头的玩具SCM；代码的ban_hits保留事故列是模型假设。"
+        },
+        {
+          "severity": "error",
+          "line": 191,
+          "claim": "两个世界里所有 $P(Y|X)$ 完全相同，而所有 $P(Y|do(X))$ 截然不同",
+          "reason": "不可识别只要求至少一个目标查询在兼容模型间不同，并不保证所有do条件下分布均不同；例如无效应或部分查询可相同。",
+          "suggestion": "改为“观察分布相同，而某些目标干预分布不同”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/30-confounders-dags.md",
+      "lesson_id": "causal-inference/confounders-dags",
+      "sha256": "8367084a83beb15993782dda3f82da3454ec645223e1105a91b4b14a521ba75b",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；三种路径结构、后门公式与伯克森枚举已核对。关于反向回归残差一模一样的结论错误，且将不得控制碰撞点写成绝对规则。",
+      "checked_claims": [
+        "单一链/叉条件化中间点阻断；碰撞点或其后代条件化可打开路径",
+        "急诊池概率2/3、2/3、1/3符合条件枚举",
+        "后门调整还要求无处理后代及正性"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, Definition 1 and Definition 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "d-分离、后门准则以及回归残差与结构误差的区别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "枚举四个等概率二值组合，条件化至少有一个为1。",
+          "result": "池内EX=EY=2/3，E[XY]=1/3，协方差=-1/9。"
+        },
+        {
+          "kind": "counterexample",
+          "description": "对X=[0,1,2]、Y=[0,1,4]分别带截距回归Y~X和X~Y。",
+          "result": "两组残差分别为[1/3,-2/3,1/3]和[-3/13,4/13,-1/13]，并不相同；非识别不能表述为残差相同。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第88行；单块限7秒），滑块按默认值。",
+          "result": "P(X=1,Y=1)=0.423  而  P(X=1)*P(Y=1)≈0.262\nZ=0 层内: P(X=1,Y=1)=0.011 vs 乘积 0.010\nZ=1 层内: P(X=1,Y=1)=0.814 vs 乘积 0.816"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 165,
+          "claim": "X→Y 与 Y→X 拟合出来的残差一模一样",
+          "reason": "一般线性回归的两个方向具有不同量纲、系数及残差。观察等价表示可有相同联合分布/条件独立约束，不表示两个回归残差相同；附有具体反例。",
+          "suggestion": "用“两节点DAG在不加额外假设时观察等价，普通拟合优度不能单独识别方向”替代。"
+        },
+        {
+          "severity": "warning",
+          "line": 59,
+          "claim": "站在对撞点上的变量绝不能控",
+          "reason": "碰撞属性是相对于具体路径定义的；某些有效调整集可以含其他路径上的碰撞点，只要全部后门最终被阻断。",
+          "suggestion": "限定为本课孤立三节点结构或“避免打开原本阻断的混杂路径”，不要作为全局禁令。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/40-counterfactuals.md",
+      "lesson_id": "causal-inference/counterfactuals",
+      "sha256": "0f6d0dc730371fe88ad7987f1e0a22679ca69858079b32d18b7531d45992ff01",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；ITE/ATE、随机分配估计与工资示例已核对并运行。常见误区中以“人人一千五”举平均两千的例子算术不成立，个体反事实可识别性也被过度承诺。",
+      "checked_claims": [
+        "ATE=E[Y(1)-Y(0)]；随机指派配合一致性/无干扰时组间均值差识别ATE",
+        "三名员工ITE=[4,1,1]、ATE=2、自选择差=6.5",
+        "4000次随机实验实际均值1.98，符合均值2的随机波动"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, §5 and §3.4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "潜在结果、一致性和模型依赖的反事实识别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对工资增量表及总体标准差。",
+          "result": "Y0均值22/3、总体标准差约2.625；Y1均值28/3、总体标准差约2.055；ATE为2。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第96行；单块限7秒），滑块按默认值。",
+          "result": "各人 ITE: [4, 1, 1]\n真实 ATE: 2.0\n天真的组间差: 6.5"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第118行；单块限7秒），滑块按默认值。",
+          "result": "随机实验的平均估计: 1.98"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 185,
+          "claim": "可能是人人一千五，也可能是一人一万八其余归零",
+          "reason": "人人1500的均值恒为1500，不能作为平均2000的另一种分配。后一例还依赖人数为9。",
+          "suggestion": "改为“九人都涨两千，或九人中一人涨一万八、其余为零”。"
+        },
+        {
+          "severity": "warning",
+          "line": 187,
+          "claim": "给定因果模型，$Y_i(0)$ 有严格定义、有数值、有置信区间",
+          "reason": "仅有定性DAG或一般概率模型不足以确定某个个体的反事实数值；还需函数、外生分布和事实证据，可能只能得到后验分布或界。",
+          "suggestion": "区分定义、识别与估计；说明何时是点值、后验分布或不可识别。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/50-scm.md",
+      "lesson_id": "causal-inference/scm",
+      "sha256": "bb7a5539d7c187555e053d5eb4a1fa5e3d0563303d40ac4ad78146767e59f4c4",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文并运行四世界模拟；结构方程替换原理正确，但例题混用了L招牌灯与A广告，导致观察分组、干预意义及柱图数值错配；外生变量独立也被误写成一般SCM定义。",
+      "checked_claims": [
+        "一般SCM可有相关外生变量；独立噪声是Markovian子类",
+        "T,L独立硬币且A=TL、S=2A+T给出自然总量4，do(A=1)总量10，do(A=0)总量2",
+        "do(L=1)应给总量6，do(L=0)总量2；L=1有两个世界而非一个"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, §3.1, §3.3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "外生误差可以相关；Markovian独立假设与结构方程手术"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "独立枚举(T,L)=(0,0),(0,1),(1,0),(1,1)，分别强制L或A。",
+          "result": "L=1的观察销量[0,3]，均值1.5；L=0的销量[0,1]，均值0.5。do(L=1)销量[0,0,3,3]总6；do(A=1)才是[2,2,3,3]总10。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第101行；单块限7秒），滑块按默认值。",
+          "result": "{'observe': 4, 'do_on': 10, 'do_off': 2}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 59,
+          "claim": "骰子集合：模型外给定、彼此独立、无父节点",
+          "reason": "一般SCM的外生变量允许相关；该限制只定义独立误差/Markovian模型，不能作为SCM普遍要求。",
+          "suggestion": "补P(U)，注明本课使用独立公平硬币的Markovian特例。"
+        },
+        {
+          "severity": "error",
+          "line": 79,
+          "claim": "其中亮灯的只有那一个世界，卖了 3 杯，灭灯三个世界平均约 0.33 杯",
+          "reason": "变量L表示招牌灯，L=1有(0,1)与(1,1)两个世界；此句实际按A分组。后续把do(A)的10杯标成招牌常亮也重复同一混用。",
+          "suggestion": "全课统一干预对象为A广告并改文字，或真正干预L并将6/2等数值同步替换。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/60-d-separation.md",
+      "lesson_id": "causal-inference/d-separation",
+      "sha256": "7a91ec12423f9bf0db2b9028199fe34635480d07594a36714da1e98f332bd834",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文并运行示例，六个路径计数正确；一般判定器未处理碰撞点后代，道德图等价省略祖先子图且把共同父节点写反，d-分离后仍剩因果残差的解释也错误。",
+      "checked_claims": [
+        "当前特定图开路数为[2,1,1,0,3,2]",
+        "一般d-分离要求碰撞点或其后代位于条件集",
+        "d-分离蕴含独立只需Markov性质，反向还需忠实性"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, Definition 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "包含碰撞点后代的完整阻断规则"
+        },
+        {
+          "title": "Kim, Theory and Methods in Causal Inference, Chapter 2",
+          "url": "http://jaekwangkim.com/Teaching-Causal-Inference/chapter_02.html",
+          "supports": "d-分离、Markov性质与忠实性的区别；祖先子图道德化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "对X→C←Y且条件集为空进行道德图核对。",
+          "result": "X与Y原本d-分离；若把整张图直接道德化，共同孩子C的两个父母X、Y被连接，反而不分离。必须先保留X∪Y∪Z的祖先诱导子图。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第91行；单块限7秒），滑块按默认值。",
+          "result": "不控制  开路 2 条: ['x-m-y', 'x-z-y']\n控 Z    开路 1 条: ['x-m-y']\n控 M    开路 1 条: ['x-z-y']\n控 M,Z  开路 0 条: []\n控 W    开路 3 条: ['x-m-y', 'x-z-y', 'x-w-y']\n控 Z,W  开路 2 条: ['x-m-y', 'x-w-y']"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 72,
+          "claim": "达到 d-分离，此时观察到的残余相关只能来自因果关系本身",
+          "reason": "在给定图的Markov模型下，d-分离意味着条件独立；控制M已阻断主因果通路，不能解释成保留了因果相关。",
+          "suggestion": "改为“在该图假设下条件独立；若估计总效应，应只阻断后门Z，保留中介M”。"
+        },
+        {
+          "severity": "error",
+          "line": 124,
+          "claim": "只要替换 `edges` 与 `paths` 两行，任何小图的联通诊断立刻可跑",
+          "reason": "passes只检查mid in cond，漏掉碰撞点后代进入cond；在X→C←Y、C→D且控制D时错误判为阻断。",
+          "suggestion": "限定为无碰撞后代的当前图，或计算祖先/后代闭包后补全判定。"
+        },
+        {
+          "severity": "error",
+          "line": 197,
+          "claim": "把图\"道德化\"（moral graph：同父连线、再去方向）后相应的图分割",
+          "reason": "道德化连接有共同孩子的父母（同孩），不是同父的孩子；等价性还要求先取查询节点与条件集的祖先诱导子图。",
+          "suggestion": "写全“先取An(X∪Y∪Z)诱导子图，再连接共同孩子的父母、去方向并检查Z分割”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/70-do-operator.md",
+      "lesson_id": "causal-inference/do-operator",
+      "sha256": "340e953b5776625e0488039d1e44ee83cf595e296946cab51d6bc4240a349781",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；八世界do分布与均值实跑一致。解释柱图时左右柱之差写错，且截断式作为含X的全联合分布时遗漏干预支撑条件。",
+      "checked_claims": [
+        "do只替换目标方程并保留出边；Markovian模型可用截断因子化",
+        "A=1观察均值2；do(A=1)均值1.75；do(A=0)均值0.75",
+        "真实效应1；观察选择偏差2-1.75=0.25"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, Corollary 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "截断因子化及干预一致取值的条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "按图中三柱顺序核对差值。",
+          "result": "左-右=2-0.75=1.25；左-中=2-1.75=0.25，只有后者是观察A=1的选择差异。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第90行；单块限7秒），滑块按默认值。",
+          "result": "看 A=1 样本: [2, 2]\ndo A=1 分布: 2 个不旺, 6 个大卖\ndo A=0 分布: 2 个冷清, 6 个平稳\n三种均值: 2.0 1.75 0.75"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 86,
+          "claim": "左右两柱之差（0.25 杯）全是天气择优的功劳",
+          "reason": "柱值顺序[2,1.75,0.75]，左右差为1.25；天气选择造成的0.25对应左中差。",
+          "suggestion": "把“左右”改为“左中”。"
+        },
+        {
+          "severity": "warning",
+          "line": 54,
+          "claim": "P_{do(X{=}x)}(v)",
+          "reason": "若v包含X，全联合还应对v_X≠x置零（乘指示/Dirac）；若仅写排除X后的V的分布须明确。且截断局部条件分布要求Markovian模型。",
+          "suggestion": "使用p(v_{-X}|do(x))记号或补1[v_X=x]与独立外生误差前提。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/80-backdoor-frontdoor.md",
+      "lesson_id": "causal-inference/backdoor-frontdoor",
+      "sha256": "748d61fad4c5e6f3d577094e75462c8497cf32e19e6aadd8a45cf643e344c715",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；后门/前门三条件及公式与权威原文一致，128世界结果实跑正确。但把结构性正性缺失说成可由重加权/平滑修复，错误混淆识别与估计。",
+      "checked_claims": [
+        "后门无X后代并阻断全部后门；前门需截断有向通路、X-M无开放后门、M-Y后门被X阻断",
+        "前门内层权重是边缘P(X=x′)",
+        "枚举128行：天真差0.5、后门差0.25、前门0.875-0.625=0.25"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, §3.3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "后门与识别需以可观测分布、支持条件为基础"
+        },
+        {
+          "title": "Kim, Theory and Methods in Causal Inference, Chapter 2",
+          "url": "http://jaekwangkim.com/Teaching-Causal-Inference/chapter_02.html",
+          "supports": "正性是干预水平属于条件支持集，不能凭空补出数据"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐项比对两条调整公式，并检查数值例子是否具备条件格子的支持。",
+          "result": "当前玩具例X、M四格均非空，公式和数值成立；若某层处理概率为0，观察分布无法识别该层缺失潜在均值。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第87行；单块限7秒），滑块按默认值。",
+          "result": "天真: 0.5 | 真实: 0.25\n后门: 0.25\n前门: 0.875 - 0.625 = 0.25"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 161,
+          "claim": "工程里这类\"正性破洞\"要用重加权或平滑补救",
+          "reason": "结构性零概率导致不可识别；重加权无法创建不存在的支持，平滑只能引入外推假设，不能恢复非参数识别。文后练习已称之为信息缺失，两处矛盾。",
+          "suggestion": "区分有限样本稀疏与结构性正性失败；后者须改目标人群/设计或明确外推假设。"
+        },
+        {
+          "severity": "warning",
+          "line": 159,
+          "claim": "你以为两扇门同时可用就必然结论一致",
+          "reason": "若两套准则真的同时成立且使用总体精确分布，结论必一致；应说“两套公式都能算出数值并不代表其前提成立”。",
+          "suggestion": "改写标题，另说明样本估计误差也可造成有限样本差异。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/85-instrumental-variables.md",
+      "lesson_id": "causal-inference/instrumental-variables",
+      "sha256": "482c32eecf8d4689e640f258e23d00c580adaba7eda8cc4b6e536b0dab904e53",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；16人示例的天真差4与Wald=2已实跑。正式定义漏掉工具外生性，且LATE解释漏掉单调性；咖啡馆密度测验不能据现有条件保证工具有效。",
+      "checked_claims": [
+        "Wald分子是指派对结果的差、分母是指派对处理的差",
+        "玩具模型满足Z独立U、排除限制与单调性，故例题结果2有效",
+        "一般工具定义还需外生性；把Wald解释为依从者效应还需无反向依从者"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, §5.3 equations 40–41",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "工具变量排除限制与Z独立潜在结果/依从类型是不同假设"
+        },
+        {
+          "title": "UC Davis What If lecture notes, Chapter 16",
+          "url": "https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html",
+          "supports": "三个工具条件以及同质性或单调性作为额外识别条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "核对正式条件表、Wald因果解释和工具变量测验。",
+          "result": "当前条件表只有相关性/排他性，缺外生性；例题本身额外设定随机Z和X=U∨Z，因此示例算式成立但不足以证明一般两条件定理。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第90行；单块限7秒），滑块按默认值。",
+          "result": "天真对比: 4.0\nWald: 2.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 47,
+          "claim": "变量 $Z$ 要当好 $X{\\to}Y$ 的工具变量，须满足两条",
+          "reason": "还需Z与结果的未测共同原因/潜在结果独立；仅相关性和排除直接作用不能排除Z←U→Y。Wald=LATE另需单调性，当前正式段未列。",
+          "suggestion": "列相关性、外生性、排除限制；单列单调性与一致性/无干扰后解释LATE，常数效应模型则说明同质性。"
+        },
+        {
+          "severity": "error",
+          "line": 123,
+          "claim": "所在城市咖啡馆门店密度，它只通过影响购买便利性改变饮用量 [*]",
+          "reason": "即使只通过饮用量产生因果作用，密度仍可能与收入、健康服务、城市生活方式等结果共同原因相关；这条说明没有外生性，不能判定有效工具。",
+          "suggestion": "把答案改为有明确随机化/外生指派的供应冲击，或把问题改为“候选工具但须论证外生性”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/42-causal-inference/90-mediation-analysis.md",
+      "lesson_id": "causal-inference/mediation-analysis",
+      "sha256": "e29090f902565d50d2308697b498e2837cc8ee89390d87217608a7ddb24eaf13",
+      "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；NDE/NIE定义与望远镜分解正确、示例1+2=3已实跑。将中介控制断言为注定失败及声称例题没有隐藏中介-结果混杂，均与公式假设/自设方程不符。",
+      "checked_claims": [
+        "纯自然直接效应加总自然间接效应等于总效应，需潜在结果有意义与一致性",
+        "M=2X+U、Y=M+X+2U时NDE=1、NIE=2、TE=3",
+        "给定完整SCM可计算自然效应，不等于它们能从观察数据识别"
+      ],
+      "sources": [
+        {
+          "title": "Pearl (2010), An Introduction to Causal Inference, §6.1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+          "supports": "自然效应、受控直接效应与额外识别假设的区别"
+        },
+        {
+          "title": "UC Davis What If lecture notes, Chapter 23",
+          "url": "https://morrison-lab.github.io/win/chapters/23-causal-mediation-slides.html",
+          "supports": "自然效应分解、跨世界条件及无未测中介-结果混杂要求"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "从原方程追踪隐藏U的出边，并核对观察支持。",
+          "result": "U→M和U→Y同时存在，U正是未登记的中介-结果共同原因；当a=2时X=0给M∈{0,1}、X=1给M∈{2,3}，观察条件支持无重叠，不能从该表识别交叉世界均值。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第94行；单块限7秒），滑块按默认值。",
+          "result": "直接效应: 1.0\n间接效应: 2.0\n总效应: 3.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 74,
+          "claim": "中介分析偏偏必然要条件化中转站，所以正面硬控注定水土不服，得请平行世界代劳",
+          "reason": "中介分析并非必然支持失败；在正性与交换性等识别假设成立时，g公式/中介公式正是对观察条件均值求和。反事实记号不会弥补本例不重叠带来的信息缺失。",
+          "suggestion": "限定为本例，明确区分给定SCM计算和观察识别；说明有效中介分析所需条件。"
+        },
+        {
+          "severity": "error",
+          "line": 134,
+          "claim": "且 $M$ 身后没有未被登记的暗流。例题故意配平了两条",
+          "reason": "例题把U称为隐藏列，并以M=2X+U、Y=M+X+2U使U同时影响中介和结果，恰好违反所说的第二条。已知结构系数时乘积仍可算真效应，但观察回归不能据此估计。",
+          "suggestion": "承认本例有未测混杂；解释其数字来自已知结构方程，不能声称已满足观察识别条件。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/10-objective-feasible.md",
+      "lesson_id": "optimization/objective-feasible",
+      "sha256": "76639b3c6151ba624f1f95adea32fee7fb58718b411f58c24459401104c61d39",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "verified",
+      "summary": "已读全文；目标/可行域、局部与全局最优定义，以及方形投影例题和有界多边形线性目标的顶点论证均与教材一致。原例程序实跑；本记录不宣称交互组件运行验证。",
+      "checked_claims": [
+        "最优点须可行，约束可以使无约束最优不可行",
+        "在[0,2]²上最小化到(2.5,2.5)的平方距离，唯一最优(2,2)值0.5",
+        "本课三角形的线性目标x+3y顶点值4、8、-1"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "按分量单调性与凸组合核对两组例题。",
+          "result": "方形下界0.25+0.25=0.5取到；三角形任意点为顶点凸组合，最大8。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第118行；单块限7秒），滑块按默认值。",
+          "result": "最优点: 2.0 2.0\n最小值: 0.5"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/43-optimization/20-convexity.md",
+      "lesson_id": "optimization/convexity",
+      "sha256": "597c11e7259d94f99cda3e6774a7f4cbfad408ba2ab680d7febf9adac4c510f6",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "verified",
+      "summary": "已读全文；凸集/凸函数定义、凸问题局部即全局证明、二元二次型半正定判据与反例均正确；随机抽查在正文中明确不构成证明。",
+      "checked_claims": [
+        "弦不等式定义凸函数，定义域需凸",
+        "二次型凸等价a≥0、b≥0、4ab-c²≥0",
+        "取更优点连线可推出局部极小即全局极小"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "核对教材§3.1与§4.2的定义及反证结构。",
+          "result": "课文定义和局部全局论证一致；a=0,b=-1,c=0说明只看行列式与a不够。"
+        },
+        {
+          "kind": "calculation",
+          "description": "核对2x²+3y²+4xy。",
+          "result": "H=[[4,4],[4,6]]，行列式8>0且首主元4>0，严格凸。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+          "result": "x^2 通过 10000 / 10000\n(x-2)^2+3 通过 10000 / 10000"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/43-optimization/30-gradient-descent.md",
+      "lesson_id": "optimization/gradient-descent",
+      "sha256": "47ad14166ebaaef88d513fdbb51ac33cfae6537ce0d14ed5cbc670e88ac90f25",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；正定二次型学习率窗口、轨迹和12步目标正确，已实跑。非凸情形却被误述为承诺局部低点，梯度下降可以停在鞍点或极大点。",
+      "checked_claims": [
+        "f=λx²/2且λ>0时收敛窗口0<η<2/λ",
+        "SPD二次型每个特征分量乘1-ηλ_i",
+        "4×0.5^12=0.0009765625"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "令f(x)=x³、初始x0=0代入本课迭代。",
+          "result": "f′(0)=0，每一步都保持0；0不是局部极小点。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第94行；单块限7秒），滑块按默认值。",
+          "result": "eta=0.05: 4, 3.6, 3.24, 2.92, 2.62, 2.36\neta=0.25: 4, 2, 1, 0.5, 0.25, 0.125\neta=0.55: 4, -0.4, 0.04, -0.004, 0.0004, -4e-05\neta=1.05: 4, -4.4, 4.84, -5.32, 5.86, -6.44"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 154,
+          "claim": "它只承诺找到\"不错的局部低点\"",
+          "reason": "一般非凸梯度下降不保证局部极小；初始化在非极小驻点可原地不动，另需光滑性、步长等条件才有驻点收敛结论。",
+          "suggestion": "改为“常用于寻找低损失解，在适当条件下可保证趋近驻点，不能一般保证局部或全局极小”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/40-lagrange-multipliers.md",
+      "lesson_id": "optimization/lagrange-multipliers",
+      "sha256": "9b1b17685cec89e7fe9e94e8353627651cc76a4b69cc0752bcc4903a092fcbae",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "verified",
+      "summary": "已读全文；等式约束梯度非零前提已在误区与证明中说明，乘子符号和灵敏度一致。矩形与正变量三货物例题、围栏总长/半周长换算均核对正确。",
+      "checked_claims": [
+        "L=f-λ(g-c)给出∇f=λ∇g",
+        "正则约束处的局部极值满足乘子条件而非自动全局",
+        "半周长c下最大面积c²/4，导数c/2=λ"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "直接消元A=x(c-x)并比较c=12、13、11。",
+          "result": "最优x=y=c/2，面积36、42.25、30.25；dA/dc=6，周长增加1m对应一阶增量3m²。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第108行；单块限7秒），滑块按默认值。",
+          "result": "网格找到: 6.0 36.0\n放松到 c=13 的预测: 42.0\n实际 c=13 最优: 42.25\n放松到 c=11 的预测: 30.0\n实际 c=11 最优: 30.25"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/43-optimization/50-optimality-conditions.md",
+      "lesson_id": "optimization/optimality-conditions",
+      "sha256": "99e10e4e4e6e858b8a2cc2761a98070630d272de18887762679bfd7bee2063eb",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；最优性条件和正式例题驻点/Hessian正确，但实验2把0.5x²的二阶导误写成0.5，导致行列式和特征值整体错误。",
+      "checked_claims": [
+        "驻点且H正定是严格局部极小的充分条件",
+        "正式例题(1,4)处H=[[2,1],[1,2]]、值-21",
+        "h=0.5x²+2y²-2x-8y的H应为diag(1,4)"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "对实验2目标逐次求导。",
+          "result": "h_x=x-2、h_xx=1；h_yy=4。因此D=4，特征值1和4，最优(2,2)值-10。原程序却实际打印D=2、0.5和4。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第100行；单块限7秒），滑块按默认值。",
+          "result": "网格最优点: 2.0 2.0\n此处梯度: 0.0 0.0\nD = 2.0 特征值: 0.5 4.0\n结论: 正定 -> 严格局部极小"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 118,
+          "claim": "fxx, fyy, fxy = 0.5, 4, 0",
+          "reason": "0.5x²的一阶导为x、二阶导为1；原文使用了二次项系数作为二阶导。",
+          "suggestion": "fxx改1，并同步将D改4、小特征值改1。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/55-newton-quasi-newton.md",
+      "lesson_id": "optimization/newton-quasi-newton",
+      "sha256": "3f2865a7384563e315ed53d6d765c966f86fb9aeed257eabbf73eb0d822de9d8",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；牛顿步、给定正定二次型的一步收敛与两轮BFGS示例均实跑吻合。但将有限步求解误表述为总能在最多n次后恢复完整逆Hessian，提前终止时不成立。",
+      "checked_claims": [
+        "SPD二次型牛顿步精确到最优",
+        "逆BFGS更新满足新的割线方程，正曲率对有助维持正定",
+        "有限步求解与完整曲率矩阵恢复是不同命题"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "取H=diag(2,3)，x0=(1,0)，M0=I，做精确线搜索BFGS。",
+          "result": "一轮即到最优0，但M1=diag(1/2,1)，不等于H⁻¹=diag(1/2,1/3)；后续s=y=0不能再更新。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+          "result": "alpha = 0.09 第 1 步: (-3.2, 0.656) | 20 步后: (0.0461, 0.0151)\nalpha = 0.1 第 1 步: (-4.0, 0.64) | 20 步后: (4.0, 0.0092)\nalpha = 0.11 第 1 步: (-4.8, 0.624) | 20 步后: (153.3504, 0.0056)\n牛顿一步落点: 0.0 0.0"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第137行；单块限7秒），滑块按默认值。",
+          "result": "轮1: p=(0.2857, -0.3571) M=[[0.5510,-0.4388],[-0.4388,0.6735]]\n轮2: p=(0.0000, 0.0000) M=[[0.3333,-0.1667],[-0.1667,0.3333]]\nH^{-1} 真值 = [[0.3333,-0.1667],[-0.1667,0.3333]]"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 239,
+          "claim": "最多 $n$ 次更新 $M$ 严格等于 $H^{-1}$",
+          "reason": "n步求解可提前结束，而完整矩阵恢复需要n个独立割线方向；提前最优的轨迹不提供全部曲率信息。",
+          "suggestion": "改为“至多n步找到最优点；若取得n个独立方向并完成相应更新，则恢复完整逆Hessian”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/60-momentum-adam.md",
+      "lesson_id": "optimization/momentum-adam",
+      "sha256": "56fb5a13e899e490789fc867bdf9fb25db1cd4d0ae7c355eed275443e9162035",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文；更新式与Adam原论文算法1一致，三步动量表和126/34/45步赛跑实跑正确。重球法最优收缩率的参数选择和历史年份尚未逐项核对，故保留待核实。",
+      "checked_claims": [
+        "v=βv+g为未归一化指数加权和，可与常用EMA相差常系数",
+        "Adam两矩均需零初值偏差修正",
+        "例题动量前三步x=3.2、1.84、0.248；同一步长赛跑原数值正确"
+      ],
+      "sources": [
+        {
+          "title": "Kingma & Ba, Adam, Algorithm 1（原论文已下载提取并读算法页）",
+          "url": "https://arxiv.org/pdf/1412.6980",
+          "supports": "指数矩估计、偏差修正与默认参数"
+        },
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "比对已下载Adam原文算法1。",
+          "result": "m、v、偏差修正与参数更新一致；原论文常用β1=0.9、β2=0.999。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第105行；单块限7秒），滑块按默认值。",
+          "result": "共同起点: -9.35 1.65\n普通 GD  : 126 步\n动量     : 34 步\nRMSProp  : 45 步"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 59,
+          "claim": "$\\beta$ 或 $\\beta_1,\\beta_2$",
+          "reason": "表中统一说常用0.9上下过粗；二阶矩β2原论文推荐0.999；本次尚未核实重球速率的参数前提与RMSProp历史来源。",
+          "suggestion": "分别列β1、β2默认值，补最优重球参数和历史来源后复核。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/70-sgd-noise.md",
+      "lesson_id": "optimization/sgd-noise",
+      "sha256": "2d55dbb5c9c975ea37894501f43de53d00b2ddbe4b7b0ef5db4d8c57183ae1e8",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；单样本梯度和有放回批均值的1/b方差、数值实验正确。正文又把b=n视为精确GD，并称shuffle保证独立，混淆有放回独立抽样与无放回抽样。",
+      "checked_claims": [
+        "三样本平均梯度2(14a-13)/3，最优13/14",
+        "a=0.5梯度[-3,0,-9]均值-4",
+        "有放回独立b项平均方差σ²/b，无放回有有限总体修正"
+      ],
+      "sources": [
+        {
+          "title": "Kingma & Ba, Adam, Algorithm 1（原论文已下载提取并读算法页）",
+          "url": "https://arxiv.org/pdf/1412.6980",
+          "supports": "指数矩估计、偏差修正与默认参数"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "仅剥离绘图语句实跑原数值部分，另枚举b=3有放回抽样。",
+          "result": "种子3输出均值-4.03/-3.99、标准差3.76/0.46；b=n=3有放回仍可能三次都抽0号，均值-3而非-4。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 58,
+          "claim": "$b=n$ 时退化为普通 GD",
+          "reason": "后文例子明确用独立有放回抽样；在该抽法下b=n仍有噪声。若无放回取全体才是GD，方差则不严格σ²/b。",
+          "suggestion": "分别说明两种抽样，有放回方差σ²/b；无放回方差乘(n-b)/(n-1)，b=n时为零。"
+        },
+        {
+          "severity": "error",
+          "line": 174,
+          "claim": "打乱样本顺序是保证抽签独立性",
+          "reason": "随机排列内的索引是无放回、彼此依赖，shuffle不保证独立抽样。",
+          "suggestion": "改为“消除固定顺序偏差；一轮内仍存在无放回依赖”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/80-kkt-duality.md",
+      "lesson_id": "optimization/kkt-duality",
+      "sha256": "5c491e795b10f9a5022c148becf5532d1dd62b21b6ece8c005f4a35d6fc04eb1",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；四条件符号、例题对偶二次函数与Slater强对偶正确，程序吻合。正式段把KKT无条件写为最优点必要条件，缺少约束资格/强对偶前提。",
+      "checked_claims": [
+        "g≤0搭配L=f+λg和λ≥0",
+        "当前例最优(1,1)、λ=2、q=2λ-λ²/2",
+        "凸问题KKT充分；必要性另需资格条件，例如Slater"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "min x，约束x²≤0；可行域只有x=0，故最优存在。",
+          "result": "平稳式1+λ·2x=0在x=0变为1=0，无任何λ可满足；这是缺Slater的凸反例。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第105行；单块限7秒），滑块按默认值。",
+          "result": "平稳性: True | 原始可行: True | 对偶可行: True | 互补松弛: True\nlambda = 0.5 -> 保底 q = 0.875\nlambda = 2.0 -> 保底 q = 2.0\nlambda = 3.5 -> 保底 q = 0.875\n最强保底出现在 lambda = 2.0 值为 2.0\n全程未突破真最优: True"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 56,
+          "claim": "最优点 $(x^\\ast,\\lambda^\\ast)$ 必须同时通过 **KKT 四条件**",
+          "reason": "文本只在后面强对偶句引入Slater，当前“必须”没有必要性资格条件；凸性本身也不充分。",
+          "suggestion": "先声明可微性与适当约束资格条件，再给必要性；凸问题KKT作为充分条件可单列。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/90-linear-programming.md",
+      "lesson_id": "optimization/linear-programming",
+      "sha256": "32632c8c851e5f4eb5f23b9e2c1997f67f0a801c6f7a6fa89db69684934aa260",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；有界多面体顶点定理、四顶点解和单纯形换基正确且实跑。选做题说三个产品却仍用二维直线两两交点，维数错误。",
+      "checked_claims": [
+        "本例四顶点目标0、12、4、11，最优(4,0)",
+        "非空有界多面体保证至少一顶点取得线性目标最优",
+        "三变量非退化顶点通常需三个独立约束平面交点"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对三维与二维的候选组合数。",
+          "result": "六条二维直线两两至多C(6,2)=15；三个产品若为三变量，六个平面三三至多C(6,3)=20。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第103行；单块限7秒），滑块按默认值。",
+          "result": "可行顶点: [(3.0, 1.0), (4.0, 0.0), (0.0, 2.0), (0.0, 0.0)]\n最优 z = 12\n沿梯度停在 1.999 1.333 目标值 8.664"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 220,
+          "claim": "三个产品的线性规划有 6 条边界直线",
+          "reason": "三个独立产品变量是三维，边界为平面；答案15套用了二维直线题。",
+          "suggestion": "改“两个产品、6条边界直线”，或改为三变量六平面与20候选点。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/92-interior-point.md",
+      "lesson_id": "optimization/interior-point",
+      "sha256": "940213658959874f681d7ac1d823cf3fd480cad42076389a1d06baef467133ea",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；障碍目标与给定例子的中心路径数值已实跑。选做KKT式正负号及μ缩放与前文目标不符；又称等式仅在极限成立，而等式应每个中心点都满足。",
+      "checked_claims": [
+        "cᵀx-μΣlnx在Ax=b下的平稳式是c-μX⁻¹e+Aᵀν=0",
+        "中心路径x_i s_i=μ，需严格可行/有限最优等存在前提",
+        "实验路径保持不等式严格可行并趋近(4,0)，终点约(3.997,0.002)"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "比对教材§11.2.2式11.6–11.7。",
+          "result": "每个中心点均满足Ax=b；原文目标乘1/μ时应为c/μ-X⁻¹e+Aᵀν/μ=0，不能得到课文μc+X⁻¹e-Aᵀλ=0。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第97行；单块限7秒），滑块按默认值。",
+          "result": "中心路径轨迹（起点 + 每个 mu 一个点）:\n  mu≈2.0000: x=(0.500, 0.500)  目标=-2.500\n  mu≈2.0000: x=(2.730, 0.501)  目标=-9.193\n  mu≈1.0000: x=(3.237, 0.390)  目标=-10.491\n  mu≈0.5000: x=(3.540, 0.284)  目标=-11.186\n  mu≈0.2500: x=(3.730, 0.184)  目标=-11.559\n  mu≈0.1250: x=(3.851, 0.107)  目标=-11.767\n  mu≈0.0625: x=(3.921, 0.058)  目标=-11.879\n  mu≈0.0312: x=(3.960, 0.030)  目标=-11.939\n  mu≈0.0156: x=(3.979, 0.015)  目标=-11.969\n  mu≈0.0078: x=(3.990, 0.008)  目标=-11.984\n  mu≈0.0039: x=(3.995, 0.004)  目标=-11.992\n  mu≈0.0020: x=(3.997, 0.002)  目标=-11.996\n终点: x=(3.997, 0.002)\n目标值: -11.996"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 234,
+          "claim": "$\\mu c+X^{-1}e-A^{\\mathsf T}\\lambda=0$",
+          "reason": "对前文cᵀx-μΣlnx求导为c-μX⁻¹e，原式障碍项符号与μ参数化均错误，非简单乘子符号约定能修复。",
+          "suggestion": "使用c-μX⁻¹e+Aᵀν=0；牛顿块H=μX⁻²、等式残差保持对应。"
+        },
+        {
+          "severity": "error",
+          "line": 176,
+          "claim": "最终解在极限意义上才满足原始等式约束",
+          "reason": "障碍只处理不等式，Ax=b仍是精确约束；每个中心路径点而非仅极限都满足。",
+          "suggestion": "改为“不等式的互补条件在μ→0时恢复；等式约束全程满足”。"
+        },
+        {
+          "severity": "warning",
+          "line": 244,
+          "claim": "总复杂度 $O(n^{3.5}\\log(1/\\varepsilon))$",
+          "reason": "前句声称O(n log)个外层步，每步O(n³)，乘积应n⁴而非n^3.5；具体短步复杂度需说明障碍参数和输入精度。",
+          "suggestion": "核对短步O(√n log(1/ε))迭代假设后统一复杂度推导。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/93-conic-programming.md",
+      "lesson_id": "optimization/conic-programming",
+      "sha256": "acb3ad28b5c862e189d26dcfe85eb4d5a82c011644d393d2cd8eecb163ba4a0d",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；凸锥/Fenchel基本定义与三角形SDP上界2.25正确，代码吻合。最重要错误是正对偶锥约定下指示函数共轭应是负对偶锥的指示函数，正文正号错误；后续Fenchel代入还漏线性目标和等式指示。",
+      "checked_claims": [
+        "K*用非负内积定义；支持函数sup_{x∈K}yᵀx仅在y∈-K*有限",
+        "三角形Y=1.5I-0.5J的特征值0、1.5、1.5，SDP值2.25",
+        "Fenchel对偶max -f*(-Aᵀy)-g*(y)的符号正确"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "K=R+，取y=1∈K*。",
+          "result": "δ_K*(1)=sup_{x≥0}x=+∞，而原文δ_K*(1)=0；y=-1时真实共轭0。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第128行；单块限7秒），滑块按默认值。",
+          "result": "精确最优割值: 2.0\nSDP 松弛上界: 2.25\n随机取整平均割值: 2.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 223,
+          "claim": "=\\delta_{K^*}(y)",
+          "reason": "=δ_{K*}与本课正对偶锥定义冲突，应为δ_{-K*}。",
+          "suggestion": "改为δ_{-K*}(y)，同步调整推导符号。"
+        },
+        {
+          "severity": "error",
+          "line": 225,
+          "claim": "把锥规划写成 $f(x)=\\delta_K(x)$、$g(z)=0$",
+          "reason": "这给出min δ_K(x)，丢失cᵀx目标与Ax=b的约束；g恒0不能表达等式。",
+          "suggestion": "使用f(x)=cᵀx+δ_K(x)、g(z)=δ_{ {b} }(z)，推导max bᵀy且c-Aᵀy∈K*。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/95-subgradients-nonsmooth.md",
+      "lesson_id": "optimization/subgradients-nonsmooth",
+      "sha256": "01f7d2698a3c73e5471c75379fefa253764b8e9ebb7c71391fc7685b787d2734",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；凸次微分、判零门槛与软阈值推导正确，c=0可按原点分支单独处理。支撑线实验却将原点区间条件无条件推广到可移动切点，及“最优点原地踏步”列为错误策略，需修正。",
+      "checked_claims": [
+        "凸定义下0∈∂f当且仅当全局最小",
+        "|w|+(cw-b)²/2的∂f(0)=[-1-cb,1-cb]",
+        "|x|在非零点次微分为单点，[-1,1]仅适用于原点"
+      ],
+      "sources": [
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "用本课允许的x0=2、gg=-0.75计算支撑候选线在x=0的值。",
+          "result": "候选线=2-0.75(0-2)=3.5>|0|，虽gg∈[-1,1]仍不合法。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 129,
+          "claim": "只要滑杆 gg 落在 $[-1,1]$ 区间内，虚线就全程不冒头",
+          "reason": "实验明确允许同时拖x0；条件仅在x0=0成立。上一实验虽说明非零点需g=1，当前操作结论仍绝对化。",
+          "suggestion": "加“保持x0=0时”；非零点分别用sign(x0)。"
+        },
+        {
+          "severity": "warning",
+          "line": 178,
+          "claim": "看似聪明实则原地踏步",
+          "reason": "本例|x|原点已是全局最优，选择零次梯度停止是正确行为，不能以“原地踏步”反驳策略。",
+          "suggestion": "说明非零次梯度不一定给下降方向，选零时应检查最优性。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/96-em-coordinate-ascent.md",
+      "lesson_id": "optimization/em-coordinate-ascent",
+      "sha256": "2f318ae070d424754e5607284fe126d9c245b25edbab72ffd099c9d90a381f49",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文；混合似然（省略参数无关因子）、责任公式、M步、Jensen下界与单调性已逐项核对，两个程序数值一致。含“最近的峰”及对称初始化必定原地的表述过强，尚待更完整边界复核。",
+      "checked_claims": [
+        "π=1/2使责任中先验相消",
+        "手算责任0.9/0.1给M步0.7/0.3；五数据实际收敛0.7799/0.2201",
+        "坐标上升针对ELBO；E步贴紧，M步提高下界从而似然不降"
+      ],
+      "sources": [
+        {
+          "title": "CMU 10-702, EM Algorithm for MLE, slides 4–8（已下载原文）",
+          "url": "https://cs.cmu.edu/~tom/10-702/em1.pdf",
+          "supports": "E/M步骤与似然单调性，以及收敛点需额外正则条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "移除绘图调用后计算原似然序列。",
+          "result": "6.4133125195e-12→7.2416641903e-12→7.2417262767e-12；末位浮点扰动不作理论反例。"
+        },
+        {
+          "kind": "source",
+          "description": "阅读CMU讲义E/M与单调性证明。",
+          "result": "课文主要推导一致；教材只保证适当条件下极限为驻点，并不保证几何最近峰。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第116行；单块限7秒），滑块按默认值。",
+          "result": "第1轮: A=0.7796 B=0.2204\n第2轮: A=0.7799 B=0.2201\n第3轮: A=0.7799 B=0.2201\n第4轮: A=0.7799 B=0.2201\n第5轮: A=0.7799 B=0.2201\n第6轮: A=0.7799 B=0.2201"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 206,
+          "claim": "它只保证爬到**最近的**一座峰",
+          "reason": "局部收敛吸引域不等于欧氏最近峰，且文中自己允许鞍点；“最近”不是已证明结论。",
+          "suggestion": "改为依赖初始化的驻点/局部解，不声称最近。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/97-admm.md",
+      "lesson_id": "optimization/admm",
+      "sha256": "9d7aa055509abce7b55aad6298ea9e8c221c6e0ebfebf4869b4573010746e53b",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；算法公式实际上使用未缩放乘子，但表格/代码注释称缩放乘子；分布式例子的局部更新对应半平方目标，与代码标题原目标不一致。并行范围已在练习1明确，不重复误报。",
+      "checked_claims": [
+        "未缩放y更新y+=ρr，缩放u=y/ρ则更新u+=r",
+        "标准ADMM的x与z顺序更新，局部可分x_i可并行",
+        "示例实跑共识2.5、残差约6.74e-7、原目标0.499999"
+      ],
+      "sources": [
+        {
+          "title": "Boyd et al. (2011), Distributed Optimization and Statistical Learning via ADMM, §3",
+          "url": "https://web.stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf",
+          "supports": "未缩放/缩放乘子、顺序更新以及收敛假设"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "对照原论文§3.1与§3.1.1。",
+          "result": "本课u变量公式与原论文未缩放y一致；缩放式应在平方项中使用r+u且u+=r。"
+        },
+        {
+          "kind": "calculation",
+          "description": "对(x_i-a_i)²+u_i(x_i-z)+ρ(x_i-z)²/2求导。",
+          "result": "正确局部解(2a_i+ρz-u_i)/(2+ρ)，原代码(a_i+ρz-u_i)/(1+ρ)对应0.5(x_i-a_i)²。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+          "result": "x1=2.5000, x2=2.5000, z=2.5000\n最终残差: 0.000001\n目标函数值: 0.499999"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 118,
+          "claim": "各自的缩放乘子",
+          "reason": "原代码实际在x更新使用u/rho且u+=rho*r，这是未缩放乘子；称缩放会使读者在rho≠1时套错公式。",
+          "suggestion": "统一改成未缩放乘子y；或整课使用u=y/rho并去掉更新中的rho。"
+        },
+        {
+          "severity": "error",
+          "line": 123,
+          "claim": "x1 = (2 + rho * (z - u1/rho)) / (1 + rho)",
+          "reason": "标题指定局部损失(x1-2)²，其导数2(x1-2)，对应分子4+rho*z-u1、分母2+rho。",
+          "suggestion": "将标题目标加1/2，或修改两台机器的更新式并重新抄录输出。"
+        }
+      ]
+    },
+    {
+      "file": "docs/43-optimization/98-bayesian-optimization.md",
+      "lesson_id": "optimization/bayesian-optimization",
+      "sha256": "5cc8ebf77b67e6763a2e3fff5f614d8d1ee687ed52bbb27f4159ddaefe06df1f",
+      "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文；EI/UCB定义、正态手算与候选网格数值已复算，GP后验是零均值且独立高斯噪声的标准式。零方差边界、噪声下incumbent选择和关于20维失效的硬阈值尚未充分覆盖，保留待核实。",
+      "checked_claims": [
+        "EI=E[(f-fbest)+]非负；正态情况下在σ>0给出正文闭式",
+        "EI手算A≈0.352467、B≈0.306895；UCBκ=2选B",
+        "网格示例EI在1.0、UCB在3.5取得最大"
+      ],
+      "sources": [
+        {
+          "title": "Agnihotri & Batra (2020), Exploring Bayesian Optimization",
+          "url": "https://distill.pub/2020/bayesian-optimization/",
+          "supports": "GP代理、EI/UCB采集函数及零方差边界"
+        },
+        {
+          "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "只移除绘图语句后运行原候选算法。",
+          "result": "EI选中1.0，EI值0.3；UCB选中3.5，UCB值2.0。"
+        },
+        {
+          "kind": "calculation",
+          "description": "用erf直接计算手算例及σ趋零极限。",
+          "result": "round(EI_A,3)=0.352；σ=0需单列max(μ-fbest,0)，原式z有除零边界。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 244,
+          "claim": "高维（比如 20 维以上）会迅速失效",
+          "reason": "不存在一般固定20维阈值，性能依赖核、有效维度和预算；原文对TPE/SMAC行为也尚未回到原论文逐项复核。",
+          "suggestion": "改为维度增加通常更难，给有条件的经验描述并补原来源；补σ=0与含噪EI处理。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/10-floating-point.md",
+      "lesson_id": "numerical-analysis/floating-point",
+      "sha256": "019e34239c94a60d4b29d4c43814e11a42423056252a6ffde48472d45d38225a",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文；binary64的1/11/52布局、53位有效位、ε和单位舍入误差及0.1示例实跑正确。表格对次正规数相对误差界和引子的语言/格式范围未明确，本次保留边界待核实。",
+      "checked_claims": [
+        "binary64正常数含隐含首位共53位精度",
+        "ε=2^-52，最近偶数舍入的单位误差2^-53",
+        "0.1+0.2与0.3不等是二进制近似的结果"
+      ],
+      "sources": [
+        {
+          "title": "Python官方教程：Floating-Point Arithmetic",
+          "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+          "supports": "binary64有效位、0.1表示和容差比较"
+        },
+        {
+          "title": "Oracle Numerical Computation Guide, IEEE Arithmetic",
+          "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html",
+          "supports": "binary64正常/次正规、渐进下溢及相对误差限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对实际上邻间距及边界。",
+          "result": "1处ULP=2^-52；2^52处为1、2^53处为2。正规数外进入次正规区后绝对间距恒定，相对界不再统一。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第82行；单块限7秒），滑块按默认值。",
+          "result": "单位舍入误差约为: 1.1102230246251565e-16\n对照 2 的 -53 次方: 1.1102230246251565e-16\nFalse\n0.30000000000000004"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 57,
+          "claim": "舍入保证它不超过 $\\varepsilon_{mach}/2$",
+          "reason": "前文谈规格化，但本表未限定正常范围和最近舍入；次正规/下溢场景不满足统一相对误差界。引子“任何语言/所有IEEE754”也需限定binary浮点，decimal可精确算0.1+0.2。",
+          "suggestion": "注明本课主要讨论正常范围binary64、最近偶数舍入，补次正规例外与格式范围。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/20-roundoff-stability.md",
+      "lesson_id": "numerical-analysis/roundoff-stability",
+      "sha256": "19b2a664ea9c65ee4d77e7a00a81dc1c7b3712a3a79c2785fd64302a296ebac6",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；相消示例和稳定求根算法实跑一致，误差增长例数值已复算。概念练习把完全精确的零差判成极度危险，混淆零结果与丢失非零信息；稳定性直觉也与条件数混同。",
+      "checked_claims": [
+        "小根应表为≈1e-9而非精确真根；稳定重写对本例有效",
+        "良态问题可配不稳定算法，稳定性不能定义成问题输入扰动小就输出扰动小",
+        "sqrt(10^20)-10^10在此二进制表示下为精确零"
+      ],
+      "sources": [
+        {
+          "title": "Driscoll & Braun, Fundamentals of Numerical Computation, Stability",
+          "url": "https://fncbook.com/stability/",
+          "supports": "算法不稳定与问题条件数不同，二次求根相消与韦达替代"
+        },
+        {
+          "title": "Oracle Numerical Computation Guide, IEEE Arithmetic",
+          "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html",
+          "supports": "binary64正常/次正规、渐进下溢及相对误差限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实际计算练习c与两档朴素求和。",
+          "result": "sqrt(1e20)-1e10=0.0，数学值也为0；n=10^4/10^5朴素误差为1.5882e-10/1.8848e-8。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第99行；单块限7秒），滑块按默认值。",
+          "result": "True\nFalse\nTrue"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 173,
+          "claim": "(c) 极度危险——$\\sqrt{10^{20}}=10^{10}$，两数全同，结果恒为 0",
+          "reason": "此题真值本身恰好为0，10^20与10^10及平方根在本例可精确表示；不能把正确相减得到0当数值失败。",
+          "suggestion": "改用sqrt(10^20+1)-10^10等非零真值被舍没的例子，或明确有输入扰动时的敏感性。"
+        },
+        {
+          "severity": "error",
+          "line": 44,
+          "claim": "一个**稳定算法**承诺：输入数据的微小扰动只引起输出的微小扰动",
+          "reason": "这是良态性而非算法稳定性；后文虽然区分了两者，此处定义仍会使病态问题不可能有稳定算法。",
+          "suggestion": "用“算法额外误差不显著超过条件数可解释的误差，或对应邻近输入的精确解”替代。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/30-fixed-point-iteration.md",
+      "lesson_id": "numerical-analysis/fixed-point-iteration",
+      "sha256": "3112dd8680dc4b455f6c7d3002b1932ca70ee45135739b0a7b32bcf16079241f",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文；局部压缩定理、巴比伦法与余弦迭代因子已核对，开方四轮输出一致。排斥不动点的全局“除初值命中外必不收敛”存在有限步落点例外，RK血统描述未充分核实。",
+      "checked_claims": [
+        "邻域|g′|≤q<1配足够近初值得到几何误差界",
+        "巴比伦g′(sqrt5)=0，误差e_new=e²/(2x)给二次收敛",
+        "重写g=(x+10/x)/3在sqrt5的导数-1/3，退回线性震荡"
+      ],
+      "sources": [
+        {
+          "title": "Fundamentals of Numerical Computation, Fixed-point iteration",
+          "url": "https://fncbook.com/fixed-point/",
+          "supports": "局部收敛、导数判据与误差展开"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "导出巴比伦误差恒等式并复算替代映射。",
+          "result": "x_new-r=(x-r)²/(2x)；4轮本机误差0.01393、4.313e-5、4.160e-10、0（相对同一个浮点sqrt裁判）。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第99行；单块限7秒），滑块按默认值。",
+          "result": "1 2.25 误差 0.013932022500210195\n2 2.236111 误差 4.31336113213554e-05\n3 2.236068 误差 4.1601389000334166e-10\n4 2.236068 误差 0.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 57,
+          "claim": "（除非初值恰好命中）迭代必不收敛",
+          "reason": "排斥性是局部结论，远处初值可能有限步落入不动点；也可能收敛到另一个吸引不动点。",
+          "suggestion": "限定为该点邻域且轨迹未有限步命中该点，不宣称整个映射全局发散。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/40-interpolation.md",
+      "lesson_id": "numerical-analysis/interpolation",
+      "sha256": "1e62f1509633571bec2ead795a0c15fa4d64605c5075e26a83f9d0dccc84256b",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；Lagrange公式、不同节点唯一性与增点三次多项式全部核对，程序输出一致。Runge药方把Chebyshev节点聚集方向写反。",
+      "checked_claims": [
+        "不同n+1节点唯一确定≤n次多项式",
+        "原三点P=x²+1；加(3,11)后P=x²+1+x(x-1)(x-2)/6，P(0.5)=21/16",
+        "Chebyshev节点应靠近两端更密"
+      ],
+      "sources": [
+        {
+          "title": "Fundamentals of Numerical Computation, Stability of polynomial interpolation",
+          "url": "https://fncbook.com/stability-1/",
+          "supports": "Runge现象以及Chebyshev节点在端点聚集"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "用有理数核对增点多项式和半点。",
+          "result": "展开为x³/6+x²/2+x/3+1，四点均命中；半点21/16=1.3125。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第102行；单块限7秒），滑块按默认值。",
+          "result": "1.0\n5.0\n1.25\n3.25"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 228,
+          "claim": "切比雪夫节点（往中间挤）",
+          "reason": "权威教材给t_k=-cos(kπ/n)，节点在两端聚集，用来缓解端部误差；文中方向相反。",
+          "suggestion": "改为“往两端聚集”，给余弦节点公式或示意。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/50-conditioning.md",
+      "lesson_id": "numerical-analysis/conditioning",
+      "sha256": "15fd7d8777e7e7c74790c673ff8d023d5906aba8e196d03bba506fe6a1d6b743",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；∞范数条件数(2+ε)²/ε与右端误差界正确，实验数值实跑一致。正文绝对断言行列式趋零必条件数爆炸，被统一缩放单位阵直接反驳。",
+      "checked_claims": [
+        "κ=||A||||A^-1||且≥1",
+        "本例κ∞≈4/ε，右端扰动的放大依方向而定",
+        "残差与前向误差可在病态系统中相差很大"
+      ],
+      "sources": [
+        {
+          "title": "Fundamentals of Numerical Computation, Conditioning of linear systems",
+          "url": "https://fncbook.com/condition-number/",
+          "supports": "条件数定义、右端扰动上界及残差/前向误差区别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "令A=tI₂并令t→0。",
+          "result": "det(A)=t²→0，但κ(A)=|t|·|1/t|=1，对所有t≠0成立；行列式大小不能单独判病态。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第105行；单块限7秒），滑块按默认值。",
+          "result": "eps=2^ -4  时解 = -2.0 4.0\neps=2^ -8  时解 = -62.0 64.0\neps=2^ -12  时解 = -1022.0 1024.0\neps=2^ -16  时解 = -16382.0 16384.0"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第120行；单块限7秒），滑块按默认值。",
+          "result": "0.0078125\nTrue"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 97,
+          "claim": "行列式趋于零（奇异）的过程中条件数必然爆炸",
+          "reason": "缺少矩阵尺度不整体趋零等前提；与后面“行列式有量纲随缩放变化”警告也矛盾。",
+          "suggestion": "限定为当前固定尺度矩阵族，或用最小奇异值相对最大奇异值趋零描述。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/60-lu-cholesky.md",
+      "lesson_id": "numerical-analysis/lu-cholesky",
+      "sha256": "30e0e85287a1fb33b2d2328a71486facc11555d0b16cf6724a6f2e3911f532df",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；LU的顺序主子式充分前提、SPD-Cholesky等价、列公式和3阶完整算例正确，实跑解[1,2,3]。练习解释将l33根号下减项误写16。",
+      "checked_claims": [
+        "SPD矩阵唯一正对角下三角Cholesky分解",
+        "L=[[3,0,0],[1,2,0],[2,0,4]]，LLᵀ=A",
+        "前代[11,4,12]，回代[1,2,3]"
+      ],
+      "sources": [
+        {
+          "title": "Fundamentals of Numerical Computation, Exploiting matrix structure",
+          "url": "https://fncbook.com/structure/",
+          "supports": "Cholesky正定前提、分解与工作量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对最后一个Cholesky根号。",
+          "result": "l31=2、l32=0，所以l33=sqrt(20-2²-0²)=sqrt16=4；不是sqrt(20-16)。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第90行；单块限7秒），滑块按默认值。",
+          "result": "3.0 2.0 4.0\n[11.0, 4.0, 12.0]\n[1.0, 2.0, 3.0]\nTrue"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第136行；单块限7秒），滑块按默认值。",
+          "result": "50 4.167e+04\n100 3.333e+05 ratio 8.0\n200 2.667e+06 ratio 8.0\n400 2.133e+07 ratio 8.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 239,
+          "claim": "$l_{33}=\\sqrt{20-16}$",
+          "reason": "sqrt(20-16)=2，与正文/代码正确值4冲突；错误来自把l31²=4写成16。",
+          "suggestion": "改为l33=sqrt(20-4-0)=4。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/70-qr-least-squares.md",
+      "lesson_id": "numerical-analysis/qr-least-squares",
+      "sha256": "0e9b07a352793e65777877bb071ab1a14fba24ed94d9eff515208af1017f3aeb",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；满列秩QR与最小二乘、条件数平方及两个例题实跑正确。选读将Modified Gram–Schmidt定义成重复投影两次，混淆修正算法与重正交化。",
+      "checked_claims": [
+        "Q列正交归一、R上三角，最小二乘可回代Rx=Qᵀb",
+        "2范数下κ(AᵀA)=κ(A)²",
+        "四点拟合斜率0.5截距1，RSS=1.5；第五点后3/13与27/13"
+      ],
+      "sources": [
+        {
+          "title": "Fundamentals of Numerical Computation, QR and Householder",
+          "url": "https://fncbook.com/house/",
+          "supports": "正交反射及稳定实现仍需合适符号选择"
+        },
+        {
+          "title": "FNC, The QR factorization",
+          "url": "https://fncbook.com/qr/",
+          "supports": "满/薄QR、正交范数守恒及经典GS不稳定"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "比对GS、Householder构造及符号细节。",
+          "result": "Modified GS是每次用当前残余向量计算并去掉下一投影；重复一遍正交化称reorthogonalization，两个概念不同。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第95行；单块限7秒），滑块按默认值。",
+          "result": "True\n1.4142 1.4142 1.4142\nTrue"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第121行；单块限7秒），滑块按默认值。",
+          "result": "0.5 1.0\n0.5 1.0\n1.5 1.2247"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 229,
+          "claim": "修正式（每列重复投影两次）",
+          "reason": "“修正式”通常指MGS，算法核心是逐次更新残余而非固定重复两次；两遍投影是重正交化，可与CGS或MGS组合。",
+          "suggestion": "分别介绍MGS与重正交化；Householder需合适符号避免构造反射向量时相消。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/75-spectral-radius-iterative.md",
+      "lesson_id": "numerical-analysis/spectral-radius-iterative",
+      "sha256": "4aabaf41e1089b69e0a8a76ac41297b64a5dc2b9b3dabee8ec87d162de1a379d",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文；Jacobi/GS拆分、对所有初值收敛的谱半径判据和给定系统迭代均已核对并实跑。SOR选读用δ作精度指数却给1/δ轮数，与前文对数精度关系矛盾，待原始SOR界进一步核实。",
+      "checked_claims": [
+        "MJ=-D^-1(L+U)、MG=-(D+L)^-1U",
+        "收敛到真解对任意初始误差成立当且仅当ρ(M)<1",
+        "例题ρJ=1/sqrt6、ρG=1/6；本机GS达到1e-10需要14轮"
+      ],
+      "sources": [
+        {
+          "title": "Netlib Templates, Convergence of Jacobi",
+          "url": "https://netlib.org/linalg/html_templates/node13.html",
+          "supports": "网格离散系统Jacobi频率与收敛因子"
+        },
+        {
+          "title": "Fundamentals of Numerical Computation, Conditioning of linear systems",
+          "url": "https://fncbook.com/condition-number/",
+          "supports": "条件数定义、右端扰动上界及残差/前向误差区别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "手推二阶特征多项式与误差循环。",
+          "result": "MJ特征值±1/sqrt6，MG为0、1/6；五轮数值与原文一致。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第103行；单块限7秒），滑块按默认值。",
+          "result": "Jacobi:\n  1.6667 2.5\n  0.8333 1.6667\n  1.1111 2.0833\n  0.9722 1.9444\n  1.0185 2.0139\nGauss-Seidel:\n  1.6667 1.6667\n  1.1111 1.9444\n  1.0185 1.9907\n  1.0031 1.9985\n  1.0005 1.9997\n0.408248 | 0.166667"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第135行；单块限7秒），滑块按默认值。",
+          "result": "14"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第3块（原文第211行；单块限7秒），滑块按默认值。",
+          "result": "1 8.0\n2 12.0\n3 16.0\n4 24.0\n5 32.0\n6 48.0\n7 64.0\n8 96.0\n9 128.0\n10 192.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 228,
+          "claim": "（$\\delta$ 为目标精度指数）",
+          "reason": "轮数近似log(1/ε)/(1-ρ)；O(1/δ)与O(1/sqrtδ)所用δ通常应是谱缺口/网格参数，并非目标精度指数。",
+          "suggestion": "明确δ=1-ρGS并另列精度log因子；查SOR原始定理后复核。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/78-eigen-algorithms.md",
+      "lesson_id": "numerical-analysis/eigen-algorithms",
+      "sha256": "730d88e8c0c708f2072f2f6a0dff95756f3f12b6367517a4e618ba8e63a46caa",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；正定示例的幂法/Rayleigh/QR输出实跑吻合。一般定义把非负最大模尺度说成趋向带符号λ1，负主特征值反例立刻失败；位移恰等特征值也会奇异而非一步到位。",
+      "checked_claims": [
+        "主初始分量非零与主特征值模严格占优是关键条件",
+        "max|u_i|归一化尺度只能趋向|λ1|，负λ1时向量符号交替",
+        "QR一步为正交相似，保特征值；实一般矩阵最终可为实Schur准三角"
+      ],
+      "sources": [
+        {
+          "title": "Fundamentals of Numerical Computation, Power iteration",
+          "url": "https://fncbook.com/power/",
+          "supports": "主特征值条件、初值主分量以及归一化与Rayleigh商"
+        },
+        {
+          "title": "FNC, Krylov subspaces",
+          "url": "https://fncbook.com/subspace/",
+          "supports": "Krylov定义与单向量幂序列，不是整组QR矩阵的全列空间"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "对A=diag(-3,1)、v0=(1,1)实际跑六轮max模归一化。",
+          "result": "每轮μ=3，v第一分量交替±1，第二分量按1/3衰减；μ绝不会趋向-3，v也不按固定符号收敛。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+          "result": "1 2.0 0.5 2.8\n2 2.5 0.8 2.97561\n3 2.8 0.9286 2.99726\n4 2.9286 0.9756 2.9997\n5 2.9756 0.9918 2.99997"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第131行；单块限7秒），滑块按默认值。",
+          "result": "1 2.8 1.2 0.6\n2 2.9756 1.0244 0.2195\n3 2.9973 1.0027 0.074\n4 2.9997 1.0003 0.0247\n5 3.0 1.0 0.0082"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 58,
+          "claim": "$\\mu_k\\to\\lambda_1,\\ v_k\\to x_1$",
+          "reason": "课文μ=max|u_i|≥0，遇负主特征值μ→|λ1|且v符号交替；唯一主模条件未排除负值。",
+          "suggestion": "用Rayleigh商估计带符号特征值；方向按符号等价类收敛，明确初值需主分量非零。"
+        },
+        {
+          "severity": "error",
+          "line": 194,
+          "claim": "$\\sigma$ 恰好等于特征值时理论上一步到位",
+          "reason": "此时A-σI不可逆，所定义的反幂迭代不存在；Rayleigh迭代命中后应以已收敛停止。",
+          "suggestion": "改为“足够接近但不同可加速；恰等时矩阵奇异，不能再求逆”。"
+        },
+        {
+          "severity": "error",
+          "line": 212,
+          "claim": "列张成的空间正是 Krylov 子空间",
+          "reason": "V_k=Q1…Qk为n×n正交矩阵，全列空间恒是R^n；单向量Krylov空间维数随k可小于n。",
+          "suggestion": "改述前j列跨度对应A^k作用于初始前j列的块子空间迭代，不等同单向量Krylov。"
+        }
+      ]
+    },
+    {
+      "file": "docs/44-numerical-analysis/85-numdiff-integration.md",
+      "lesson_id": "numerical-analysis/numdiff-integration",
+      "sha256": "1766175b3aefe817e7fe40c2128dd314b1745441febe862580963e60402bdc95",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "verified",
+      "summary": "已读全文；差分截断与舍入平衡、梯形/辛普森权重、π/4数值及本例h^4项消失的特殊解释已核对正确。未运行绘图交互，不把图形运行纳入核验。",
+      "checked_claims": [
+        "向前差分O(h)，中心差分O(h²)，误差平衡给h~ε^(1/3)",
+        "复合Simpson适用于偶数n、等距节点，正文所用n=4/8均符合",
+        "f=1/(1+x²)有f‴=24x(1-x²)/(1+x²)^4，端点0/1均零"
+      ],
+      "sources": [
+        {
+          "title": "Fundamentals of Numerical Computation, Convergence of finite differences",
+          "url": "https://fncbook.com/fd-converge/",
+          "supports": "差分截断阶数与舍入误差ε/h"
+        },
+        {
+          "title": "Fundamentals of Numerical Computation, Numerical integration",
+          "url": "https://fncbook.com/integration/",
+          "supports": "复合求积与Euler–Maclaurin端点导数差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "复算n=4,8,16,32的复合Simpson与端点导数。",
+          "result": "误差分别-6.0065e-6、-3.7783e-8、-5.9124e-10、-9.2392e-12；后两档约64倍衰减，支持本例h^6主项；原文n4/n8数值正确。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第127行；单块限7秒），滑块按默认值。",
+          "result": "0.5399\n0.5403\n0.5403023058681398"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第3块（原文第142行；单块限7秒），滑块按默认值。",
+          "result": "0.782794 0.785392 0.785398\nTrue\nFalse"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/44-numerical-analysis/92-monte-carlo-variance.md",
+      "lesson_id": "numerical-analysis/monte-carlo-variance",
+      "sha256": "a3816a6e51eddc16b1b493789febb4c0b40d740acce0df5b7c6fb94fe67f246f",
+      "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；独立有限方差下SE、对偶/控制变量方差公式与全部示例实跑一致。误区称精确最优控制系数在零相关时反而添噪声，与自己给出的最小方差公式矛盾。",
+      "checked_claims": [
+        "iid有限方差样本平均方差σ²/n，维度仍可能影响常数σ",
+        "c*=-Cov/Var时方差σ_f²(1-ρ²)；ρ=0则c*=0",
+        "π例种子2024输出3.13/0.9035/0.0064；控制系数-1.690309"
+      ],
+      "sources": [
+        {
+          "title": "Owen, Monte Carlo theory, methods and examples, Chapter 8（已下载并读§8.2、§8.9）",
+          "url": "https://artowen.su.domains/mc/Ch-var-basic.pdf",
+          "supports": "对偶方差、最优控制系数及最小方差从不更差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "阅读Owen教材§8.9式8.29及最小方差结论。",
+          "result": "精确最优控制方差永不差于原MC；零相关时无收益但不会增加方差。估计系数或多做函数求值才可能降低成本效率。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第97行；单块限7秒），滑块按默认值。",
+          "result": "3.13\n0.9035\n0.0064\nTrue"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第2块（原文第124行；单块限7秒），滑块按默认值。",
+          "result": "1.718281828459045\n1.723 1.717\nTrue"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第3块（原文第155行；单块限7秒），滑块按默认值。",
+          "result": "0.140859 -1.690309\n1.717\nTrue"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 194,
+          "claim": "$c^\\ast$ 引入的额外噪声反而添乱",
+          "reason": "ρ=0时c*=0，估计量等于朴素平均；ρ近0时精确最优方差仍≤原方差。",
+          "suggestion": "区分精确最优系数与有限样本估计系数，以及方差和同计算预算效率。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/10-loss-function.md",
+      "lesson_id": "ml-math/loss",
+      "sha256": "0272141543ad45721b24d66cdd446ac0e001639be74a9cd7958e25eb8de8d006",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；MSE/MAE、最优常数均值/中位数及练习目标实算一致。例题却称266.7比260更低，数值比较文字方向错误。",
+      "checked_claims": [
+        "MSE均值最优，MAE中位数最优且偶数样本可有区间",
+        "200/260/340的均值800/3，原260预测MSE10000/3、MAE140/3",
+        "误差[20,-10,20]的MAE50/3、MSE300"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Metrics and scoring",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics",
+          "supports": "均值/中位数对应损失，P/R/F1公式与零分母边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对例题均值与常数风险。",
+          "result": "800/3≈266.6667>260；改为均值后MSE降为3288.8889，降低的是风险而非报价。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第93行；单块限7秒），滑块按默认值。",
+          "result": "平方损失最优报价: 266.7 谷底: 3288.9\n均值对照: 266.6666666666667\n绝对损失在 260 处: 46.666666666666664 在 267 处: 49.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 67,
+          "claim": "比 260 更低一点点",
+          "reason": "266.7大于260，原句比较方向错误；若想说MSE更低须写清比较对象。",
+          "suggestion": "改为“报价比260略高，但平方风险略低”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/20-linear-regression.md",
+      "lesson_id": "ml-math/linear-regression",
+      "sha256": "d5a350497924641e0aea5beef2b042c12e2beeb41098e6893b11c62518c25257",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "verified",
+      "summary": "已读全文；正规方程、重心性质、梯度更新与唯一解的非恒定x条件（选读已给）核对完整。样本结果与300步程序一致；不把开头的凸碗简化脱离后文条件误报。",
+      "checked_claims": [
+        "x不全相同时正规方程分母nSxx-Sx²>0、H正定",
+        "样本w=1.4、b=1.5、RSS0.2、MSE0.05",
+        "H=[[15,5],[5,2]]，最大特征值约16.70，η0.3超稳定窗"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Linear Models",
+          "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+          "supports": "最小二乘、岭、Lasso、逻辑回归目标与满秩条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "代入四样本及35平预测。",
+          "result": "预测2.9、4.3、5.7、7.1，残差平方和0.2；x3.5预测6.4，残差0.6。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第90行；单块限7秒），滑块按默认值。",
+          "result": "step 1: w=1.425, b=0.5, mse=0.9297\nstep 10: w=1.668, b=0.711, mse=0.154\nstep 50: w=1.547, b=1.068, mse=0.0811\nstep 300: w=1.403, b=1.49, mse=0.05\n正规方程对照: w=1.4, b=1.5, mse=0.05"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/45-ml-math/30-logistic-regression.md",
+      "lesson_id": "ml-math/logistic-regression",
+      "sha256": "25bf33617a694c2ffe49d984f5b5008e19449b9d5ff04c70894b9ebdaec19a8f",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "verified",
+      "summary": "已读全文；sigmoid、Bernoulli交叉熵/MLE、0.5阈值以及(p-y)x梯度已与官方数学定义核对，给定有限范围示例输出吻合。程序只用于课内有限logit，不宣称极端浮点数稳健。",
+      "checked_claims": [
+        "p=σ(wx+b)且logit=p对数几率",
+        "L=-ylnp-(1-y)ln(1-p)是Bernoulli负对数似然",
+        "∂L/∂w=(p-y)x，平方损失额外带σ′"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Linear Models",
+          "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+          "supports": "最小二乘、岭、Lasso、逻辑回归目标与满秩条件"
+        },
+        {
+          "title": "scikit-learn官方用户指南：Probability calibration",
+          "url": "https://scikit-learn.org/stable/modules/calibration.html",
+          "supports": "可靠性图坐标、Brier分解和Platt最大似然逻辑模型"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对t=1的概率与损失、t=-1的常数模型。",
+          "result": "σ(1)=0.7310586；正损失0.3132617、负损失1.3132617；σ(-1)=0.2689414。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第99行；单块限7秒），滑块按默认值。",
+          "result": "0.731\n0.313\n1.313\n0.693"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/45-ml-math/40-overfitting-validation.md",
+      "lesson_id": "ml-math/overfitting",
+      "sha256": "715e61eedab8400b5f7859e9b0ad8a25e987bd27080d1d173f2fb359ecaf6de8",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "verified",
+      "summary": "已读全文；训练/验证风险、容量诊断、测试隔离与正则化思路均与官方评估指南一致。指定6点的1–5次最小二乘已实跑，正文0.2043/0.0451/0.189等数值吻合。",
+      "checked_claims": [
+        "模型选择依据未参与拟合的验证误差，最终测试另留",
+        "固定不同x的6点，≤5次无噪二次数据会退化同一二次多项式",
+        "训练误差为零本身不足判过拟合，应查看验证表现"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Cross-validation",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+          "supports": "训练/验证/测试分工、折内预处理与评估选择偏差"
+        },
+        {
+          "title": "scikit-learn官方用户指南：Linear Models",
+          "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+          "supports": "最小二乘、岭、Lasso、逻辑回归目标与满秩条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑五个次数的高斯消元与验证循环。",
+          "result": "一次train0.2043,val0.093；二次0.0451/0.000；三四次0.0402/0.003；五次0.0000/0.189，与给定玩具结论一致。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第95行；单块限7秒），滑块按默认值。",
+          "result": "degree=1: train=0.2043, val=0.093\ndegree=2: train=0.0451, val=0.0\ndegree=3: train=0.0402, val=0.003\ndegree=4: train=0.0402, val=0.003\ndegree=5: train=0.0, val=0.189"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/45-ml-math/50-data-hypothesis-generalization.md",
+      "lesson_id": "ml-math/data-hypothesis-generalization",
+      "sha256": "54463a11000e0fb3b78cae7301328abf5a06d097bc68c7549f60b554705e9984",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；期望/经验风险及同分布假设正确。实验把无截断高斯当作平方损失样本，实际产生负数，违反损失定义；无偏性也不表示每个种子下平均和极差必单调。",
+      "checked_claims": [
+        "R=E[L]、Rhat样本均值，固定f的无偏性须相对抽样机制",
+        "有限总体无放回均值期望是袋内均值，不自动恰为设定48",
+        "平方损失非负，高斯随机变量支持全实线"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Cross-validation",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+          "supports": "训练/验证/测试分工、折内预处理与评估选择偏差"
+        },
+        {
+          "title": "scikit-learn官方用户指南：Metrics and scoring",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics",
+          "supports": "均值/中位数对应损失，P/R/F1公式与零分母边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "按种子2026重建原bag并检查最小值/总体均值。",
+          "result": "min(bag)=-27.13070936818076；总体均值48.27376234801765；因此该袋不是合法单件平方损失表。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+          "result": "n=  4: 平均 47.7 | 落差 55.8\nn= 16: 平均 47.9 | 落差 29.6\nn=100: 平均 48.1 | 落差 8.3"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 118,
+          "claim": "bag = [random.gauss(48, 20) for _ in range(600)]",
+          "reason": "注释声明为平方损失，但非退化正态会产生负值；本种子实际出现-27.13。",
+          "suggestion": "从真实误差平方生成非负袋，或明确这是可正可负统计量并同步改场景/风险叙述。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/55-l1l2-regularization-sparsity.md",
+      "lesson_id": "ml-math/l1l2-regularization-sparsity",
+      "sha256": "8c19c54a1fa0c7ad4d4b427243d71fc198c7f5d581f4425e6c532bbdf42d1286",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "verified",
+      "summary": "已读全文；惩罚目标、岭闭式5/(5+2λ)、L1阈值5与近端软阈值例均核对正确。剥离绘图语句实跑网格扫描和共线特征例，全部课内读数一致；一般L2“通常不为零”在直觉段已有范围限定。",
+      "checked_claims": [
+        "MSE前系数确定惩罚导数中的2，w=5/(5+2λ)",
+        "一维L1对应w=max(1-λ/5,0)",
+        "1/2(z-w)²+λ|w|的近端解为soft threshold"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Linear Models",
+          "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+          "supports": "最小二乘、岭、Lasso、逻辑回归目标与满秩条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "只移除绘图调用，保留原676点权重网格。",
+          "result": "L1 λ=.5,1,2均返回(1.95,0)，λ4返回(1.82,0)；L2 λ.5/1为(1.04,.91)，λ4为(.78,.78)；共线b=.5a、λ1仍(1.95,0)。"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/45-ml-math/60-naive-bayes.md",
+      "lesson_id": "ml-math/naive-bayes",
+      "sha256": "a3eb1c1b1f1cb0f8a5deaccfb5605f3603ab9d809ca1f8aa9718747b34405a2d",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；条件独立乘积、取对数与加性平滑和对称邮件例实跑正确。快问称全生词必退化先验，未区分OOV忽略、Bernoulli缺词证据及类别分母差异，结论不成立。",
+      "checked_claims": [
+        "NB需给定类别条件独立，不能只假设边际独立",
+        "离散平滑(count+α)/(Nc+αV)且α1为Laplace",
+        "玩具两类未归一后验各0.09375、严格>平局判正常"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Naive Bayes",
+          "url": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+          "supports": "条件独立、离散平滑以及Bernoulli特征缺失仍贡献似然"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "用当前加性平滑公式，两个全新类别特征均计数0、V3、α1；类样本10与2。",
+          "result": "大类未归一分数=(10/12)/13²≈0.004931，小类=(2/12)/5²≈0.006667，平滑后反判小类，不能说只依赖先验。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第118行；单块限7秒），滑块按默认值。",
+          "result": "P(垃圾) 未归一化: 0.09375\nP(正常) 未归一化: 0.09375\n判定: 正常"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 170,
+          "claim": "各特征贡献近似相同，后验退化为先验之比",
+          "reason": "平滑概率分母含各类样本数，生词似然不必相同；本课Bernoulli模型全0也有类别相关缺词证据。只有明确忽略所有OOV且无其他特征时才能只留先验。",
+          "suggestion": "说明所用文本事件模型、OOV处理规则；将正确答案限定为特征向量无有效事件的MultinomialNB。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/62-knn.md",
+      "lesson_id": "ml-math/knn",
+      "sha256": "79879f6ce6cfc5b4871300b68bd9cc2d2f4e06b4a9bdd77590158fcf3eab217d",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；KNN距离/投票、示例稳定排序的红红蓝输出实跑一致。高维选读对位于立方体角点的球体积漏2^-d，且称欧氏最近距离趋1错误；无条件“任何点距离相近”也需分布假设。",
+      "checked_claims": [
+        "最近K投票依赖距离与等距边界的tie规则",
+        "本例B/C等距且A/D/E等距，代码稳定排序保证所报标签",
+        "角点原点处r≤1球与[0,1]^d交集仅占整球2^-d"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Nearest Neighbors",
+          "url": "https://scikit-learn.org/stable/modules/neighbors.html",
+          "supports": "KNN投票、距离尺度及等距邻居依赖输入次序"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "用d=1、n均匀[0,1]检验给定Er_min^d公式。",
+          "result": "真实E[min U]=1/(n+1)≈1/n；课文V1=2给1/(2n)，少角点因子2。一般小球体积为Vd r^d/2^d；固定n大d时典型欧氏距离量级sqrt(d/3)，不趋1。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+          "result": "K=1: 判定为 红\nK=3: 判定为 红\nK=5: 判定为 蓝"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 219,
+          "claim": "E[r_{\\min}^d]\\approx\\frac{1}{n}\\cdot\\frac{1}{V_d}",
+          "reason": "查询点在原点角落，球体积只有正象限部分，公式漏2^d；近似还要求最近半径在不截其他边界的小球范围。",
+          "suggestion": "补角点因子/边界前提，或用内部点小球渐近；用相对距离集中解释高维而非绝对距离趋1。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/65-calibration-decision-boundary.md",
+      "lesson_id": "ml-math/calibration-decision-boundary",
+      "sha256": "e847f1b7faa2f321a088e7ef76f08c3ece2e1463f42149d2a0f2047f7b326366",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；阈值logit换算、可靠性/Brier与过度自信五档例数值正确。Platt参数拟合被说成线性回归，实际是Bernoulli逻辑回归最大似然。",
+      "checked_claims": [
+        "τ边界logit(τ)，τ.8给ln4、τ.9给ln9",
+        "Brier同时反映可靠性与区分度，不能单独当校准指标",
+        "五档右端实测105/130、预测σ3、差-0.1448818"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Probability calibration",
+          "url": "https://scikit-learn.org/stable/modules/calibration.html",
+          "supports": "可靠性图坐标、Brier分解和Platt最大似然逻辑模型"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐项对照官方Platt sigmoid校准模型。",
+          "result": "A/B以独立校准数据的Bernoulli最大似然拟合；不是第20课平方损失线性回归。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 211,
+          "claim": "拟合两参数是线性回归的老活（第 20 课）",
+          "reason": "线性logit预测子不代表用最小二乘线性回归拟合；Platt拟合要最小化二元交叉熵。",
+          "suggestion": "改为第30课逻辑回归，以模型分数为单特征并使用独立校准集。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/67-kmeans.md",
+      "lesson_id": "ml-math/kmeans",
+      "sha256": "58f81a6d942695d9941e1970971cf6dc4327ef1f6a7fe5d9e6543b52d016ff1c",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文；SSE、Lloyd两步非增与给定6点分组/中心/SSE实跑一致。手算首轮E其实等距，文中误称更近，但归簇2仍可作为tie规则；kmeans++纯随机最坏O(K)界和小方差GMM极限仍待原论文核查。",
+      "checked_claims": [
+        "SSE目标固定分配时由均值极小，固定中心时由最近中心极小",
+        "最终两中心(1.25,1.25)、(6.125,4.125)，SSE24.625",
+        "并列时需一致tie规则，空簇需专门处置"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：K-means",
+          "url": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
+          "supports": "SSE目标、Lloyd更新及初始化/局部收敛"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "复算E(5,5.5)到初始中心(1,1)/(9,1)。",
+          "result": "两边平方距离均16+20.25=36.25，E并非严格更近第二中心；选择第二中心合法，故不把最终SSE误报为错。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第110行；单块限7秒），滑块按默认值。",
+          "result": "第 2 轮收敛\n簇 1: 中心=(6.12, 4.12), 成员=['(5, 5)', '(5.5, 5)', '(5, 5.5)', '(9, 1)']\n簇 2: 中心=(1.25, 1.25), 成员=['(1, 1)', '(1.5, 1.5)']\nSSE = 24.63"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 81,
+          "claim": "$D,E$ 离 $\\mu_2$ 更近",
+          "reason": "D更近，但E因x=5也等距；本例明确C tie规则但未说明E同样并列。更广泛初始化近似界本次尚未抓原论文验证。",
+          "suggestion": "把C,E统一注明等距归第二中心；补kmeans++定理来源/条件。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/70-decision-trees-ensembles.md",
+      "lesson_id": "ml-math/decision-trees-ensembles",
+      "sha256": "506764f47e85c65a8c7aa3e6dec9adae649ec6ced137dff14fb96e94cb65b54b",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；熵/基尼公式、两手算与示例分裂正确；按正文要求先跑实验2再实验3，十五棵投票输出吻合，独立进程缺gini并非课程错误。熵与基尼几乎同判的绝对误区反驳仍错误，存在小型反例。",
+      "checked_claims": [
+        "增益需按子节点样本数加权，H.6≈.971、甲增益≈.256",
+        "基尼1-Σp²是有放回抽取异类概率",
+        "bagging降低相关错误的方差，树间无条件仍可相关；GBDT一般拟合负梯度"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Decision Trees",
+          "url": "https://scikit-learn.org/stable/modules/tree.html#mathematical-formulation",
+          "supports": "熵/基尼分别计算的分裂准则及剪枝"
+        },
+        {
+          "title": "scikit-learn官方用户指南：Ensembles",
+          "url": "https://scikit-learn.org/stable/modules/ensemble.html#forest",
+          "supports": "bagging去相关与boosting负梯度而非一般残差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "穷举8样本2正例的两个合法二元划分。",
+          "result": "划分A：左4全负、右4含2正，子熵.5、基尼.25；划分B：左7含1正、右1为正，子熵.517714、基尼.214286。熵选A、基尼选B，裁决可以不同。"
+        },
+        {
+          "kind": "code",
+          "description": "按课文顺序共享gini运行两块。",
+          "result": "单树最佳.0833/均值.1389/最差.25，投票.0833333；与课文相符。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第102行；单块限7秒），滑块按默认值。",
+          "result": "父节点基尼: 0.5\n最优刀: 特征 0 阈值 3.0 加权基尼 0.0"
+        },
+        {
+          "kind": "code",
+          "description": "尝试运行原文示例第2块。",
+          "result": "{'block': 2, 'line': 148, 'exit': 1, 'stdout': '', 'stderr': 'Traceback (most recent call last):\\n  File \"<string>\", line 27, in <module>\\n    thr = fit_stump(bag)\\n  File \"<string>\", line 15, in fit_stump\\n    w = (len(left) * gini(sum(r[1] for r in left), len(left))\\n                     ^^^^\\nNameError: name \\'gini\\' is not defined\\n', 'seconds': 0.285}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 206,
+          "claim": "差别在计算成本与理论出身，不在裁决结果",
+          "reason": "两种非线性纯度对候选子分布加权后并不保序；已有8样本反例反向选刀。",
+          "suggestion": "改为“常给出相似结果，但可以选择不同切分”，保留各自公式。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/75-kernel-svm-margin.md",
+      "lesson_id": "ml-math/kernel-svm-margin",
+      "sha256": "05157dc4f08908eeee1d735a8beb5fc77ddc355b587c9e8bf957eef8a755591a",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；硬间隔几何、核映射与平方特征示例正确并复算。对偶只写目标却漏全部约束，不能作为等价优化问题；删支持向量必搬边界也过强。",
+      "checked_claims": [
+        "硬间隔可分时min||w||²/2配y_i(w·x_i+b)≥1",
+        "对偶还必须α_i≥0和Σα_i y_i=0，软间隔另α_i≤C",
+        "二维二次多项式核与六维显式映射内积一致"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Support Vector Machines",
+          "url": "https://scikit-learn.org/stable/modules/svm.html",
+          "supports": "SVM原/对偶目标、非负与平衡约束、核映射"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "取两点x=-2/+2、y=-1/+1。",
+          "result": "若缺α≥0，沿α1=t、α2=-t使w=0、目标0产生不对应可行乘子的点；若只漏Σαy约束则优化不再由自由b消元得到。完整约束由拉格朗日对b平稳性和乘子非负性共同产生。"
+        },
+        {
+          "kind": "code",
+          "description": "移除绘图后运行原圆环特征算例。",
+          "result": "x横阈值错3，z=x²+y²在1.815阈值错0。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 57,
+          "claim": "\\max_{\\alpha}\\ \\sum_i \\alpha_i-\\frac12\\sum_i\\sum_j \\alpha_i\\alpha_j y_i y_j\\,\\langle x_i,x_j\\rangle",
+          "reason": "作为“它的对偶形式”的完整公式缺α_i≥0和Σα_i y_i=0；正文后续没有补足，无法定义正确SVM对偶。",
+          "suggestion": "公式后补硬间隔约束α≥0、yᵀα=0；讲软间隔时另补上界C。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/85-cross-validation-metrics.md",
+      "lesson_id": "ml-math/cross-validation-metrics",
+      "sha256": "b823a9f4e3a99fb88b194d89dec934a36ba13868fa92ec082e65131092f0846c",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；k折均值、混淆矩阵与F1计算正确，5折脚本实际acc.760/F1.725。将最差折当部署下限保险/承诺书没有统计保证，必须修正。",
+      "checked_claims": [
+        "P=TP/(TP+FP)、R=TP/(TP+FN)、F1=2TP/(2TP+FP+FN)",
+        "12/9/4/25给acc.74、P.5714、R.75、F1.64865",
+        "CV模型选择仍须独立最终测试或嵌套评估，折间并非独立新部署"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Cross-validation",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+          "supports": "训练/验证/测试分工、折内预处理与评估选择偏差"
+        },
+        {
+          "title": "scikit-learn官方用户指南：Metrics and scoring",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics",
+          "supports": "均值/中位数对应损失，P/R/F1公式与零分母边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "固定一次5折样本，未来抽样可遇全为错误区域的样本。",
+          "result": "观察的最差F1=.5并不构成未来F1≥.5的保证；有限折极小值不是置信下界，也不能控制分布漂移。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第94行；单块限7秒），滑块按默认值。",
+          "result": "fold0: cut=+0.15 acc=0.80 P=0.67 R=1.00 F1=0.80\nfold1: cut=+0.80 acc=0.80 P=0.67 R=1.00 F1=0.80\nfold2: cut=+0.15 acc=0.80 P=0.50 R=1.00 F1=0.67\nfold3: cut=+0.80 acc=0.60 P=1.00 R=0.33 F1=0.50\nfold4: cut=+0.80 acc=0.80 P=1.00 R=0.75 F1=0.86\nmean: acc=0.760 F1=0.725\nworst-fold F1=0.500"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 36,
+          "claim": "最差折当下限保险",
+          "reason": "没有概率水平、区间构造或部署条件支持；CV最差折是描述性结果，不能作为未来表现下限。",
+          "suggestion": "称“最差折是稳定性诊断”，需要保守结论时说明置信区间/重采样及分布假设。"
+        }
+      ]
+    },
+    {
+      "file": "docs/45-ml-math/90-gaussian-process.md",
+      "lesson_id": "ml-math/gaussian-process",
+      "sha256": "582c388ecae2d9cd4b49dd013bd839e4fa461ab807afee3ca7c05d1c48b33d66",
+      "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文；GP有限维联合高斯定义、零均值回归与单点/9点数值均核对一致。Matérn被误说成多项式尾衰减，核合法性又被误定为常对角和距离单调，均需修正。",
+      "checked_claims": [
+        "零均值、独立高斯噪声时μ=kᵀ(K+σn²I)^-1y，latent方差为核减条件二次项",
+        "固定核超参数下后验方差不显式依赖y；经验优化超参数后会间接依赖",
+        "合法核必要的是任意Gram矩阵PSD，线性核和周期核可非恒定对角/非单调"
+      ],
+      "sources": [
+        {
+          "title": "scikit-learn官方用户指南：Gaussian Processes",
+          "url": "https://scikit-learn.org/stable/modules/gaussian_process.html",
+          "supports": "GP、RBF/Matérn公式、核合法性与后验计算"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "核对官方Matérn-3/2和DotProduct/周期核原式。",
+          "result": "Matérn3/2=(1+sqrt3 r/l)exp(-sqrt3 r/l)，是多项式乘指数而非多项式尾；线性核k(x,x′)=x·x′合法且k(x,x)=||x||²不恒定。"
+        },
+        {
+          "kind": "code",
+          "description": "受限运行原文 Python 示例第1块（原文第116行；单块限7秒），滑块按默认值。",
+          "result": "-5.0 0.009 0.999\n-2.5 -0.535 0.197\n-0.1 0.088 0.088\n1.9 0.968 0.115\n4.5 -0.123 0.969"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 43,
+          "claim": "Matérn 核说：相似度按多项式衰减",
+          "reason": "本课公式本身含指数项，固定ν下Matérn在大距离为指数尾乘多项式，不是纯多项式衰减。",
+          "suggestion": "改为“比RBF的平方指数尾更慢的指数衰减，并可调可微性”。"
+        },
+        {
+          "severity": "error",
+          "line": 232,
+          "claim": "核函数要同时满足\"对角为常数、随距离单调衰减\"",
+          "reason": "这是本课特定平稳径向核的性质，非合法核必要条件；官方给出合法DotProduct和周期核直接反例。",
+          "suggestion": "改为“本例RBF应有这两个性质；一般合法核要求对称PSD”。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "automata/subset-construction",
+  "file": "docs/31-automata/45-subset-construction.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:51:45.900817+00:00",
+  "summary": "全文已读；起点ε闭包、move后ε闭包、接受子集与F相交及2^|Q|上界一致；示例四个可达子集由转移逐个核对，程序实跑。",
+  "checked_claims": [
+    "D状态为2^Q；初态E({q0})；接受当S∩F非空",
+    "例可达{S},{S,A},{S,F},{S,A,F}四种",
+    "任一时刻D状态等于NFA所有可达落点，归纳保语言"
+  ],
+  "sources": [
+    {
+      "title": "ODU CS390, Nondeterministic Finite Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/nfa/",
+      "supports": "存在接受语义、ε闭包、子集构造与指数状态上界"
+    },
+    {
+      "title": "Cornell CS4120, Automating Lexical Analysis",
+      "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+      "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行子集一步与接受检查",
+      "result": "S读a=SA,b=S；SA读a=SAF,b=SF；S/SF/AF接受False/True/True"
+    }
+  ],
+  "issues": []
+}

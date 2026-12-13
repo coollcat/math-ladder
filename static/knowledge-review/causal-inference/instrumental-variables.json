@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "causal-inference/instrumental-variables",
+  "file": "docs/42-causal-inference/85-instrumental-variables.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+  "summary": "已读全文；16人示例的天真差4与Wald=2已实跑。正式定义漏掉工具外生性，且LATE解释漏掉单调性；咖啡馆密度测验不能据现有条件保证工具有效。",
+  "checked_claims": [
+    "Wald分子是指派对结果的差、分母是指派对处理的差",
+    "玩具模型满足Z独立U、排除限制与单调性，故例题结果2有效",
+    "一般工具定义还需外生性；把Wald解释为依从者效应还需无反向依从者"
+  ],
+  "sources": [
+    {
+      "title": "Pearl (2010), An Introduction to Causal Inference, §5.3 equations 40–41",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+      "supports": "工具变量排除限制与Z独立潜在结果/依从类型是不同假设"
+    },
+    {
+      "title": "UC Davis What If lecture notes, Chapter 16",
+      "url": "https://morrison-lab.github.io/win/chapters/16-instrumental-variable-estimation.html",
+      "supports": "三个工具条件以及同质性或单调性作为额外识别条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对正式条件表、Wald因果解释和工具变量测验。",
+      "result": "当前条件表只有相关性/排他性，缺外生性；例题本身额外设定随机Z和X=U∨Z，因此示例算式成立但不足以证明一般两条件定理。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第90行；单块限7秒），滑块按默认值。",
+      "result": "天真对比: 4.0\nWald: 2.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 47,
+      "claim": "变量 $Z$ 要当好 $X{\\to}Y$ 的工具变量，须满足两条",
+      "reason": "还需Z与结果的未测共同原因/潜在结果独立；仅相关性和排除直接作用不能排除Z←U→Y。Wald=LATE另需单调性，当前正式段未列。",
+      "suggestion": "列相关性、外生性、排除限制；单列单调性与一致性/无干扰后解释LATE，常数效应模型则说明同质性。"
+    },
+    {
+      "severity": "error",
+      "line": 123,
+      "claim": "所在城市咖啡馆门店密度，它只通过影响购买便利性改变饮用量 [*]",
+      "reason": "即使只通过饮用量产生因果作用，密度仍可能与收入、健康服务、城市生活方式等结果共同原因相关；这条说明没有外生性，不能判定有效工具。",
+      "suggestion": "把答案改为有明确随机化/外生指派的供应冲击，或把问题改为“候选工具但须论证外生性”。"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "combinatorics/binomial-pascal",
+  "file": "docs/28-combinatorics/60-binomial-pascal.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:51:53.429676+00:00",
+  "summary": "全文已读；二项式展开、递推、对称、行和、单峰与hockey-stick公式已核对；主Python输出吻合。将贾宪三角写为“两百年前”与同课1050年的记载矛盾。图形未运行。",
+  "checked_claims": [
+    "(a+b)^n=ΣC(n,k)a^(n−k)b^k（非负整数n）",
+    "C(7,3)=35；第5行1,5,10,10,5,1和32",
+    "Σ_(i=r)^n C(i,r)=C(n+1,r+1)"
+  ],
+  "sources": [
+    {
+      "title": "Grassl & Levin, Pascal’s Triangle and Binomial Coefficients",
+      "url": "https://discrete.openmathbooks.org/more/mdm/sec_counting-binom.html",
+      "supports": "组合数、二项式系数、帕斯卡递推与子集解释"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行杨辉三角程序与初始分母错误练习",
+      "result": "输出[1,5,10,10,5,1]/True；初始练习140，正确35"
+    },
+    {
+      "kind": "calculation",
+      "description": "核对同课历史时间自洽性",
+      "result": "第49行写贾宪约1050年，与第114行“两百年前”相差约八百年"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 114,
+      "claim": "两百年前的贾宪三角",
+      "reason": "同课第49行约1050年；贾宪三角距今约千年，“两百年前”明显错误。",
+      "suggestion": "改成近千年前的贾宪三角，或删具体年数。"
+    }
+  ]
+}

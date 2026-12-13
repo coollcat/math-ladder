@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/logistic-regression",
+  "file": "docs/45-ml-math/30-logistic-regression.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；sigmoid、Bernoulli交叉熵/MLE、0.5阈值以及(p-y)x梯度已与官方数学定义核对，给定有限范围示例输出吻合。程序只用于课内有限logit，不宣称极端浮点数稳健。",
+  "checked_claims": [
+    "p=σ(wx+b)且logit=p对数几率",
+    "L=-ylnp-(1-y)ln(1-p)是Bernoulli负对数似然",
+    "∂L/∂w=(p-y)x，平方损失额外带σ′"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：Linear Models",
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+      "supports": "最小二乘、岭、Lasso、逻辑回归目标与满秩条件"
+    },
+    {
+      "title": "scikit-learn官方用户指南：Probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "supports": "可靠性图坐标、Brier分解和Platt最大似然逻辑模型"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "核对t=1的概率与损失、t=-1的常数模型。",
+      "result": "σ(1)=0.7310586；正损失0.3132617、负损失1.3132617；σ(-1)=0.2689414。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第99行；单块限7秒），滑块按默认值。",
+      "result": "0.731\n0.313\n1.313\n0.693"
+    }
+  ],
+  "issues": []
+}

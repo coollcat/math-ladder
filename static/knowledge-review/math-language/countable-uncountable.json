@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "math-language/countable-uncountable",
+  "file": "docs/18-math-language/65-countable-uncountable.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:26.776953+00:00",
+  "summary": "已读全文及作者官方证明教材可数性章节；Z/Q可数、对角线与配对函数核心正确，练习实跑一致。错误：把一可数一不可数称为严格更大基数的唯一情形；代数数和有限根论证缺非零多项式限制。",
+  "checked_claims": [
+    "可数包括有限或与N双射；Z与Q可数无穷",
+    "对角线选5/6避免十进制双重表示，可证[0,1]不可数",
+    "N×N可数；非零整系数多项式集合可数且各自有限根"
+  ],
+  "sources": [
+    {
+      "title": "Richard Hammack — Book of Proof 3e",
+      "url": "https://richardhammack.github.io/BookOfProof/Main.pdf",
+      "supports": "已下载1841432字节PDF并提取正文；读§5.3数学写作、§14.2可数性及良序原理"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行整数枚举、对角线模拟、既约有理枚举及修复奇数公式",
+      "result": "十个对角线见证均True；奇数练习1/3/5/7/9"
+    },
+    {
+      "kind": "counterexample",
+      "description": "用Cantor幂集定理比较不可数集合A和P(A)",
+      "result": "R与P(R)均不可数而|R|<|P(R)|；把R经r↦{r}嵌入P(R)，其像A为不可数真子集且严格小于不可数B=P(R)"
+    },
+    {
+      "kind": "counterexample",
+      "description": "零整系数多项式p(x)=0",
+      "result": "每个实/复数均为其根，因此若包括零多项式，所有根集合不是代数数可数集"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 242,
+      "claim": "能推出严格小于的真子集只有一种情形：一边可数、一边不可数",
+      "reason": "Cantor定理对任意集合A都有|A|<|P(A)|，包括不可数A；两边都不可数照样可严格更大。",
+      "suggestion": "删除“只有一种”，改为“一个常见的充分情形”；可补幂集给出更大无穷。"
+    },
+    {
+      "severity": "error",
+      "line": 231,
+      "claim": "每个多项式只有有限个根",
+      "reason": "零多项式在所有点为零，有无穷多个根。代数数定义必须限定非零整系数多项式，否则集合就是全体数。",
+      "suggestion": "在首次代数数定义、测验和证明中统一加“非零整系数多项式”。"
+    }
+  ]
+}

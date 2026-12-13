@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/tensors-einsum",
+  "file": "docs/21-linear-algebra-advanced/125-tensors-einsum.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "数组/张量教学边界及矩阵乘、内积、迹、注意力得分数值正确；把重复标签等同压缩的规则未区分NumPy显式模式。",
+  "checked_claims": [
+    "ij,jk->ik矩阵乘输出[[2,3],[1,1]]",
+    "内积10、迹7",
+    "ij,kj->ik为QKᵀ的逐行互点"
+  ],
+  "sources": [
+    {
+      "title": "NumPy 官方文档 numpy.einsum",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.einsum.html",
+      "supports": "显式模式由箭头后标签决定保留/求和；可强制求和或禁用重复下标求和；隐式模式按字母排列输出轴"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "ij,jk->ik矩阵乘输出[[2,3],[1,1]]; 内积10、迹7; ij,kj->ik为QKᵀ的逐行互点"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L109: [[2, 3], [1, 1]]\n10\n7"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 65,
+      "claim": "**重复标签=压缩**",
+      "reason": "显式模式重复标签可保留，如ij,ij->i中的i重复仍保留；单次标签也可被求和，如i->。官方文档明确箭头输出控制求和。",
+      "suggestion": "表述为显式模式中不出现在输出的标签求和，重复标签用于轴对齐；隐式模式再单独解释。"
+    }
+  ]
+}

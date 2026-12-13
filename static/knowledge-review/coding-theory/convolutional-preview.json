@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "coding-theory/convolutional-preview",
+  "file": "docs/35-coding-theory/60-convolutional-preview.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T17:50:08.783646+00:00",
+  "summary": "已读全文，核对带一位记忆的[1,1+D]前馈编码器、初始状态、输出与终止位；定位Viterbi为全路径累计代价。",
+  "checked_claims": [
+    "c_j=(u_j,u_j XOR u_(j-1))，u0=0",
+    "101→11,01,11；加终止0再输出01",
+    "未终止L输入2L输出，名义码率1/2"
+  ],
+  "sources": [
+    {
+      "title": "Komm — ConvolutionalCode 官方文档",
+      "url": "https://komm.dev/ref/ConvolutionalCode/",
+      "supports": "已抓取；二元卷积编码器的前馈多项式、状态表示、输入输出数与终止状态。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+      "result": "Komm官方状态空间定义与本课相符；本课明确区分补终止位的额外输出，代码与手算一致。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+      "result": "L86 python: input  = [1, 0, 1]\noutput = [1, 1, 0, 1, 1, 1]\nstate  = 1；L120 exercise: output=[1, 0, 0, 0, 1, 0]\nfinal_state=1；L145 python: output=[1, 1, 0, 1, 1, 1]\nfinal_state=1"
+    }
+  ],
+  "issues": []
+}

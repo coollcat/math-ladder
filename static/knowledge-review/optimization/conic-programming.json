@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "optimization/conic-programming",
+  "file": "docs/43-optimization/93-conic-programming.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+  "summary": "已读全文；凸锥/Fenchel基本定义与三角形SDP上界2.25正确，代码吻合。最重要错误是正对偶锥约定下指示函数共轭应是负对偶锥的指示函数，正文正号错误；后续Fenchel代入还漏线性目标和等式指示。",
+  "checked_claims": [
+    "K*用非负内积定义；支持函数sup_{x∈K}yᵀx仅在y∈-K*有限",
+    "三角形Y=1.5I-0.5J的特征值0、1.5、1.5，SDP值2.25",
+    "Fenchel对偶max -f*(-Aᵀy)-g*(y)的符号正确"
+  ],
+  "sources": [
+    {
+      "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "K=R+，取y=1∈K*。",
+      "result": "δ_K*(1)=sup_{x≥0}x=+∞，而原文δ_K*(1)=0；y=-1时真实共轭0。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第128行；单块限7秒），滑块按默认值。",
+      "result": "精确最优割值: 2.0\nSDP 松弛上界: 2.25\n随机取整平均割值: 2.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 223,
+      "claim": "=\\delta_{K^*}(y)",
+      "reason": "=δ_{K*}与本课正对偶锥定义冲突，应为δ_{-K*}。",
+      "suggestion": "改为δ_{-K*}(y)，同步调整推导符号。"
+    },
+    {
+      "severity": "error",
+      "line": 225,
+      "claim": "把锥规划写成 $f(x)=\\delta_K(x)$、$g(z)=0$",
+      "reason": "这给出min δ_K(x)，丢失cᵀx目标与Ax=b的约束；g恒0不能表达等式。",
+      "suggestion": "使用f(x)=cᵀx+δ_K(x)、g(z)=δ_{ {b} }(z)，推导max bᵀy且c-Aᵀy∈K*。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "radio/radio-wave",
+  "file": "docs/63-radio-wireless/10-radio-wave.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:33.681684+00:00",
+  "summary": "已全文读取，核对c=fλ、MHz换算、月地光时和练习答案；官方法规原文与选读的无条件执照门槛冲突；绘图因本机缺matplotlib未执行。",
+  "checked_claims": [
+    "真空中λ=c/f，2437MHz约12.31cm；2450MHz练习取整12cm。",
+    "月地384000km单程光时1.28s。",
+    "2021年129号第五条台站执照条件需同时满足室外部署及相应功率门槛。"
+  ],
+  "sources": [
+    {
+      "title": "Tse & Viswanath, Fundamentals of Wireless Communication, Chapter 2",
+      "url": "https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter2.pdf",
+      "supports": "已下载原PDF并pdftotext，核对自由空间衰减、多径叠加、时延/多普勒扩展、Clarke相关函数及阴影模型。"
+    },
+    {
+      "title": "工信部无〔2021〕129号，2400MHz、5100MHz和5800MHz频段无线电管理通知",
+      "url": "https://www.miit.gov.cn/jgsj/wgj/wjfb/art/2021/art_58b24430cb93476fb18a51fe7a350b61.html",
+      "supports": "已抓取官方通知全文；第五条要求同时满足室外部署与2400MHz EIRP>20dBm等条件才申请台站执照，不是无条件20dBm门槛。附件PDF未成功提取，不据其判定。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑非绘图代码与单位复算",
+      "result": "常见频段波长300/33/19/12/12/9cm；月地1.28s；900MHz输出33cm。"
+    },
+    {
+      "kind": "source",
+      "description": "逐项对读工信部第五条",
+      "result": "原文有“同时符合”及“部署于室外环境”；课文省略了室外条件。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 225,
+      "claim": "2021 年工信部通知进一步明确：2400 MHz 频段设备 EIRP 大于 20 dBm 需申请执照。你看，第 3 节那张表不只是物理，还是法律——下一课我们讲的天线增益，会直接决定你这台设备\"法律上允许喊多大声\"。",
+      "reason": "通知第五条的条件是室外部署且2400MHz EIRP>20dBm；此句遗漏室外部署条件，把部分室内设备错误纳入执照要求。",
+      "suggestion": "补上设备类别与室外部署条件，引用现行官方第五条。"
+    },
+    {
+      "severity": "error",
+      "line": 162,
+      "claim": "**误区三**：\"你以为波长是从公式背出来的数。\" 它有真实的几何身份：拿一把尺子对着天线附近的场分布量，相邻波峰间距就是它。12 厘米意味着比这小的障碍物主要反射它，比这大的才谈得上\"阻挡\"。",
+      "reason": "障碍物小于波长时一般不能概括为主要反射；散射/绕射还取决于形状、材料及尺寸，现句会颠倒尺寸直觉。",
+      "suggestion": "改为障碍物尺寸相对波长影响绕射/散射，删去“小的主要反射”的绝对说法。"
+    }
+  ]
+}

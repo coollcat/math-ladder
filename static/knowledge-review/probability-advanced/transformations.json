@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/transformations",
+  "file": "docs/36-probability-advanced/75-transformations-of-rv.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.809815+00:00",
+  "summary": "已读全文，核对离散像概率合并、CDF法、单调/多支密度换元、负对数及平方例题；结尾“任何仿射仍均匀”漏非零斜率。",
+  "checked_claims": [
+    "pY(y)=Σ_{g(x)=y}pX(x)",
+    "可逆密度换元乘反函数导数绝对值",
+    "U[-1,1]平方密度1/(2√y)，U[0,1]负log为Exp(1)",
+    "a=0仿射把连续分布压成点质量"
+  ],
+  "sources": [
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "MIT§4.1线性密度变换明确a≠0；本课末尾遗漏导致常数变换误判。数值平方积分实际为0.9970，是可预期中点误差。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L97 python: 1.0\n0.3679 0.3679；L123 python: 0.997；L149 exercise: 0.3333\n0.2929 0.7500；L175 py: 0.5000 0.5000"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise\": [\"0.3333\", \"0.5000 0.5000\"], \"zero_slope_uniform_transform\": \"0*U=0 is point mass, not continuous uniform\"}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 215,
+      "claim": "均匀过任何仿射仍是均匀",
+      "reason": "仿射aX+b在a=0时为点质量δ_b，不能套连续均匀密度；MIT明确非零斜率。",
+      "suggestion": "写“非退化仿射(a≠0)后仍为相应区间均匀；a=0是退化常数”。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "coding-theory/redundancy-detection",
+  "file": "docs/35-coding-theory/15-redundancy-detection.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T17:50:08.771937+00:00",
+  "summary": "已读全文，核对二元块码的k/n码率、冗余位数、检错纠错区别及三方案例题；未验证器件工程叙述。",
+  "checked_claims": [
+    "码率R=k/n，冗余位n-k",
+    "偶校验检奇数错，三重复码保证纠一错",
+    "4/16=0.25，16-4=12"
+  ],
+  "sources": [
+    {
+      "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+      "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+      "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+    },
+    {
+      "title": "David MacKay — Repetition codes",
+      "url": "http://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html",
+      "supports": "已抓取教材正文；BSC上的模2噪声、三重复码多数表决与码率1/3。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+      "result": "CMU定义4及偶校验例1、重复码例3对应课文；练习解答数值一致。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+      "result": "L85 python: raw    = [1, 0, 1, 1] rate = 1.0\nparity = [1, 0, 1, 1, 1] rate = 0.8\ntriple = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1] rate = 0.3333333333333333；L118 exercise: rate=64\nextra=20；L144 py: rate=0.25\nextra=12"
+    }
+  ],
+  "issues": []
+}

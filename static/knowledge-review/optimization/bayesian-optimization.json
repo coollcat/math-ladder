@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "optimization/bayesian-optimization",
+  "file": "docs/43-optimization/98-bayesian-optimization.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+  "summary": "已读全文；EI/UCB定义、正态手算与候选网格数值已复算，GP后验是零均值且独立高斯噪声的标准式。零方差边界、噪声下incumbent选择和关于20维失效的硬阈值尚未充分覆盖，保留待核实。",
+  "checked_claims": [
+    "EI=E[(f-fbest)+]非负；正态情况下在σ>0给出正文闭式",
+    "EI手算A≈0.352467、B≈0.306895；UCBκ=2选B",
+    "网格示例EI在1.0、UCB在3.5取得最大"
+  ],
+  "sources": [
+    {
+      "title": "Agnihotri & Batra (2020), Exploring Bayesian Optimization",
+      "url": "https://distill.pub/2020/bayesian-optimization/",
+      "supports": "GP代理、EI/UCB采集函数及零方差边界"
+    },
+    {
+      "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "只移除绘图语句后运行原候选算法。",
+      "result": "EI选中1.0，EI值0.3；UCB选中3.5，UCB值2.0。"
+    },
+    {
+      "kind": "calculation",
+      "description": "用erf直接计算手算例及σ趋零极限。",
+      "result": "round(EI_A,3)=0.352；σ=0需单列max(μ-fbest,0)，原式z有除零边界。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 244,
+      "claim": "高维（比如 20 维以上）会迅速失效",
+      "reason": "不存在一般固定20维阈值，性能依赖核、有效维度和预算；原文对TPE/SMAC行为也尚未回到原论文逐项复核。",
+      "suggestion": "改为维度增加通常更难，给有条件的经验描述并补原来源；补σ=0与含噪EI处理。"
+    }
+  ]
+}

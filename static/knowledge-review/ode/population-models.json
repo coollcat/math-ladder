@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ode/population-models",
+  "file": "docs/22-ode-dynamics/80-population-models.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
+  "summary": "SIR方程、R0与阈值、LV守恒量及练习均实证核对；阈值永远小于1与由R0单独推公共卫生政策错误，峰值逐位宣称也有.0001差异。",
+  "checked_claims": [
+    "S+I+R守恒",
+    "I′=I(βS−γ)，阈值γ/β=1/R0",
+    "LV正平衡(q/η,α/δ)、首次积分",
+    "Euler60天峰.1586于21.9天，修正练习200/50/899/100"
+  ],
+  "sources": [
+    {
+      "title": "Cosma Shalizi, CMU 36-462/662 Epidemic Models",
+      "url": "https://stat.cmu.edu/~cshalizi/dm/20/lectures/special/epidemics.html",
+      "supports": "SIR三仓方程、R0=β/γ、易感阈值1/R0、单参数模型的限制"
+    },
+    {
+      "title": "Jiří Lebl, Notes on Diffy Qs §8.3 Applications of nonlinear systems",
+      "url": "https://jirka.org/diffyqs/html/nlinapps_section.html",
+      "supports": "LV正参数与正象限平衡、纯虚根仍须额外证明、首次积分与闭轨道"
+    },
+    {
+      "title": "Pellis et al., JRSS A 2022, Estimation of reproduction numbers in real time",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10100071/",
+      "supports": "引言/结论明确不能单凭再生数决定公共卫生措施，须结合当前疾病负担、趋势及多指标"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
+      "result": "S+I+R守恒；I′=I(βS−γ)，阈值γ/β=1/R0；LV正平衡(q/η,α/δ)、首次积分；Euler60天峰.1586于21.9天，修正练习200/50/899/100"
+    },
+    {
+      "kind": "code",
+      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
+      "result": "L107 example: 四天一帧的快照 = [(4.0, 0.97, 0.02), (8.0, 0.92, 0.04), (12.0, 0.83, 0.08), (16.0, 0.71, 0.12), (20.0, 0.56, 0.15), (24.0, 0.44, 0.15), (28.0, 0.35, 0.13), (32.0, 0.29, 0.1), (36.0, 0.26, 0.07), (40.0, 0.23, 0.04), (44.0, 0.22, 0.03), (48.0, 0.21, 0.02), (52.0, 0.21, 0.01), (56.0, 0.2, 0.01), (60.0, 0.2, 0.0)]\n峰值 I = 0.1586 出现在第 21.9 天；L147 example: 平衡点 = (2.0, 2.0)\n终点 = [3.657, 1.373]\n能量漂移 = 5.051514762044462e-14；L204 corrected_exercise: 200\n50\n899\n100"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 194,
+      "claim": "阈值永远小于 1",
+      "reason": "S*=1/R0仅R0>1时小于1；本课β=.4、γ=.5场景R0=.8，阈值1.25。",
+      "suggestion": "改为R0>1时群体免疫阈值非平凡，R0≤1时S*≥1且物理区间感染不增长。"
+    },
+    {
+      "severity": "error",
+      "line": 250,
+      "claim": "不加干预疫情也会自行熄灭，资源可以优先投给重症",
+      "reason": "R0<1只支持该模型传播衰减，未给当前病例数、病死/住院风险、医疗容量与控制措施背景，无法推出通用资源或干预决策。原论文明确需联合多指标。",
+      "suggestion": "改成纯模型判断感染者在固定参数SIR内单调衰减；删去由一个阈值直接推出具体防疫/资源决策。"
+    },
+    {
+      "severity": "warning",
+      "line": 97,
+      "claim": "逐位对得上",
+      "reason": "正文说Python峰值.1585；原Euler h=.02实跑为.1586，可能与交互更高阶算法有差异，尚未核对lab。",
+      "suggestion": "分别标注数值方法与近似精度，不宣称逐位一致。"
+    }
+  ]
+}

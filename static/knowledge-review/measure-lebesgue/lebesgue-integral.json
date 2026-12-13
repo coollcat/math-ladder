@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "lesson_id": "measure-lebesgue/lebesgue-integral",
+  "file": "docs/25-measure-lebesgue/40-lebesgue-integral.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:41:49.115678+00:00",
+  "summary": "全文审读，非负简单函数积分、一般非负函数的sup定义、有限/扩展积分边界、分层蛋糕公式及Dirichlet例题均核实；默认滑块和修复练习实跑吻合。",
+  "checked_claims": [
+    "非负简单函数积分Σa_iµ(E_i)，一般非负可测函数取所有简单下界积分的sup",
+    "变号函数定义扩展积分需正负部至少一项有限，有限可积需绝对可积",
+    "非负f的层蛋糕∫f=∫_0∞µ{f>t}dt",
+    "Dirichlet在[0,1]Lebesgue积分0但非Riemann可积；x²在[-2,2]层蛋糕值16/3"
+  ],
+  "sources": [
+    {
+      "title": "Princeton MAT425 §§2.5–2.7",
+      "url": "https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf",
+      "supports": "非负积分sup定义、简单函数积分、变号及可积性"
+    },
+    {
+      "title": "John K. Hunter：Measure Theory §§4.1–4.3",
+      "url": "https://math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf",
+      "supports": "简单/一般非负积分与正负部限制"
+    },
+    {
+      "title": "Mathlib MeasureTheory.Integral.Layercake（IISc托管文档）",
+      "url": "https://math.iisc.ac.in/~gadgil/proofs-and-programs-2023/doc/Mathlib/MeasureTheory/Integral/Layercake.html",
+      "supports": "非负可测函数的尾测度积分公式，严格与非严格超水平集版本"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对非负积分与层蛋糕的可测性及符号条件",
+      "result": "公式与两个来源一致；课程131行明确区分可测、非负扩展积分与变号积分边界"
+    },
+    {
+      "kind": "code",
+      "description": "注入课文声明N=10默认值后执行示例及修复练习",
+      "result": "示例0.45、0.55、0.5；练习0.45、0.55；与正文/判题一致"
+    }
+  ],
+  "issues": []
+}

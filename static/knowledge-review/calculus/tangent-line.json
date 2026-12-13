@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "lesson_id": "calculus/tangent-line",
+  "file": "docs/13-derivatives/47-tangent-line.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:25:59.725168+00:00",
+  "summary": "全文逐式核对点斜切线、过点与在点区别、三次切线计数、公切线判别式与范围；手算与参考代码一致，数值根扫描漏重根的边界原文已明确。",
+  "checked_claims": [
+    "切点t处线y=f(t)+f′(t)(x−t)，需有限导数",
+    "过(2,2)的三次曲线切线由(t−2)²(t+1)=0给两条9x−16与y2",
+    "g(t)=−2t³+6t²−6的极值−6、2划分1/2/3条",
+    "x²和−x²+4x−10公切线6x−9、−2x−1；两边切点匹配"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus 1 第3章核心公式",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-equations",
+      "supports": "导数给切线斜率与点斜方程"
+    },
+    {
+      "title": "OpenStax Calculus 1 §3.3 Differentiation Rules",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+      "supports": "切线方程的求导应用"
+    },
+    {
+      "title": "OpenStax Calculus 1 第4章核心概念",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-key-concepts",
+      "supports": "极值单调性支持过点切线数的代数计数"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "13-checks.json验证两个公切线判别式",
+      "result": "k6,b−9与k−2,b−1对第二抛物线判别式均0.0；接触点分别3/−1与−1/3"
+    },
+    {
+      "kind": "code",
+      "description": "原扫描与参考练习",
+      "result": "高度3/0/−7输出1/3/1；参考输出6 −9.0 0.0与−2 −1.0 0.0"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/13-derivatives-code.json",
+      "result": "L154: 切点 t = -1.0，切线 y = 0.0·x + (2.0)\n经过 P(2, 2)? True；L173: P(2, 3): 1 条切线\nP(2, 0): 3 条切线\nP(2, -7): 1 条切线；L213: 6 9.0 -72.0\n-2 1.0 -8.0；L234: 6 -9.0 0.0\n-2 -1.0 0.0"
+    }
+  ],
+  "issues": []
+}

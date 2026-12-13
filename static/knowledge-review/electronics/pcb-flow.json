@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/pcb-flow",
+  "file": "docs/68-electronics/180-pcb-flow.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.052494Z",
+  "summary": "全文已读；设计流程/ERC/DRC、回流、BOM代码与练习、铜线压降已核；“内层开窗加锡”不可制造，57mV占1.8V的比例错致容差判断错误。",
+  "checked_claims": [
+    "原理图连接与PCB几何不同；ERC/DRC只检测所配置规则，不能替代设计审查。",
+    "KiCad官方将外层阻焊开窗与铜层区分，开窗露铜只对可接触外层操作。",
+    "25mil×35µm×50mm铜线约.0378Ω，1.5A压降约56.7mV。",
+    "同一57mV在5V为1.14%，在1.8V为3.17%，容差判定应随电源改变。"
+  ],
+  "sources": [
+    {
+      "title": "KiCad 9 PCB Editor Reference Manual",
+      "url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html",
+      "supports": "已抓官方PCB Editor手册，说明铜层、阻焊层与外层track mask开窗，DRC与制板输出。"
+    },
+    {
+      "title": "Analog Devices: Driving Video Lines",
+      "url": "https://www.analog.com/en/resources/technical-articles/driving-video-lines.html",
+      "supports": "回流需连续参考平面，电气长度/寄生影响。"
+    },
+    {
+      "title": "OpenStax University Physics 2 §9.3 Resistivity and Resistance",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance",
+      "supports": "导体R=ρl/A和铜电阻率。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "把练习压降57mV分别除5V和1.8V。",
+      "result": "1.14%与3.1667%；后者已超过±3%的单侧预算，不能继续沿用1.1%。"
+    },
+    {
+      "kind": "source",
+      "description": "KiCad手册Editing track and via properties原文。",
+      "result": "“remove solder mask ... tracks on outer layers”；内部铜层被层压介质覆盖，阻焊开窗不会使其可焊。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第116行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=重复位号: ['R3', 'U1']\n缺封装: ['C2']\n唯一位号 6 个，共 8 条记录"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第169行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=R3"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 89,
+      "claim": "5. **更省面积的做法**：若板子空间紧张，可改用 2 oz 铜厚（线宽可减半），或把这条走在内层并**开窗露铜加锡**（加厚导体）；",
+      "reason": "普通层压多层板内层铜不能通过外表阻焊开窗露出并加锡；把外层工艺用于内层不可行。",
+      "suggestion": "改为外层开窗加锡/加铜条，或对内层使用加宽铺铜、增铜厚与并层过孔。"
+    },
+    {
+      "severity": "error",
+      "line": 192,
+      "claim": "5. **结论**：5 V 电源上掉 57 mV（1.1%）完全可接受；但若是 1.8 V 的核心电压，1.1% 也在典型 ±3% 容差内 ✓。",
+      "reason": "57mV/1.8V约3.17%，不是1.1%，并已略超过给出的±3%限值且尚未计其他误差。",
+      "suggestion": "重算低压百分比并结论为需更宽走线/更低阻抗或更完整预算。"
+    },
+    {
+      "severity": "warning",
+      "line": 77,
+      "claim": "3. **线宽按电流算**：1 oz 铜厚（35 µm）下，**10 mil（0.254 mm）约走 1 A**，且要留 50% 余量；",
+      "reason": "10mil/1A不具通用性，载流受温升、层位、散热、板厚等影响；线宽也不严格按电流线性。",
+      "suggestion": "将其标为指定工况的粗估，用IPC公式/经验证计算器校核温升。"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ode/chaos-bifurcation",
+  "file": "docs/22-ode-dynamics/70-chaos-bifurcation.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
+  "summary": "logistic不动点、稳定阈值、倍周期和周期窗口及实跑账本吻合；斐波那契数列收敛的回扣错误，普适性需注明映射光滑/临界点类别。",
+  "checked_claims": [
+    "x*=0与(r−1)/r",
+    "非零点1<r<3稳定、r=3翻倍",
+    "r=3.2稳定二周期约.513/.799",
+    "敏感性60代.881421/.315208、最大偏离.868"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.353J Lecture 24 Unimodal Maps Notes",
+      "url": "https://math.mit.edu/classes/18.353J/Lectures/Lecture24/UnimodalMapsNotes.txt",
+      "supports": "logistic不动点、倍周期r=3与1+sqrt6、Feigenbaum点3.5699、周期窗口"
+    },
+    {
+      "title": "Lehman, Leighton and Meyer, Mathematics for Computer Science §21.3 Linear Recurrences",
+      "url": "https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Mathematics_for_Computer_Science_(Lehman_Leighton_and_Meyer)/05%3A_Recurrences/21%3A_Recurrences/21.03%3A_Linear_Recurrences",
+      "supports": "Binet公式斐波那契数本身指数趋无穷，只有相邻项之比趋黄金比"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
+      "result": "x*=0与(r−1)/r；非零点1<r<3稳定、r=3翻倍；r=3.2稳定二周期约.513/.799；敏感性60代.881421/.315208、最大偏离.868"
+    },
+    {
+      "kind": "code",
+      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
+      "result": "L98 example: 2.5 [0.6, 0.6, 0.6, 0.6]\n2.8 [0.643, 0.643, 0.643, 0.643]\n3.1 [0.558, 0.765, 0.558, 0.765]\n3.2 [0.513, 0.799, 0.513, 0.799]\n3.5 [0.827, 0.501, 0.875, 0.383]\n3.55 [0.887, 0.355, 0.813, 0.54]\n3.83 [0.957, 0.156, 0.505, 0.957]\n3.9 [0.96, 0.151, 0.499, 0.975]；L124 example: 最大偏离 = 0.868；L167 corrected_exercise: 0.6875\n-1.2\n799\n513；L194 example: 0.6875\n-1.2\n799\n513"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 48,
+      "claim": "那里的序列乖巧收敛",
+      "reason": "斐波那契数本身F_n按黄金比指数增长而不收敛；相邻项之比才趋黄金比。",
+      "suggestion": "改为斐波那契递推规律可预测或相邻项之比收敛。"
+    },
+    {
+      "severity": "warning",
+      "line": 229,
+      "claim": "无论换正弦映射还是别的单峰映射，这个比值都一样",
+      "reason": "4.669普适常数属于相应光滑单峰且二次非退化极大点的普适类；本轮未核实推广到任意单峰映射。",
+      "suggestion": "限定所讨论的光滑二次峰普适类；补核非二次临界点的反例。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex-analysis/limits-analytic",
+  "file": "docs/24-complex-analysis/20-limits-analytic.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:54.676691+00:00",
+  "summary": "全文审读并核对复极限、点上可导与邻域解析的区别；共轭差商反例与测验正确，三段代码实跑符合说明。",
+  "checked_claims": [
+    "复差商极限要求所有复增量 h→0 具有同一极限",
+    "解析要求开邻域内处处复可导，一点可导不足",
+    "共轭函数沿实/虚方向差商为 1/-1，z² 导数为2z"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl：Results from one Complex Variable",
+      "url": "https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/07%3A_Appendix/7.02%3A_B-_Results_from_one_Complex_Variable",
+      "supports": "开集上全纯的定义，复增量导数与无限可微结论"
+    },
+    {
+      "title": "MIT 18.04 Complex Analysis §4.3、4.5",
+      "url": "https://math.mit.edu/~dunkel/Teach/18.04_2019S/notes/1804_Main.pdf",
+      "supports": "极限的实虚部分解、共轭函数方向差商反例"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对开集全纯定义与差商反例原文",
+      "result": "邻域定义和本文的点上可导区分成立；MIT的点上analytic叫法与本文不完全相同，采用Lebl的开集定义核对"
+    },
+    {
+      "kind": "code",
+      "description": "实跑两段数值例子及改正方向后的练习",
+      "result": "每步四方向误差都等于半径；共轭差商恒为 [1.0,-1.0]；练习输出符合两行 @check"
+    }
+  ],
+  "issues": []
+}

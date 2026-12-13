@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/loop-invariants",
+  "file": "docs/30-algorithms/20-loop-invariants.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:11.584713+00:00",
+  "summary": "全文已读；累加及插入排序不变式核对、程序实跑。正文把退出时提取后置条件称终止，三条件本身不能证明一定停机；Cornell明确区分部分与完全正确性。",
+  "checked_claims": [
+    "有限for循环求和初始化0、每轮加当前项",
+    "插入排序第i轮后前i+1项有序且为原前缀重排",
+    "完全正确性还需要独立的终止性论证"
+  ],
+  "sources": [
+    {
+      "title": "Cornell CS2112, Loop invariants",
+      "url": "https://www.cs.cornell.edu/courses/cs2112/2015fa/lectures/lec_loopinv/",
+      "supports": "初始化/保持/退出后置条件仅证部分正确性，另需变式证明终止"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行求和、插入排序及故障练习",
+      "result": "插入逐轮前缀有序并最终[1,2,5,8,9]；故障练习16/3，按提示修复0起点与不切片得18/4"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查while True与恒真不变式",
+      "result": "初始化保持都成立，退出条件永假可蕴含任何后置条件，仍不终止；三条只能给“若终止则正确”"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 57,
+      "claim": "| 终止 | 循环结束时，$P$ 连同停止条件给出所需结论 | 结论提取 |",
+      "reason": "这项是退出后置条件，不是证明循环会结束；后文称三条足够证正确并警告永不停止，但未加入下降有界量。",
+      "suggestion": "改名“退出时正确”；另列循环变式严格下降且有下界以证明终止，或明确有限for自动终止。"
+    }
+  ]
+}

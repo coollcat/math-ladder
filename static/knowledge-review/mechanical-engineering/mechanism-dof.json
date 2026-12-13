@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/mechanism-dof",
+  "file": "docs/71-mechanical-engineering/120-mechanism-dof.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.633641+00:00",
+  "summary": "全文已读；Grübler计数与复合铰链与大学教材一致；图论重写的高副符号错，应+ j2；“2来自共享端点”也不是该约束系数的推导。",
+  "checked_claims": [
+    "F=3(n-1)-2j1-j2要求约束独立并预处理局部自由度",
+    "三构件共销等价2个低副",
+    "|E|=j1+j2时F=3(|V|-1)-2|E|+j2"
+  ],
+  "sources": [
+    {
+      "title": "CMU: Basic Kinematics of Constrained Rigid Bodies",
+      "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt4.html",
+      "supports": "平面刚体3DOF，低副约束2DOF，高副约束1DOF；机架计数及滚子局部自由度"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "将j1=|E|-j2代入原正确公式",
+      "result": "F=3(n-1)-2(|E|-j2)-j2=3(n-1)-2|E|+j2；三构件2低1高原F=1，错误图式给-1。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=只用低副时，F = 1 需要哪些 (n, j₁) 组合？\n n = 3: 无解（纯低副凑不出 F=1）\n n = 4: j₁ = 4   → 4 杆机构\n n = 5: 无解（纯低副凑不出 F=1）\n n = 6: j₁ = 7   → 6 杆机构\n n = 7: 无解（纯低副凑不出 F=1）\n n = 8: j₁ = 10   → 8 杆机构\n\n常见机构对照表\n 铰链四杆：n=4 j₁=4 j₂=0 → F = 1　一个原动件即可确定运动\n 曲柄滑块：n=4 j₁=4 j₂=0 → F = 1　一个原动件即可确定运动\n 凸轮从动件：n=3 j₁=2 j₂=1 → F = 1　一个原动件即可确定运动\n 齿轮副：n=3 j₁=2 j₂=1 → F = 1　一个原动件即可确定运动\n 五杆机构：n=5 j₁=5 j₂=0 → F = 2　需要 2 个原动件\n 六杆机构：n=6 j₁=7 j₂=0 → F = 1　一个原动件即可确定运动\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=0\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 251,
+      "claim": "$$F = 3(|V| - 1) - 2|E| - j_2$$",
+      "reason": "代数展开末项应+j2而非-j2，现式把高副从扣1变成扣3。",
+      "suggestion": "改为F=3(|V|-1)-2|E|+j2。"
+    },
+    {
+      "severity": "error",
+      "line": 253,
+      "claim": "这和握手定理 $\\sum \\deg(v) = 2|E|$ 是同一类记账：**每条边被两个端点共享，所以对总数的贡献是 2 倍。** 低副贡献的\"2\"正来自这里——它是一条被两个构件共享的、削掉两个自由度的边。",
+      "reason": "低副扣2源于两个相对运动受约束，不来自一条边有两个端点；高副同样有两个端点却只扣1。",
+      "suggestion": "保留图只是拓扑记账，约束系数从刚体相对自由度推导。"
+    }
+  ]
+}

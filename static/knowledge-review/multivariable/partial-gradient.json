@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "multivariable/partial-gradient",
+  "file": "docs/20-multivariable-calc/20-partial-gradient.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:22:38.881615+00:00",
+  "summary": "已读全文；偏导极限、可微前提下方向导数与单位化、非零梯度垂直光滑等高线均与教材一致；示例/修复/解答实跑一致。",
+  "checked_claims": [
+    "fx/fy固定另一个变量求一元差商极限",
+    "可微时单位方向u有D_u f=∇f·u",
+    "f=x²+xy+y²在(1,2)梯度(4,5)，长度sqrt41，正东导数4"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 3 — 4.6 Directional Derivatives and the Gradient",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+      "supports": "定理4.12可微前提、单位化与梯度最大方向导数、正则水平集；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对OpenStax定理4.12和4.13",
+      "result": "可微及梯度非零等前提已在正文补出，最大方向和等高线解释一致"
+    },
+    {
+      "kind": "code",
+      "description": "运行中心差分与fy补2系数练习",
+      "result": "4.0/5.0/[4.0,5.0]"
+    }
+  ],
+  "issues": []
+}

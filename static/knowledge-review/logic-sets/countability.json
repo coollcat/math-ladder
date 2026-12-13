@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "logic-sets/countability",
+  "file": "docs/27-logic-sets/60-countability-cardinality.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:13.768737+00:00",
+  "summary": "已全文核对等势/可数定义、Hilbert旅馆、整数/有理数排队、无限串对角线与二进制双写边界，代码和练习实跑正确；选读把连续统假设的命题完全写错。",
+  "checked_claims": [
+    "等势用双射；可数包含有限，非空可数集合可由N满射枚举。",
+    "整数与偶数可数；N²按有限反对角线枚举，正有理数去重复可数。",
+    "Cantor对角线对无限二进制串成立，直接当实数需要处理双写，原文已提醒。",
+    "Cantor定理是无从A到P(A)的满射；|R|=2^aleph0为定理，CH为2^aleph0=aleph1。",
+    "CH相对ZFC的一致性/独立性结论需假定ZFC一致。"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl, Basic Analysis §0.3, Basic set theory",
+      "url": "https://www.jirka.org/ra/html/sec_basicset.html",
+      "supports": "Definition0.3.26–0.3.29等势/可数，Examples0.3.30–0.3.32偶数/N²/有理数，Theorem0.3.34为Cantor定理。"
+    },
+    {
+      "title": "Peter Koellner, The Continuum Hypothesis, Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/continuum-hypothesis/",
+      "supports": "§1.1明确2^aleph0是实数基数，CH为2^aleph0=aleph1；Theorems1.1/1.2带ZFC一致的假设，并列Gödel1938、Cohen1963结果。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "实际抓取Stanford CH条目并与第189行逐字核对。",
+      "result": "被写成独立的命题|R|=|P(N)|是已知定理，和CH无关；真正独立性针对无中间基数，或2^aleph0=aleph1。"
+    },
+    {
+      "kind": "calculation",
+      "description": "核对对角线程序的三位示例及可数扫描的有限层。",
+      "result": "对角线010逐位翻转得101，与三个给定行分别在对应位不同；实跑[True,True,True]与判题101。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例2输出 '101\\n[True, True, True]'；更正练习输出 '101'，逐行匹配 @check"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 189,
+      "claim": "康托尔定理说幂集永远严格更大，于是基数形成无尽阶梯：$\\aleph_0 < |2^{\\mathbb{N}}| < |2^{2^{\\mathbb{N}}}| < \\cdots$。第一个悬案是：实数基数是否恰为 $|2^{\\mathbb{N}}|$（连续统假设）？1938 年哥德尔与 1963 年科恩联手证明：**它在标准公理体系内既不能证实也不能否证**——数学第一次发现自家地基上有一扇推不开也锁不死的门。本站知识图谱里\"可计算性\"章的图灵停机问题，正是用对角线思想在计算世界的回声。",
+      "reason": "|R|=|P(N)|是连续统基数的标准定理，并非CH，也不独立于ZFC；CH实际说该基数等于最小不可数基数aleph1。独立性还漏ZFC一致前提。",
+      "suggestion": "改为已知|R|=|P(N)|=2^aleph0；CH猜测2^aleph0=aleph1（即N与R间无中间基数），若ZFC一致则其真假均无法由ZFC决定。"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/isa-decode",
+  "file": "docs/69-digital-systems/140-isa-decode.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.365443+00:00",
+  "summary": "已全文读取；经典MIPS32 R/I/J字段和add/lw两编码正确；立即数全按补码读的概括、负imm变高16位以及R型有16位空隙均错。",
+  "checked_claims": [
+    "add9/10→8编码0x012A4020，lw rt8,8(rs9)编码0x8D280008。",
+    "MIPS ANDI/ORI/XORI零扩展16bit，lw/sw/beq偏移符号扩展，字段含义依指令。",
+    "R型op6/rs5/rt5/rd5/shamt5/funct6正好32bit，无16bit空隙。"
+  ],
+  "sources": [
+    {
+      "title": "MIPS Technologies, MIPS32 Architecture for Programmers Volume II-A, Revision 3.00",
+      "url": "https://pages.hmc.edu/harris/class/e155/11/MIPS32InstructionSet.pdf",
+      "supports": "已下载厂商原手册并pdftotext；实际核对ANDI/ORI/XORI零扩展与ADD/LW指令字段，课内两个编码另实算。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑编码/解码与练习",
+      "result": "0x12a4020、op0/funct32；exercise0x12a4020。"
+    },
+    {
+      "kind": "source",
+      "description": "原手册核对与负偏移编码",
+      "result": "ANDI手册称16-bit immediate zero-extended；lw负4仅低16位FFFC，高16位仍操作码和寄存器字段，如lw t0,-4(sp)高16为8FA8。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 66,
+      "claim": "| imm | 立即数：**按补码读**，lw/sw 的偏移可正可负（110 课的回归） |",
+      "reason": "MIPS立即数并非全部补码符号扩展，ANDI/ORI/XORI明确零扩展。",
+      "suggestion": "按指令分别列符号扩展、零扩展、移位/地址字段。"
+    },
+    {
+      "severity": "error",
+      "line": 106,
+      "claim": "- 下拉框换成 lw，imm 滑块拖成负数——看机器码高 16 位全是 1：补码在立即数字段现身；",
+      "reason": "I型imm是最低16位；拖成负数不会让机器码高16位全1，高16仍op/rs/rt。",
+      "suggestion": "改“低16位的立即数字段呈补码；符号扩展后的内部32位立即数高位为1”。"
+    },
+    {
+      "severity": "error",
+      "line": 178,
+      "claim": "MIPS 立了规矩：**所有指令一律 32 位**。译码器一刀切三段、并行读字段、单周期里从容完成——快，代价是浪费：add 用不上 shamt 与 16 位空隙，R 型里躺着一堆必为 0 的占位格。",
+      "reason": "R型6字段合计32bit，add仅shamt5位为0，不存在额外16位空隙。",
+      "suggestion": "删16位空隙，直接列add用不到的shamt5位。"
+    }
+  ]
+}

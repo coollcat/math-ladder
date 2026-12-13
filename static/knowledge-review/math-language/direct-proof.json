@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "math-language/direct-proof",
+  "file": "docs/18-math-language/40-direct-proof.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:26.773694+00:00",
+  "summary": "已读全文；直接证明、逆否等价、整数奇偶变形与覆盖论域的分情况原则均核对正确，示例/解答/修复练习实跑一致。",
+  "checked_claims": [
+    "P⇒Q与¬Q⇒¬P逻辑等价",
+    "两个偶数和2(a+b)仍为偶数",
+    "n奇⇒n²=2(2k²+2k)+1奇，从而n²偶⇒n偶"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin — Discrete Mathematics 3e §3.2 Proofs",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_logic-proofs.html",
+      "supports": "已抓取直接、逆否、反证、反例和分情况证明说明及整数奇偶例题"
+    },
+    {
+      "title": "Oscar Levin — Discrete Mathematics 4e §1.1 Mathematical Statements",
+      "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-statements.html",
+      "supports": "已抓取正文：命题、包容或、蕴含真值表、谓词、论域与量词"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "逐步检查平方展开及逆否真值表",
+      "result": "四行真值完全一致，平方重组各系数正确"
+    },
+    {
+      "kind": "code",
+      "description": "运行原示例、解答和奇偶标签修复",
+      "result": "修复与示例均even/odd/even/odd"
+    }
+  ],
+  "issues": []
+}

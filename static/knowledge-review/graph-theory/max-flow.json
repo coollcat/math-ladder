@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/max-flow",
+  "file": "docs/29-graph-theory/125-max-flow.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:15:33.538448+00:00",
+  "summary": "全文已读；容量/守恒/净流值/割方向及最大流最小割已核对；主程序与枚举割均为5。第三次增广后源点出边已全满，正文却说还能到a；代码10轮仅适合此例，非整数容量一般终止也不能断言。",
+  "checked_claims": [
+    "三条路径按2/2/1推出5，割{s}容量5证最优",
+    "残量反向边允许撤销；任意流值≤任意s-t割容量",
+    "整数容量增广终止；BFS版有多项式界"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Algorithms 4e §6.4 Maximum Flow",
+      "url": "https://algs4.cs.princeton.edu/64maxflow/",
+      "supports": "最大流最小割、BFS增广Edmonds–Karp和残量实现"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行最大流和所有割枚举",
+      "result": "max_flow=5,min_cut=5；初始故障练习输出2/3/0/5，中间已出现负残量，最终总和碰巧正确"
+    },
+    {
+      "kind": "calculation",
+      "description": "重算三次增广后全部原边余量",
+      "result": "s-a=0,a-t=0,s-b=0,b-t=0,a-b=0；源可达集仅{s}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 76,
+      "claim": "从 $s$ 出发沿还有余量的边走，只能到 $a$",
+      "reason": "已沿s-a推2+1=3等于容量3，不能再到a；正确残量可达集为{s}。",
+      "suggestion": "改成从s出发不能走出任何正残量边，可达集仅{s}。"
+    },
+    {
+      "severity": "warning",
+      "line": 139,
+      "claim": "# 有界循环：最多 10 轮，整数容量下一定够用",
+      "reason": "整数容量只保证按流值的有限增广上界，不能保证任意网络10轮；固定此网络因源出容量5且每轮至少1故最多5轮。",
+      "suggestion": "注明“本例源容量5，每轮至少1，所以10轮足够；通用实现循环至无增广路”。"
+    }
+  ]
+}

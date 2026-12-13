@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/oscillator-circuit",
+  "file": "docs/68-electronics/150-oscillator-circuit.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.044615Z",
+  "summary": "全文已读；带缓冲高通移相网络Amin8与频率、加载网络29门槛、起振代码和测验已核；负反馈1+Aβ的特征式与0°判据不相容，且将所有右半平面极点都等同振荡。",
+  "checked_claims": [
+    "正反馈环L=+1与特征式1-L=0一致；负反馈约定1+L=0时临界L=-1、相角180°。",
+    "课程每级高通H=jx/(1+jx)，x=1/√3时每级60°、幅度.5，三级幅度1/8。",
+    "TI SLOA060的示例为低通每级1/(1+sRC)，其缓冲频率√3/(2πRC)与本课高通形式不同，不能直接混用。",
+    "A12时示意幅度每圈1.5，14圈到10V；纯线性系统可有中性等幅振荡，但不具孤立吸引的固定幅度极限环。"
+  ],
+  "sources": [
+    {
+      "title": "Texas Instruments SLOA060: Sine-Wave Oscillator",
+      "url": "https://www.ti.com/lit/pdf/sloa060",
+      "supports": "成功抓取并读TI SLOA060第4页：负反馈L=-1/180°，正反馈L=+1/0°且分母符号要改。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "将第57行L=1∠0°直接代入第55行特征分母。",
+      "result": "1+L=2，非0；当L=-1才为0。"
+    },
+    {
+      "kind": "calculation",
+      "description": "直接计算课程指定高通三级网络x=1/√3。",
+      "result": "|H|=.5、argH=60°，反相放大再180°给360°；该网络自身Amin8正确，错误在反馈符号约定混用。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第125行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=圈数   幅度\n   5      0.380\n  10      2.883\n  14     10.000\n已限幅：环路增益自动降到 1，形成稳定振荡"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第174行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=8"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 57,
+      "claim": "$$\\lvert A\\beta\\rvert = 1, \\qquad \\angle A\\beta = 360° \\ (\\text{即}\\ 0°)$$",
+      "reason": "从第55行1+Aβ=0推出的应为Aβ=-1、相角180°，不是+1/0°。",
+      "suggestion": "若沿用总返回环增益0°约定，分母统一写1-Aβ；或保留1+Aβ并将判据改180°。"
+    },
+    {
+      "severity": "error",
+      "line": 211,
+      "claim": "闭环系统 $G(s) = \\dfrac{A(s)}{1 + A(s)\\beta(s)}$ 的极点是 $1 + A\\beta = 0$ 的根。若某个根有正实部，对应 $e^{\\sigma t}$ 型增长——**不稳定，会振荡**。",
+      "reason": "有正实部根只保证不稳定，正实根导致单调指数增长而非振荡；需共轭复根等条件才呈振荡。",
+      "suggestion": "区分不稳定与振荡不稳定，补复极点和非线性稳幅条件。"
+    },
+    {
+      "severity": "warning",
+      "line": 217,
+      "claim": "本课的极坐标图就是这个 $L(j\\omega)$ 轨迹（注意组件的放大器自带 $180°$ 反相，所以临界点画在 $+1$ 而不是 $-1$）。",
+      "reason": "单独说反相器180°就把Nyquist临界点从-1挪+1不充分；必须同步重新定义L与特征式。",
+      "suggestion": "统一全文环路符号定义，并画完整正负频率闭合Nyquist轨迹。"
+    },
+    {
+      "severity": "warning",
+      "line": 96,
+      "claim": "**第 5 步是全课最精妙的地方**：振荡器必须\"非线性\"才能稳定。纯线性系统要么衰减到零，要么增长到无穷——**只有非线性才能给出稳定的有限振幅。** 这与第 22 章的**极限环**是同一件事：非线性系统特有的、孤立的稳定周期解。",
+      "reason": "理想无阻尼LC是纯线性等幅周期解反例；正确的是稳定吸引且幅度被选定的极限环须非线性。",
+      "suggestion": "将绝对表述限定为渐近稳定、幅值自恢复的振荡器。"
+    }
+  ]
+}

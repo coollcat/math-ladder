@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "exponents/three-curves",
+  "file": "docs/03-exponents/60-three-curves.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:27.053384+00:00",
+  "summary": "已读全文，核对指数最终超过固定多项式的比值思路、2^x与x²交点和1.5^x的整数反超；核心渐近结论成立。但练习把最终增长顺序直接用于当前绘图区间，log2与sqrt次序有明确反例。",
+  "checked_claims": [
+    "正区间2^x与x²在2和4相交，x>4指数领先",
+    "1.5^x与x²在整数x≥2的再次反超为13",
+    "指数每步比例恒定，多项式每步比例趋1",
+    "对数最终慢于正幂，不等于整个区间逐点较小"
+  ],
+  "sources": [
+    {
+      "title": "Illustrative Mathematics：Exponential growth versus polynomial growth",
+      "url": "https://tasks.illustrativemathematics.org/content-standards/tasks/367",
+      "supports": "固定底数大于1的指数最终超过固定多项式，以及比较相邻值比率的论证"
+    },
+    {
+      "title": "Python官方math文档",
+      "url": "https://docs.python.org/3/library/math.html",
+      "supports": "sqrt与log2的数值意义"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "实算绘图区间x=3、4、8、16的函数值，运行非绘图块与1.5反超循环。",
+      "result": "x=8时log2=3>sqrt8≈2.828；x=3时x²=9>2^x=8；x=4、16时log2=sqrt。1.5反超输出13；修正log判题输出100；绘图缺包未执行。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 201,
+      "claim": "$\\log_2 x < \\sqrt{x} < x^2 < 2^x$",
+      "reason": "本段绘图区间1≤x≤10并不满足此严格链：x=8时log2x>sqrtx，x=3时x²>2^x，且x=4有等号。",
+      "suggestion": "明确这是x充分大时的最终次序，并单独说明有限区间的交叉和等号；如x>16可满足该链。"
+    }
+  ]
+}

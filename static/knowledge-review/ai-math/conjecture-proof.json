@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ai-math/conjecture-proof",
+  "file": "docs/56-ai-for-math/10-conjecture-proof-checkable.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:10:05.084228+00:00",
+  "summary": "全文已读；核对有限验证与反例逻辑、哥德巴赫范围，实跑全部Python及素数判题修正；证明定义和反例区间须改正，历史细节未穷尽核对。",
+  "checked_claims": [
+    "有限抽样不能单独推出无限全称命题",
+    "27^5+84^5+110^5+133^5=144^5=61917364224",
+    "4至50共有24个偶数，当前抽查均找到素数分拆"
+  ],
+  "sources": [
+    {
+      "title": "Tomás Oliveira e Silva：Goldbach conjecture verification",
+      "url": "https://sweet.ua.pt/tos/goldbach.html",
+      "supports": "4×10^18 有限验证范围及表示法计数约定"
+    },
+    {
+      "title": "Lean 官方：Validating a Lean Proof",
+      "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+      "supports": "内核验证与陈述含义的区别、sorryAx 与公理依赖"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行原始Python与修正判题（证据56-code-original.json/56-code-corrected.json）",
+      "result": "等式两侧均61917364224；抽查24个偶数，无反例；修正判题True/False"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检视开区间内的整数和数学证明定义",
+      "result": "(4×10^18,4×10^18+2)无偶整数；机检是形式证明的验证方法而非一切数学证明的必要条件"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 172,
+      "claim": "在数学语境里，只有通过形式化校验的推理链才有资格叫证明",
+      "reason": "把数学证明错误限制为机器形式化证明；严格自然语言证明也可以是证明。Lean官方只说明其能验证形式陈述及其依赖。",
+      "suggestion": "改为AI产出的形式证明应由内核校验；保留数学证明与形式化证明的区别。"
+    },
+    {
+      "severity": "error",
+      "line": 205,
+      "claim": "第一个未验证区间 $(4\\times10^{18}, 4\\times10^{18}+2)$ 就足以藏下反例",
+      "reason": "两个端点之间唯一整数为奇数，开区间里没有偶数，不能藏下此命题的反例。",
+      "suggestion": "写首个未验证偶数4×10^18+2可能成为反例。"
+    }
+  ]
+}

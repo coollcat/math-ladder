@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/force-moment",
+  "file": "docs/71-mechanical-engineering/10-force-moment.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.616228+00:00",
+  "summary": "全文已读；力矩叉积、符号、例题140N·m与363.6N、加权作用点2.892m已核对；静止充要条件混淆零加速度，选读错误允许竖直力在梁上横移。",
+  "checked_claims": [
+    "M=r×F，平面M=rxFy-ryFx",
+    "给定载荷矩800-660=140N·m，配平第三力800/2.2",
+    "合力矩为零只保证不发生角加速度，静止需初始静止"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics: Conditions for Static Equilibrium",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium",
+      "supports": "合力与合力矩决定零加速度；静止还要求参考系内初始速度/角速度为零；平面取矩与受力图"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "检验恒速刚体和移动力作用线",
+      "result": "无外力且恒速平移的物体满足两项合力为0却仍平移；将x=5.2m竖直力横移至x=3m会把其支点矩从-660变为0，不能称保持作用线。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值'xp=3.0\\n'，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=ΣM(支点 3.0 m) = 140.0 N·m\nΣFy = -1300 N，支点反力 = 1300 N 向上\n合力作用点 x = 2.892 m（支点移到这里即配平）\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=60.0\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 73,
+      "claim": "**静力平衡**：一个刚体既不平移也不转动，当且仅当",
+      "reason": "合力/合矩为0是零加速度条件，不能充分推出速度/角速度为0；权威教材明确定义静平衡还须所选系内静止。",
+      "suggestion": "改为“初始静止刚体保持静止的条件”，或改称平衡而非不平移不转动。"
+    },
+    {
+      "severity": "error",
+      "line": 227,
+      "claim": "推论很实用：算力矩时，你可以把力沿着它的作用线**滑到任何方便的位置**再算。例题里那个作用在 $x = 5.2$ 的竖直力，滑到梁上任何一点都是同一个竖直方向，力臂永远是它到支点的水平距离。",
+      "reason": "竖直作用线x=5.2只能沿竖直方向滑动，不能滑到梁上任意横向位置。",
+      "suggestion": "改为沿同一条x=5.2竖直作用线任一点；改变x会改变力矩。"
+    }
+  ]
+}

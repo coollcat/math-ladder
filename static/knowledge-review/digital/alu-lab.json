@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/alu-lab",
+  "file": "docs/69-digital-systems/120-alu-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.363327+00:00",
+  "summary": "已全文读取；加减共享电路、C/V判定与练习一致；把N单独当有符号小于判据及“无标志就不能if循环”均可由反例否定。",
+  "checked_claims": [
+    "4位add/sub保留低4位；本课sub C=1表示无借位。",
+    "有符号减法小于条件N xor V，而无符号比较可用not C；仅N在溢出时错误。",
+    "Z/N/V/C为某些ISA选择，RISC-V直接比较分支无条件码寄存器。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.111, Combinational Logic",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
+      "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
+    },
+    {
+      "title": "RISC-V International, RV32I Base Integer Instruction Set",
+      "url": "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html",
+      "supports": "已抓取官方正文：x0恒0、补码、逻辑/算术移位、条件分支融合比较而不要求专门标志寄存器。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑C/V例题和练习",
+      "result": "6+7→13/−3 C0V1；14+5/12+12/15+1 C1V0；exercise−3。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "N单独比较反例",
+      "result": "A7、B补码−8，A−B15截断1111，N1V1，但7<−8为假；N xor V=0正确。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 101,
+      "claim": "3. 后续指令看一眼 $N=1$ 就知道 $3 < 5$，该跳转跳转。**比较 = 做一次不记答案的减法。**",
+      "reason": "该具体3/5例子恰好无溢出；泛化仅看N会把7<−8误判为真。",
+      "suggestion": "说明无溢出时可看N，一般有符号条件用N xor V，无符号看借位。"
+    },
+    {
+      "severity": "error",
+      "line": 158,
+      "claim": "你以为 Z/C/V/N 只是状态显示——其实它们是 CPU 控制流的**输入**。第 130 课的 beq（条件跳转）就是 ALU 算完 CMP、控制单元读 Z 线、再决定 PC 走哪条路。没有标志位，if 和循环全都无从谈起。",
+      "reason": "RISC-V BEQ/BLT等融合比较分支不要求专门的条件标志寄存器，也能实现if循环；并非标志位普遍不可缺。",
+      "suggestion": "限定本课玩具ALU/特定ISA实现；补充直接比较分支是另一常见设计。"
+    }
+  ]
+}

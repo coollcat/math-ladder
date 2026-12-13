@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algebra/linear-equation",
+  "file": "docs/04-algebra/30-linear-equation.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:54:11.949472+00:00",
+  "summary": "已读全文，核对等式变形、移项、一次方程a≠0时存在唯一解及a=0退化情形；例题、二分与练习正确。图像把过原点比喻成骑在横轴不作整线重合理解。",
+  "checked_claims": [
+    "等式两边同加减保持成立，同除需非零",
+    "ax+b=0且a≠0唯一解-b/a；a=0时全解或无解",
+    "3x-5=7解4；2x+3=11解4",
+    "二分10轮误差小于0.01，车费23对应5km"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Algebra Key Concepts",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+      "supports": "等式同加同减与代入检验解"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行4块、修正猜数练习，并检查存在唯一性证明。",
+      "result": "/与//输出4.0/4；二分mid=3.994140625，误差0.005859375；修正练习4；出租车5。证明用a非零约去，无遗漏。"
+    }
+  ],
+  "issues": []
+}

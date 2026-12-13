@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/divider-thevenin",
+  "file": "docs/68-electronics/40-divider-thevenin.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.019129Z",
+  "summary": "全文已读；分压分流、9V/750Ω等效、带载6.545V、最大功率与代码/测验均复算；Rth求法公式混写，原网络效率被误当作等效源效率。",
+  "checked_claims": [
+    "分压VsR2/(R1+R2)，分流I1=IR2/(R1+R2)。",
+    "例题Vth=9 V、Rth=750 Ω，RL=2000Ω时Vout=6.54545 V。",
+    "求Voc/Isc时源必须保留，求端口电阻时独立源才置零；受控源保留并可加测试源。",
+    "RL=Rth最大化负载功率，但原二端网络总效率不由端口等效唯一决定。"
+  ],
+  "sources": [
+    {
+      "title": "Analog Devices Electronics I and II Chapter 1: circuit theory basics",
+      "url": "https://wiki.analog.com/university/courses/electronics/text/chapter-1",
+      "supports": "线性二端网络的戴维南/诺顿等效与独立源置零规则。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "以本课分压器RL=Rth=750Ω复算真实电源功率。",
+      "result": "Vout=4.5 V，Pload=0.027 W，12V源电流7.5mA，Pin=0.09 W，效率30%，不是50%；50%只对应理想戴维南源与串联Rth的那部分功率。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第119行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=Vth = 9.000 V   Rth = 750.0 Ω\nR_L/R_th    Vout     误差%\n   0.1     0.818    90.9%\n     1     4.500    50.0%\n     3     6.750    25.0%\n    10     8.182     9.1%\n   100     8.911     1.0%"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第162行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=6.545"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 61,
+      "claim": "$$V_{th} = V_{\\text{开路}}, \\qquad R_{th} = \\left.\\frac{V_{\\text{开路}}}{I_{\\text{短路}}}\\right|_{\\text{独立源置零后看进去的等效电阻}}$$",
+      "reason": "把Voc/Isc比值标成在“独立源置零后”求取；无源纯电阻网络的开路电压与短路电流均0，得到0/0。",
+      "suggestion": "分写Rth=Voc/Isc（保留源）和Rth=独立源置零后的端口电阻。"
+    },
+    {
+      "severity": "error",
+      "line": 67,
+      "claim": "**最大功率传输**：当 $R_L = R_{th}$ 时负载获得最大功率 $P_{\\max} = V_{th}^2/(4R_{th})$，此时效率只有 50%。",
+      "reason": "端口等效保持外部伏安关系，不保持内部功耗；本课原分压器在最大负载功率时总效率实为30%。",
+      "suggestion": "限定50%为理想Vth+Rth串联模型中源至负载的效率，勿当作任意原网络总效率。"
+    },
+    {
+      "severity": "warning",
+      "line": 90,
+      "claim": "**工程结论**：想让负载效应小，就得 $R_L \\gg R_{th}$（一般取 10 倍以上，误差降到 9% 以下）。这也是\"输入阻抗要高、输出阻抗要低\"这条金律的定量版本。",
+      "reason": "10倍时误差为1/11=9.09%，并非9%以下；本课后面的实跑表也为9.1%。",
+      "suggestion": "改为约9.1%，或明确大于10.12倍才小于9%。"
+    }
+  ]
+}

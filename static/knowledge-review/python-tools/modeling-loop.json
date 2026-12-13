@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python-tools/modeling-loop",
+  "file": "docs/00-python-tools/15-modeling-loop.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:34:27.010059+00:00",
+  "summary": "已读全文，独立核对套餐分段式、单位、唯一交点 9GB、降价后 8GB 与所有给定费用；核心算例一致。建模流程及连续近似的普遍性表述未获得成功抓取的对应权威原文，暂不标整体核实。",
+  "checked_claims": [
+    "A=30+5 max(x-5,0)，B=50+3 max(x-20,0)，x≥0",
+    "原套餐唯一等费点 x=9；B 月租45时唯一等费点 x=8",
+    "5/15/25GB 的月费分别为 A:30/80/130，B:50/50/65",
+    "费用系数单位为元/GB"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Algebra：坐标与图像",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs",
+      "supports": "以输入输出坐标描点并通过代入检查关系式；不作为建模五步普遍性的证据"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑本课默认、练习初始及降价例代码，手动逐段解等费方程。",
+      "result": "默认 usage=9 输出50、50；初始故意错码输出105、50；降价循环在8GB时两者为45；x>20 的候选分别为-7.5与-10，均不在该段。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 34,
+      "claim": "而它恰恰是唯一能抓住错误的环节。",
+      "reason": "回代可以抓计算错误，但提出问题、审查假设和量纲检查等阶段也能发现错误；唯一性的断言缺少支持。",
+      "suggestion": "改为回代是不能省略的重要查错环节。"
+    },
+    {
+      "severity": "warning",
+      "line": 180,
+      "claim": "当\"离散步长\"远小于结论要回答的精度时，用连续量作近似既省事又安全。",
+      "reason": "本例分界点落在格点上可成立；普遍结论还取决于计费取整方式和模型对输入的敏感性，本轮尚未核实这些前提。",
+      "suggestion": "保留本例结论，明确近似是否可用需检查取整规则与误差传播。"
+    }
+  ]
+}

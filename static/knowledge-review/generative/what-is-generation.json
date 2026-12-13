@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "generative/what-is-generation",
+  "file": "docs/49-generative-models/10-what-is-generation.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T17:57:09.595377+00:00",
+  "summary": "全文核对生成分布、显式/隐式采样能力、归一化及天气熵；练习修复值实跑一致。绘图示例因本机缺matplotlib未验证图像。",
+  "checked_claims": [
+    "离散概率非负且和为1；连续密度积分为1",
+    "隐式GAN能采样而不直接给出密度",
+    "天气分布熵1.6477309221 bit，不下雨概率0.85"
+  ],
+  "sources": [
+    {
+      "title": "Goodfellow et al., Deep Learning, Ch.3 Probability and Information Theory",
+      "url": "https://www.deeplearningbook.org/contents/prob.html",
+      "supports": "PMF/PDF归一化、条件概率链式法则、熵与高斯密度"
+    },
+    {
+      "title": "Goodfellow et al., Generative Adversarial Nets, §3 and Proposition1 / Theorem1",
+      "url": "https://arxiv.org/html/1406.2661v1",
+      "supports": "GAN目标、最优判别器、-log4+2JSD全局准则及非饱和训练"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "标准库计算天气熵并核对补事件",
+      "result": "H=-Σp log2 p=1.647730922119161；P(不下雨)=0.85"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行99）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行144）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 1.05\n0.1 | hint_corrected: 1.0\n0.05"
+    }
+  ],
+  "issues": []
+}

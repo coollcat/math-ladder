@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ode/existence-uniqueness",
+  "file": "docs/22-ode-dynamics/15-existence-uniqueness.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
+  "summary": "局部Picard充分条件、Lipschitz关系、显式多解与Picard数值迭代已核对；sqrt(y)反例的时间/定义域和定理矩形适用范围需补严谨说明。",
+  "checked_claims": [
+    "f和∂f/∂y局部连续给局部唯一",
+    "sqrt(y)在前向时间有零解和t²/4解",
+    "Picard第6轮t=1约2.7181，对e约2.7183"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl, Notes on Diffy Qs §1.2 Slope fields",
+      "url": "https://jirka.org/diffyqs/html/slopefields_section.html",
+      "supports": "方向场、初值问题、Picard局部存在唯一定理及有限时间爆破解"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
+      "result": "f和∂f/∂y局部连续给局部唯一；sqrt(y)在前向时间有零解和t²/4解；Picard第6轮t=1约2.7181，对e约2.7183"
+    },
+    {
+      "kind": "code",
+      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
+      "result": "L98 example: 0.0\n0.0；L121 example: 皮卡第 6 轮在 t=1.0 的值 ≈ 2.7181\n官方解 e^t 在同一点的值 ≈ 2.7183；L149 corrected_exercise: 0.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 72,
+      "claim": "$\\frac{dy}{dt} = \\frac{t}{2} = \\sqrt{\\frac{t^2}{4}}$",
+      "reason": "该等式仅对t≥0成立，sqrt(t²/4)=|t|/2；可视化已用前向时间，但正式段未写解区间且起点位于sqrt定义域边界。",
+      "suggestion": "明确t≥0的前向解，或在t≤0接零解构成邻域解，并用sqrt(|y|)给开放矩形上的反例。"
+    }
+  ]
+}

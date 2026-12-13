@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/bipartite-matching",
+  "file": "docs/29-graph-theory/80-bipartite-matching.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:33.529168+00:00",
+  "summary": "全文已读；二分定义、端点互斥、最大匹配和增广路判据一致；数值例最大2有明确上界与构造。练习固定顺序的贪心恰达最大，不外推为通用算法。",
+  "checked_claims": [
+    "匹配边不共享端点；最大边数≤min(|L|,|R|)",
+    "a1/a2/b2/c1中取a1,b2达到2",
+    "无增广路径当且仅当当前匹配最大"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin, Matching in Bipartite Graphs",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_matchings.html",
+      "supports": "二分图、最大/极大匹配差异、交错路和增广路"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行合法性检查与初始练习",
+      "result": "重复右端的候选输出False 2；初始漏右端练习输出3，补右端约束得到2"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查贪心可否通用",
+      "result": "a1,a2,b1按此顺序贪心仅1而最优a2,b1为2；课程仅在固定数据示范，未宣称一般正确"
+    }
+  ],
+  "issues": []
+}

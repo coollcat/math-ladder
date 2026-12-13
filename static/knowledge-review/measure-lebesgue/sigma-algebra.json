@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "lesson_id": "measure-lebesgue/sigma-algebra",
+  "file": "docs/25-measure-lebesgue/15-sigma-algebra.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:49.109200+00:00",
+  "summary": "全文审读，σ-代数三公理、生成/交/并、Borel集与有限原子计数核实；正文对默认生成元{0}的原子切分叙述写错了被分离的点。",
+  "checked_claims": [
+    "σ-代数含全集、对补及可数并封闭，从而对可数交封闭",
+    "Borel由开集生成，生成σ-代数是所有包含生成元的σ-代数之交",
+    "三点空间恰有5个σ-代数，成员数2、4、4、4、8",
+    "σ({0})原子是{0}与{1,2}；两个σ-代数之并可不封闭"
+  ],
+  "sources": [
+    {
+      "title": "Princeton MAT425 §§2.1–2.3",
+      "url": "https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf",
+      "supports": "σ-代数、生成、交、Borel、可测函数原像定义"
+    },
+    {
+      "title": "John K. Hunter：Measure Theory §§1.2、2.5",
+      "url": "https://math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf",
+      "supports": "σ-代数、Borel及可测集构造"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行全体子族枚举与修复原子组合练习",
+      "result": "三点空间实际筛出5个σ-代数，成员数2/4/4/4/8；练习三行True匹配"
+    },
+    {
+      "kind": "source",
+      "description": "只读检查实验组件默认生成元与闭包实现",
+      "result": "组件默认gens=[0]，closureOf加入单点位0并补集，读数原子{0}|{1,2}；与课程同句括号内一致，但与该句前半叙述冲突"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 97,
+      "claim": "$\\lbrace 0\\rbrace$ 把点 1 从 $\\lbrace 0,2\\rbrace$ 里切出来",
+      "reason": "生成元是{0}时应单独分出点0，余块是{1,2}；所引叙述对应的是生成元{1}，与同句明确的默认读数及组件源代码相矛盾。",
+      "suggestion": "改为把点0从{1,2}旁分离出来，得到原子{0}与{1,2}。"
+    }
+  ]
+}

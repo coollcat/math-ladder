@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "real-analysis/uniform-continuity",
+  "file": "docs/19-real-analysis/32-uniform-continuity.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:24.172597+00:00",
+  "summary": "已读全文并核对教材定义与非Lipschitz例；通用delta、三主例及闭区间定理正确，代码输出一致；把斜率有界当成一致连续必要条件不成立。",
+  "checked_claims": [
+    "一致连续的delta不依赖x,y",
+    "Lipschitz⇒一致连续，但逆命题不成立",
+    "sqrt x在[0,∞)一致连续而割线斜率无界"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl — Basic Analysis §3.4 Uniform continuity",
+      "url": "https://jirka.org/ra/html/sec_unifcont.html",
+      "supports": "一致连续定义、Lipschitz仅是充分条件、sqrt(x)一致连续却非Lipschitz反例；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照Lebl例3.4.10",
+      "result": "教材明确sqrt x一致连续但非Lipschitz"
+    },
+    {
+      "kind": "counterexample",
+      "description": "f(x)=sqrt x, x,y≥0",
+      "result": "|sqrt x−sqrt y|≤sqrt|x−y|，取delta=epsilon²通用；y=0、x→0时割线斜率1/sqrt x无界"
+    },
+    {
+      "kind": "code",
+      "description": "运行斜率表及练习改除法",
+      "result": "1.99/99.99/1.0025；练习1.99/0.0503/uniform"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 111,
+      "claim": "坡度有没有上限，决定了通用 $\\delta$ 存不存在。",
+      "reason": "有界割线斜率即Lipschitz，是充分条件而非一致连续的必要条件；sqrt x反例。",
+      "suggestion": "改为“坡度有界能保证通用delta，但坡度无界仍可能一致连续”。"
+    }
+  ]
+}

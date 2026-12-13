@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computer-systems/method-map",
+  "file": "docs/70-computer-systems/160-method-map.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:22.524489+00:00",
+  "summary": "全文已读；分诊代码及数量级表实际执行；把吞吐封顶唯一归因锁竞争、局部性差必不能加内存解决等断言缺前提，RPC例题的“立刻翻倍”数值也不成立。",
+  "checked_claims": [
+    "多数派计数与前课一致",
+    "估计串行时延90.15ms，并行两个40ms RPC后50.15ms",
+    "Amdahl式速度比90.15/50.15约1.80，非2",
+    "观测CPU/磁盘利用率不能唯一决定性能根因"
+  ],
+  "sources": [
+    {
+      "title": "Arpaci-Dusseau: OSTEP Scheduling Introduction",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "supports": "实际下载PDF并用pdftotext读取：SJF最优性须所有作业同时到达；周转与响应指标定义"
+    },
+    {
+      "title": "RFC 5681: TCP Congestion Control",
+      "url": "https://www.rfc-editor.org/rfc/rfc5681.html",
+      "supports": "cwnd/rwnd限制未确认数据；ECN也可作为拥塞信号；阈值max(FlightSize/2,2SMSS)"
+    },
+    {
+      "title": "Ongaro and Ousterhout: Raft Extended Version",
+      "url": "https://raft.github.io/raft.pdf",
+      "supports": "实际下载PDF并阅读§5.4.1–5.4.3：仅本任期日志可直接按多数副本提交，旧任期日志须间接提交"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "依照题给分项时延重算并行收益",
+      "result": "原0.1+10+80+0.05=90.15ms，并行后0.1+10+40+0.05=50.15ms；速度提高1.7976倍。一个纯计算服务CPU饱和同样可出现吞吐封顶，不能由该症状必推锁竞争。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=consensus（先确认多数派还在不在）              | 光纤被挖断，写入全失败\nbtree-lab（查索引与执行计划）                | 报表查询从 2 s 涨到 200 s\ndeadlock-lab（查锁竞争与死锁）              | 并发翻倍，吞吐纹丝不动\npaging-lab（查缺页率与工作集）               | 磁盘 95%，CPU 20%\nscheduler-lab（查排队与调度）              | 任务排队，机器很闲\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块1，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=── 时延 ────────────────────────\n         L1 缓存:       1.0000 ns\n          内存访问:     100.0000 ns\n       SSD 随机读:     100.0000 µs\n         机械盘寻道:      10.0000 ms\n        同城 RTT:       1.0000 ms\n        跨洋 RTT:     150.0000 ms\n\n── 大小与容量 ──────────────────\n  页 4 KB / 大页 2 MB      InnoDB 页 16 KB，扇出 ~1170\n  MSS 1460 B               以太网 MTU 1500 B\n  TCP 首部 20 B            IPv4 首部 20 B\n\n── 经验系数 ────────────────────\n  TLB 命中率 99% → 平均访存 ~105 ns\n  缺页率 0.1%    → 慢约 100 倍\n  上下文切换 1~10 µs（间接开销常更大）\n  多数派 ⌊n/2⌋+1 → n=2f+1 容忍 f 个故障\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的exercise块2，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=lock\npaging\nindex\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 148,
+      "claim": "封顶说明线程都在抢锁，越加线程越糟",
+      "reason": "CPU计算饱和、内存带宽或单核瓶颈也可造成吞吐封顶；该症状不足以推出所有线程在抢锁。",
+      "suggestion": "将锁竞争列为待采样验证的候选，不给排他诊断。"
+    },
+    {
+      "severity": "error",
+      "line": 255,
+      "claim": "把两次串行 RPC 改成并行**（80 ms → 40 ms，立刻翻倍）",
+      "reason": "80→40仅RPC分项，整个请求尚有约10ms其他耗时，速度约1.8倍。",
+      "suggestion": "改成总时延约90→50ms，单请求时延/理想吞吐改善约1.8倍；吞吐还依赖并发与资源。"
+    }
+  ]
+}

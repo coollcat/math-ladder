@@ -5,6 +5,7 @@ import Layout from '@theme-original/DocItem/Layout';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import PrereqPanel from '@site/src/components/doc-widgets/PrereqPanel';
 import RailControls from '@site/src/components/doc-widgets/RailControls';
+import KnowledgeReview from '@site/src/components/doc-widgets/KnowledgeReview';
 
 /* 前置知识面板（正文内实例）与右侧栏折叠把手。
  *
@@ -57,7 +58,10 @@ export default function LayoutWrapper(props) {
       {hasPrereqs && host
         ? createPortal(<PrereqPanel prereqs={prereqs} variant="inline" />, host)
         : null}
-      <Layout {...props} />
+      <Layout {...props}>
+        <KnowledgeReview key={pathname} />
+        {props.children}
+      </Layout>
     </>
   );
 }

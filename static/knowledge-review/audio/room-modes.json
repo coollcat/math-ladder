@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/room-modes",
+  "file": "docs/73-audio-acoustics/100-room-modes.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；矩形刚壁模态频率、轴向阶梯、简并例和施罗德数量级核算一致。把施罗德频率以上描述成位置差异消失并以EQ处理即可，是错误泛化。",
+  "checked_claims": [
+    "矩形刚壁模态c/2*sqrt(sum((n/L)^2))，整数非全0",
+    "长5m轴向34.3/68.6/102.9Hz",
+    "fs≈2000sqrt(T60/V)，本例196.116Hz是统计过渡而非空间均匀保证"
+  ],
+  "sources": [
+    {
+      "title": "UNSW: Strings, standing waves and harmonics",
+      "url": "https://www.phys.unsw.edu.au/jw/strings.html",
+      "supports": "理想弦模态nf1、边界条件、实际弦刚度失谐、谐波与平均律音程差异"
+    },
+    {
+      "title": "Julius O. Smith: Physical Audio Signal Processing—Artificial Reverberation",
+      "url": "https://www.dsprelated.com/freebooks/pasp/Artificial_Reverberation.html",
+      "supports": "固定声源接收点的IR卷积、移动则IR改变；早反射与统计晚混响；回声密度随t²增大，晚混响近指数衰减；EDC为IR平方尾积分"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑轴向模式与修正练习",
+      "result": "34.3,68.6,102.9,137.2,171.5Hz；练习34.3"
+    },
+    {
+      "kind": "calculation",
+      "description": "复算施罗德频率与空间相干干涉边界",
+      "result": "2000sqrt(.5/52)=196.116Hz；固定频率直达与反射的相位仍随位置变化"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 115,
+      "claim": "以上模式密集到统计上连成均匀的混响场，位置差异消失。",
+      "reason": "模态重叠仅允许统计描述，单点频响仍含随机起伏和直达/早反射干涉；Smith明确IR随接收点改变。",
+      "suggestion": "改为平均统计更适用，不再逐个辨识模态；保留位置/早反射/吸声及均匀性条件。"
+    }
+  ]
+}

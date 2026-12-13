@@ -1,0 +1,2009 @@
+{
+  "schema_version": 1,
+  "reviewer": "knowledge-28-34",
+  "scope": "28-34",
+  "reviews": [
+    {
+      "file": "docs/28-combinatorics/10-count-principles.md",
+      "lesson_id": "combinatorics/count-principles",
+      "sha256": "cd26ef806873ba1d06b8ce128614f390fa603d744390c637e51008a89fa85af2",
+      "reviewed_at": "2026-12-11T17:51:53.418950+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对加法、分阶段乘法、补集及密码/车牌计数。密码程序实跑一致；“乘法要求后续选项集合不变”错误；图形因本机缺matplotlib未实跑。",
+      "checked_claims": [
+        "互斥完备分类相加；每个前缀后续选择数恒定即可相乘",
+        "密码合法数26^6+26^7+26^8−78",
+        "车牌26²×9×10²=608400"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Contemporary Mathematics §7.1",
+          "url": "https://openstax.org/books/contemporary-mathematics/pages/7-1-the-multiplication-rule-for-counting",
+          "supports": "乘法原理的计数及按阶段乘法"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行原始密码Python与初始练习",
+          "result": "密码合法数217167790450，末行True；初始练习输出12/12，与故意留错一致"
+        },
+        {
+          "kind": "counterexample",
+          "description": "不放回两张牌计数及违规比例",
+          "result": "虽然第二张的具体集合依赖第一张，仍恰有52×51=2652；26/26^4×100=0.0056895767%（约0.0057%，正文正确）"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 184,
+          "claim": "乘法原理要求后一阶段的选项集合不因前一阶段的选择而变化。",
+          "reason": "必要条件说错；52×51本身正是后续集合依赖前一步、但可用乘法原理的反例。第60行亦把独立性写成必要条件。",
+          "suggestion": "改成对每一合法前缀，第i阶段都有相同数量s_i种延伸；集合内容可以变化。"
+        }
+      ]
+    },
+    {
+      "file": "docs/28-combinatorics/20-permutations-combinations.md",
+      "lesson_id": "combinatorics/permutations-combinations",
+      "sha256": "900cf4f72474f96f2d38b82593ca7ba1dc246080529f2bbde47e62e734b3662b",
+      "reviewed_at": "2026-12-11T17:51:53.419863+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对P/C/多重集、组长例题、对称与递推；主Python输出210/True一致。圆桌镜像除2缺n≥3边界，n=1、2产生非整数错误。",
+      "checked_claims": [
+        "P(n,k)=n!/(n−k)!与C(n,k)=P/k!（0≤k≤n）",
+        "志愿者两种计数10C(9,3)=4C(10,4)=840",
+        "MISSISSIPPI排列34650；LEVEL排列30"
+      ],
+      "sources": [
+        {
+          "title": "Grassl & Levin, Pascal’s Triangle and Binomial Coefficients",
+          "url": "https://discrete.openmathbooks.org/more/mdm/sec_counting-binom.html",
+          "supports": "组合数、二项式系数、帕斯卡递推与子集解释"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行组合数Python、初始LEVEL练习",
+          "result": "输出210/True；初始LEVEL输出60，按两类重复除去后应为30"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查圆桌镜像商的最小规模",
+          "result": "n=2只有一种座位循环；(n−1)!/2=1/2，不是方案数"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 160,
+          "claim": "若再规定左右镜像也算同一种（手镯问题），还要除以 2。",
+          "reason": "可区分人物的二面体作用在n=1、2不是每个轨道均含两种旋转类，不能统一再除2。",
+          "suggestion": "明确n≥3且所有人物可区分；n=1、2单独说明均为1。"
+        }
+      ]
+    },
+    {
+      "file": "docs/28-combinatorics/30-inclusion-exclusion.md",
+      "lesson_id": "combinatorics/inclusion-exclusion",
+      "sha256": "6522db8537a359991182b8ab04d697311b082e5c083419db5da71e75ef28b410",
+      "reviewed_at": "2026-12-11T17:51:53.420618+00:00",
+      "status": "verified",
+      "summary": "全文已读；有限集合容斥符号、三重交集补偿、故意不一致的100人数据、160人可行数据及习题均已核对。数值Python已实跑；matplotlib绘图与lab未运行。",
+      "checked_claims": [
+        "三集合并集公式及一般(−1)^(|S|+1)符号",
+        "160人例并集140、全不选20；至少两门40",
+        "人人喜欢数学或物理迫使交集恰为11",
+        "错位排列交替阶乘和及比例趋1/e"
+      ],
+      "sources": [
+        {
+          "title": "Grassl & Levin, The Principle of Inclusion and Exclusion",
+          "url": "https://discrete.openmathbooks.org/more/mdm/sec_adv-pie.html",
+          "supports": "容斥、补集与错位排列"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行容斥Python及初始故障练习",
+          "result": "主例输出140/20；故障版输出True/False，补三重交集后目标应False/True"
+        },
+        {
+          "kind": "calculation",
+          "description": "分解七个互斥区以核数据可行性",
+          "result": "独占语文25、数学50、英语25，两两独占15/10/5，三重10；总计140，非负，160人留20"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/28-combinatorics/40-pigeonhole.md",
+      "lesson_id": "combinatorics/pigeonhole",
+      "sha256": "4247e2169c47f5bf4d713b84c29d0c6666070287b88c130d1db24e4bf4141bc5",
+      "reviewed_at": "2026-12-11T17:51:53.421227+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对ceil(N/k)反证、余数笼、袜子最坏情形与无限版；1024余数组合实跑无反例。R(3,3)练习答案的证明关系推反。",
+      "checked_claims": [
+        "N个对象入k>0个盒至少一盒ceil(N/k)",
+        "5个整数按模4分类必有同余对",
+        "2色袜取3只保同色、10白袜情况下取12只保两黑"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Discrete Mathematics 4e §2.5 Coloring",
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_coloring.html",
+          "supports": "二色完全图中的单色三角形与Ramsey问题"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行4^5余数组合穷举",
+          "result": "violations=0；初始袜子练习2/10是故意错误"
+        },
+        {
+          "kind": "counterexample",
+          "description": "把甲与A/B/C均相识、A与B不相识代回答案",
+          "result": "甲认识A也认识B，因此甲AB并非三人互不相识；答案的“否则”分支不成立"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 132,
+          "claim": "否则某两人互不相识，连同甲构成三人互不相识组。",
+          "reason": "已假设A/B/C都认识甲，故甲不可能与这两人组成互不相识三人组。",
+          "suggestion": "若A/B/C中存在认识的一对，就与甲组成互识三角形；若没有任何认识的一对，则A/B/C互不相识；另一种笼对称。"
+        }
+      ]
+    },
+    {
+      "file": "docs/28-combinatorics/50-recurrence-characteristic.md",
+      "lesson_id": "combinatorics/recurrence-characteristic",
+      "sha256": "052da68e3c494eb60748fb578441e89aacf0dc27bd739f37369618531e1ba39d",
+      "reviewed_at": "2026-12-11T17:51:53.423723+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；爬楼初值、Binet系数、f(10)=89及练习闭式已核对并实跑。正文误把非齐次常系数线性递推排除出该类；零重根表述还需限定。",
+      "checked_claims": [
+        "f(n)=f(n−1)+f(n−2)，f(1)=1,f(2)=2给89",
+        "A=φ/√5、B=−ψ/√5；g(n)=(3^n+(−1)^n)/2",
+        "非零重根时(A+Bn)r^n；Cassini式符号(−1)^n"
+      ],
+      "sources": [
+        {
+          "title": "Grassl & Levin, Generating Functions",
+          "url": "https://discrete.openmathbooks.org/more/mdm/sec_adv-genfunctions.html",
+          "supports": "形式幂级数卷积、几何级数、递推平移和部分分式"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行爬楼比值及初始练习",
+          "result": "前三行89/0.9999999999999999/89；初始练习55，符合正文"
+        },
+        {
+          "kind": "calculation",
+          "description": "检查非齐次分类与零重根边界",
+          "result": "f(n)=f(n−1)+n仍是非齐次常系数线性递推；p=q=0时r=0重根不能表示任意f(1)、f(2)"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 132,
+          "claim": "它只服务\"常系数线性\"这一家；$f(n)=f(n-1)^2$ 或 $f(n)=f(n-1)+n$ 都不姓这个姓",
+          "reason": "f(n)=f(n−1)+n是常系数线性，只是非齐次；错误分类会妨碍后续推广。",
+          "suggestion": "改成当前通解公式适用齐次常系数线性递推；非齐次可结合齐次解与特解。"
+        },
+        {
+          "severity": "error",
+          "line": 65,
+          "claim": "| $\\Delta = 0$ | 重根 $r$ | $(A + Bn)\\, r^n$ |",
+          "reason": "p、q仅写常数，包含p=q=0；r=0时该表达式不能满足一般初始数据。",
+          "suggestion": "注明二阶非退化q≠0，或单独处理退化零根。"
+        }
+      ]
+    },
+    {
+      "file": "docs/28-combinatorics/55-generating-functions.md",
+      "lesson_id": "combinatorics/generating-functions",
+      "sha256": "35537f2b1e7e751580864c6b1a4ccf83363da0352db90c03e02901a983cf0057",
+      "reviewed_at": "2026-12-11T17:51:53.424586+00:00",
+      "status": "verified",
+      "summary": "全文已读；OGF定义、卷积、形式级数逆元、爬楼生成函数与部分分式均与教材一致；乘法与初始索引错误程序已实跑。图形及十五项读数程序因matplotlib缺包未完整运行。",
+      "checked_claims": [
+        "G=Σa_kx^k；乘积系数Σa_i b_(n−i)",
+        "g0=g1=1给G=1/(1−x−x²)",
+        "分式A=φ/√5、B=−ψ/√5给右移Fibonacci",
+        "(1+x+x²)(1+x)=1+2x+2x²+x³"
+      ],
+      "sources": [
+        {
+          "title": "Grassl & Levin, Generating Functions",
+          "url": "https://discrete.openmathbooks.org/more/mdm/sec_adv-genfunctions.html",
+          "supports": "形式幂级数卷积、几何级数、递推平移和部分分式"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行卷积和(1+x)^4例子与初始exercise",
+          "result": "输出[1,2,2,1]及[1,4,6,4,1]；初始练习0/1/1/1/3，与描述一致"
+        },
+        {
+          "kind": "calculation",
+          "description": "对(1−x−x²)G系数逐项核对",
+          "result": "常数项1；一次项g1−g0=0；n≥2系数g_n−g_(n−1)−g_(n−2)=0"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/28-combinatorics/57-catalan-stirling.md",
+      "lesson_id": "combinatorics/catalan-stirling",
+      "sha256": "d11a7789ce1cc51bc1caa1735b90fc65de0fb5c4577e5e7a16ecc429d52edb32",
+      "reviewed_at": "2026-12-11T17:51:53.425306+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；Catalan递推/闭式及两类Stirling定义递推经教材、DLMF和程序核对。选读平方根级数系数漏2，且无符号第一类与第二类并非互逆。",
+      "checked_claims": [
+        "C0=1，C_n=ΣC_iC_(n−1−i)=binom(2n,n)/(n+1)",
+        "S(4,2)=7，c(4,2)=11，第一类行和n!",
+        "C10=16796；Catalan方程C=1+xC²"
+      ],
+      "sources": [
+        {
+          "title": "Grassl & Levin, The Catalan Numbers",
+          "url": "https://discrete.openmathbooks.org/more/mdm/sec_basic-catalan.html",
+          "supports": "有序满二叉树、合法括号、Dyck路径、Catalan递推和闭式"
+        },
+        {
+          "title": "NIST DLMF §26.8 Set Partitions: Stirling Numbers",
+          "url": "https://dlmf.nist.gov/26.8",
+          "supports": "第一类有符号Stirling数与第二类数定义、递推及换基"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行Catalan两路对拍和两类Stirling表",
+          "result": "C8=1430两路一致；Bell行和1/2/5/15/52，第一类1/2/6/24/120；S42=7,c42=11"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查平方根一次项与2×2无符号Stirling矩阵",
+          "result": "sqrt(1−4x)=1−2x−2x²−…，正文n=0给−x；无符号两表n=2,k=1乘积项为2而非0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 259,
+          "claim": "第 $n+1$ 项的展开式经化简后正好是 $-\\frac{1}{n+1}\\binom{2n}{n}x^{n+1}$",
+          "reason": "正确是−2C_n x^(n+1)；代n=0直接与平方根的−2x不符。",
+          "suggestion": "改成−2/(n+1)·binom(2n,n)x^(n+1)，除以2x后才得到C_n。"
+        },
+        {
+          "severity": "error",
+          "line": 263,
+          "claim": "第一类与第二类在\"换基\"下互为逆矩阵",
+          "reason": "本课c(n,k)明确定义为无符号；与S互逆的是有符号s(n,k)=(−1)^(n−k)c(n,k)。",
+          "suggestion": "注明第一类需带符号，或写出逆矩阵的(−1)^(n−k)因子。"
+        },
+        {
+          "severity": "warning",
+          "line": 48,
+          "claim": "不走下坡的路径（Dyck 路径）",
+          "reason": "Dyck路径含向下步，约束是从不低于基线；此标签与右栏“三上三下”冲突。",
+          "suggestion": "改成不低于水平基线的上下路径。"
+        }
+      ]
+    },
+    {
+      "file": "docs/28-combinatorics/60-binomial-pascal.md",
+      "lesson_id": "combinatorics/binomial-pascal",
+      "sha256": "e5638493c157fed406f5bd6ac0983a8c2bcb58e10c8454d61cccc4a704e194b2",
+      "reviewed_at": "2026-12-11T17:51:53.429676+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；二项式展开、递推、对称、行和、单峰与hockey-stick公式已核对；主Python输出吻合。将贾宪三角写为“两百年前”与同课1050年的记载矛盾。图形未运行。",
+      "checked_claims": [
+        "(a+b)^n=ΣC(n,k)a^(n−k)b^k（非负整数n）",
+        "C(7,3)=35；第5行1,5,10,10,5,1和32",
+        "Σ_(i=r)^n C(i,r)=C(n+1,r+1)"
+      ],
+      "sources": [
+        {
+          "title": "Grassl & Levin, Pascal’s Triangle and Binomial Coefficients",
+          "url": "https://discrete.openmathbooks.org/more/mdm/sec_counting-binom.html",
+          "supports": "组合数、二项式系数、帕斯卡递推与子集解释"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行杨辉三角程序与初始分母错误练习",
+          "result": "输出[1,5,10,10,5,1]/True；初始练习140，正确35"
+        },
+        {
+          "kind": "calculation",
+          "description": "核对同课历史时间自洽性",
+          "result": "第49行写贾宪约1050年，与第114行“两百年前”相差约八百年"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 114,
+          "claim": "两百年前的贾宪三角",
+          "reason": "同课第49行约1050年；贾宪三角距今约千年，“两百年前”明显错误。",
+          "suggestion": "改成近千年前的贾宪三角，或删具体年数。"
+        }
+      ]
+    },
+    {
+      "file": "docs/29-graph-theory/10-graph-definition.md",
+      "lesson_id": "graph-theory/graph-definition",
+      "sha256": "f56f406697a8a9692929b4a95cb778e8df26e2eebed1db7b5088531b54ace7db",
+      "reviewed_at": "2026-12-11T18:15:33.517589+00:00",
+      "status": "verified",
+      "summary": "全文已读；简单无向图无序二元边、链、邻接表、存储取舍和测验均已核对。Python和初始故障练习均实跑；交互未运行。",
+      "checked_claims": [
+        "G=(V,E)，边是两个不同顶点的无序对",
+        "AB/BC/CD对应链与双向邻接表；不含自环或重复边"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+          "supports": "简单图、度、握手、路径/通路、连通与树定义"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行邻接表例子",
+          "result": "A→[B]，B→[A,C]，C→[B,D]，D→[C]；初始练习D空列表，须按提示补C"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/100-planar-graphs.md",
+      "lesson_id": "graph-theory/planar-graphs",
+      "sha256": "8a45888fdbf6f3a458955fcf7d4a7ccd7569c6a0db88af0c1ccdfd9a94e942d9",
+      "reviewed_at": "2026-12-11T18:15:33.531283+00:00",
+      "status": "verified",
+      "summary": "全文已读；平面嵌入、外面、连通Euler式、简单图V≥3边数必要条件和K5反证已核对；程序实跑一致。",
+      "checked_claims": [
+        "连通平面V−E+F=2",
+        "简单平面V≥3满足E≤3V−6，必要非充分",
+        "K5=5点10边违反9上限；K3,3通过12仍可非平面"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Planar Graphs",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_planar.html",
+          "supports": "平面嵌入、Euler公式、K5/K3,3及边数上界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行边数上界诊断",
+          "result": "主例9 nonplanar-by-bound；故障limit=2v导致K5放行，改3v−6得目标"
+        },
+        {
+          "kind": "calculation",
+          "description": "核对面边双计数",
+          "result": "按边界重数计桥两次，3F≤2E；与Euler联立得上界"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/105-coloring.md",
+      "lesson_id": "graph-theory/coloring",
+      "sha256": "7b23f5576f577e2f6c8ecf5d081e2bc83d0123bdbac8e4ac234f12c954fda5a5",
+      "reviewed_at": "2026-12-11T18:15:33.531939+00:00",
+      "status": "verified",
+      "summary": "全文已读；正常着色、含边二分图2色、奇环3色、团/最大度界及四色定理一致。例图与改序、故障练习已核对，交互回溯未运行。",
+      "checked_claims": [
+        "三角需3色；四环2色，加AC需3色",
+        "贪心色数≥最优χ且≤Δ+1",
+        "含边二分图χ2，无边非空图χ1"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Coloring",
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_coloring.html",
+          "supports": "顶点正常着色、奇环、团下界、四色及贪心上界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行贪心主程序与初始全图禁色故障",
+          "result": "主图A1/B2/C3/D2；故障A1/B2/C3/D4。练习邻接表不完全对称，但按明确给出邻接关系计算的目标可成立"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/110-adjacency-algebra.md",
+      "lesson_id": "graph-theory/adjacency-algebra",
+      "sha256": "77244a32af23d386520dd474710eb236bce2922c28be1de2e4c0af3c5888492f",
+      "reviewed_at": "2026-12-11T18:15:33.536003+00:00",
+      "status": "verified",
+      "summary": "全文已读；0/1邻接矩阵对称性、A^k计通路而非简单路径、归纳中间点分解均核对；3×3平方程序已实跑。",
+      "checked_claims": [
+        "(A^k)_ij计长度k的walk，可重复顶点边",
+        "P3平方[[1,0,1],[0,2,0],[1,0,1]]",
+        "列归一概率约定与下一课列向量相容"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+          "supports": "简单图、度、握手、路径/通路、连通与树定义"
+        },
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+          "url": "https://algs4.cs.princeton.edu/42digraph/",
+          "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行三重循环及逐元素故障版",
+          "result": "正确矩阵如正文，A²13=1,A²22=2；逐元素版仍A且读数0/0"
+        },
+        {
+          "kind": "calculation",
+          "description": "按中间顶点核对计数归纳",
+          "result": "每条k步通路唯一首个中间点，乘法分解并求和，得到矩阵乘法"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/115-random-walk-preview.md",
+      "lesson_id": "graph-theory/random-walk-preview",
+      "sha256": "3d0305c82e85b47c8158ba603c028592899e598a1d977fc5dad2713b7bcf4093",
+      "reviewed_at": "2026-12-11T18:15:33.536906+00:00",
+      "status": "needs_verification",
+      "summary": "全文已读；列随机矩阵约定、度比例平稳分布代入和6000次模拟已核对。直接权威随机游走讲义抓取PDF失败，且须进一步明确样本访问频率与周期链瞬时分布不收敛的差别，保留待核。",
+      "checked_claims": [
+        "P_ij=A_ij/d(j)，每列和1，Pπ=π",
+        "P3的π=(1/4,1/2,1/4)",
+        "P3二周期，访问频率可稳定但P^kp一般振荡"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+          "url": "https://algs4.cs.princeton.edu/42digraph/",
+          "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行seed7路径随机游走",
+          "result": "[0.254,0.5,0.246]与原文实测一致；初始exercise除3得[0.33,0.67,0.33]"
+        },
+        {
+          "kind": "calculation",
+          "description": "直接代入平稳式",
+          "result": "Pπ=(1/4,1/2,1/4)；初态端点时偶数时刻中点概率0、奇数时刻1，瞬时分布不收敛"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 113,
+          "claim": "严谨讨论需要不可约、非周期等条件。",
+          "reason": "应区分平稳分布存在/唯一、单条轨迹频率收敛和瞬时分布收敛；非周期仅是后一类常用条件。",
+          "suggestion": "明确本例是访问频率，P3有周期2；列出进一步要核查的不同收敛定理。"
+        }
+      ]
+    },
+    {
+      "file": "docs/29-graph-theory/120-method-map.md",
+      "lesson_id": "graph-theory/method-map",
+      "sha256": "0df4b358e5401e653223b12f690394935e9e6abae8c84c0ce3ec5ab944fb99ac",
+      "reviewed_at": "2026-12-11T18:15:33.537578+00:00",
+      "status": "verified",
+      "summary": "全文已读；建模对象/方向/权重/目标、无权BFS、非负旅行时间Dijkstra、拓扑排序、匹配与MST目标差异经算法教材核对；推荐器为粗分类而非可执行通用求解器。",
+      "checked_claims": [
+        "MST优化总建网成本，与单源最短路径目标不同",
+        "先修有向无环用拓扑；岗位两侧互斥用匹配",
+        "算法选择仍需非负权等前提"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.4 Shortest Paths",
+          "url": "https://algs4.cs.princeton.edu/44sp/",
+          "supports": "非负权Dijkstra、松弛、最短路径与负权边界"
+        },
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.3 Minimum Spanning Trees",
+          "url": "https://algs4.cs.princeton.edu/43mst/",
+          "supports": "生成树、MST割性质、Kruskal/Prim、唯一性"
+        },
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+          "url": "https://algs4.cs.princeton.edu/42digraph/",
+          "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+        },
+        {
+          "title": "Oscar Levin, Matching in Bipartite Graphs",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_matchings.html",
+          "supports": "二分图、最大/极大匹配差异、交错路和增广路"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行推荐器",
+          "result": "connect带权→dijkstra-or-mst，order→topological-sort，assign→bipartite-matching；初始exercise两个wrong是明确留空"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/125-max-flow.md",
+      "lesson_id": "graph-theory/max-flow",
+      "sha256": "bdf3a45c59a047d26fb2f19acb8381de6589a8f0945d7c2ccecc9c0027921bf6",
+      "reviewed_at": "2026-12-11T18:15:33.538448+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；容量/守恒/净流值/割方向及最大流最小割已核对；主程序与枚举割均为5。第三次增广后源点出边已全满，正文却说还能到a；代码10轮仅适合此例，非整数容量一般终止也不能断言。",
+      "checked_claims": [
+        "三条路径按2/2/1推出5，割{s}容量5证最优",
+        "残量反向边允许撤销；任意流值≤任意s-t割容量",
+        "整数容量增广终止；BFS版有多项式界"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §6.4 Maximum Flow",
+          "url": "https://algs4.cs.princeton.edu/64maxflow/",
+          "supports": "最大流最小割、BFS增广Edmonds–Karp和残量实现"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行最大流和所有割枚举",
+          "result": "max_flow=5,min_cut=5；初始故障练习输出2/3/0/5，中间已出现负残量，最终总和碰巧正确"
+        },
+        {
+          "kind": "calculation",
+          "description": "重算三次增广后全部原边余量",
+          "result": "s-a=0,a-t=0,s-b=0,b-t=0,a-b=0；源可达集仅{s}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 76,
+          "claim": "从 $s$ 出发沿还有余量的边走，只能到 $a$",
+          "reason": "已沿s-a推2+1=3等于容量3，不能再到a；正确残量可达集为{s}。",
+          "suggestion": "改成从s出发不能走出任何正残量边，可达集仅{s}。"
+        },
+        {
+          "severity": "warning",
+          "line": 139,
+          "claim": "# 有界循环：最多 10 轮，整数容量下一定够用",
+          "reason": "整数容量只保证按流值的有限增广上界，不能保证任意网络10轮；固定此网络因源出容量5且每轮至少1故最多5轮。",
+          "suggestion": "注明“本例源容量5，每轮至少1，所以10轮足够；通用实现循环至无增广路”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/29-graph-theory/128-extremal-ramsey.md",
+      "lesson_id": "graph-theory/extremal-ramsey",
+      "sha256": "6591fd832a34254a09d0211f3a7698ea46fbb69ff63efebb0d46abc9fa171512",
+      "reviewed_at": "2026-12-11T18:15:33.539284+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；Mantel/Turán表达式、R33上下界证明和32768着色程序均核对；原论文已把R55上界从48降到46，课文“精确值在43与48、空5格”已过时。Turán全面定理未取得直接正文来源，公式仅由部大小直接计算核验。",
+      "checked_claims": [
+        "ex(5,K3)=6；R(3,3)=6的C5构造与三邻点分色证明",
+        "n=qr+s时完全r部边数=(1−1/r)n²/2−s(r−s)/(2r)",
+        "R55目前直接核得43≤R55≤46；精确值未定"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Coloring",
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_coloring.html",
+          "supports": "顶点正常着色、奇环、团下界、四色及贪心上界"
+        },
+        {
+          "title": "Angeltveit & McKay, R(5,5)≤46, arXiv:2409.15709v2",
+          "url": "https://arxiv.org/html/2409.15709",
+          "supports": "原论文定理1.1证明上界46；引言给下界43及R(4,5)=25"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行5点全子图与K6全二着色穷举",
+          "result": "最大无三角边数6；K6无单色三角着色0；K5五边形双色三角0；故障Turan练习2/3/4"
+        },
+        {
+          "kind": "calculation",
+          "description": "直接从r个部大小计算边数",
+          "result": "s部q+1，其余q；(n²−[s(q+1)²+(r−s)q²])/2整理成正文精确式"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 233,
+          "claim": "$R(5,5)$ 的精确值在 43 与 48 之间，上下界之间空了 5 格，几十年没人填上",
+          "reason": "Angeltveit–McKay原论文定理1.1已证明≤46，课文把48当当前上界并描述几十年无进展错误。",
+          "suggestion": "更新为已知43≤R(5,5)≤46，并引用arXiv:2409.15709；避免无日期的当前纪录断言。"
+        },
+        {
+          "severity": "warning",
+          "line": 37,
+          "claim": "想躲开三角形，\"均匀地分两拨\"是最省边的策略。",
+          "reason": "此处求的是允许无三角形时尽量多边，“最省边”把优化方向写反。",
+          "suggestion": "改成“保持无三角形时最能多连边的策略”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/29-graph-theory/20-degree-handshake.md",
+      "lesson_id": "graph-theory/degree-handshake",
+      "sha256": "cd4348ec1620b8944d389edf35ce3567d704114394d618b4c6295ca39ac12915",
+      "reviewed_at": "2026-12-11T18:15:33.519751+00:00",
+      "status": "verified",
+      "summary": "全文已读；在本章简单无向图约定下度和、奇度点偶数与必要非充分检验正确；Python实跑，初始练习故意的odd_count=1会翻转结果。",
+      "checked_claims": [
+        "Σd(v)=2m，奇度顶点数为偶数",
+        "AB/BC/CD/DA/BD的度2,3,2,3；[3,3,3]不可实现"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+          "supports": "简单图、度、握手、路径/通路、连通与树定义"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行度数程序及初始练习",
+          "result": "度和10=2×5；初始good/bad逆序，odd_count应从0计"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/30-paths-connectivity.md",
+      "lesson_id": "graph-theory/paths-connectivity",
+      "sha256": "bf64dd0f9cb465fb80e662a50edcef609a932ce799bbfc65a237b248b083b32e",
+      "reviewed_at": "2026-12-11T18:15:33.522653+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对可达传递、BFS无权最短层数及分量；程序输出一致。lab文字把连通与处处有路写成不等关系，与正式定义矛盾。",
+      "checked_claims": [
+        "通路允许重复；路径无重复点；本课将闭通路称回路",
+        "删除BC得到AB与CDE两分量；无权BFS给最少边数"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+          "supports": "简单图、度、握手、路径/通路、连通与树定义"
+        },
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+          "url": "https://algs4.cs.princeton.edu/42digraph/",
+          "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行BFS例子与单层故障练习",
+          "result": "例子访问A/B/C/D/E、F不出现；故障练习只得[A,B]"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 64,
+          "claim": "这正是「连通 $\\ne$ 处处有路」的现场。",
+          "reason": "无向图连通恰好等价于任意两顶点之间有路；此处应说明存在多个分量所以整图不连通。",
+          "suggestion": "改成“一个分量内处处有路，整图含两个分量所以不连通”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/29-graph-theory/40-trees-forests.md",
+      "lesson_id": "graph-theory/trees-forests",
+      "sha256": "3d4ecd7347e8b5073aa446fa051436e80dc22a3c1d3a1598a6801fe3d7bc71bd",
+      "reviewed_at": "2026-12-11T18:15:33.523820+00:00",
+      "status": "verified",
+      "summary": "全文已读；树/森林、n−1边、m=n−c判据及删叶归纳一致；运行示例与故意边数误判练习。",
+      "checked_claims": [
+        "有限简单无向树连通无环且m=n−1",
+        "森林m=n−c；不能仅凭m=n−1判树",
+        "度1叶；根树无孩子叶的直观约定"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+          "supports": "简单图、度、握手、路径/通路、连通与树定义"
+        },
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.3 Minimum Spanning Trees",
+          "url": "https://algs4.cs.princeton.edu/43mst/",
+          "supports": "生成树、MST割性质、Kruskal/Prim、唯一性"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行三棵树边数与分类故障程序",
+          "result": "差值三次均为1；第三故障图m=n−1但c=2含三角，程序误报tree，提示能纠正"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/50-spanning-mst.md",
+      "lesson_id": "graph-theory/spanning-mst",
+      "sha256": "75aef2f53a4dba10b3b48010bfd23aaf0d9e4b829f6abf378564c1b1a0d77e74",
+      "reviewed_at": "2026-12-11T18:15:33.524533+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；Kruskal与割性质、总价7和故障顺序总价8实跑。演示声称换起点两算法就分道扬镳，遗漏唯一MST条件。",
+      "checked_claims": [
+        "MST保所有顶点使边权和最小",
+        "按1,2,3,4,5边权处理得AB/BC/CD和7",
+        "同权可能多MST，不同边权保证唯一"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.3 Minimum Spanning Trees",
+          "url": "https://algs4.cs.princeton.edu/43mst/",
+          "supports": "生成树、MST割性质、Kruskal/Prim、唯一性"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行Kruskal主例及未排序练习",
+          "result": "主例选1/2/4总7；未排序故障选3/1/4总8"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查所有边权不同的默认图",
+          "result": "MST唯一，换Prim起点依然选AB/BC/CD，无法因换起点而不同"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 60,
+          "claim": "换一组权重或换个起点，两种贪心选的边就会分道扬镳",
+          "reason": "当前边权全不同，MST唯一；换起点并不改变边集；换成仍互异的权重也不会使同一图的两算法结果不同。",
+          "suggestion": "改成存在多个MST时，换起点或同权处理顺序可能选不同边；最优值相同。"
+        }
+      ]
+    },
+    {
+      "file": "docs/29-graph-theory/60-shortest-path.md",
+      "lesson_id": "graph-theory/shortest-path",
+      "sha256": "7e7edca8e532999101899be43f0c68babb1a4296224740e51b3f1db1a9f9f95d",
+      "reviewed_at": "2026-12-11T18:15:33.527623+00:00",
+      "status": "verified",
+      "summary": "全文已读；非负权前提、固化点贪心、松弛与全源边界一致。Python得[0,2,3,6]；99哨兵足够本例但不应当作通用无穷值。",
+      "checked_claims": [
+        "Dijkstra固化未确定的最小临时距离；非负权是该贪心前提",
+        "例A=2,B=3,C=6；更新用min(dist[v],dist[u]+w)"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.4 Shortest Paths",
+          "url": "https://algs4.cs.princeton.edu/44sp/",
+          "supports": "非负权Dijkstra、松弛、最短路径与负权边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行最短路径与初始松弛故障代码",
+          "result": "主例[0,2,3,6]；故障[0,2,1,3]；小例最长候选10<99，哨兵在当前输入充分"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/70-topological-dag.md",
+      "lesson_id": "graph-theory/topological-dag",
+      "sha256": "191830b46d8c99cbe16d760a3fdb80bb0b5f47cf942d7fdb30032febf6a388bf",
+      "reviewed_at": "2026-12-11T18:15:33.528441+00:00",
+      "status": "verified",
+      "summary": "全文已读；拓扑定义、有限DAG零入度证明、Kahn及输出长度检环（入度记录须正确）一致。程序顺序已实跑；手改入度只是模拟错误账本。",
+      "checked_claims": [
+        "DAG当且仅当存在拓扑序",
+        "例仅两个拓扑序ABCDE/ACBDE",
+        "Kahn删除零入度点及出边；无剩余零入度且输出不足n表示有环"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+          "url": "https://algs4.cs.princeton.edu/42digraph/",
+          "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行Kahn例题与故障Graph入度练习",
+          "result": "主例ABCDE；Graph初始3只输出Math/Python，正确入度2释放Graph"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/80-bipartite-matching.md",
+      "lesson_id": "graph-theory/bipartite-matching",
+      "sha256": "2d6cc27019abdb4b8d6f0dae38bcd9e1de709643e94483d01dedc0d8ce8401cd",
+      "reviewed_at": "2026-12-11T18:15:33.529168+00:00",
+      "status": "verified",
+      "summary": "全文已读；二分定义、端点互斥、最大匹配和增广路判据一致；数值例最大2有明确上界与构造。练习固定顺序的贪心恰达最大，不外推为通用算法。",
+      "checked_claims": [
+        "匹配边不共享端点；最大边数≤min(|L|,|R|)",
+        "a1/a2/b2/c1中取a1,b2达到2",
+        "无增广路径当且仅当当前匹配最大"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Matching in Bipartite Graphs",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_matchings.html",
+          "supports": "二分图、最大/极大匹配差异、交错路和增广路"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行合法性检查与初始练习",
+          "result": "重复右端的候选输出False 2；初始漏右端练习输出3，补右端约束得到2"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查贪心可否通用",
+          "result": "a1,a2,b1按此顺序贪心仅1而最优a2,b1为2；课程仅在固定数据示范，未宣称一般正确"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/29-graph-theory/90-euler-hamilton.md",
+      "lesson_id": "graph-theory/euler-hamilton",
+      "sha256": "84017e459c6334cd444223e2be1fd9c621a9dd6c84371ee473d4391821498616",
+      "reviewed_at": "2026-12-11T18:15:33.529874+00:00",
+      "status": "needs_verification",
+      "summary": "全文已读；Euler偶度/连通前提、正方形加弦、Hamilton计数与程序核对；尚未抓取支持Hamilton判定NP完全及“大图近似算法”表述的直接权威论证，保留待核。",
+      "checked_claims": [
+        "连通非平凡无向图Euler回路等价所有度偶数",
+        "正方形加AC有2奇点，有Euler路无Euler回路；仍有Hamilton回路",
+        "K4无向Hamilton回路3；C4只有1"
+      ],
+      "sources": [
+        {
+          "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+          "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+          "supports": "简单图、度、握手、路径/通路、连通与树定义"
+        },
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.3 Minimum Spanning Trees",
+          "url": "https://algs4.cs.princeton.edu/43mst/",
+          "supports": "生成树、MST割性质、Kruskal/Prim、唯一性"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行Euler诊断",
+          "result": "度A/C=3、B/D=2，euler-circuit False；故障odd筛偶得[B,D]，按提示应[A,C]"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 127,
+          "claim": "大图需要启发式、近似算法或特殊结构。",
+          "reason": "Hamilton存在性是判定问题；“近似算法”适用于何种优化目标和约束尚未直接核实，不能把TSP近似直接搬来保证Hamilton回路。",
+          "suggestion": "明确若转成满足条件的TSP等优化问题才讨论近似；Hamilton判定可用精确指数算法、启发式或特殊结构。"
+        }
+      ]
+    },
+    {
+      "file": "docs/29-graph-theory/95-strong-connectivity.md",
+      "lesson_id": "graph-theory/strong-connectivity",
+      "sha256": "b2ac38488c6520c9be3091dcc066bd836ae333defc58f75a49724dd6af4a4ff3",
+      "reviewed_at": "2026-12-11T18:15:33.530621+00:00",
+      "status": "verified",
+      "summary": "全文已读；强连通等价关系、划分、缩点DAG及Kosaraju两遍方向经Princeton原文核对；其练习明确允许第二遍BFS，故不误报为算法错误。",
+      "checked_claims": [
+        "互相可达是等价关系；SCC为极大互达类",
+        "缩点有环会导致分量合并，故为DAG",
+        "原图逆后序+反图BFS与常见反图逆后序+原图DFS均有效"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+          "url": "https://algs4.cs.princeton.edu/42digraph/",
+          "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行两遍遍历和缩点",
+          "result": "收工FEDCBA，分量[ABC]/[DEF]，缩点[[0,1]]；初始exercise正向误给六点，需反向交集"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/30-algorithms/10-asymptotic-growth.md",
+      "lesson_id": "algorithms/asymptotic-growth",
+      "sha256": "d323a6bc9f6a2a6c62a8ab6483ac7a19454a9c9e486c4b3dc4dc494109cb8c04",
+      "reviewed_at": "2026-12-11T18:34:11.583056+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；O/Ω/Θ量词、主项、查找数值及运行时间换算均核对。选读的多项式系数上界允许负系数却直接累加，反例使上界为0；绘图库缺包不算错误。",
+      "checked_claims": [
+        "对足够大n存在固定c的上界；Θ双边",
+        "n=4的78/840及n=2^20约18分钟/2秒",
+        "二分最坏logn，线性最坏n"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Analysis of Algorithms",
+          "url": "https://algs4.cs.princeton.edu/14analysis/",
+          "supports": "增长率、成本模型、最坏/期望/均摊的区别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行比较次数例题与负系数反例",
+          "result": "线性333330、二分18；f=n²−n在n=2为2，正文右侧(1−1)n²为0，断言2≤0不成立"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 242,
+          "claim": "$$f(n) \\le (a_k + a_{k-1} + \\dots + a_0)\\, n^k$$",
+          "reason": "仅前提a_k>0不足以允许逐项放大，负系数会反向；f=n²−n给出反例。",
+          "suggestion": "用Σ|a_i|作为上界常数，或事先限定所有系数非负。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/20-loop-invariants.md",
+      "lesson_id": "algorithms/loop-invariants",
+      "sha256": "53f6eadcc67530652f7cf63a3ec04eada0617c345673b10333bcab40f0e0e754",
+      "reviewed_at": "2026-12-11T18:34:11.584713+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；累加及插入排序不变式核对、程序实跑。正文把退出时提取后置条件称终止，三条件本身不能证明一定停机；Cornell明确区分部分与完全正确性。",
+      "checked_claims": [
+        "有限for循环求和初始化0、每轮加当前项",
+        "插入排序第i轮后前i+1项有序且为原前缀重排",
+        "完全正确性还需要独立的终止性论证"
+      ],
+      "sources": [
+        {
+          "title": "Cornell CS2112, Loop invariants",
+          "url": "https://www.cs.cornell.edu/courses/cs2112/2015fa/lectures/lec_loopinv/",
+          "supports": "初始化/保持/退出后置条件仅证部分正确性，另需变式证明终止"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行求和、插入排序及故障练习",
+          "result": "插入逐轮前缀有序并最终[1,2,5,8,9]；故障练习16/3，按提示修复0起点与不切片得18/4"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查while True与恒真不变式",
+          "result": "初始化保持都成立，退出条件永假可蕴含任何后置条件，仍不终止；三条只能给“若终止则正确”"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 57,
+          "claim": "| 终止 | 循环结束时，$P$ 连同停止条件给出所需结论 | 结论提取 |",
+          "reason": "这项是退出后置条件，不是证明循环会结束；后文称三条足够证正确并警告永不停止，但未加入下降有界量。",
+          "suggestion": "改名“退出时正确”；另列循环变式严格下降且有下界以证明终止，或明确有限for自动终止。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/30-divide-and-conquer.md",
+      "lesson_id": "algorithms/divide-and-conquer",
+      "sha256": "9ed22355140b65b2ff083d778760ecf0732c89a5545591b1846cec7ac8f4bc88",
+      "reviewed_at": "2026-12-11T18:34:11.585654+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；归并递归树、n=8总24及两个算法比较次数实跑。主定理第一类缺多项式差距、第三类把多项式差距误作全部正则条件；quiz还把树深当总层数。",
+      "checked_claims": [
+        "2T(n/2)+n为Θ(nlogn)，4T(n/2)+n为Θ(n²)",
+        "T1=0时8log2(8)=24",
+        "第三类还须a f(n/b)≤c f(n)，c<1"
+      ],
+      "sources": [
+        {
+          "title": "Cornell CS3110, Recursion Trees and the Master Method",
+          "url": "https://www.cs.cornell.edu/courses/cs3110/2014sp/lectures/21/master-method.html",
+          "supports": "主定理第一类多项式差距与第三类额外正则条件af(n/b)≤cf(n),c<1"
+        },
+        {
+          "title": "Sedgewick & Wayne, Mergesort",
+          "url": "https://algs4.cs.princeton.edu/22mergesort/",
+          "supports": "归并nlogn、比较排序lg(n!)下界及非二幂规模边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行归并/冒泡计数",
+          "result": "n64归并309次、冒泡2016次；故障深度账目5/40，应4/64"
+        },
+        {
+          "kind": "calculation",
+          "description": "近临界项递归树反例",
+          "result": "T(n)=2T(n/2)+n/log2n各层成本n/(log2n−i)，和Θ(nloglogn)，虽根项比叶量小却不为Θ(n)"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 73,
+          "claim": "| 叶子重 | $T(n) = \\Theta(n^{\\log_b a})$ | 活都压在底层 |",
+          "reason": "“更小”不足够，须小一个n^ε多项式因子；n/logn是反例。",
+          "suggestion": "写f(n)=O(n^(log_b a−ε)), ε>0。"
+        },
+        {
+          "severity": "error",
+          "line": 223,
+          "claim": "差距至少是 $n^\\epsilon$ 级别（第三行的正则条件）",
+          "reason": "多项式差距与正则条件是两个不同假设，前者不能代替a f(n/b)≤c f(n)。",
+          "suggestion": "补上正则条件，注明常见多项式f满足它。"
+        },
+        {
+          "severity": "error",
+          "line": 165,
+          "claim": "分治 T(n) = 2T(n/2) + n 的递归树一共有多少层？",
+          "reason": "n=2^m时从根到叶深度m，但总节点层数m+1；答案m只数合并工作层。",
+          "suggestion": "题目改成“有多少个非叶工作层/树深是多少”，或总层数答案log2n+1。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/35-dynamic-programming.md",
+      "lesson_id": "algorithms/dynamic-programming",
+      "sha256": "7793dac174926fb3d9fde832911d4ee4fc7566b294562d16477f20b903a36351",
+      "reviewed_at": "2026-12-11T18:34:11.586698+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；记忆化、填表、滚动数组、零钱递推和Fibonacci调用次数核对并实跑。测验却称任意DP必须最优子结构，与本课Fibonacci/爬楼计数主题不符。",
+      "checked_claims": [
+        "fib调用数2F_n−1；fib28=317811且635621调用",
+        "f90=2880067194370816120；50阶走法20365011074",
+        "1/2/3步爬8阶81；最少零钱best[a]=1+min best[a−c]"
+      ],
+      "sources": [
+        {
+          "title": "Grassl & Levin, Generating Functions",
+          "url": "https://discrete.openmathbooks.org/more/mdm/sec_adv-genfunctions.html",
+          "supports": "Fibonacci递推、数列计数与递推解"
+        },
+        {
+          "title": "Sedgewick & Wayne, Analysis of Algorithms",
+          "url": "https://algs4.cs.princeton.edu/14analysis/",
+          "supports": "增长率、成本模型、最坏/期望/均摊的区别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行计数、记忆化和滚动例题",
+          "result": "fib28与635621、fib90整数、滚动50阶20365011074；故障零钱6/10给3/4，应2/3"
+        },
+        {
+          "kind": "calculation",
+          "description": "复核大规模调用账单",
+          "result": "50项25172538049调用；90项5760134388741632239调用；f3在28项被调用121393次、30项317811次，正文这些数吻合"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 179,
+          "claim": "一个问题能用动态规划求解，必须满足哪两条？",
+          "reason": "标记答案强制“最优解由子问题最优解组成”，只适用于优化型DP；本课计数Fibonacci没有最优解概念。正文第71行本来正确限定“若求的是最优”。",
+          "suggestion": "把题干限定“优化型动态规划通常需要哪些性质”，或为计数DP写可组合的子问题解与复用状态。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/37-greedy.md",
+      "lesson_id": "algorithms/greedy",
+      "sha256": "ca04ad9c5b9d2c406cd2524d52d8a30bb716184087470431d565e35faf58d6b2",
+      "reviewed_at": "2026-12-11T18:34:11.587663+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；零钱反例、区间最早结束交换论证与背包反例正确，程序实跑。例2按开始最早称只能选一场，与给定时间表矛盾；末尾又把其他局部规则一概排除出贪心。",
+      "checked_claims": [
+        "1/3/4凑6贪心3枚最优2；凑10贪心4最优3",
+        "区间最早结束得到(1,3),(4,6),(6,9)共3",
+        "0-1背包密度贪心160，枚举最优220"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Analysis of Algorithms",
+          "url": "https://algs4.cs.princeton.edu/14analysis/",
+          "supports": "增长率、成本模型、最坏/期望/均摊的区别"
+        },
+        {
+          "title": "Sedgewick & Wayne, Mergesort",
+          "url": "https://algs4.cs.princeton.edu/22mergesort/",
+          "supports": "归并nlogn、比较排序lg(n!)下界及非二幂规模边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行零钱/调度/背包及额外开始最早反例",
+          "result": "三组主例与正文数值一致；按给定列表开始最早同样选甲/丙/戊3场，非1"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查贪心失败与不可行性",
+          "result": "coins=[4,3],amount6贪心返回−1却有3+3；不可把贪心失败解释为面额不可行"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 70,
+          "claim": "乙丙丁戊全与甲冲突——只听到 1 场。",
+          "reason": "甲1–3不冲突丙4–6、丁5–8或戊6–9；开始最早在当前例也选甲丙戊3场。",
+          "suggestion": "换成甲1–9的真实反例，或如实说当前输入开始最早恰好也最优。"
+        },
+        {
+          "severity": "error",
+          "line": 256,
+          "claim": "放弃\"拿最大\"就不再是贪心而是别的算法",
+          "reason": "贪心由局部选择且不回头定义，选择标准不必拿最大；本课最早结束就是另一种贪心。",
+          "suggestion": "改为放弃当前“最大面额优先”策略；其他贪心规则仍须单独证明。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/40-sorting-lower-bound.md",
+      "lesson_id": "algorithms/sorting-lower-bound",
+      "sha256": "078d9d600509e0dff4f6e65a8fca65bed0c678cfa962971ae4f187bda446f78e",
+      "reviewed_at": "2026-12-11T18:34:11.589645+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；二叉比较树n!叶下界、Θ(nlogn)、小规模策略与程序核对。上下夹逼差被误称线性；归并精确最坏比较式未限定n为2的幂。",
+      "checked_claims": [
+        "高度h二叉树≤2^h叶，故h≥ceil(log2n!)",
+        "n3需3比较、n4需5；非比较键值排序不受此模型约束",
+        "归并最坏nceil(log2n)−2^ceil(log2n)+1"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Mergesort",
+          "url": "https://algs4.cs.princeton.edu/22mergesort/",
+          "supports": "归并nlogn、比较排序lg(n!)下界及非二幂规模边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行叶子和sort3",
+          "result": "n4下限5，n10下限22，n20下限62；sort3示例比较2/2/3"
+        },
+        {
+          "kind": "calculation",
+          "description": "上下界差与n3归并精确值",
+          "result": "nlog2n−(n/2)(log2n−1)=(n/2)log2n+n/2，为Θ(nlogn)；n3归并最坏3，nlog2n−n+1≈2.755"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 88,
+          "claim": "两条边界的差只有约一半的线性项，而主项 $n\\log n$ 完全一致",
+          "reason": "差为(n/2)log2n+n/2，非线性；主项系数也分别1和1/2。",
+          "suggestion": "改成两界相差常数倍但均属Θ(nlogn)，或换Stirling得到线性误差。"
+        },
+        {
+          "severity": "error",
+          "line": 194,
+          "claim": "归并排序最坏只用 $n\\log_2 n - n + 1$ 次比较",
+          "reason": "该精确式要求n是2的幂；n=3实际最坏3，不能≤2.755。",
+          "suggestion": "添加n=2^k，或写一般n的nceil(log2n)−2^ceil(log2n)+1。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/50-hashing-collisions.md",
+      "lesson_id": "algorithms/hashing",
+      "sha256": "cbad138bd0423f57adbca0b83f1a0fb6d61b921a87eb3bf0e1f2c0f78e9b60cf",
+      "reviewed_at": "2026-12-11T18:34:11.597193+00:00",
+      "status": "needs_verification",
+      "summary": "全文已读；散列定义、装载因子、独立均匀模型、拉链期望及扩容均摊、余数例和程序已核对。通用散列面对已知所选函数/自适应攻击者的边界与最大负载“约为”概率含义尚未充分取得直接原文，保留待核。",
+      "checked_claims": [
+        "m7例12/40同槽5；n5,m7的alpha5/7",
+        "简单均匀独立模型固定槽期望alpha",
+        "动态倍增rehash总成本几何和支持均摊O(1)"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Hash Tables",
+          "url": "https://algs4.cs.princeton.edu/34hash/",
+          "supports": "均匀散列、装载因子、拉链及最大负载的概率前提"
+        },
+        {
+          "title": "Sedgewick & Wayne, Analysis of Algorithms",
+          "url": "https://algs4.cs.princeton.edu/14analysis/",
+          "supports": "增长率、成本模型、最坏/期望/均摊的区别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行扔球模拟与固定余数练习",
+          "result": "本次50球50槽冲突19、空槽19、最大5，符合随机可变声明；故障练习12/0，应13/3"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 184,
+          "claim": "于是无论对手怎么造数据，期望冲突率都被钉死在 $1/m$",
+          "reason": "通用族保证固定不同键在随机选h下≤1/m；若对手得知h后自适应选键则不能直接保证。尚需核实威胁模型。",
+          "suggestion": "限定键在随机选择h前已固定且与h独立；“钉死”改“上界”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/60-stack-queue-traversal.md",
+      "lesson_id": "algorithms/traversal-structures",
+      "sha256": "9fb08ff6b1e4887400515bc991a7afa2d894150f72cb4ef822c95324974ea55e",
+      "reviewed_at": "2026-12-11T18:34:11.599016+00:00",
+      "status": "verified",
+      "summary": "全文已读；LIFO/FIFO、0基堆父子索引、上浮/下沉、logn操作、线性heapify及Python pop(0)边界均与原文一致。示例、故障练习和完整修正版均实跑。",
+      "checked_claims": [
+        "堆孩子2i+1/2i+2，父floor((i−1)/2)",
+        "小根堆仅父≤子并不完全排序",
+        "数组栈扩容常数为均摊；deque两端O(1)，list.pop(0)O(n)",
+        "Σk n/2^(k+1)=O(n)支持heapify"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Priority Queues",
+          "url": "https://algs4.cs.princeton.edu/24pq/",
+          "supports": "完全二叉堆上下浮、logn操作、线性heapify及动态数组均摊"
+        },
+        {
+          "title": "Python documentation, collections.deque",
+          "url": "https://docs.python.org/3/library/collections.html#collections.deque",
+          "supports": "deque两端约O(1)，list.pop(0)有O(n)搬移"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行栈队列及两套堆程序",
+          "result": "栈dcba、队列abcd；最终[1,3,9,7,5]；故障堆[8,4,6,2]，修正版四快照与@check完全一致"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/30-algorithms/65-binary-search-tree.md",
+      "lesson_id": "algorithms/binary-search-tree",
+      "sha256": "3b5f31db9ae5287ccbfee427d2b9e68713a4e8e517287b04173f027c5bb86be8",
+      "reviewed_at": "2026-12-11T18:34:11.599862+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；全子树BST序、O(h)、中序和退化链及程序按显式依赖顺序运行正确。严格BST定义与insert对重复值的处理不一致，未声明输入互异。",
+      "checked_claims": [
+        "查6经8→3→6三节点；中序1,3,4,6,8,10,13,14",
+        "顺序插入退化高度n，平衡树高O(logn)",
+        "实验2→3→4按提示共享变量成功，不将单块NameError误报错误"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Binary Search Trees",
+          "url": "https://algs4.cs.princeton.edu/32bst/",
+          "supports": "整棵子树严格有序，查找插入依树高，中序有序与形状依插入顺序"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "按顺序运行三块程序、另跑故障练习",
+          "result": "中序与sorted相等True，search6=3、缺5=−1；平衡高4/链高8；故障反序程序与描述吻合"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查相同键再次insert的分支",
+          "result": "严格定义要求右子树>根；else会把相等键插右侧，违背定义"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 118,
+          "claim": "else:                             # 比根大 → 归右子树管",
+          "reason": "else包含value==node[value]，但本课正式定义右子树必须严格大于根；未说明互异键前提。",
+          "suggestion": "加elif value>node[value]并为相等返回原节点/更新值，或明确全课输入键互异与重复策略。"
+        }
+      ]
+    },
+    {
+      "file": "docs/30-algorithms/70-string-algorithms.md",
+      "lesson_id": "algorithms/string-algorithms",
+      "sha256": "2eff024fa03286d6ea01c4affc5e09ef164a62050d27aed2bf0a4f06102840b9",
+      "reviewed_at": "2026-12-11T18:34:11.600727+00:00",
+      "status": "needs_verification",
+      "summary": "全文已读；前缀函数、KMP均摊、ababac手算轨迹、Trie示例和故障练习已核对并实跑。非空模式代码正确；空模式未处理且AC自动机完整复杂度的实现前提尚未从直接原论文核实，保留待核。",
+      "checked_claims": [
+        "pi(ababac)=[0,0,1,2,3,0]；abababac命中2",
+        "KMP匹配指针增减总量O(n+m)，可报告重叠命中",
+        "Trie词尾支持car与cart同时存在；前缀输出按实际遍历顺序"
+      ],
+      "sources": [
+        {
+          "title": "Sedgewick & Wayne, Substring Search",
+          "url": "https://algs4.cs.princeton.edu/53substring/",
+          "supports": "KMP与独立字母表线性O(n+m)实现、真前后缀border定义"
+        },
+        {
+          "title": "Sedgewick & Wayne, Tries",
+          "url": "https://algs4.cs.princeton.edu/52trie/",
+          "supports": "Trie共享前缀、词尾与前缀枚举；范围和空间边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行KMP/Trie、故障前缀练习及边界",
+          "result": "主例与文字全同；aaaaa找aaa得[0,1,2]；kmp_search(a,空串)IndexError，课中未规定空模式约定"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 154,
+          "claim": "def kmp_search(text, pattern):",
+          "reason": "空模式边界未定义，实际函数访问pattern[0]会IndexError；是否将空模式排除为教学前提需要明确。",
+          "suggestion": "注明pattern必须非空，或按约定处理空串（如返回全部n+1边界位置）。"
+        }
+      ]
+    },
+    {
+      "file": "docs/31-automata/10-alphabet-language.md",
+      "lesson_id": "automata/alphabet-language",
+      "sha256": "0aaabda71c2a84b8f09c0516bb5493a76bd8ca2bad2d53e2a80c539d53241ab4",
+      "reviewed_at": "2026-12-11T18:51:45.899851+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；字母表、有限串、空串、语言子集与连接例题已核对，Python输出一致。误区将ab与ba是否相等关联到语言是否同时收下它们。",
+      "checked_claims": [
+        "Σ*含空串；L⊆Σ*；{ab}与ab是集合/串两层",
+        "L1={a,ab},L2={b}连接{ab,abb}"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Finite State Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/fsa/",
+          "supports": "有限状态、五元组、全定义转移与终态识别"
+        },
+        {
+          "title": "ODU CS390, Properties of Regular Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/regularLang/",
+          "supports": "正则泵引理量词、0^n1^n非正则、布尔封闭性"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行连接例子与反序故障练习",
+          "result": "主例ab/ba/abba/4；故障ba/ab/baab"
+        },
+        {
+          "kind": "counterexample",
+          "description": "固定L={ab,ba}",
+          "result": "a≠b时两串首字符不同，故ab≠ba；同属L不改变字符串相等关系"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 101,
+          "claim": "其实 $ab$ 和 $ba$ 通常不同，除非某个具体语言恰好同时收下它们。",
+          "reason": "两个字符串的相等由符号及顺序决定，不由成员关系决定；L同时含二者仍是两个不同元素。",
+          "suggestion": "删去“除非…”；说明语言可同时收下不同串但不使串相等。"
+        }
+      ]
+    },
+    {
+      "file": "docs/31-automata/20-fsm-intuition.md",
+      "lesson_id": "automata/fsm-intuition",
+      "sha256": "c4357465324cc558f767140b073f3ea06b79bc1cf5e0f8a97d0d1cb617773542",
+      "reviewed_at": "2026-12-11T18:51:45.900016+00:00",
+      "status": "verified",
+      "summary": "全文已读；有限记忆、当前状态/输入的转移、闸机四种转移及动作合法与终态接受区别均核对。两段Python与初始电梯练习实跑。",
+      "checked_claims": [
+        "locked+coin=open，open+pass=locked，其余自环",
+        "coin/pass终锁拒绝；pass/coin终开接受是指定终态规则",
+        "状态是历史对未来判定的有限摘要"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Finite State Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/fsa/",
+          "supports": "有限状态、五元组、全定义转移与终态识别"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行闸机程序",
+          "result": "顺序open/locked/open/open/locked；第二程序闸机关着；故障电梯三次closed"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/30-dfa-formal.md",
+      "lesson_id": "automata/dfa-formal",
+      "sha256": "8c1423a742cf59f7918b8ed884ba270e39906e6f8b07fb038bbe7311c74e6cfa",
+      "reviewed_at": "2026-12-11T18:51:45.900117+00:00",
+      "status": "verified",
+      "summary": "全文已读；五元组、全转移函数、δ*归纳与读完再判F、空串偶数计数及死状态约定与大学讲义一致。程序和练习运行吻合。",
+      "checked_claims": [
+        "δ:Q×Σ→Q且处处唯一；δ*(q,ε)=q",
+        "偶数a机E/O，a翻转b自环，ε接受",
+        "DFA接受须耗尽输入再落F"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Finite State Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/fsa/",
+          "supports": "有限状态、五元组、全定义转移与终态识别"
+        },
+        {
+          "title": "Cornell CS4120, Automating Lexical Analysis",
+          "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+          "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行字典DFA及终态判定",
+          "result": "ε→E,a→O,aa/aba→E；b/ab/aab为True/False/True；故障偶数b程序全False"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/40-nfa-guessing.md",
+      "lesson_id": "automata/nfa-guessing",
+      "sha256": "63bc7159d82a5e49fc8b00ad6172ca003150b702ec46d9f26ce61a1029e3b007",
+      "reviewed_at": "2026-12-11T18:51:45.900733+00:00",
+      "status": "needs_verification",
+      "summary": "全文已读；NFA存在语义、ε空步、与DFA等价、倒数第二位a例和Python均核对。lab声称截断26条具体路径绝不影响判定，尚未核对组件是否保留必要状态，不能判已核实。",
+      "checked_claims": [
+        "至少一条路径耗尽输入且落F即接受",
+        "bab接受、abb拒绝；状态集合合并保留识别语义",
+        "有限状态不限制具体路径数量"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Nondeterministic Finite Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/nfa/",
+          "supports": "存在接受语义、ε闭包、子集构造与指数状态上界"
+        },
+        {
+          "title": "Cornell CS4120, Automating Lexical Analysis",
+          "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+          "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行平行路径及去重",
+          "result": "bab依次[S]→[S,A]→[S,F]；abba终[S,A]且False；故障练习漏A与提示一致"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 82,
+          "claim": "两种情况判定都不受影响：只要有一条走通就算接受。",
+          "reason": "仅凭存在接受路径不能保证任意丢弃多余线程保持语言；要证明截断策略保留每个活跃状态或接受路径，当前未核实组件。",
+          "suggestion": "组件使用状态集作真实判定、线程只作显示；补验证截断上限后接受结果一致。"
+        }
+      ]
+    },
+    {
+      "file": "docs/31-automata/45-subset-construction.md",
+      "lesson_id": "automata/subset-construction",
+      "sha256": "cb586af9c775b513c00dd7bc43ff240493ca5e4ad49c9d6639fb2d83c655e88b",
+      "reviewed_at": "2026-12-11T18:51:45.900817+00:00",
+      "status": "verified",
+      "summary": "全文已读；起点ε闭包、move后ε闭包、接受子集与F相交及2^|Q|上界一致；示例四个可达子集由转移逐个核对，程序实跑。",
+      "checked_claims": [
+        "D状态为2^Q；初态E({q0})；接受当S∩F非空",
+        "例可达{S},{S,A},{S,F},{S,A,F}四种",
+        "任一时刻D状态等于NFA所有可达落点，归纳保语言"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Nondeterministic Finite Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/nfa/",
+          "supports": "存在接受语义、ε闭包、子集构造与指数状态上界"
+        },
+        {
+          "title": "Cornell CS4120, Automating Lexical Analysis",
+          "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+          "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行子集一步与接受检查",
+          "result": "S读a=SA,b=S；SA读a=SAF,b=SF；S/SF/AF接受False/True/True"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/50-regular-languages.md",
+      "lesson_id": "automata/regular-languages",
+      "sha256": "08e639d677b38a2558e63586784cca91b65f9ea004a65123f759a92cf8f3abee",
+      "reviewed_at": "2026-12-11T18:51:45.900879+00:00",
+      "status": "verified",
+      "summary": "全文已读；DFA定义正则、并交乘积接受集、补需全DFA、连接与星的ε构造均核对。四态乘积表逐项检查与Python例/故障判定运行一致。",
+      "checked_claims": [
+        "正则对并交补连接星封闭",
+        "交积终态FA×FB；并积终态FA×QB∪QA×FB",
+        "偶数a且末b乘积只接(E,Y)"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Properties of Regular Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/regularLang/",
+          "supports": "正则泵引理量词、0^n1^n非正则、布尔封闭性"
+        },
+        {
+          "title": "ODU CS390, Nondeterministic Finite Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/nfa/",
+          "supports": "存在接受语义、ε闭包、子集构造与指数状态上界"
+        },
+        {
+          "title": "Cornell CS4120, Automating Lexical Analysis",
+          "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+          "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行两个谓词交集",
+          "result": "aab=True,aa=False,b=True；故障只has_a判ba为True，补ends_b得False"
+        },
+        {
+          "kind": "calculation",
+          "description": "逐项读乘积表8个转移",
+          "result": "a翻E/O并将尾位记N，b保持奇偶并将尾位记Y；吻合两个同步分量"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/55-regex-to-automata.md",
+      "lesson_id": "automata/regex-to-automata",
+      "sha256": "b774f537006be8196ffae798be0b2372c8c31335ecbbb624fe84b528d58d6686",
+      "reviewed_at": "2026-12-11T18:51:45.900950+00:00",
+      "status": "verified",
+      "summary": "全文已读；表达式递归、优先级、Kleene等价、Thompson零件拼接与ε-NFA原表均核对；10态12边计数一致，所有Python与故障代码实跑。",
+      "checked_claims": [
+        "空语言不含ε；R*一定含ε；*高于连接高于选择",
+        "a(b|c)*d包括ad但拒绝abc/adb",
+        "ε闭包含自身，符号move后再次闭包"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Nondeterministic Finite Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/nfa/",
+          "supports": "存在接受语义、ε闭包、子集构造与指数状态上界"
+        },
+        {
+          "title": "Cornell CS4120, Automating Lexical Analysis",
+          "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+          "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行手写匹配及ε-NFA",
+          "result": "ad/abd/acd/abcbd为True，abc/adb为False；故障(ab)*程序True/True/False而目标True/False/True"
+        },
+        {
+          "kind": "calculation",
+          "description": "枚举NFA节点与边",
+          "result": "S,A,L,B,C,B2,C2,E,T,F共10；多目标空边分开计总12"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/60-pumping-lemma.md",
+      "lesson_id": "automata/pumping-lemma",
+      "sha256": "36d19b0948f929c7b7bd194ae0c23a3026596a9dc1c779caea4855444cf03095",
+      "reviewed_at": "2026-12-11T18:51:45.901001+00:00",
+      "status": "verified",
+      "summary": "全文已读；正则泵量词、非空y、|xy|≤p、i含0、a^pb^p对任意合法拆法泵坏的证明均核对；有限演示明确不是全部证明，程序已实跑。",
+      "checked_claims": [
+        "存在p，对所有长成员存在好拆分，对所有i可泵",
+        "反证选w=a^pb^p，任意y=a^k,k≥1，i2打破数量",
+        "泵性质必要非充分"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Properties of Regular Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/regularLang/",
+          "supports": "正则泵引理量词、0^n1^n非正则、布尔封闭性"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行p3示例与故障练习",
+          "result": "i0 abbb，i1 aaabbb，i2 aaaaabbb；故障两行原串和True，修重复y才达到目标"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/65-minimal-dfa.md",
+      "lesson_id": "automata/minimal-dfa",
+      "sha256": "fb238c69303f63c70119fe97b6fd9394abe00ed2fd9720ddf6479865c1ab1957",
+      "reviewed_at": "2026-12-11T18:51:45.901061+00:00",
+      "status": "verified",
+      "summary": "全文已读；后缀不可区分、删除不可达、终态差异传播及最小DFA等价类结论经Cornell直接讲义核对。例四态按奇偶两类结构闭合，程序吻合。",
+      "checked_claims": [
+        "p≡q当所有z的接受性同真值",
+        "ε区分接受态与非接受态；前缀符号逆推差异",
+        "删除不可达后商状态最小且唯一到同构"
+      ],
+      "sources": [
+        {
+          "title": "Cornell CS4120, Automating Lexical Analysis",
+          "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+          "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行区分串与压缩机",
+          "result": "ε/a/aa下E1和O1分别相反；a/aa/aba旧新同判False/True/True"
+        },
+        {
+          "kind": "calculation",
+          "description": "核四态等价类保持",
+          "result": "所有a将E类送O类、O类送E类，b保持类，接受集正是E类；由输入长度归纳保持全部后缀行为"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/67-cfl-pumping.md",
+      "lesson_id": "automata/cfl-pumping",
+      "sha256": "dc748e1508d1370fe18da895bede4c2ff7969ad767f51f3500fd81f49e0e738b",
+      "reviewed_at": "2026-12-11T18:51:45.901142+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；五段泵条件及anbncn的i0任意拆法反证正确；37种小样本拆分全泵坏，有限抽样作用已区分。直觉声称PDA完整格局必重复错误；一般窗口也不限制只两种符号。",
+      "checked_claims": [
+        "CFL存在p，w=uvxyz，|vxy|≤p且|vy|≥1，所有i可同步泵",
+        "a^pb^pc^p的长度p窗口不可能同时碰a/c",
+        "正确证明来自CNF解析树路径上有限非终结符重复"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Properties of Context-Free Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/latest/Public/cfreeLang/",
+          "supports": "CFL泵引理、去ε规则保留L去空串、CNF、CYK三次时间、封闭性"
+        },
+        {
+          "title": "ODU CS390, Pushdown Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+          "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行拆分例与穷举",
+          "result": "p3仅i1三数相等；p2共37拆法全部i0泵坏；初始练习加错同符号限制使good0/True，目标去限制应3/False"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查只压栈PDA的完整配置",
+          "result": "每读a压A，栈深递增，状态可恒定但栈内容各异；完整格局不必重复。anbn机的压/弹两阶段也可全程不同。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 37,
+          "claim": "当输入串足够长时，格局必然重复。",
+          "reason": "PDA格局含无界栈，格局集无限，不能用有限状态鸽笼推出完整格局重复；这正是与DFA的差异。",
+          "suggestion": "改用解析树某路径上同一非终结符重复，或严格证明成对栈层访问的可泵结构。"
+        },
+        {
+          "severity": "error",
+          "line": 220,
+          "claim": "|vxy| <= p 确保被泵部分最多跨越两种相邻符号",
+          "reason": "该结论仅对特定坏串a^p b^p c^p成立；一般长串的p窗口可以含三种甚至更多符号。",
+          "suggestion": "加上“对本例a^p b^p c^p”；一般作用仅限制窗口长度。"
+        }
+      ]
+    },
+    {
+      "file": "docs/31-automata/70-pda-stack.md",
+      "lesson_id": "automata/pda-stack",
+      "sha256": "3eae0adb0d273f0b9d1d431960a092740fd8b6455a1054a16b19c9e98d41fc36",
+      "reviewed_at": "2026-12-11T18:51:45.901227+00:00",
+      "status": "verified",
+      "summary": "全文已读；PDA七元组、栈顶串替换、ε输入/替换区别、空栈与终态接受约定、CFL等价和回文非确定性均核对。括号及aabb演示程序运行一致。",
+      "checked_claims": [
+        "PDA只访问栈顶但可替换为有限符号串",
+        "终态接受需耗尽输入，空栈接受也需耗尽输入",
+        "anbn还需阶段限制，abab应拒绝；平衡括号计数需要前缀非负"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Pushdown Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+          "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+        },
+        {
+          "title": "ODU CS390, Context-Free Grammars and Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/cfg/",
+          "supports": "CFG规则、一步/多步推导、解析树、歧义与固有歧义"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行括号与栈日志",
+          "result": "括号示例accept，栈A$/AA$/A$/$；故障多类型括号3个True，第三应False，符合提示"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/72-cfl-closure.md",
+      "lesson_id": "automata/cfl-closure",
+      "sha256": "82761c00802f6dd83aa5de800905f70029d5b3076e35b6e5edaaa8b6d54329af",
+      "reviewed_at": "2026-12-11T18:51:45.901314+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；并/连接/星/反转构造、交反例及由德摩根推出补不封闭正确；程序全部实跑。其“a^nb^nc^n,n≥0”成员函数却排除空串，边界不符。",
+      "checked_claims": [
+        "L1=anbncm、L2=ambncn均CFL，交anbncn非CFL",
+        "并/连接/星用新起点且旧变量需改名互异",
+        "CFL∩正则仍CFL，由PDA×DFA且只需一个栈"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Properties of Context-Free Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/latest/Public/cfreeLang/",
+          "supports": "CFL泵引理、去ε规则保留L去空串、CNF、CYK三次时间、封闭性"
+        },
+        {
+          "title": "ODU CS390, Pushdown Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+          "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行文法生成、交成员与故障并集",
+          "result": "样本两支生成有效串；abc/aabbcc/aaabbbccc True，其他False；故障并集未纳L2与提示一致"
+        },
+        {
+          "kind": "counterexample",
+          "description": "代入check_abc_triple(空串)",
+          "result": "na=nb=nc=0但na>0导致False；正式语言n≥0包含空串"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 131,
+          "claim": "return s == expected and na == nb == nc and na > 0",
+          "reason": "正式反例语言第54行n≥0，空串应在交集中；成员函数额外na>0改成n≥1。",
+          "suggestion": "删除na>0或把程序与理论统一改成非空子语言并说明区别。"
+        }
+      ]
+    },
+    {
+      "file": "docs/31-automata/75-context-free-grammar.md",
+      "lesson_id": "automata/context-free-grammar",
+      "sha256": "482cf0bd2d355bf4e1faabd8f309f84da4965232c18120a121a36888d432db59",
+      "reviewed_at": "2026-12-11T18:51:45.901390+00:00",
+      "status": "verified",
+      "summary": "全文已读；CFG四元组、单变量左部、多步语言定义、括号文法与anbn文法、PDA等价均核对；Python示意包层被明确声明非正式解析器，未误报注释括号为文法符号。",
+      "checked_claims": [
+        "A→α左侧一个变量，α可含变量终结符或ε",
+        "S→(S)|SS|ε生成平衡括号；S→aSb|ε生成anbn",
+        "一步替换与多步⇒*区别；某个派生可拆为多步"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Context-Free Grammars and Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/cfg/",
+          "supports": "CFG规则、一步/多步推导、解析树、歧义与固有歧义"
+        },
+        {
+          "title": "ODU CS390, Pushdown Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+          "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行包层和括号成员",
+          "result": "n0 S,n1 a(S)b,n2 a(a(S)b)b是带注释的包层示意；空串/(())/(()判True/True/False"
+        },
+        {
+          "kind": "calculation",
+          "description": "核aabb派生",
+          "result": "S⇒aSb⇒aaSbb⇒aabb；正文第83行把内层S⇒ab用作简写，严格应展开两步或用⇒*"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/80-parse-trees.md",
+      "lesson_id": "automata/parse-trees",
+      "sha256": "08c34cbde8e5b8fba3cdc96fb44e41d12046ef68abaa7b696a7b3f58b404b5c2",
+      "reviewed_at": "2026-12-11T18:51:45.901468+00:00",
+      "status": "verified",
+      "summary": "全文已读；解析树定义、同一yield多树、文法与固有歧义区别、优先级与左递归消结合歧义，经大学讲义核对；Python7/9和练习目标一致。",
+      "checked_claims": [
+        "解析树根S，内部变量，孩子遵产生式，终叶顺序为w",
+        "同串两棵解析树才是歧义，推导展开顺序不唯一不足以推出歧义",
+        "Expr→Expr+Term与Term→Term*Factor表达优先级及左结合"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Context-Free Grammars and Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/cfg/",
+          "supports": "CFG规则、一步/多步推导、解析树、歧义与固有歧义"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行不同括号化",
+          "result": "乘先7，加先9；故障练习输出*/+/7，目标+/ */9由显式括号可实现"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/31-automata/85-cyk-parsing.md",
+      "lesson_id": "automata/cyk-parsing",
+      "sha256": "28248212e7ba7da2e3d8dffef626735bbbb8a186f2d9abe46c2b5057928e7c0e",
+      "reviewed_at": "2026-12-11T18:51:45.901530+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；非空串CNF的CYK递推、abab表及固定文法O(n³)正确，Python运行吻合。把所有CFG直接化成只两种产生式并完整保留语言，缺空串例外/非空输入前提。",
+      "checked_claims": [
+        "Tii查A→a，Tij枚举切点和A→BC",
+        "S→AB|SS,A→a,B→b认(ab)+，abab顶格S",
+        "固定文法CYK n²区间×n切点给O(n³)"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Properties of Context-Free Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/latest/Public/cfreeLang/",
+          "supports": "CFL泵引理、去ε规则保留L去空串、CNF、CYK三次时间、封闭性"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行CYK主程序及顶格复算",
+          "result": "10个闭区间计算；abab顶S=True，长度3区间空；手工S|S→S；故障二元顺序none/S/False"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查文法S→ε与空输入",
+          "result": "仅A→BC或A→a无法导出空串；T[1,0]未定义，通用成员判据不能覆盖ε"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 33,
+          "claim": "先把文法改写成乔姆斯基范式（CNF）：规则只允许",
+          "reason": "若ε∈L，严格两种规则仅能保留L\\{ε}；需额外S→ε例外并单独处理n=0，否则改变语言。",
+          "suggestion": "注明本课只解析非空串，空串先检查起始符可空；或采用含起始ε例外的CNF。"
+        }
+      ]
+    },
+    {
+      "file": "docs/31-automata/90-method-map.md",
+      "lesson_id": "automata/method-map",
+      "sha256": "90fa6167f2e0bb035efaa729bc43f0d5eb76da261ea9549de733897fd8cd41c2",
+      "reviewed_at": "2026-12-11T18:51:45.901602+00:00",
+      "status": "needs_verification",
+      "summary": "全文已读；有限记忆/单栈选择、anbncn非CFL、有限长度语言正则及示例程序核对。表中扩展到可判定/可枚举的严格层级及任意顺序三字符等数非CFL尚需下一章直接资料补齐；17计数态也须另计拒绝陷阱。",
+      "checked_claims": [
+        "固定最大长度语言有限，故正则",
+        "单种括号任意嵌套可用无界单栈/计数器",
+        "{w:#a=#b=#c}若CFL，则交a*b*c*得anbncn，矛盾"
+      ],
+      "sources": [
+        {
+          "title": "ODU CS390, Finite State Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/fsa/",
+          "supports": "有限状态、五元组、全定义转移与终态识别"
+        },
+        {
+          "title": "ODU CS390, Pushdown Automata",
+          "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+          "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+        },
+        {
+          "title": "ODU CS390, Properties of Context-Free Languages",
+          "url": "https://cs.odu.edu/~zeil/cs390/latest/Public/cfreeLang/",
+          "supports": "CFL泵引理、去ε规则保留L去空串、CNF、CYK三次时间、封闭性"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行方法标签",
+          "result": "even-a dfa、brackets pda、three-counts stronger model；故障unknown/dfa/dfa"
+        },
+        {
+          "kind": "calculation",
+          "description": "检查长度≤16的DFA状态预算",
+          "result": "长度0..16为17个计数态，另需长度>16的非接受吸收态以满足全δ；不是17态完整DFA"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 64,
+          "claim": "可以用 17 个计数状态加字符类别转移",
+          "reason": "还应补一个超长/非法输入拒绝吸收态；当前未明确这17个只计有效长度状态。",
+          "suggestion": "补写“17个长度态，再加一个拒绝态”，同时注明非空用户名需要拒绝长度0。"
+        }
+      ]
+    }
+  ]
+}

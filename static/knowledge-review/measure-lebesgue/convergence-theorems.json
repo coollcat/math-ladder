@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "lesson_id": "measure-lebesgue/convergence-theorems",
+  "file": "docs/25-measure-lebesgue/50-convergence-theorems.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:49.120352+00:00",
+  "summary": "全文审读，MCT/DCT/Fatou的核心和面积账本核实；三角/高斯尖峰在原点趋∞却称处处趋零，矩形尖峰的不可积控制函数被误说成只能处处∞。",
+  "checked_claims": [
+    "MCT要求非负可测单调列，积分可∞；DCT要求可测、a.e.收敛及可积统一控制",
+    "三角f_n=n(1-n|x|)_+面积1，x≠0时最终0，但f_n(0)=n",
+    "同族可用a.e.趋0解释换序失败；需修改0点才是处处趋0反例",
+    "矩形n1_(0,1/n]的上包络约1/x，点点有限（x>0）却不可积"
+  ],
+  "sources": [
+    {
+      "title": "Princeton MAT425 Theorem2.47、Lemma2.53、Theorem2.61",
+      "url": "https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf",
+      "supports": "MCT、Fatou与DCT精确的可测/非负/控制条件"
+    },
+    {
+      "title": "John K. Hunter：Measure Theory §§4.5–4.6",
+      "url": "https://math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf",
+      "supports": "逐点与a.e.积分收敛、尖峰/移动质量反例"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "代入课文三角尖峰x=0",
+      "result": "n=1,2,5,10,100时函数值1,2,5,10,100，不趋零；同样高斯nexp(-(nx)²)在0值n"
+    },
+    {
+      "kind": "counterexample",
+      "description": "取g(x)=1/x（0<x≤1），g(0)=0控制矩形脉冲",
+      "result": "若x≤1/n则n≤1/x；g在每个x>0有限，仍因∫_0^1dx/x=∞不能用于DCT"
+    },
+    {
+      "kind": "code",
+      "description": "执行积分账本与修复练习",
+      "result": "MCT面积0.333333、0.4、0.444444、0.470588；DCT面积0.166667、0.666667、0.583333、0.541667；修复练习10、1.0匹配，初始实验故意输出10、0.5"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 80,
+      "claim": "逐点极限处处为零",
+      "reason": "本行前半只论证x≠0；课程77行已写f_n(0)=n。因此只能说几乎处处趋零，不能说处处。这影响43/100/142/148行对收敛方式和测验理由的解释。",
+      "suggestion": "统一改为a.e.趋零，或从定义起把f_n(0)重定义为0后才称逐点处处趋零。"
+    },
+    {
+      "severity": "error",
+      "line": 184,
+      "claim": "只能无穷大，不可积",
+      "reason": "不存在可积控制函数正确，但“只能无穷大”不成立：g(x)=1/x在每个x>0有限且控制整列，只是在0附近不可积。",
+      "suggestion": "给出上包络在(1/(k+1),1/k]为k，其积分Σ k(1/k-1/(k+1))=Σ1/(k+1)发散。"
+    },
+    {
+      "severity": "warning",
+      "line": 51,
+      "claim": "若 $0\\le f_1\\le f_2\\le\\cdots$ 逐点收敛于 $f$",
+      "reason": "正式MCT和DCT陈述均应显式写f_n可测；本课Fatou写了而MCT/DCT漏写。",
+      "suggestion": "两条定理补上“可测函数列”，并统一逐点或a.e.版本的措辞。"
+    }
+  ]
+}

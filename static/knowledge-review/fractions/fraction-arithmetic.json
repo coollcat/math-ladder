@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "lesson_id": "fractions/fraction-arithmetic",
+  "file": "docs/02-fractions/20-fraction-arithmetic.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:27.037052+00:00",
+  "summary": "已读全文，核对通分约分、分数四则、面积模型与全部算例；给定非零除数例题正确。正式规则只声明分母非零，遗漏除数分子c≠0，造成0分数也被声称有倒数。",
+  "checked_claims": [
+    "同乘非零数的等值分数性质",
+    "1/2+1/3=5/6；12/18=2/3",
+    "3/4×2/5=3/10；2/3÷4/5=5/6",
+    "5/6-1/3=1/2，水桶例最终8L"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Fractions Key Concepts",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/4-key-concepts",
+      "supports": "分数除法明确要求b≠0、c≠0、d≠0；乘法、加减和约分"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "以精确Fraction运算复算四则例题，检查零除数边界。",
+      "result": "输出5/6、1/2、3/10、5/6，与答案一致。c=0,d=1满足正文已列分母条件，但其倒数1/0与除以0无定义。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 55,
+      "claim": "$\\frac{c}{d}$ 的倒数是 $\\frac{d}{c}$。",
+      "reason": "第47行只声明b,d非零，没有要求c非零；0/d没有倒数，第53行除法规则也因此缺少必要前提。",
+      "suggestion": "为倒数与除法明确加c≠0，并解释0不能作除数。"
+    }
+  ]
+}

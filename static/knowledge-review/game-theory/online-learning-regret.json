@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "lesson_id": "game-theory/online-learning-regret",
+  "file": "docs/51-game-theory/60-online-learning-regret.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:20:19.839686+00:00",
+  "summary": "全文核对外部regret、权重更新、例题与Hedge来源；课文实际确定性跟最大权重，不满足所称加性√T无悔保证。已抓取并阅读Arora等原综述相关节，实造120轮线性遗憾反例。",
+  "checked_claims": [
+    "Hedge/MW需按权重归一化分布采样或计算分布期望损失",
+    "确定性加权多数的错误界通常含最佳专家损失的约2倍",
+    "学习率要随T选平衡才能把lnN/η+ηT转成√T界"
+  ],
+  "sources": [
+    {
+      "title": "Arora, Hazan and Kale, The Multiplicative Weights Update Method, §§1.1–2.1",
+      "url": "https://theoryofcomputing.org/articles/v008a006/v008a006.pdf",
+      "supports": "已HTTP200抓取PDF并pdftotext阅读全文相关节；确定性加权多数与按权重随机的遗憾保证不同"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "限时实跑针对确定性最大权重的固定交替损失序列",
+      "result": "每轮令当前被选专家损失1、另一位0（该算法输出可预测，得到固定交替序列）；T120两专家各60，算法120，regret60。η=√(ln2/120)=.07600149时所称界18.24035764，直接违例。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行103）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行209）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 1\n1\n2.0\n4.0 | hint_corrected: 2\n1\n0.5\n0.25"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 73,
+      "claim": "$$R_T \\;\\le\\; \\frac{\\ln N}{\\eta} \\;+\\; \\eta\\, T$$",
+      "reason": "该Hedge加性界对应按权重采样/分布期望；本课确定性最大权重规则可线性regret，且对1-η更新需明确η范围/常数。",
+      "suggestion": "改为p_i=w_i/Σw并按分布抽样，或给确定性加权多数的乘性错误界。"
+    },
+    {
+      "severity": "error",
+      "line": 128,
+      "claim": "    if wa >= wb:                  # 权重大者说了算；平票跟随 A",
+      "reason": "确定性选最大权重并非Hedge的随机决策，不能用该流程验证后续无悔定理。",
+      "suggestion": "采样归一化权重，或对凸损失使用加权预测；报告期望/高概率界。"
+    },
+    {
+      "severity": "error",
+      "line": 152,
+      "claim": "print(\"理论预算上限 =\", round(2 * (n * 0.69) ** 0.5, 1))    # 近似 2*sqrt(T*lnN)",
+      "reason": "代码η固定.3，却打印平衡后2√(T lnN)界；即使换随机Hedge也不能直接把未采用的最优η界套上。",
+      "suggestion": "使用实际η算lnN/η+ηT，或把η改为匹配T的数值。"
+    }
+  ]
+}

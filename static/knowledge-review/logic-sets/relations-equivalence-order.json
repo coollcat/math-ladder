@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "logic-sets/relations-equivalence-order",
+  "file": "docs/27-logic-sets/40-relations-equivalence-order.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:13.763944+00:00",
+  "summary": "已全文核对等价关系/划分、偏序/全序、同余类、矩阵性质和测验；示例与更正练习实跑一致。正文误称偏序不能对称且反对称必呈单侧三角，商空间段还有Lp与射影定义域问题。",
+  "checked_claims": [
+    "等价关系需自反、对称、传递，等价类非空不交且覆盖A，划分反向定义等价关系。",
+    "偏序需自反、反对称、传递，全序另要任意两元素可比；对称并不与反对称互斥。",
+    "模3同余在{0,...,5}的类为{0,3}/{1,4}/{2,5}，绝对值等价类[3]={−3,3}。",
+    "关系矩阵的反对称性只禁止不同元素的对称位置同时1，不限定全部1必须在固定半边。"
+  ],
+  "sources": [
+    {
+      "title": "forall x: Calgary, Chapter 35, Properties of relations",
+      "url": "https://forallx.openlogicproject.org/html/Ch35.html",
+      "supports": "明确给反对称公式、偏序三公理，并练习要求构造同时对称和反对称的关系。"
+    },
+    {
+      "title": "Jiří Lebl, Basic Analysis §0.3, Basic set theory",
+      "url": "https://www.jirka.org/ra/html/sec_basicset.html",
+      "supports": "等价关系与等价类覆盖/不交；函数空间Lp还需可积性，参MIT来源。"
+    },
+    {
+      "title": "Wolfram MathWorld, Projective Space",
+      "url": "https://mathworld.wolfram.com/ProjectiveSpace.html",
+      "supports": "射影空间是V的一维子空间，齐次坐标来自非零向量，等价标量也非零。"
+    },
+    {
+      "title": "Richard Melrose, Functional Analysis, MIT 18.102 (Spring 2020)",
+      "url": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+      "supports": "第2章Lp需要所有可测p次可积函数取几乎处处等价类，连续函数的商一般不等于完整Lp。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "枚举恒等关系及非三角的偏序。",
+      "result": "R={(0,0),(1,1),(2,2)}同时自反/对称/反对称/传递；R再加(0,1),(2,1)仍为偏序，但在固定0,1,2编号下上下三角都有1。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '自反: True\\n对称: True\\n传递: False'；更正练习输出 '自反: True\\n对称: True\\n反对称: False'，逐行匹配 @check"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 87,
+      "claim": "初始关系确实对称——$0 \\leftrightarrow 1$、$1 \\leftrightarrow 2$ 都是双向边；但传递灯先红了：$0 \\to 1 \\to 2$ 走得通，$0 \\to 2$ 这条直达近道却缺席（反向同理）。顺便留意反对称灯——它此刻已经是红的，$0 \\leftrightarrow 1$ 这对双向边正是它的死穴，待会儿补自反对角线也救不了它。现在动手修补：点亮 $(0,2)$ 和 $(2,0)$，补近道的同时保住对称；再点「补自反对角线」填满对角线——自反、对称、传递三盏灯齐绿，反对称红灯常亮。这正是等价关系的模样；而偏序走的是另一条路：自反、反对称、传递，唯独不要对称。",
+      "reason": "相等关系就是同时对称的偏序，偏序的定义并不禁止对称。",
+      "suggestion": "改为偏序以反对称替代等价关系定义中的对称要求，二者可同时成立。"
+    },
+    {
+      "severity": "error",
+      "line": 150,
+      "claim": "左图的对角色块一眼暴露划分（两间宿舍）；右图的三角形是偏序的标准剪影——反对称让矩阵只能在一半区域放 1。**形状即性质**，这是矩阵视角的最大红利。",
+      "reason": "反对称只限制镜像两个位置不能同时为1，不保证固定编号下所有非对角1集中一半。三角矩阵还依赖元素按线性扩张重排。",
+      "suggestion": "说明当前线性顺序例在该排列下为三角；一般有限偏序可先拓扑排序再三角化。"
+    },
+    {
+      "severity": "error",
+      "line": 223,
+      "claim": "给定等价关系后，把每个等价类**整体看作一个新元素**，收集起来的集合叫商集 $A/\\sim$。\"模 3 同余\"把六个整数压成三个类；整数模 $n$ 的商集正是第 10 章时钟算术的正式户口。更妙的是：线性空间对\"平行向量\"取商得到射影几何，连续函数对\"差一个零测集\"取商得到 $L^p$ 空间——**先分类、再把类当点**，是现代数学反复使用的升维杠杆。",
+      "reason": "完整Lp是可测p次可积函数按几乎处处相等取商；连续函数在标准区间上若几乎处处相等就处处相等，单纯取商不会补出阶跃等Lp元素。射影商也必须剔除零向量。",
+      "suggestion": "将Lp表述改为可测p次可积函数取商，连续函数还需按Lp范数完备化；射影取V\\{0}上非零标量倍等价。"
+    }
+  ]
+}

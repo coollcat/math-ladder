@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/tts-overview",
+  "file": "docs/74-speech-audio/140-tts-overview.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；TTS两阶段流程、半音与时长换算、Python/练习核对。F0倍率不意味着整张梅尔谱上下平移；同章源-滤波模型中共振峰可固定，Mel轴也非纯对数。",
+  "checked_claims": [
+    "文本→Mel→条件声码器是一条常见路线，Tacotron2为80通道",
+    "12log2(1.5)=7.01955半音；语速1.8使.9s→.5s",
+    "保持声道时F0变化移动谐波间距，不必移动共振峰包络"
+  ],
+  "sources": [
+    {
+      "title": "Shen et al.2018: Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions",
+      "url": "https://arxiv.org/html/1712.05884v2",
+      "supports": "已实际抓原文并存段落；字符→Mel谱→WaveNet波形，论文用80通道而非普遍固定40维；声码器以Mel为条件"
+    },
+    {
+      "title": "UNSW: Formant—what is a formant?",
+      "url": "https://www.phys.unsw.edu.au/jw/formant.html",
+      "supports": "共振峰、声道共振与模型极点的区别；声源乘声道频响及高基频没有对应谱峰的反例，不能无条件等同几种定义"
+    },
+    {
+      "title": "librosa: mel_frequencies (official documentation)",
+      "url": "https://librosa.org/doc/1.0.0/api/generated/librosa.mel_frequencies.html",
+      "supports": "MEL是基于主观音高实验的刻度；HTK=2595log10(1+f/700)与Slaney分段线性/对数实现不同"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑半音表、样本表及修正练习",
+      "result": "倍率.6/1.2/1.5/1.6→-8.84/+3.16/+7.02/+8.14；练习7.02"
+    },
+    {
+      "kind": "counterexample",
+      "description": "固定声道共振F1=730、F2=1090，仅f0倍增",
+      "result": "共振包络不移，仅谐波改变；即使整体频率缩放，mel(rf)-mel(f)也不是常数"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 98,
+      "claim": "- 把「音调」拖到 1.5——梅尔谱**整体上下平移**（F0 变了），波形疏密跟着变，播放听听五度移调的效果；",
+      "reason": "F0变化不等同固定声道谱包络平移；梅尔轴低频也非对数，因此整体频率倍率不形成刚性竖直位移。",
+      "suggestion": "描述F0/谐波间距变化与时长变化，区分保共振峰变调和整体重采样变调。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/cross-validation-metrics",
+  "file": "docs/45-ml-math/85-cross-validation-metrics.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；k折均值、混淆矩阵与F1计算正确，5折脚本实际acc.760/F1.725。将最差折当部署下限保险/承诺书没有统计保证，必须修正。",
+  "checked_claims": [
+    "P=TP/(TP+FP)、R=TP/(TP+FN)、F1=2TP/(2TP+FP+FN)",
+    "12/9/4/25给acc.74、P.5714、R.75、F1.64865",
+    "CV模型选择仍须独立最终测试或嵌套评估，折间并非独立新部署"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：Cross-validation",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "supports": "训练/验证/测试分工、折内预处理与评估选择偏差"
+    },
+    {
+      "title": "scikit-learn官方用户指南：Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics",
+      "supports": "均值/中位数对应损失，P/R/F1公式与零分母边界"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "固定一次5折样本，未来抽样可遇全为错误区域的样本。",
+      "result": "观察的最差F1=.5并不构成未来F1≥.5的保证；有限折极小值不是置信下界，也不能控制分布漂移。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第94行；单块限7秒），滑块按默认值。",
+      "result": "fold0: cut=+0.15 acc=0.80 P=0.67 R=1.00 F1=0.80\nfold1: cut=+0.80 acc=0.80 P=0.67 R=1.00 F1=0.80\nfold2: cut=+0.15 acc=0.80 P=0.50 R=1.00 F1=0.67\nfold3: cut=+0.80 acc=0.60 P=1.00 R=0.33 F1=0.50\nfold4: cut=+0.80 acc=0.80 P=1.00 R=0.75 F1=0.86\nmean: acc=0.760 F1=0.725\nworst-fold F1=0.500"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 36,
+      "claim": "最差折当下限保险",
+      "reason": "没有概率水平、区间构造或部署条件支持；CV最差折是描述性结果，不能作为未来表现下限。",
+      "suggestion": "称“最差折是稳定性诊断”，需要保守结论时说明置信区间/重采样及分布假设。"
+    }
+  ]
+}

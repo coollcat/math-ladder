@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/method-map",
+  "file": "docs/69-digital-systems/180-method-map.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.369834+00:00",
+  "summary": "已全文读取；地图覆盖和示例数字按前课公式一致；建立违例禁止改逻辑及稀事件轮询必更省开销的断言过强，建议与反例记录。",
+  "checked_claims": [
+    "功能等价逻辑重构可缩短组合关键路径，时序优化不仅插寄存器。",
+    "轮询与中断比较需事件率、检查成本、服务开销、延迟与睡眠功耗。",
+    "同前课1event/s、100poll/s、每poll2拍、每ISR80拍，轮询200拍/s超过中断80拍/s。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.004, Sequential Logic",
+      "url": "https://computationstructures.org/videos/sequential/lecture.pdf",
+      "supports": "已下载并提取全文，实际读slide16–18：透明锁存器、主从边沿触发器、tPD最大/tCD最小、setup与hold分别用max/min。"
+    },
+    {
+      "title": "MIT 6.004 / Chris Terman, Devices and Interrupts",
+      "url": "https://computationstructures.org/lectures/interrupts/interrupts.html",
+      "supports": "已抓取完整正文，分别讨论中断延迟、服务时间、优先级抢占与deadline，不把正在执行主程序的等待时间当ISR占用。"
+    },
+    {
+      "title": "MIT 6.004 / Chris Terman, The Memory Hierarchy",
+      "url": "https://computationstructures.org/lectures/caches/caches.html",
+      "supports": "已抓取完整正文：局部性、AMAT、块/组/路、全相联搜索所有行、LRU、写穿/写回。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑分诊、数量级和exercise",
+      "result": "三类挂号输出与检查一致；门.1ns/1GHz1ns/主存100ns/SSD100000ns；exercise timing-setup/cache-lab/twos-complement。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "比较沿用课内成本的低频I/O",
+      "result": "每秒100次轮询×2=200拍；每秒1次中断×80=80拍，稀事件本身并不保证轮询更便宜。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 92,
+      "claim": "4. **不要先改逻辑**——时序违例改逻辑是给错误的药方加剂量。",
+      "reason": "等价逻辑化简/重构是常规缩短关键路径手段；不能一概说时序违例改逻辑就是错药，同行第91句也提缩路径。",
+      "suggestion": "改为先定位时序再做保持功能等价的逻辑/布局优化，避免无依据改功能。"
+    },
+    {
+      "severity": "error",
+      "line": 178,
+      "claim": "- 轮询就够：事件频率远低于主循环频率，中断的保存现场开销反而更贵 [*]",
+      "reason": "按本章成本模型该场景轮询开销反而更高；能选轮询的理由可为顺手读取、硬件简单或中断功能不足，但不能断言保存更贵。",
+      "suggestion": "补检查/ISR成本与实际主循环已做工作，给条件化结论；不以“稀而可等”单独确定最优。"
+    }
+  ]
+}

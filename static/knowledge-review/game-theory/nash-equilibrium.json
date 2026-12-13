@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "game-theory/nash-equilibrium",
+  "file": "docs/51-game-theory/20-nash-equilibrium.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:20:19.828587+00:00",
+  "summary": "全文核对纯/混合Nash定义、点球双向无差异与代码；中心解(.25,.5)、值5正确，图像交点两侧高低说反。完全混合求等式的方法也需遵守支撑范围。",
+  "checked_claims": [
+    "无单方偏离获利是Nash条件",
+    "点球行收益8-6q与4+2q；q=.5、p=.25",
+    "有限游戏有混合均衡，但并非都能用全支撑等式得到"
+  ],
+  "sources": [
+    {
+      "title": "Open Yale Courses ECON159, Lecture9 Mixed Strategies in Theory and Tennis",
+      "url": "https://oyc.yale.edu/economics/econ-159/lecture-9",
+      "supports": "期望收益、支撑内纯策略必须是最佳回应、2×2无差异求解"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "代入交点左右位置",
+      "result": "q=0时蓝8>橙4；q=1时蓝2<橙6，因此左侧蓝在上、右侧橙在上。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行98）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 无差异点 q* = 0.5\n此时射手期望收益 = 5.0"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行141）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 0.5 | hint_corrected: 0.71"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行169）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 5.0 5.0\n-5.0 -5.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 82,
+      "claim": "横轴是门将扑左概率 $q$，蓝线是\"射左\"收益 $8-6q$，橙线是\"射右\"收益 $4+2q$。读图：两线交点就画在 $(q,\\text{收益})=(0.5,\\ 5)$ 处——交点左边橙线在上、右边蓝线在上，唯独交点上两条收益相等——门将的骰子就该按这个比例配重。",
+      "reason": "两侧颜色高低与所列函数相反。",
+      "suggestion": "改成交点左边蓝线在上、右边橙线在上。"
+    }
+  ]
+}

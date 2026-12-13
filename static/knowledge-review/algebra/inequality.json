@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algebra/inequality",
+  "file": "docs/04-algebra/40-inequality.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:54:11.952496+00:00",
+  "summary": "已读全文，核对不等式加减、正乘除不变号与负乘除翻号、解集端点和整数现实约束；例题及证明成立。绘图未实测。",
+  "checked_claims": [
+    "加减同数不变方向，乘除负数方向反转",
+    "3x-5>4解x>3；-2x+1>7解x<-3",
+    "8n+36≤100且n非负整数给0至8",
+    "x>y同加-x-y推出-x<-y"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Algebra：Linear Inequalities and Absolute Value Inequalities",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities",
+      "supports": "不等式性质、负乘翻号及区间解集"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行比较代码，修正判题方向，代入区间内外及边界。",
+      "result": "示例True/False/True；练习2*4>7为True；x=-4满足负系数不等式，x=0不满足；n=8恰好100kg、n=9超载。"
+    }
+  ],
+  "issues": []
+}

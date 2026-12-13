@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/material",
+  "file": "docs/71-mechanical-engineering/50-material.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.623122+00:00",
+  "summary": "全文已读；卸载残余公式、0.2%偏置及真应力应变范围与MIT教材核对；交互指引把0.26%应变都称弹性区，与本课0.118%屈服应变自相矛盾。",
+  "checked_claims": [
+    "σeng=F/A0，εeng=ΔL/L0",
+    "弹性卸载εres=ε-σ/E",
+    "均匀塑性变形且体积近不变时σtrue=σeng(1+ε)、εtrue=ln(1+ε)",
+    "235MPa/200GPa=0.1175%"
+  ],
+  "sources": [
+    {
+      "title": "MIT/Roylance: Stress-Strain Curves",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/01%3A_Tensile_Response_of_Materials/1.04%3A_Stress-Strain_Curves",
+      "supports": "工程/真应力应变、弹性卸载、0.2%偏置屈服、颈缩及其适用范围"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "代入t=.01，eu=.26与本课sigma_at",
+      "result": "总应变=.26%大于.1175%屈服应变，处屈服平台；卸载残余=.26%-.1175%=.1425%，不是空残余条。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=ε =  0.519%  σ =  235.0 MPa  残余 =  0.402%  弹性回复 = 0.117%\nε =  1.299%  σ =  235.0 MPa  残余 =  1.181%  弹性回复 = 0.118%\nε =  5.195%  σ =  306.2 MPa  残余 =  5.042%  弹性回复 = 0.153%\nε = 12.987%  σ =  352.6 MPa  残余 = 12.811%  弹性回复 = 0.176%\nε = 20.779%  σ =  383.2 MPa  残余 = 20.588%  弹性回复 = 0.192%\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=12.99\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 118,
+      "claim": "- 把 `t` 从 0 慢慢拖到 0.01（应变 0.26% 以内）：卸载虚线几乎垂直下降，残余标尺是空的——**这是弹性区**，怎么拉怎么回；",
+      "reason": "t=.01对应.26%已经超过屈服应变.1175%，本课代码自身给出永久残余。",
+      "suggestion": "弹性范围改为t<=.00452左右，或用实际屈服点读数定位。"
+    }
+  ]
+}

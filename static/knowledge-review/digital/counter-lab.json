@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/counter-lab",
+  "file": "docs/69-digital-systems/80-counter-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.360867+00:00",
+  "summary": "已全文读取；模N循环、位分频和15级32768→1Hz正确；将三个BCD模10计数器直接称秒/十秒/分，不能实现0–59秒。",
+  "checked_claims": [
+    "二进制Q_i=fclk/2^(i+1)，模N回零每N拍一次。",
+    "同模N级联k级在正确使能/时钟设计下周期N^k。",
+    "时分秒的十秒位应模6，不能模10。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.004, Sequential Logic",
+      "url": "https://computationstructures.org/videos/sequential/lecture.pdf",
+      "supports": "已下载并提取全文，实际读slide16–18：透明锁存器、主从边沿触发器、tPD最大/tCD最小、setup与hold分别用max/min。"
+    },
+    {
+      "title": "MIT 6.111, Combinational Logic",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
+      "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑分频链、BCD示例与练习",
+      "result": "12→6→3→1.5→.75MHz；0..9回0，RCO在9；exercise1.0。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "三个模10级联反例",
+      "result": "秒个位/十位全模10会数00..99后进分；如59下一拍60，不是00且分加1。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 61,
+      "claim": "**BCD 计数器**：模 10 计数器，按二进制数 0–9，数到 9 回零（而不是模 16 的 15 回零）。三个 BCD 计数器串起来，就是十进制的时间：秒、十秒、分。",
+      "reason": "十秒位必须模6；三个BCD模10串起来得到十进制000..999，不能直接成为秒/十秒/分计时。",
+      "suggestion": "写秒个位模10、十秒位模6、分个位模10，和第180行保持一致。"
+    }
+  ]
+}

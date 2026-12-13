@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "lesson_id": "exponents/sci-notation",
+  "file": "docs/03-exponents/50-sci-notation.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:34:27.052638+00:00",
+  "summary": "已读全文，核对正数科学计数法范围、位数/阶码、转换与地月质量算式；代码和练习正确。常数精度、地球质量及费米估算历史的原始来源未全部核实，未标整体通过。",
+  "checked_claims": [
+    "正N=a×10^n且1≤a<10、n整数",
+    "299792458=2.99792458×10^8",
+    "正整数阶码=位数-1",
+    "给定近似地月质量比约81.22449",
+    "阿伏伽德罗常量精确值6.02214076×10^23 mol^-1，课文6.022为近似"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Algebra：Exponents and Scientific Notation",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation",
+      "supports": "整数指数规律和科学记数法"
+    },
+    {
+      "title": "NIST CODATA：Avogadro constant",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?na",
+      "supports": "阿伏伽德罗常量精确值与mol^-1单位"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行本课5个代码块，修正循环为while N>=10。",
+      "result": "10^k位数=k+1；350000000写成3.5×10^8；练习初始9、修正8；光速转换有已说明浮点尾差；地月给定数比81.22448979591837。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 50,
+      "claim": "得到 602200000000000000000000——阿伏伽德罗常量",
+      "reason": "这是精确常量的4位有效数字近似，且缺mol^-1单位；NIST精确值为6.02214076×10^23 mol^-1。",
+      "suggestion": "写约6.022×10^23 mol^-1，并明确演示仅保留4位有效数字。"
+    },
+    {
+      "severity": "warning",
+      "line": 172,
+      "claim": "实际约百人级——拆到每一步都只保数量级，误差居然只有几倍。",
+      "reason": "实际人数未给统计时点和来源，且估算10^3与百人级可能差约十倍；本轮未核实。",
+      "suggestion": "列示估计年份与人数出处，或将其明确写成演示假设。"
+    }
+  ]
+}

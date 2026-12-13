@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "lesson_id": "measure-lebesgue/radon-nikodym",
+  "file": "docs/25-measure-lebesgue/45-radon-nikodym.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:49.118931+00:00",
+  "summary": "全文审读，σ有限下RN存在唯一性、绝对连续方向与离散/正态密度例题正确；选读的任意候选族逐点sup不是合法RN构造，可在零目标测度时得到处处∞。",
+  "checked_claims": [
+    "µ≪ν表示ν零测集亦µ零测，σ有限下存在非负密度且ν-a.e.唯一",
+    "δ0对Lebesgue不绝对连续；反向λ≪λ+δ0且密度在0为0",
+    "离散RN导数为权重比，双向绝对连续时密度互为倒数a.e.",
+    "最大化证明应先取积分值的上确界，选可数递增候选，不能任取全族逐点sup"
+  ],
+  "sources": [
+    {
+      "title": "John K. Hunter：Measure Theory §6.8 Theorem6.27",
+      "url": "https://math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf",
+      "supports": "RN/Lebesgue分解及先最大化积分、再选递增序列的证明"
+    },
+    {
+      "title": "Princeton MAT425 §5.5",
+      "url": "https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf",
+      "supports": "绝对连续、a.e.唯一性、σ有限RN与Lebesgue分解"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐行对照Hunter RN证明3834–3899行",
+      "result": "原文先定义m=sup∫g，取∫g_n→m并用有限max令其递增，再令f=lim g_n；并非全族逐点sup"
+    },
+    {
+      "kind": "counterexample",
+      "description": "设µ=0、ν为[0,1]上Lebesgue，检查候选下界族",
+      "result": "每个K·1_{x}积分皆0，均合法；对所有x和K逐点取sup得处处∞，其积分∞≠µ([0,1])=0"
+    },
+    {
+      "kind": "code",
+      "description": "执行五段数值/练习代码",
+      "result": "RN权重{1:2.0,2:0.0,3:5.0}；双向密度乘积均1.0000；正态积分1.000000；练习@check匹配"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 281,
+      "claim": "这个上确界**逐点取**（可数多个 $g$ 取 max 仍是可测的），得到的 $f$ 就叫 **Radon-Nikodym 导数**。",
+      "reason": "候选g全族一般不可数，既不能凭可数max保持可测，也不能保证逐点sup仍是合法积分下界。即使µ=0，所有任意高度的单点尖峰都是合法候选，全族逐点sup却处处∞。",
+      "suggestion": "改用m=sup{∫g dν}，选积分逼近m的可数列，取有限max令其递增，再由MCT得到f；最后证明余量奇异且绝对连续从而为0。"
+    }
+  ]
+}

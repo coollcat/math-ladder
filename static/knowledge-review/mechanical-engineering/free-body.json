@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/free-body",
+  "file": "docs/71-mechanical-engineering/20-free-body.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.618305+00:00",
+  "summary": "全文已读；自由体、支座反力与简支/悬臂例题核对；静定判据遗漏约束独立性，三个平行反力便反证r=3充分性。",
+  "checked_claims": [
+    "平面刚体3DOF与3个平衡标量式",
+    "P=800,a=2,L=6给左533.3N右266.7N",
+    "未知数与方程数相等仍须系数满秩"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics: Conditions for Static Equilibrium",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium",
+      "supports": "合力与合力矩决定零加速度；静止还要求参考系内初始速度/角速度为零；平面取矩与受力图"
+    },
+    {
+      "title": "Baker and Haynes: Stability and Determinacy",
+      "url": "https://engineeringstatics.org/Chapter_05-stability-and-determinacy.html",
+      "supports": "反力计数之外还须检查平行/共点反力导致的平移/转动不稳定"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "配置三处水平面辊支座",
+      "result": "三个竖直反力未知量r=3，但无水平约束，ΣFx方程左端恒0，物体可水平移动且竖直反力不能仅由3式唯一解。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值'a=2.0\\n'，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=载荷在 2.0 m 处：R左 = 533.3 N, R右 = 266.7 N\n校验 ΣM(左) = 0.0 N·m, ΣF = 0.0 N\na = 1 m → R左  666.7 N, R右  133.3 N\na = 2 m → R左  533.3 N, R右  266.7 N\na = 3 m → R左  400.0 N, R右  400.0 N\na = 4 m → R左  266.7 N, R右  533.3 N\na = 5 m → R左  133.3 N, R右  666.7 N\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=400.0\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 73,
+      "claim": "- $r = 3$：**静定**，3 个方程解 3 个未知量，反力唯一确定；",
+      "reason": "仅r=3不保证约束线性独立与稳定；官方教材要求排除全平行或全共点反力。",
+      "suggestion": "限定为稳定且三个独立约束；以矩阵秩而非仅计数判断。"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ai-math/lean-workflow-practice",
+  "file": "docs/56-ai-for-math/50-lean-workflow-practice.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:10:05.089347+00:00",
+  "summary": "全文已读；intro/exact/apply语义与Lean官方一致；主实验及修正exercise实跑通过。练习关于交换假设名顺序的说明不成立，Mathlib CI细节尚待版本化核验。",
+  "checked_claims": [
+    "intro把蕴含前件加入上下文",
+    "exact项的类型必须匹配当前目标",
+    "P→Q→P按intro h1,intro h2,exact h1可关闭"
+  ],
+  "sources": [
+    {
+      "title": "Lean 官方：Tactic Reference",
+      "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/",
+      "supports": "intro、exact、apply 的正式语义"
+    },
+    {
+      "title": "Lean 官方：Validating a Lean Proof",
+      "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+      "supports": "内核验证与陈述含义的区别、sorryAx 与公理依赖"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行玩具引擎及补exact后的练习，并交换intro顺序",
+      "result": "标准方案全部目标关闭、步数3；交换intro名字后h1:Q，exact h1不能证P"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 179,
+      "claim": "即便调换 `h1`、`h2` 谁先被引入，`exact` 也必须排在两条 `intro` 之后",
+      "reason": "给定不许改参数且目标P→Q→P，交换两个intro会使h1:Q，最后exact h1失败；只强调位置掩盖了名字绑定的语义。",
+      "suggestion": "明确intro h1必须先于intro h2，或同时把结尾改成exact h2。"
+    },
+    {
+      "severity": "warning",
+      "line": 184,
+      "claim": "文件必须显式声明这里尚未证完，CI 会一直亮着这块缺口，谁也不许把它悄悄伪装成已完成",
+      "reason": "Lean官方支持sorryAx检测，但本轮未抓取到Mathlib具体CI的允许/拒绝规则。",
+      "suggestion": "按Mathlib贡献规则注明含sorry不能作为完成证明合入，并附当前规则链接。"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/eq-sweep",
+  "file": "docs/73-audio-acoustics/90-eq-sweep.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；dB幅度换算与练习实跑正确，但峰形EQ半增益带宽错混半功率-3dB定义，带宽例题端点也与667Hz不符。",
+  "checked_claims": [
+    "幅度比10^(G/20)，12dB≈3.981",
+    "Q越大频带越窄但须注明峰形Q约定",
+    "W3C峰形带宽取dBgain/2处而非固定峰值减3dB"
+  ],
+  "sources": [
+    {
+      "title": "W3C Audio EQ Cookbook",
+      "url": "https://www.w3.org/TR/audio-eq-cookbook/",
+      "supports": "峰形EQ的带宽取dBgain/2中点，不能一概定义为比峰值低3dB；Q及双线性变换需注明定义"
+    },
+    {
+      "title": "UNSW Physclips: dB—What is a decibel?",
+      "url": "https://www.animations.physics.unsw.edu.au/jw/dB.htm",
+      "supports": "20log声压比、10log功率比、空气20µPa基准、RMS声压；phon的1kHz锚点和40phon以上10phon约响度倍增；听觉并非本质上对数"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照W3C BW定义",
+      "result": "BPF/notch用-3dB；peakingEQ使用midpoint dBgain/2"
+    },
+    {
+      "kind": "code",
+      "description": "实跑换算与修正练习",
+      "result": "-12/-6/0/6/12dB→.25/.5/1/2/3.98；练习3.98"
+    },
+    {
+      "kind": "calculation",
+      "description": "检查例题区间宽度",
+      "result": "1.7kHz-700Hz=1000Hz，不是667Hz"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 64,
+      "claim": "**半增益带宽**：增益降到峰值一半（比峰值低 3 dB）的那一段频宽，是 Q 最直观的画像——lab 里那两条灰色竖带就是它。",
+      "reason": "峰形EQ半增益为dB增益的一半：+12dB应在+6dB处，峰值减3dB是+9dB。半功率与半dB增益被混为一谈。",
+      "suggestion": "按照所用biquad Q定义写半增益端点及精确/近似关系，同步组件灰带。"
+    },
+    {
+      "severity": "error",
+      "line": 71,
+      "claim": "$BW \\approx f_0/Q = 1000/1.5 \\approx 667$ Hz——从约 700 Hz 到 1.7 kHz 都被波及；",
+      "reason": "给出的区间宽1000Hz，与667Hz直接矛盾；峰形频带通常围绕中心频率几何对称。",
+      "suggestion": "用明确Q约定计算带宽端点，或仅保留带宽近似不猜端点。"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "tdg/compactness",
+  "file": "docs/58-topology-data-geometry/25-compactness.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:41:15.436621+00:00",
+  "summary": "全文已读；按本课非空欧氏区间语境核对有限子覆盖、Heine-Borel和连续函数极值，闭有界/非闭/无界例子及解答均一致；本课也明确一般度量空间需完备与全有界。",
+  "checked_claims": [
+    "R^n中紧致当且仅当闭且有界",
+    "连续像保持紧致；非空紧致域实连续函数取到极值",
+    "在(-2,2)上x²最小值0但上确界4不取到"
+  ],
+  "sources": [
+    {
+      "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+      "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+      "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行网格搜索和标签解答",
+      "result": "最佳网格x=.2999999999999998、y=.1；标签compact/not compact/not compact"
+    },
+    {
+      "kind": "counterexample",
+      "description": "用(0,1)与[0,∞)核对两个缺陷",
+      "result": "前者缺端点，后者无界，均非紧，和课文一致"
+    }
+  ],
+  "issues": []
+}

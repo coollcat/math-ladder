@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "logic-sets/predicates-models",
+  "file": "docs/27-logic-sets/20-predicates-models.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:13.761742+00:00",
+  "summary": "已全文核对论域/关系解释、量词否定、见证与反例、素数有限模型及量词顺序；实跑示例和练习一致。练习把返回订单集合与存在命题的真假等同，SQL描述也混淆NOT EXISTS与行筛选。",
+  "checked_claims": [
+    "非空论域及谓词的关系解释决定原子语句真假；全称对全部、存在对至少一个对象。",
+    "¬∀xP等价∃x¬P，¬∃xP等价∀x¬P。",
+    "∀x∃y(x+y=0)在整数上由y=−x见证，∃y∀x不成立。",
+    "∃a∀bR(a,b)蕴含∀b∃aR(a,b)，但不等于∀a∃bR(a,b)。"
+  ],
+  "sources": [
+    {
+      "title": "forall x: Calgary, Chapter 31, Truth in FOL",
+      "url": "https://forallx.openlogicproject.org/html/Ch31.html",
+      "supports": "第31章逐项给模型中的原子公式/复合公式/量词语义。"
+    },
+    {
+      "title": "PostgreSQL Documentation, Subquery Expressions / EXISTS",
+      "url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+      "supports": "EXISTS子查询返回布尔值，仅检测有无行，不返回匹配记录；NOT EXISTS是该真假检测的否定。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "内存SQL表三订单：1 done、2/3 pending，比较行筛选和EXISTS。",
+      "result": "SELECT id WHERE status!=done返回[(2,),(3,)]；EXISTS返回1，NOT EXISTS返回0。集合、存在真假、无见证真假是不同结果。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "用R=[[1,1],[0,0]]检验第85行所称更苛刻关系。",
+      "result": "∃a∀bR真，但∀a∃bR假；反向用单位矩阵可使后者真前者假，二者一般不能按强弱排序。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '反例: 2\\nwitness: 4\\nwitness: 6\\nwitness: 8'；更正练习输出 '2'，逐行匹配 @check"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 174,
+      "claim": "设论域为全部订单，$D(x)$ 表示\"x 已完成\"。查询语义是 $\\lbrace x : \\lnot D(x)\\rbrace$，等价于先对 $\\forall x\\, D(x)$ 取否定再用存在量词表述：\"并非所有订单都已完成\"。SQL 里写成 `NOT EXISTS` 或直接筛 `status != 'done'`——量词否定律每天都在生产线上打工。",
+      "reason": "{x:¬D(x)}是自由变量定义的结果集合，¬∀xD(x)是闭公式真假；二者不能直接等价。NOT EXISTS通常检测没有见证，与存在未完成方向相反，也不直接列出订单。",
+      "suggestion": "明确列出订单用WHERE NOT D(x)，存在未完成用EXISTS(...WHERE NOT D)，全部完成用NOT EXISTS(...WHERE NOT D)。"
+    },
+    {
+      "severity": "error",
+      "line": 85,
+      "claim": "绿色格是关系 $R(\\text{人}, \\text{运动})$。当前状态下 $\\forall a\\,\\exists b\\, R(a,b)$ 为真（每行至少一个绿格）。点掉小刚那行的绿格，看反例如何当场揪出；再切换成 $\\exists a\\,\\forall b$，观察结论瞬间翻转——\"有人样样精通\"比\"人人有一手\"苛刻得多。",
+      "reason": "比较的两个公式是∀a∃b与∃a∀b，变换同一先后角色时一般互不蕴含，不能普遍称后者更苛刻。",
+      "suggestion": "仅说当前模型中前者真后者假；若讲单向蕴含则比较∃b∀a与∀a∃b，保持人/运动角色一致。"
+    }
+  ]
+}

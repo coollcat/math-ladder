@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "optimization/convexity",
+  "file": "docs/43-optimization/20-convexity.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+  "summary": "已读全文；凸集/凸函数定义、凸问题局部即全局证明、二元二次型半正定判据与反例均正确；随机抽查在正文中明确不构成证明。",
+  "checked_claims": [
+    "弦不等式定义凸函数，定义域需凸",
+    "二次型凸等价a≥0、b≥0、4ab-c²≥0",
+    "取更优点连线可推出局部极小即全局极小"
+  ],
+  "sources": [
+    {
+      "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对教材§3.1与§4.2的定义及反证结构。",
+      "result": "课文定义和局部全局论证一致；a=0,b=-1,c=0说明只看行列式与a不够。"
+    },
+    {
+      "kind": "calculation",
+      "description": "核对2x²+3y²+4xy。",
+      "result": "H=[[4,4],[4,6]]，行列式8>0且首主元4>0，严格凸。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+      "result": "x^2 通过 10000 / 10000\n(x-2)^2+3 通过 10000 / 10000"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex-analysis/contour-integrals",
+  "file": "docs/24-complex-analysis/50-contour-integrals.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:54.680658+00:00",
+  "summary": "全文审读，参数化积分、实虚部分解、反向变号与原函数判据均成立；单位圆零积分与线段练习实跑吻合。",
+  "checked_claims": [
+    "∫_C f dz=∫ f(z(t))z′(t)dt",
+    "实部为∫(u dx-v dy)，虚部为∫(v dx+u dy)",
+    "存在同域原函数时端点差给出路径无关；闭路z²积分为0"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl：Results from one Complex Variable",
+      "url": "https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/07%3A_Appendix/7.02%3A_B-_Results_from_one_Complex_Variable",
+      "supports": "分段C¹路径、复线积分定义与Cauchy定理"
+    },
+    {
+      "title": "MIT 18.04 Complex Analysis §5.2–5.5",
+      "url": "https://math.mit.edu/~dunkel/Teach/18.04_2019S/notes/1804_Main.pdf",
+      "supports": "原函数、路径无关、1/z与多项式的对照"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对路径积分定义和原函数端点差",
+      "result": "课程52行和测验均以存在原函数为充分条件；实虚分解符号正确"
+    },
+    {
+      "kind": "code",
+      "description": "实跑z²闭路和修复终点后的z线段练习",
+      "result": "闭路输出 -0.0、-0.0；线段0→1+i输出0.0、1.0"
+    }
+  ],
+  "issues": []
+}

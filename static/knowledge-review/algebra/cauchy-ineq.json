@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algebra/cauchy-ineq",
+  "file": "docs/04-algebra/59-cauchy-ineq.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:54:11.960750+00:00",
+  "summary": "已读全文，核对二维柯西差额恒等式、包括零向量的取等条件、范围/最值和分式形式；全部例题及实跑正确。n元与积分形式按选读示意核对，不包含交互外观。",
+  "checked_claims": [
+    "(a²+b²)(c²+d²)-(ac+bd)²=(ad-bc)²≥0，取等ad=bc",
+    "零对也取等，成比例简述需零例外",
+    "x²+y²=25时3x+4y最大25于(3,4)",
+    "u,v>0时p²/u+q²/v≥(p+q)²/(u+v)",
+    "1/x+4/(1-x)在(0,1)最小9于x=1/3"
+  ],
+  "sources": [
+    {
+      "title": "De Anza College：Dot and Cross Product",
+      "url": "https://math.libretexts.org/Courses/De_Anza_College/Linear_Algebra%3A_A_First_Course/04%3A_R/4.02%3A_Dot_and_Cross_Product",
+      "supports": "柯西施瓦茨不等式、零向量与线性相关的取等条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行4块，修正平方上界与取等判题，并核对全部代数变形。",
+      "result": "256组中最小差0、取等32组，差额恒等式True；默认25-16=9；修正上界25.0/取等25（数值判题接受），修正取等True/False；x=1/3精确值9。"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "lesson_id": "quantum-information/quantum-error-correction",
+  "file": "docs/59-quantum-information/87-quantum-error-correction.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:22:38.320509+00:00",
+  "summary": "全文已读；稳定子与综合征表/相位漏检、Shor码和误差概率经原教材核对，全部Python与修正exercise实跑。一般量子码距、Y综合征和阈值例有核心错误。",
+  "checked_claims": [
+    "三比特位翻转码ZZI/IZZ检测X但单Z是重量1逻辑算符",
+    "X1/X2/X3综合征10/11/01；Y与X有相同非零综合征但残留Z",
+    "独立bit-flip下3位多数失败3p²-2p³；5位完整失败10p³-15p⁴+6p⁵"
+  ],
+  "sources": [
+    {
+      "title": "IBM Quantum课程镜像：Repetition code revisited",
+      "url": "https://qiskit.qotlabs.org/learning/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited",
+      "supports": "ZZI/IZZ稳定子、位翻转综合征、与稳定子对易却非稳定子者为逻辑错误"
+    },
+    {
+      "title": "IBM Quantum课程镜像：Stabilizer codes",
+      "url": "https://qiskit.qotlabs.org/learning/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes",
+      "supports": "稳定子生成独立性及排除-I、编码维数、Shor与五比特码"
+    },
+    {
+      "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+      "url": "https://www.markwilde.com/qit-notes.pdf",
+      "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行所有综合征、相位程序及修正exercise",
+      "result": "三种单X均恢复111；双X误纠成000；Z1综合征00；exercise.028"
+    },
+    {
+      "kind": "counterexample",
+      "description": "按274行自身码距定义检验Z1",
+      "result": "Z1与两稳定子均对易且非稳定子，重量1，故量子距离d=1，不能称[[3,1,3]]一般量子纠错"
+    },
+    {
+      "kind": "calculation",
+      "description": "用完整3位/5位bit-flip失败多项式比较p=.3,.4,.5",
+      "result": "p.3:.216/.16308；p.4:.352/.31744；p.5:.5/.5；真正多数阈值.5，非截断近似交点.3"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 57,
+      "claim": "**三比特重复码**（码距 $d=3$）",
+      "reason": "一般Pauli量子码距为1（Z1逻辑相位），3只表示受限bit-flip/经典Hamming距离；与本课274行定义冲突。",
+      "suggestion": "明确dX=3,dZ=1、一般量子距离1，后续d≥2t+1只对完整量子码适用。"
+    },
+    {
+      "severity": "error",
+      "line": 225,
+      "claim": "$Z$ 和 $Y$ 都会从它的综合征表里溜过去",
+      "reason": "Z综合征0；Y=iXZ与相关ZZ反对易，会产生和X相同的非零综合征，能检测但无法完全纠正。",
+      "suggestion": "改Z不可见，Y可检测其X部分但纠X后仍有逻辑Z。"
+    },
+    {
+      "severity": "error",
+      "line": 147,
+      "claim": "两条曲线在 $p=0.3$ 处相交",
+      "reason": "3p²和10p³仅小p首项，交点不能当真实阈值；完整多数码在.3至.5内加长仍更好，阈值.5。",
+      "suggestion": "画完整失败概率并与p比较；将.3标近似项交点，不称阈值。"
+    },
+    {
+      "severity": "error",
+      "line": 45,
+      "claim": "$2\\alpha\\beta|01\\rangle$",
+      "reason": "两副本展开交叉项是αβ|01>+αβ|10>，不是2αβ|01>，不同正交基不能合并。",
+      "suggestion": "写完整α²|00>+αβ|01>+αβ|10>+β²|11>。"
+    }
+  ]
+}

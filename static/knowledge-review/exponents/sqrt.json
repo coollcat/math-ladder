@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "lesson_id": "exponents/sqrt",
+  "file": "docs/03-exponents/20-sqrt.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:27.046180+00:00",
+  "summary": "已读全文，核对算术平方根非负定义、负被开方数排除、二分区间减半、根号2无理性的反证，以及例题/练习。非绘图代码和数值正确；绘图外观未验证。",
+  "checked_claims": [
+    "sqrt(a)是非负主平方根，a≥0；正数有正负两平方根",
+    "sqrt144=12，sqrt0.25=0.5",
+    "根号不能分配到加法",
+    "二分3轮区间宽1/8，9轮1/512",
+    "最简p/q平方等于2会迫使p,q同时偶，矛盾"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Algebra：Radicals and Rational Exponents",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents",
+      "supports": "非负主平方根与实数开方定义"
+    },
+    {
+      "title": "Python官方math文档",
+      "url": "https://docs.python.org/3/library/math.html",
+      "supports": "sqrt返回浮点、负输入实数开方报错"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行试数、sqrt、int、二分、练习代码，审查无理性反证。",
+      "result": "试数1.41、平方1.9880999999999998；sqrt输出1.4142135623730951/12.0/0.5；二分3轮[1.375,1.5]。练习初始3，修正12；根号10试数3.16。绘图缺包未执行。"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "combinatorics/recurrence-characteristic",
+  "file": "docs/28-combinatorics/50-recurrence-characteristic.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:51:53.423723+00:00",
+  "summary": "全文已读；爬楼初值、Binet系数、f(10)=89及练习闭式已核对并实跑。正文误把非齐次常系数线性递推排除出该类；零重根表述还需限定。",
+  "checked_claims": [
+    "f(n)=f(n−1)+f(n−2)，f(1)=1,f(2)=2给89",
+    "A=φ/√5、B=−ψ/√5；g(n)=(3^n+(−1)^n)/2",
+    "非零重根时(A+Bn)r^n；Cassini式符号(−1)^n"
+  ],
+  "sources": [
+    {
+      "title": "Grassl & Levin, Generating Functions",
+      "url": "https://discrete.openmathbooks.org/more/mdm/sec_adv-genfunctions.html",
+      "supports": "形式幂级数卷积、几何级数、递推平移和部分分式"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行爬楼比值及初始练习",
+      "result": "前三行89/0.9999999999999999/89；初始练习55，符合正文"
+    },
+    {
+      "kind": "calculation",
+      "description": "检查非齐次分类与零重根边界",
+      "result": "f(n)=f(n−1)+n仍是非齐次常系数线性递推；p=q=0时r=0重根不能表示任意f(1)、f(2)"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 132,
+      "claim": "它只服务\"常系数线性\"这一家；$f(n)=f(n-1)^2$ 或 $f(n)=f(n-1)+n$ 都不姓这个姓",
+      "reason": "f(n)=f(n−1)+n是常系数线性，只是非齐次；错误分类会妨碍后续推广。",
+      "suggestion": "改成当前通解公式适用齐次常系数线性递推；非齐次可结合齐次解与特解。"
+    },
+    {
+      "severity": "error",
+      "line": 65,
+      "claim": "| $\\Delta = 0$ | 重根 $r$ | $(A + Bn)\\, r^n$ |",
+      "reason": "p、q仅写常数，包含p=q=0；r=0时该表达式不能满足一般初始数据。",
+      "suggestion": "注明二阶非退化q≠0，或单独处理退化零根。"
+    }
+  ]
+}

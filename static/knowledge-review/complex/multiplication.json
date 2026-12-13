@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex/multiplication",
+  "file": "docs/12-complex/40-multiplication.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:07:12.638984+00:00",
+  "summary": "全文核对代数展开、模乘、旋转、交换性、例题和判题；辐角定律缺z,w非零及模2π/多值约定，不能作为任意复数的普通主值恒等式。",
+  "checked_claims": [
+    "(a+bi)(c+di)=(ac−bd)+(ad+bc)i",
+    "|zw|=|z||w|对所有复数成立；辐角关系仅非零且模2π",
+    "乘i把(a,b)变(−b,a)，模不变且逆时针90度",
+    "(3+4i)(1−2i)=11−2i，模5√5，i逆=−i"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech ILA附录：Complex Numbers",
+      "url": "https://textbooks.math.gatech.edu/ila/complex-numbers.html",
+      "supports": "乘法、模乘及共轭算术"
+    },
+    {
+      "title": "Harvey Mudd College：Complex Numbers教程",
+      "url": "https://math.hmc.edu/calculus/hmc-mathematics-calculus-online-tutorials/precalculus/complex-numbers/",
+      "supports": "非零极形式乘法和主值区间"
+    },
+    {
+      "title": "Python官方cmath文档：复数与主值分支",
+      "url": "https://docs.python.org/3/library/cmath.html",
+      "supports": "数值phase主值范围与分支"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "12-checks.json检查主值和0输入",
+      "result": "z=w=−1时主角和360度但乘积主角0度；0无确定几何辐角"
+    },
+    {
+      "kind": "code",
+      "description": "原始模角对照与修正练习",
+      "result": "11.1803两边一致，角和−10.3；修正输出11 −2"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/12-complex-code.json",
+      "result": "L75: i^0: 实部 1, 虚部 0\ni^1: 实部 0, 虚部 1\ni^2: 实部 -1, 虚部 0\ni^3: 实部 0, 虚部 -1\ni^4: 实部 1, 虚部 0\ni^5: 实部 0, 虚部 1\ni^6: 实部 -1, 虚部 0\ni^7: 实部 0, 虚部 -1\ni^8: 实部 1, 虚部 0；L87: 11.1803 11.1803\n-10.3 -10.3；L128: -5 10"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 42,
+      "claim": "$\\arg(zw)=\\arg z+\\arg w$",
+      "reason": "当前表与第32行任意复数未加非零前提；前课又将程序辐角约定为主值。0的辐角无定义，主值相加可能相差2π。",
+      "suggestion": "写z,w≠0且Arg(zw)≡Argz+Argw(mod2π)；若arg为多值，明确选支后的等价。"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/vibration-isolation",
+  "file": "docs/71-mechanical-engineering/170-vibration.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.637569+00:00",
+  "summary": "全文已读；基础激励方程、位移传递率与sqrt2隔振边界/默认数值复现；共振峰误用了恒力激励公式，非零阻尼高频渐近应为2ζ/r而非1/r²。",
+  "checked_claims": [
+    "m xdd+c xd+kx=c yd+ky",
+    "T=sqrt((1+4ζ²r²)/((1-r²)²+4ζ²r²))",
+    "T<1恰r>sqrt2（常规有限ζ）",
+    "非零ζ的高频分子约2ζr、分母约r²"
+  ],
+  "sources": [
+    {
+      "title": "Cleveland State University: MCE371 Vibrations, Handout9",
+      "url": "https://academic.csuohio.edu/richter-hanz/wp-content/uploads/sites/61/2022/06/mce371_9.pdf",
+      "supports": "已下载346510B PDF并提取：基础激励方程及位移传递率不同于恒力激励幅值放大因子"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "对正文T²关于r求导并代ζ=.5",
+      "result": "峰值r=sqrt((sqrt(1+8ζ²)-1)/(4ζ²))=.8555996772，Tmax1.467889825；不是r=.707处1.155。r→∞且ζ>0时T~2ζ/r。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=fn = 5.033 Hz | ωn = 31.6 rad/s | 临界阻尼 cc = 1265 N·s/m\n\n  r     ζ=0.02   ζ=0.10   ζ=0.50\n 0.500    1.333    1.328    1.240\n 1.000   25.020    5.099    1.414\n 1.414    1.001    1.001    1.000\n 2.500    0.191    0.212    0.463\n 4.000    0.068    0.085    0.266\n\n隔掉 80%（T ≤ 0.2）需要 r ≥ 2.48，即 fn ≤ f / 2.48\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=T = 2.236\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 102,
+      "claim": "5. **(d) 激振降到 5 Hz**：$r = 5/5.03 \\approx 1.0$ → **共振**，$T \\approx 1/(2\\times0.1) = 5.1$，振幅被放大五倍。此时唯一出路是**错开频率**（改刚度）或**加大阻尼**（$\\zeta = 0.5$ 时 $r=1$ 处的 $T$ 降到 1.41；真正的峰是 1.155，在 $r=0.707$）；",
+      "reason": "基础激励传递率分子随r变；恒力激励峰r=sqrt(1-2ζ²)不能直接套入。",
+      "suggestion": "用基础激励的正确峰位置/幅值，ζ=.5约r=.856,T=1.468。"
+    },
+    {
+      "severity": "error",
+      "line": 245,
+      "claim": "2. **高频渐近**：$r \\gg 1$ 时 $T \\approx 1/r^2$，即每倍频程衰减 12 dB——与二阶低通滤波器完全一致的滚降斜率。",
+      "reason": "ζ>0时分子增长为2ζr，T约2ζ/r，最终为−20dB/dec；1/r²只在ζ=0或有限中间频段近似。",
+      "suggestion": "按阻尼零/非零分别写高频渐近，修正与RLC直接搬用说法。"
+    }
+  ]
+}

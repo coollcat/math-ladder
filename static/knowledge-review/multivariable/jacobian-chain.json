@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "multivariable/jacobian-chain",
+  "file": "docs/20-multivariable-calc/30-jacobian-chain.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:22:38.882369+00:00",
+  "summary": "已读全文；Jacobian输出行输入列、复合乘法顺序、局部面积绝对行列式与链式例题均核对，代码和修复练习一致。",
+  "checked_claims": [
+    "J_(F∘G)=J_F(G)J_G，矩阵形状和顺序必须匹配",
+    "F=(u²−v,2uv)在(1,2)J=[[2,−1],[4,2]],det8",
+    "G=(cos t,sin t)在t0复合导数(−1,2)"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 3 — 4.5 The Chain Rule",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule",
+      "supports": "可微映射链式法则，偏导按中间变量求和，对应Jacobian乘法；已实际抓取教材正文"
+    },
+    {
+      "title": "OpenStax Calculus Volume 3 — 5.7 Change of Variables in Multiple Integrals",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals",
+      "supports": "C1一一换元、Jacobian绝对值方向与极坐标r因子；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "分别求偏导、矩阵乘列向量，再对显式复合求导",
+      "result": "J_F(1,0)*(0,1)=(-1,2)，直接求导cos²t−sin t与sin2t在0同为(-1,2)"
+    },
+    {
+      "kind": "code",
+      "description": "运行数值Jacobian与修复偏导/行列式/绝对值练习",
+      "result": "差分矩阵[2.0,−1.0]/[4.0,2.0]，det8.0；修复整数结果8/8"
+    }
+  ],
+  "issues": []
+}

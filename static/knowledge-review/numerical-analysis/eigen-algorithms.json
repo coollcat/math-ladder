@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numerical-analysis/eigen-algorithms",
+  "file": "docs/44-numerical-analysis/78-eigen-algorithms.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+  "summary": "已读全文；正定示例的幂法/Rayleigh/QR输出实跑吻合。一般定义把非负最大模尺度说成趋向带符号λ1，负主特征值反例立刻失败；位移恰等特征值也会奇异而非一步到位。",
+  "checked_claims": [
+    "主初始分量非零与主特征值模严格占优是关键条件",
+    "max|u_i|归一化尺度只能趋向|λ1|，负λ1时向量符号交替",
+    "QR一步为正交相似，保特征值；实一般矩阵最终可为实Schur准三角"
+  ],
+  "sources": [
+    {
+      "title": "Fundamentals of Numerical Computation, Power iteration",
+      "url": "https://fncbook.com/power/",
+      "supports": "主特征值条件、初值主分量以及归一化与Rayleigh商"
+    },
+    {
+      "title": "FNC, Krylov subspaces",
+      "url": "https://fncbook.com/subspace/",
+      "supports": "Krylov定义与单向量幂序列，不是整组QR矩阵的全列空间"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "对A=diag(-3,1)、v0=(1,1)实际跑六轮max模归一化。",
+      "result": "每轮μ=3，v第一分量交替±1，第二分量按1/3衰减；μ绝不会趋向-3，v也不按固定符号收敛。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+      "result": "1 2.0 0.5 2.8\n2 2.5 0.8 2.97561\n3 2.8 0.9286 2.99726\n4 2.9286 0.9756 2.9997\n5 2.9756 0.9918 2.99997"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第2块（原文第131行；单块限7秒），滑块按默认值。",
+      "result": "1 2.8 1.2 0.6\n2 2.9756 1.0244 0.2195\n3 2.9973 1.0027 0.074\n4 2.9997 1.0003 0.0247\n5 3.0 1.0 0.0082"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 58,
+      "claim": "$\\mu_k\\to\\lambda_1,\\ v_k\\to x_1$",
+      "reason": "课文μ=max|u_i|≥0，遇负主特征值μ→|λ1|且v符号交替；唯一主模条件未排除负值。",
+      "suggestion": "用Rayleigh商估计带符号特征值；方向按符号等价类收敛，明确初值需主分量非零。"
+    },
+    {
+      "severity": "error",
+      "line": 194,
+      "claim": "$\\sigma$ 恰好等于特征值时理论上一步到位",
+      "reason": "此时A-σI不可逆，所定义的反幂迭代不存在；Rayleigh迭代命中后应以已收敛停止。",
+      "suggestion": "改为“足够接近但不同可加速；恰等时矩阵奇异，不能再求逆”。"
+    },
+    {
+      "severity": "error",
+      "line": 212,
+      "claim": "列张成的空间正是 Krylov 子空间",
+      "reason": "V_k=Q1…Qk为n×n正交矩阵，全列空间恒是R^n；单向量Krylov空间维数随k可小于n。",
+      "suggestion": "改述前j列跨度对应A^k作用于初始前j列的块子空间迭代，不等同单向量Krylov。"
+    }
+  ]
+}

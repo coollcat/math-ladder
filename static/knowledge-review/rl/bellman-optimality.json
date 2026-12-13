@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "rl/bellman-optimality",
+  "file": "docs/50-reinforcement-learning/100-bellman-optimality.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:50.594738+00:00",
+  "summary": "全文核对最优Bellman动作max在环境期望外、Q*和V*关系及贪心策略；有限两步γ=1例明确有限，样例与练习实跑一致。",
+  "checked_claims": [
+    "V*=max_a E[r+γV*(s_next)]",
+    "Q*=E[r+γV*]，V*=max Q*",
+    "两个确定backup为4/10，选择第二个"
+  ],
+  "sources": [
+    {
+      "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+      "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+    },
+    {
+      "title": "UC Berkeley CS188, §4.3 Value Iteration",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html",
+      "supports": "同步Bellman最优备份、γ压缩性、终点价值与策略提取"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "核对max与期望的次序",
+      "result": "环境的随机后继仍取期望，只有可选动作取max；输出best action1、V*=10。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行81）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: expected backups [4.0, 10.0]\nbest action 1 V* 10.0"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行122）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 4.0 | hint_corrected: 10.0"
+    }
+  ],
+  "issues": []
+}

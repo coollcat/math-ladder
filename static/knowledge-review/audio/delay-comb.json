@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/delay-comb",
+  "file": "docs/73-audio-acoustics/120-delay-comb.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；反馈梳状差分方程、稳定条件、峰谷差、回声衰减与练习已核对并实跑。用五段EQ各推5dB便称物理等价，会丢掉无限梳齿及相位/冲激响应。",
+  "checked_claims": [
+    "反馈y=x+gy[n-D]，正反馈0≤g<1稳定",
+    "齿距1/tdelay，峰谷差20log((1+g)/(1-g))",
+    "g=.7约20代到-60dB，时长还依赖延迟"
+  ],
+  "sources": [
+    {
+      "title": "Julius O. Smith: Feedback Comb Filters",
+      "url": "https://www.dsprelated.com/freebooks/pasp/Feedback_Comb_Filters.html",
+      "supports": "y(n)=x(n)+g y(n-M)，|g|<1稳定，等间距指数衰减回声，输出位置变化仅增加纯时延"
+    },
+    {
+      "title": "Julius O. Smith: Physical Audio Signal Processing—Artificial Reverberation",
+      "url": "https://www.dsprelated.com/freebooks/pasp/Artificial_Reverberation.html",
+      "supports": "固定声源接收点的IR卷积、移动则IR改变；早反射与统计晚混响；回声密度随t²增大，晚混响近指数衰减；EDC为IR平方尾积分"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑梳齿代码与修正练习",
+      "result": "5ms→200Hz，g=.5→9.5dB；练习200"
+    },
+    {
+      "kind": "calculation",
+      "description": "复算衰减和传递函数边界",
+      "result": "g=.99到-60dB需687.316代；g=.7需19.367代，10ms取20代=.2s；五段EQ不能重现1/(1-gz^-D)"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 103,
+      "claim": "拿一把真均衡器对着这五个频率各推 5 dB，你就在物理世界里\"演\"出了这条反馈延迟线——时域与频域的等价，经得起对表。",
+      "reason": "匹配五个幅度峰既不匹配谷、其余梳齿，也不匹配相位；不同复频响会有不同冲激响应，不构成时频等价。",
+      "suggestion": "改称只能粗略模仿部分幅度着色；精确等价必须匹配完整复频响/冲激响应。"
+    }
+  ]
+}

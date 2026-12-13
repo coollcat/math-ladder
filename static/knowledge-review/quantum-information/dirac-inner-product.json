@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "quantum-information/dirac-inner-product",
+  "file": "docs/59-quantum-information/50-dirac-inner-product.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:22:38.313327+00:00",
+  "summary": "全文已读；bra共轭、内积共轭对称和归一化重合度核对。实跑练习18/1正确，但非归一化向量的共线不等于只差单位模全局相位。",
+  "checked_claims": [
+    "<u|v>=Σconj(u)v",
+    "内积交换产生复共轭",
+    "Cauchy等号说明线性相关，单位态才仅差全局相位"
+  ],
+  "sources": [
+    {
+      "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+      "url": "https://www.markwilde.com/qit-notes.pdf",
+      "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行复内积与完整exercise",
+      "result": "主例7-i，范数平方25/6、重合1/3；exercise18.0/1.0"
+    },
+    {
+      "kind": "calculation",
+      "description": "计算v与u的比例",
+      "result": "v=(1-i)u，比例模√2，范数平方6对3；归一化后才相差e^{-iπ/4}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 129,
+      "claim": "是否平行（即只差一个全局相位）",
+      "reason": "原向量未单位化，平行只说明差非零复比例，比例模不必1；本例模√2。",
+      "suggestion": "改先判线性相关，再将两向量归一化后比较全局相位。"
+    }
+  ]
+}

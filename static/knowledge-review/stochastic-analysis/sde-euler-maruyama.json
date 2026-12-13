@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "stochastic-analysis/sde-euler-maruyama",
+  "file": "docs/66-stochastic-analysis/60-sde-euler-maruyama.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:22.750826+00:00",
+  "summary": "已全文读取；EM格式、同路粗细增量耦合和0/6/4.5例题正确；测验把错误噪声缩放的单步方差写成dt³，实际为dt²。一般强阶证明也只作了启发式。",
+  "checked_claims": [
+    "EM为x+b(x)dt+σ(x)√dt Z，Z标准正态。",
+    "同布朗路径比较需粗增量等于细增量求和。",
+    "一般适当条件下EM强半阶；加性噪声OU可获得更高阶，不能泛称所有模型恰半阶。"
+  ],
+  "sources": [
+    {
+      "title": "Desmond J. Higham, An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations, SIAM Review 43 (2001)",
+      "url": "https://webhomes.maths.ed.ac.uk/~dhigham/Publications/P42.pdf",
+      "supports": "已下载并阅读§4–6，Euler–Maruyama公式、适当系数条件下强半阶、弱一阶；弱误差测试函数需光滑性及多项式增长条件。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑完整练习修正漂移符号",
+      "result": "0.0、6.0、4.5与三个@check一致。"
+    },
+    {
+      "kind": "calculation",
+      "description": "直接计算错误缩放的方差",
+      "result": "Var(dt Z)=dt² VarZ=dt²；N=T/dt步累计噪声方差Tdt趋0，非dt³/指数级。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 196,
+      "claim": "? 增量 B(t+Δt)−B(t) 的方差恰好是 Δt。若振幅乘 Δt，方差只剩 Δt³ 量级：网格加密时噪声指数级蒸发，格式将收敛到没有噪声的确定性方程。",
+      "reason": "代码使用标准正态Z，若把√dt替成dt，单步方差是dt²而非dt³；总方差按dt线性消失而非指数级。",
+      "suggestion": "写单步方差σ²dt²，总时长累计σ²Tdt→0。"
+    }
+  ]
+}

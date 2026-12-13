@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/moment-generating",
+  "file": "docs/36-probability-advanced/65-moment-generating.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.782627+00:00",
+  "summary": "已读全文，核对MGF邻域存在、导数与矩、独立乘积、正态/指数表和差分练习；对数正态反例存在域及证明文字有误。",
+  "checked_claims": [
+    "0邻域有限保证各阶矩与换导合法、MGF唯一性",
+    "指数MGF λ/(λ-t)，正态exp(µt+σ²t²/2)",
+    "骰子矩3.5、91/6、35/12，差分修正后3.5000/15.1667/2.9166",
+    "对数正态t<0时MGF有限，不是所有非零t都爆炸"
+  ],
+  "sources": [
+    {
+      "title": "Scott Sheffield — MIT 18.175 Lecture 10: Characteristic functions and central limit theorem",
+      "url": "https://math.mit.edu/~sheffield/2016175/Lecture10.pdf",
+      "supports": "已下载并读取：矩母、特征函数、矩存在时导数、Lévy连续性定理与非退化有限方差IID CLT。"
+    },
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "对正值对数正态t<0有0<exp(tX)≤1直接保证有限；同矩反例的换元后带e^(nu)，并非直接奇函数。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L115 python: 3.5\n3.5076；L134 python: 28.004\n28.0；L165 exercise: 3.5000\n7.5833\n4.0833；L193 py: 无打印输出"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise\": [\"3.5000\", \"15.1667\", \"2.9166\"], \"lognormal_n1_integrand_at_u1\": -4.0382024536981373e-16, \"lognormal_negative_t_mgf_le1\": true}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 70,
+      "claim": "矩母却在 0 的任何邻域内（除 0 外）一律爆掉",
+      "reason": "后文所举对数正态只有t>0发散；t<0期望≤1。原点不存在双侧有限邻域不意味着邻域中每个非零点都发散。",
+      "suggestion": "改为“在0的任何开邻域内都有使MGF发散的t，例如对数正态的任意t>0”。"
+    },
+    {
+      "severity": "error",
+      "line": 222,
+      "claim": "奇函数正负相消，逐阶都得 0",
+      "reason": "换元u=ln x后为e^(nu-u²/2)sin(2πu)，n>0时不是奇函数。结论虽对，但所写理由不成立。",
+      "suggestion": "先配方平移v=u-n，利用n为整数使sin(2π(v+n))=sin(2πv)，再用奇函数积分为0。"
+    }
+  ]
+}

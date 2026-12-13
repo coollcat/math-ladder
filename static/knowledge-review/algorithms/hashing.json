@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/hashing",
+  "file": "docs/30-algorithms/50-hashing-collisions.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:34:11.597193+00:00",
+  "summary": "全文已读；散列定义、装载因子、独立均匀模型、拉链期望及扩容均摊、余数例和程序已核对。通用散列面对已知所选函数/自适应攻击者的边界与最大负载“约为”概率含义尚未充分取得直接原文，保留待核。",
+  "checked_claims": [
+    "m7例12/40同槽5；n5,m7的alpha5/7",
+    "简单均匀独立模型固定槽期望alpha",
+    "动态倍增rehash总成本几何和支持均摊O(1)"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Hash Tables",
+      "url": "https://algs4.cs.princeton.edu/34hash/",
+      "supports": "均匀散列、装载因子、拉链及最大负载的概率前提"
+    },
+    {
+      "title": "Sedgewick & Wayne, Analysis of Algorithms",
+      "url": "https://algs4.cs.princeton.edu/14analysis/",
+      "supports": "增长率、成本模型、最坏/期望/均摊的区别"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行扔球模拟与固定余数练习",
+      "result": "本次50球50槽冲突19、空槽19、最大5，符合随机可变声明；故障练习12/0，应13/3"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 184,
+      "claim": "于是无论对手怎么造数据，期望冲突率都被钉死在 $1/m$",
+      "reason": "通用族保证固定不同键在随机选h下≤1/m；若对手得知h后自适应选键则不能直接保证。尚需核实威胁模型。",
+      "suggestion": "限定键在随机选择h前已固定且与h独立；“钉死”改“上界”。"
+    }
+  ]
+}

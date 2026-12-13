@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/jordan-form",
+  "file": "docs/21-linear-algebra-advanced/105-jordan-form.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "已核对全文与二维链例、重建、J^k输出；一般Jordan存在/块大小唯一性与基域前提尚未取得足量原文核实，保留待核验。",
+  "checked_claims": [
+    "二维(A−2I)w=v链正确",
+    "PJP⁻¹=[[3,1],[-1,1]]",
+    "λ=1的J^7/J^9与一般二阶幂式"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §5.4 Diagonalization",
+      "url": "https://textbooks.math.gatech.edu/ila/diagonalization.html",
+      "supports": "可对角化等价于n个独立特征向量；A^k=PD^kP⁻¹；代数/几何重数"
+    },
+    {
+      "title": "MIT 18.06 Lecture 28 Similar matrices and Jordan form",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/",
+      "supports": "相似矩阵关系B=M⁻¹AM；Jordan形描述特征值与特征方向数量；网页仅概述，未以它替代完整存在唯一性证明"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "二维(A−2I)w=v链正确; PJP⁻¹=[[3,1],[-1,1]]; λ=1的J^7/J^9与一般二阶幂式"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L115: [[3, 1], [-1, 1]]\n[[3, 1], [-1, 1]]；L141: [[1, 7], [0, 1]]\n[[1, 7], [0, 1]]；L196: [[1.0, 9.0], [0.0, 1.0]]\n[[1, 9], [0, 1]]"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 59,
+      "claim": "**Jordan 标准形**：若存在可逆矩阵 $P$ 使",
+      "reason": "定义及二维实例已核实；一般存在性需要说明复数域或特征多项式在所用域分裂，网页概述不足以全面确认。",
+      "suggestion": "补核大学讲义一般定理及基域，并说明本课只展示2×2块。"
+    }
+  ]
+}

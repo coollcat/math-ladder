@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numtheory/primes",
+  "file": "docs/10-numbertheory/20-primes-sieve.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:33:12.818841+00:00",
+  "summary": "全文核对素数/合数、算术基本定理、平方根试除、筛法边界、无穷素数证明与素数定理主项；5段代码及修正练习实跑吻合，未把渐近密度当成每个短区间必然规律。",
+  "checked_claims": [
+    "素数p>1只有正因子1与p，1非素非合，2唯一偶素数",
+    "任一合数有不超过√n的素因子；筛到√100足够",
+    "唯一素因子分解和有限素数表乘积加1的反证",
+    "π50=15、π100=25；π(n)~n/ln n主项"
+  ],
+  "sources": [
+    {
+      "title": "Thomas W. Judson, The Division Algorithm",
+      "url": "https://math.libretexts.org/Bookshelves/Abstract_and_Geometric_Algebra/Abstract_Algebra:_Theory_and_Applications_(Judson)/02:_The_Integers/2.02:_The_Division_Algorithm",
+      "supports": "素数定义、基本定理及无穷素数证明"
+    },
+    {
+      "title": "J. J. P. Veerman（Portland State）, Divisors and Congruences",
+      "url": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/An_Introduction_to_Number_Theory_%28Veerman%29/01%3A_A_Quick_Tour_of_Number_Theory/1.01%3A_Divisors_and_Congruences",
+      "supports": "埃拉托斯特尼筛法与平方根界"
+    },
+    {
+      "title": "Wolfram MathWorld, Prime Number Theorem",
+      "url": "https://mathworld.wolfram.com/PrimeNumberTheorem.html",
+      "supports": "素数计数主项π(n)~n/ln n"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "原始试除/计数实跑和10-checks.json",
+      "result": "91=False，97=True，100以内25个素数；修正练习True，π50=15"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/10-numbertheory-code.json",
+      "result": "L80: 12 6\n17 2\n97 2；L96: False\nTrue；L114: 25\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]；L142: 91 的因子配对清单：\n1 × 91 = 91\n7 × 13 = 91；L182: False"
+    }
+  ],
+  "issues": []
+}

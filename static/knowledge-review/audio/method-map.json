@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/method-map",
+  "file": "docs/73-audio-acoustics/150-method-map.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；数量级、周期练习、两段Python与诊断表已核对，发现耳机/音箱比较时把房间影响归到耳机端，指向错误。处理链优先级仅是经验，未独立证实所有绝对断言。",
+  "checked_claims": [
+    "440Hz周期2.273ms、20kHz波长.01715m",
+    "EQ管频率、压缩管动态、IR卷积管固定点空间响应",
+    "房间反射作用于音箱到听者声路，耳机比较须考虑各自频响与播放条件"
+  ],
+  "sources": [
+    {
+      "title": "UNSW Physclips: The wave equation for sound",
+      "url": "https://www.animations.physics.unsw.edu.au/jw/sound-wave-equation.htm",
+      "supports": "纵波、线性小扰动、理想气体声速及20℃空气343 m/s；频率/波数比为传播速度"
+    },
+    {
+      "title": "UNSW Physclips: dB—What is a decibel?",
+      "url": "https://www.animations.physics.unsw.edu.au/jw/dB.htm",
+      "supports": "20log声压比、10log功率比、空气20µPa基准、RMS声压；phon的1kHz锚点和40phon以上10phon约响度倍增；听觉并非本质上对数"
+    },
+    {
+      "title": "Julius O. Smith: Feedback Comb Filters",
+      "url": "https://www.dsprelated.com/freebooks/pasp/Feedback_Comb_Filters.html",
+      "supports": "y(n)=x(n)+g y(n-M)，|g|<1稳定，等间距指数衰减回声，输出位置变化仅增加纯时延"
+    },
+    {
+      "title": "Julius O. Smith: Physical Audio Signal Processing—Artificial Reverberation",
+      "url": "https://www.dsprelated.com/freebooks/pasp/Artificial_Reverberation.html",
+      "supports": "固定声源接收点的IR卷积、移动则IR改变；早反射与统计晚混响；回声密度随t²增大，晚混响近指数衰减；EDC为IR平方尾积分"
+    },
+    {
+      "title": "MDN: DynamicsCompressorNode",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode",
+      "supports": "压缩比是输入若干dB换输出1dB；attack和release控制增益变化，压缩不等于无限比硬限幅"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑数量级表/分诊函数及修正练习",
+      "result": "各输出与代码一致；周期练习2.3ms"
+    },
+    {
+      "kind": "source",
+      "description": "对照Smith房间传输路径",
+      "result": "房间响应由声源到接收点的反射与直接传播形成，不能从耳机糊音箱清楚推出房间问题"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 53,
+      "claim": "- **方位**（度）：是声像问题还是房间问题？耳机里糊、音箱里清楚，多半是房间。",
+      "reason": "房间反射主要影响音箱听音声路；耳机问题而音箱清楚并不能归因房间，原句诊断方向错误且没有控制频响等变量。",
+      "suggestion": "若音箱糊而耳机清楚，可把房间/摆位作为候选，仍需控制设备频响、音量与录音本身。"
+    }
+  ]
+}

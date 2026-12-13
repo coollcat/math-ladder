@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "tdg/covering-spaces",
+  "file": "docs/58-topology-data-geometry/55-covering-spaces.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:15.447473+00:00",
+  "summary": "全文已读；均匀覆盖邻域及R→S¹周期覆盖和数值练习均一致。万有覆盖存在性漏道路连通条件，按教材应补。",
+  "checked_claims": [
+    "p^{-1}(U)是不交开片且各片同胚到U",
+    "R→S¹映t↦(cos2πt,sin2πt)，同像 iff差整数",
+    "单连通万有覆盖存在条件含道路连通、局部道路连通及半局部单连通"
+  ],
+  "sources": [
+    {
+      "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+      "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+      "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行模1与完整整数层差解答",
+      "result": "折叠.75/.25/.25/.25；解答True/False/True"
+    },
+    {
+      "kind": "counterexample",
+      "description": "取两个不交圆周作为底空间",
+      "result": "局部道路连通且半局部单连通，但道路连通的单连通空间不能连续满射到该不连通底；只能逐分支取覆盖"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 129,
+      "claim": "若空间局部道路连通且半局部单连通，则存在单连通覆盖空间",
+      "reason": "存在一个单连通（含道路连通）覆盖需底空间道路连通；Hatcher§1.3明确列此条件。",
+      "suggestion": "补道路连通，或说明对每个连通分支分别构造万有覆盖。"
+    }
+  ]
+}

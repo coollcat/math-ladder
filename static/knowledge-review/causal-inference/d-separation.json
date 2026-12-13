@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "lesson_id": "causal-inference/d-separation",
+  "file": "docs/42-causal-inference/60-d-separation.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+  "summary": "已读全文并运行示例，六个路径计数正确；一般判定器未处理碰撞点后代，道德图等价省略祖先子图且把共同父节点写反，d-分离后仍剩因果残差的解释也错误。",
+  "checked_claims": [
+    "当前特定图开路数为[2,1,1,0,3,2]",
+    "一般d-分离要求碰撞点或其后代位于条件集",
+    "d-分离蕴含独立只需Markov性质，反向还需忠实性"
+  ],
+  "sources": [
+    {
+      "title": "Pearl (2010), An Introduction to Causal Inference, Definition 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+      "supports": "包含碰撞点后代的完整阻断规则"
+    },
+    {
+      "title": "Kim, Theory and Methods in Causal Inference, Chapter 2",
+      "url": "http://jaekwangkim.com/Teaching-Causal-Inference/chapter_02.html",
+      "supports": "d-分离、Markov性质与忠实性的区别；祖先子图道德化"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "对X→C←Y且条件集为空进行道德图核对。",
+      "result": "X与Y原本d-分离；若把整张图直接道德化，共同孩子C的两个父母X、Y被连接，反而不分离。必须先保留X∪Y∪Z的祖先诱导子图。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第91行；单块限7秒），滑块按默认值。",
+      "result": "不控制  开路 2 条: ['x-m-y', 'x-z-y']\n控 Z    开路 1 条: ['x-m-y']\n控 M    开路 1 条: ['x-z-y']\n控 M,Z  开路 0 条: []\n控 W    开路 3 条: ['x-m-y', 'x-z-y', 'x-w-y']\n控 Z,W  开路 2 条: ['x-m-y', 'x-w-y']"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 72,
+      "claim": "达到 d-分离，此时观察到的残余相关只能来自因果关系本身",
+      "reason": "在给定图的Markov模型下，d-分离意味着条件独立；控制M已阻断主因果通路，不能解释成保留了因果相关。",
+      "suggestion": "改为“在该图假设下条件独立；若估计总效应，应只阻断后门Z，保留中介M”。"
+    },
+    {
+      "severity": "error",
+      "line": 124,
+      "claim": "只要替换 `edges` 与 `paths` 两行，任何小图的联通诊断立刻可跑",
+      "reason": "passes只检查mid in cond，漏掉碰撞点后代进入cond；在X→C←Y、C→D且控制D时错误判为阻断。",
+      "suggestion": "限定为无碰撞后代的当前图，或计算祖先/后代闭包后补全判定。"
+    },
+    {
+      "severity": "error",
+      "line": 197,
+      "claim": "把图\"道德化\"（moral graph：同父连线、再去方向）后相应的图分割",
+      "reason": "道德化连接有共同孩子的父母（同孩），不是同父的孩子；等价性还要求先取查询节点与条件集的祖先诱导子图。",
+      "suggestion": "写全“先取An(X∪Y∪Z)诱导子图，再连接共同孩子的父母、去方向并检查Z分割”。"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computer-systems/network-layers",
+  "file": "docs/70-computer-systems/120-network-layers.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:22.519731+00:00",
+  "summary": "全文已读；158B/36.7%在忽略线速额外开销的单帧模型中可复现；1B漏填充，多MSS漏分段；窗口与MSS混淆。",
+  "checked_claims": [
+    "1500B MTU减基础IPv4/TCP首部可得1460B MSS",
+    "100B数据单帧长度158B，不含前导码/帧间隔",
+    "1B应用数据需Ethernet填充到最小64B帧",
+    "14600B需10个1460B数据段"
+  ],
+  "sources": [
+    {
+      "title": "Cisco: Troubleshooting Ethernet",
+      "url": "https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1904.html",
+      "supports": "Ethernet最小帧64字节，低于64字节为runt"
+    },
+    {
+      "title": "RFC 5681: TCP Congestion Control",
+      "url": "https://www.rfc-editor.org/rfc/rfc5681.html",
+      "supports": "cwnd/rwnd限制未确认数据；ECN也可作为拥塞信号；阈值max(FlightSize/2,2SMSS)"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "按最小帧与分段修正计数",
+      "result": "1B的TCP+IPv4负载41B，补5B到Ethernet数据46B，加18B为64B；14600B需10帧，总15180B（未计前导码和帧间隔），效率96.18%，不是99.6%。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=      应用数据      线上字节      首部占比      有效吞吐\n         1        59     98.3%      1.7%\n       100       158     36.7%     63.3%\n       536       594      9.8%     90.2%\n      1460      1518      3.8%     96.2%\n     14600     14658      0.4%     99.6%\n\n按 MSS 满载发送时，100.0 Mbps 链路最多跑出 96.2 Mbps 有效数据\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的exercise块1，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=58.0\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 91,
+      "claim": "发 1 字节（比如一次按键），线上却是 $1 + 58 = 59$ B",
+      "reason": "与本课64B最小帧及Cisco文档冲突，遗漏5B填充；实际占线还含前导码和帧间隔。",
+      "suggestion": "按max(64,app+58)计算单帧，并明确统计口径。"
+    },
+    {
+      "severity": "error",
+      "line": 120,
+      "claim": "total = app + fixed",
+      "reason": "app=mss*10时不能只加一次首部，必须拆10个段/帧；程序因此输出99.6%错误效率。",
+      "suggestion": "按ceil(app/mss)逐帧加58B并处理尾帧填充。"
+    },
+    {
+      "severity": "error",
+      "line": 171,
+      "claim": "若发送窗口受 MSS 限制为 64 KB",
+      "reason": "MSS限制单段数据长度；64KB来自未扩大接收窗口字段，不是MSS。",
+      "suggestion": "改为接收窗口/有效发送窗口上限64KiB，并区分cwnd与rwnd。"
+    }
+  ]
+}

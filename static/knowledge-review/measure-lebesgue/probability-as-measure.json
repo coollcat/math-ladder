@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "lesson_id": "measure-lebesgue/probability-as-measure",
+  "file": "docs/25-measure-lebesgue/60-probability-as-measure.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:49.124860+00:00",
+  "summary": "全文审读，公平独立硬币柱集、二进制双写、单序列零概率与首次正面概率2^{-k}核对MIT原文，代码实跑正确；把概率1事件称为必然事件，与随后零概率非不可能的说明冲突。",
+  "checked_claims": [
+    "概率空间为总质量1的测度空间；无限公平独立硬币柱集概率2^{-n}",
+    "首次正面在k为2^{-k}，迟早正面概率1但不是全集",
+    "指定无限序列概率0，零概率事件仍可非空；二进制双写仅可数零测例外",
+    "全幂集上不存在同时可数可加且对固定串XOR平移不变的均匀概率"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.436J Fundamentals of Probability Lecture2",
+      "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/03cb805c752a7e89e52878e8e6270e34_MIT6_436JF18_lec02.pdf",
+      "supports": "无限硬币构造、XOR不变的不可测集合反证、二进制均匀模型"
+    },
+    {
+      "title": "Princeton MAT425 §7.1",
+      "url": "https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf",
+      "supports": "概率空间、a.s.与测度论语言"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "实际抓取MIT第2讲并对照其4–7页构造",
+      "result": "课程174行的有限位等价类选择代表、可数XOR平移反证与MIT原文相符"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查“迟早正面”是否等于样本空间",
+      "result": "全反面序列属于Ω但不在事件内，故事件概率虽1，却不应称为等同全集的必然事件"
+    },
+    {
+      "kind": "code",
+      "description": "注入声明K=10默认值，执行部分和及修复练习",
+      "result": "示例0.5和0.9990234375；修复练习0.5、0.999逐行匹配"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 74,
+      "claim": "几何级数收口于 1——**必然事件**。",
+      "reason": "概率1只表示几乎必然；本课同句说明全反面序列仍在Ω且未被该事件包含，后文130行也强调概率1只管“几乎”。该事件不等于整个样本空间。",
+      "suggestion": "改为“几乎必然事件（概率1）”，并把83行“无遗漏”改为除去零概率的全反面序列。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computer-systems/program-lifecycle",
+  "file": "docs/70-computer-systems/10-program-lifecycle.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:22.503286+00:00",
+  "summary": "全文已读；核对翻译阶段、重定位例题与地址字节数；x86-64地址上限及函数布局例题缺少适用前提，动态链接性能断言未作平台实测。",
+  "checked_claims": [
+    "S+A-P重定位：0x401020-4-(0x401000+9)=19",
+    "三条机器码长度2+2+1=5，ret起址0x401004",
+    "4级默认用户窗口47位不能代表所有x86-64硬件上限"
+  ],
+  "sources": [
+    {
+      "title": "Linux Kernel: 5-level paging",
+      "url": "https://docs.kernel.org/arch/x86/x86_64/5level-paging.html",
+      "supports": "四级与五级页表、47位默认窗口及56位用户虚拟地址的区别"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "逐项核算字节布局与对齐两种情形",
+      "result": "若无对齐padding，main起址0x401025，末端0x401045；若题设另加16字节对齐才得0x401030/0x401050。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=main.o+0x0009  add  →  写入 19（S + A - P，相对寻址）\n符号最终地址: {'main': '0x401000', 'add': '0x401020'}\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的exercise块1，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=0x1129\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 68,
+      "claim": "x86-64 上用户空间是 47 位",
+      "reason": "Linux官方文档明确五级分页提供56位用户地址空间；47位是常见/默认分配窗口，并非架构普遍上限。",
+      "suggestion": "限定为传统四级分页的典型Linux布局，并说明五级分页。"
+    },
+    {
+      "severity": "error",
+      "line": 171,
+      "claim": "链接器通常按 **16 字节对齐**存放函数（利于指令预取），所以 `main` 从 `0x401030` 开始；",
+      "reason": "题目仅给“紧接着”，未规定16字节对齐；函数对齐受编译选项、目标和段布局控制，不能唯一推出该地址。",
+      "suggestion": "题干明确假设16字节对齐；否则给出紧邻布局的0x401025。"
+    }
+  ]
+}

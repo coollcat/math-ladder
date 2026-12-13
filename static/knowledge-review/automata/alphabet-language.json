@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "lesson_id": "automata/alphabet-language",
+  "file": "docs/31-automata/10-alphabet-language.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:51:45.899851+00:00",
+  "summary": "全文已读；字母表、有限串、空串、语言子集与连接例题已核对，Python输出一致。误区将ab与ba是否相等关联到语言是否同时收下它们。",
+  "checked_claims": [
+    "Σ*含空串；L⊆Σ*；{ab}与ab是集合/串两层",
+    "L1={a,ab},L2={b}连接{ab,abb}"
+  ],
+  "sources": [
+    {
+      "title": "ODU CS390, Finite State Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/fsa/",
+      "supports": "有限状态、五元组、全定义转移与终态识别"
+    },
+    {
+      "title": "ODU CS390, Properties of Regular Languages",
+      "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/regularLang/",
+      "supports": "正则泵引理量词、0^n1^n非正则、布尔封闭性"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行连接例子与反序故障练习",
+      "result": "主例ab/ba/abba/4；故障ba/ab/baab"
+    },
+    {
+      "kind": "counterexample",
+      "description": "固定L={ab,ba}",
+      "result": "a≠b时两串首字符不同，故ab≠ba；同属L不改变字符串相等关系"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 101,
+      "claim": "其实 $ab$ 和 $ba$ 通常不同，除非某个具体语言恰好同时收下它们。",
+      "reason": "两个字符串的相等由符号及顺序决定，不由成员关系决定；L同时含二者仍是两个不同元素。",
+      "suggestion": "删去“除非…”；说明语言可同时收下不同串但不使串相等。"
+    }
+  ]
+}

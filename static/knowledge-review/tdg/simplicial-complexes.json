@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "tdg/simplicial-complexes",
+  "file": "docs/58-topology-data-geometry/60-simplicial-complexes.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:15.451679+00:00",
+  "summary": "全文已读；单形仿射无关、面闭包和交面条件、三角形同调手算及修正代码均核对。测验第三选项若只列三角形和一条边，也违反全体面闭包，不是唯一答案。",
+  "checked_claims": [
+    "k单形需k+1个仿射无关顶点",
+    "复形需包含每个单形全部面并满足公共面交",
+    "空心三角χ=0,β1=1；填面χ=1,β1=0"
+  ],
+  "sources": [
+    {
+      "title": "Otter等：A roadmap for the computation of persistent homology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+      "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+    },
+    {
+      "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+      "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+      "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行边规范化完整解答",
+      "result": "原始0/False，完整解答1/True"
+    },
+    {
+      "kind": "counterexample",
+      "description": "仅取{三角形abc，边ab}作为列出的单形集合",
+      "result": "缺少bc/ac和顶点面，不满足42行闭包条件；与测验解释只判相交条件冲突"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 163,
+      "claim": "- 一个三角形连同它的一条边",
+      "reason": "按42行的复形定义，必须含全部边与顶点；此选项也可能不构成复形，导致单选多解。",
+      "suggestion": "写一个三角形连同它的全部边与顶点，并在解释同时检查闭包和交面条件。"
+    }
+  ]
+}

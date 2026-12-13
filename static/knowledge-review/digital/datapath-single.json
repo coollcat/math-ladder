@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/datapath-single",
+  "file": "docs/69-digital-systems/130-datapath-single.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.364448+00:00",
+  "summary": "已全文读取；自定义16位格式、首add编码、ALU地址与示例状态输出一致；将单周期内部五段称为五个时钟状态，会与核心单周期模型矛盾。",
+  "checked_claims": [
+    "单周期一指令从取指到写回组合传播，最终边沿提交状态，周期由最慢指令路径决定。",
+    "玩具字段4+3+3+6=16，add编码0000001010000011。",
+    "五条程序结果regs3/4/5=8/8/5，低4位分支偏移11→−5回PC0。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.004 / Chris Terman, Pipelining the Beta",
+      "url": "https://computationstructures.org/lectures/pbeta/pbeta.html",
+      "supports": "已抓取完整正文：单周期内组合阶段、流水吞吐、RAW、转发及load-use、保持程序行为的调度、精确异常；Beta具体时延不同，不直接照抄其周期数。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑手工模拟与exercise",
+      "result": "8 8 5、pc=0；修beq减法后True；编码复算匹配首例。"
+    },
+    {
+      "kind": "source",
+      "description": "对读单周期与多周期控制结构",
+      "result": "单周期不会在一条指令中有5个由时钟边沿切换的控制状态；那是多周期实现。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 51,
+      "claim": "和第 90 课的状态机对上号：整台 CPU 就是一个状态机，五个节拍是它的状态序列，只不过**转移条件不是外部输入，而是指令本身**。控制单元本质上是把「op 字段」翻译成「各部件控制线」的译码器（50 课的译码器思想，规模放大）。",
+      "reason": "若五个节拍真是CPU状态序列并逐沿转移，一条指令就占多个周期；与第49行单周期定义直接矛盾。",
+      "suggestion": "把五段称组合功能阶段/动画阶段，CPU每个时钟只提交一次；或如实际组件多周期则改课名/模型。"
+    }
+  ]
+}

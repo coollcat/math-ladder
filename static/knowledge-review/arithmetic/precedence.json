@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "lesson_id": "arithmetic/precedence",
+  "file": "docs/01-arithmetic/50-precedence.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:27.031238+00:00",
+  "summary": "已读全文，对照教材运算优先级与Python规则，核对括号、乘除同级左结合、幂右结合及例题/测验。核心答案一致；滑块图像未作浏览器实测。",
+  "checked_claims": [
+    "括号先算，乘除先于加减，同级左结合（幂例外）",
+    "12÷3×2=8",
+    "2+3×4-8÷2=10，(2+3×4-8)÷2=3",
+    "(6+12)÷3×2=12",
+    "a+bx与(a+b)x在a≠0时交于x=1，a=0时重合"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Order of Operations",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+      "supports": "括号、指数、乘除、加减的级别与同级顺序"
+    },
+    {
+      "title": "Python 官方教程：数值运算",
+      "url": "https://docs.python.org/3/tutorial/introduction.html",
+      "supports": "Python表达式分组与算术执行结果"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑对比与判题初始/解答；代数求两图差a(1-x)。",
+      "result": "对比输出14/20/True；判题初始3，解答10。两图差a(1-x)，正a时唯一交点x=1；a=0时全域重合，正文另有说明。"
+    }
+  ],
+  "issues": []
+}

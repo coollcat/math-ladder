@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "fractions/decimals",
+  "file": "docs/02-fractions/30-decimals.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:27.037826+00:00",
+  "summary": "已读全文，核对十进制位值、有限/循环分数、round与浮点行为；本课误区段正确提到中点取偶，但前文把它与四舍五入说成逻辑完全相同，且把所有小数都称近似，存在反例。",
+  "checked_claims": [
+    "3.14=3+1/10+4/100，3/8=0.375",
+    "最简有理分数十进制有限需分母仅含2与5",
+    "round(3.6)=4，round(2.71,1)=2.7，round(158,-1)=160",
+    "round中点取偶；二进制float可精确存0.5而不能精确存0.1"
+  ],
+  "sources": [
+    {
+      "title": "Python 官方浮点教程",
+      "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+      "supports": "部分二进制分数可精确表示，多数十进制分数需就近舍入；显示与存储有别"
+    },
+    {
+      "title": "CPython官方round文档原文",
+      "url": "https://raw.githubusercontent.com/python/cpython/3.12/Doc/library/functions.rst",
+      "supports": "round中点取偶和2.675例外"
+    },
+    {
+      "title": "OpenStax Prealgebra：Rational and Irrational Numbers",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/7-1-rational-and-irrational-numbers",
+      "supports": "有理数十进制必终止或最终循环，无理数不循环"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行本课所有代码；补算round(2.5)、0.5与0.1的精确整数比。",
+      "result": "示例输出0.37/0.6/0.375/0.3333333333333333；round块4/3/2.7/160；练习修正4/2.7。round(2.5)=2，(0.5).as_integer_ratio()=(1,2)，0.1对应3602879701896397/36028797018963968。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 89,
+      "claim": "屏幕上的小数永远是近似值",
+      "reason": "0.5、0.375等在二进制浮点中可精确表示；官方文档明确区分多数不可精确的十进制分数与可精确的二进制分数。",
+      "suggestion": "改为本例1/3的输出只是近似值；许多有限小数也不能精确存储。"
+    },
+    {
+      "severity": "warning",
+      "line": 137,
+      "claim": "逻辑一模一样，代码量天差地别。",
+      "reason": "手写分支按逢5进位，round在中点取偶；后文虽说明差异，这里仍造成前后矛盾。",
+      "suggestion": "改为这两个非中点示例结果相同，完整规则见误区三。"
+    }
+  ]
+}

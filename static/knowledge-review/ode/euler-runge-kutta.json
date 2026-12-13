@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ode/euler-runge-kutta",
+  "file": "docs/22-ode-dynamics/60-euler-runge-kutta.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
+  "summary": "Euler、Heun、RK4定义与光滑前提下的全局阶正确；例题完整实跑，RK4得1.190325、误差0.0000002，Euler得1.2。",
+  "checked_claims": [
+    "Euler步首斜率",
+    "Heun预测后两端平均",
+    "RK4四斜率权重1,2,2,1",
+    "Euler O(h)、经典RK4 O(h⁴)需光滑和稳定"
+  ],
+  "sources": [
+    {
+      "title": "Russell Herman, UNCW ODE text §3.4 Runge-Kutta Methods",
+      "url": "https://math.libretexts.org/Bookshelves/Differential_Equations/A_First_Course_in_Differential_Equations_for_Scientists_and_Engineers_(Herman)/03%3A_Numerical_Solutions/3.04%3A_Runge-Kutta_Methods",
+      "supports": "RK4四个斜率及1,2,2,1权重；注意该资料将h吸收到ki，课程未吸收，二者等价"
+    },
+    {
+      "title": "SDSU Computational Methods for Scientists 36 Stiff Equations",
+      "url": "https://sdsu-comp526.github.io/fall24/slides/module10-2_stiff_equations.html",
+      "supports": "测试方程Euler稳定函数1+z、RK4多项式与隐式Euler1/(1−z)、A/L稳定性与刚性"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
+      "result": "Euler步首斜率；Heun预测后两端平均；RK4四斜率权重1,2,2,1；Euler O(h)、经典RK4 O(h⁴)需光滑和稳定"
+    },
+    {
+      "kind": "code",
+      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
+      "result": "L107 example: 1.2\n1.19\n-0.01；L129 example: 2.0\n1.9\n1.905\n1.8094999999999999\n1.190325\n0.0000002；L156 corrected_exercise: 1.2\n1.19\n-0.01；L182 example: 1.2\n1.19\n-0.01"
+    }
+  ],
+  "issues": []
+}

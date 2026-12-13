@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "rl/dpo-preview",
+  "file": "docs/50-reinforcement-learning/220-dpo-preview.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:50.620013+00:00",
+  "summary": "全文核对DPO奖励映射、损失和标量梯度，中心公式/例题正确；下一站把GRPO放进只用旧数据的离线约束，和GRPO原算法每轮新采样相冲突。",
+  "checked_claims": [
+    "最优π_r∝πref exp(r/β)，r=βlog(πr/πref)+βlogZ(x)",
+    "L=-log sigmoid(β[ρw-ρl])",
+    "β=.1、边际1损失log(1+e^-.1)=.64439666"
+  ],
+  "sources": [
+    {
+      "title": "Rafailov et al., Direct Preference Optimization, §§3–4",
+      "url": "https://arxiv.org/html/2305.18290v3",
+      "supports": "Bradley-Terry、RLHF KL目标、奖励-最优策略映射与DPO分类损失"
+    },
+    {
+      "title": "Shao et al., DeepSeekMath, §4.1 / Algorithm1",
+      "url": "https://arxiv.org/html/2402.03300v3",
+      "supports": "GRPO每轮从旧策略新采样组回答，以组统计替代critic；KL直接加目标"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "比对GRPO数据来源",
+      "result": "DeepSeekMath §4.1与Algorithm1按当前旧策略采样新组回答，非固定历史数据离线RL。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行78）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: step 1 margin 0.2 loss 0.6832\nstep 100 margin 0.6841 loss 0.6595\nstep 200 margin 1.1611 loss 0.6368"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行116）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 0.0 | hint_corrected: 1.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 149,
+      "claim": "DPO 之外，还有一条更贴近在线训练的路线：把优化目标直接写进采样过程里。下一课看离线 RL 与 GRPO 如何在「不回环境、只看旧数据」的约束下继续改进。",
+      "reason": "GRPO通常保留在线RL采样循环，并非在“不回环境、只看旧数据”固定数据约束下更新。",
+      "suggestion": "把离线RL和GRPO明确分开为两类省成本方向。"
+    }
+  ]
+}

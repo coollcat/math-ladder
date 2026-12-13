@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "multivariable/level-sets",
+  "file": "docs/20-multivariable-calc/10-multivariable-functions.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:22:38.879007+00:00",
+  "summary": "已读全文；二元函数、有序对唯一值、水平集和x²+y²=c圆例题与教材一致，所有代码/修复练习/完整解答实跑一致。地图“线密更陡”按等高差相等的通常等高图约定理解。",
+  "checked_claims": [
+    "f:D⊆R²→R把每个有序对映射到唯一实数",
+    "水平集为{(x,y):f(x,y)=c}",
+    "x²+y²=5圆半径sqrt5，(1,2)与(2,1)同高"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 3 — 4.1 Functions of Several Variables",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables",
+      "supports": "定义域、有序对唯一像、水平集与x²+y²等高线；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐项核对教材有序对函数和水平集定义",
+      "result": "定义与例题一致"
+    },
+    {
+      "kind": "code",
+      "description": "运行示例及练习平方差改平方和",
+      "result": "均输出5/5/True；初始练习−3/3/False"
+    }
+  ],
+  "issues": []
+}

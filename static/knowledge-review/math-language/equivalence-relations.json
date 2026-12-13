@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "math-language/equivalence-relations",
+  "file": "docs/18-math-language/35-equivalence-relations.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:26.770736+00:00",
+  "summary": "已读全文；三公理、模4分类、平方等价类及判题正确；原可视化矩阵未按类排序，不能直接说呈分块对角。缺matplotlib的图未渲染，不作课程错误。",
+  "checked_claims": [
+    "等价关系自反对称传递；等价类相同或不交",
+    "模4有四类，−10属于余2类",
+    "平方等价[3]={3,−3}，[0]={0}"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin — Discrete Mathematics 4e §2.6 Relations and Graphs",
+      "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-relations.html",
+      "supports": "已抓取：关系是笛卡尔积子集，等价关系自反对称传递与偏序自反反对称传递"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行分堆、商集大小和修复平方练习",
+      "result": "模5五堆；0..11模3三类；修复[3]={3,−3}，[0]={0}"
+    },
+    {
+      "kind": "counterexample",
+      "description": "直接检查原mat下标i=0,j=3",
+      "result": "0%3=3%3，所以mat[0,3]=1；原顺序0,1,2,3…的等价类交错，需同时重排列行后才分块"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 130,
+      "claim": "等价关系的矩阵呈**分块对角**结构",
+      "reason": "示例按0..7自然顺序画模3矩阵，各类未相邻，非零项交错。正确结论是按等价类重排后呈分块对角，并非任意编号下直接分块。",
+      "suggestion": "补充“将同一等价类的元素排在一起并同步重排列行后”，或在示例中实际重排序。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/asr-overview",
+  "file": "docs/74-speech-audio/130-asr-overview.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；CTC去重删blank、重复字母和三行程序/练习正确。所有ASR共同使用FBank/MFCC的绝对说法被原始波形wav2vec2.0反例推翻；RNN-T也不能一概按CTC帧坍缩描述。",
+  "checked_claims": [
+    "CTC先合并相邻重复再删空白",
+    "CTC序列概率是合法路径概率之和，贪心非全局保证",
+    "原始波形→学习卷积特征→Transformer→CTC是已发表端到端路线"
+  ],
+  "sources": [
+    {
+      "title": "Awni Hannun, Stanford: Sequence Modeling with CTC",
+      "url": "https://distill.pub/2017/ctc/",
+      "supports": "CTC合并连续重复再删blank；序列概率对全部合法路径求和，贪心只是近似；输出条件独立不禁止流式编码器"
+    },
+    {
+      "title": "Baevski et al.2020: wav2vec2.0 original paper §2",
+      "url": "https://arxiv.org/html/2006.11477v3",
+      "supports": "已抓取原论文正文：多层卷积直接接受raw audio/raw waveform，再送Transformer，微调CTC；构成所有ASR必用Mel的反例"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑CTC三个例子与修正练习",
+      "result": "nihao、ma、maa；练习nihao"
+    },
+    {
+      "kind": "source",
+      "description": "实际抓取wav2vec2原论文§2",
+      "result": "明确raw audio/raw waveform输入，不先做MFCC或Mel滤波组"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 136,
+      "claim": "你以为三代抛弃了 MFCC——其实 FBank/MFCC 至今是三代共同的前端，变的不是「要不要特征」，而是「特征之后交给谁」。对语音信号的理解（分帧、加窗、梅尔刻度）没有过时。",
+      "reason": "wav2vec2.0直接以归一化原始波形通过可学习卷积输入Transformer，未使用固定Mel/MFCC前端；“共同”不成立。",
+      "suggestion": "写固定声学特征与学习原始波形两类前端，并限定本章示意流水线。"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "optimization/sgd-noise",
+  "file": "docs/43-optimization/70-sgd-noise.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+  "summary": "已读全文；单样本梯度和有放回批均值的1/b方差、数值实验正确。正文又把b=n视为精确GD，并称shuffle保证独立，混淆有放回独立抽样与无放回抽样。",
+  "checked_claims": [
+    "三样本平均梯度2(14a-13)/3，最优13/14",
+    "a=0.5梯度[-3,0,-9]均值-4",
+    "有放回独立b项平均方差σ²/b，无放回有有限总体修正"
+  ],
+  "sources": [
+    {
+      "title": "Kingma & Ba, Adam, Algorithm 1（原论文已下载提取并读算法页）",
+      "url": "https://arxiv.org/pdf/1412.6980",
+      "supports": "指数矩估计、偏差修正与默认参数"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "仅剥离绘图语句实跑原数值部分，另枚举b=3有放回抽样。",
+      "result": "种子3输出均值-4.03/-3.99、标准差3.76/0.46；b=n=3有放回仍可能三次都抽0号，均值-3而非-4。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 58,
+      "claim": "$b=n$ 时退化为普通 GD",
+      "reason": "后文例子明确用独立有放回抽样；在该抽法下b=n仍有噪声。若无放回取全体才是GD，方差则不严格σ²/b。",
+      "suggestion": "分别说明两种抽样，有放回方差σ²/b；无放回方差乘(n-b)/(n-1)，b=n时为零。"
+    },
+    {
+      "severity": "error",
+      "line": 174,
+      "claim": "打乱样本顺序是保证抽签独立性",
+      "reason": "随机排列内的索引是无放回、彼此依赖，shuffle不保证独立抽样。",
+      "suggestion": "改为“消除固定顺序偏差；一轮内仍存在无放回依赖”。"
+    }
+  ]
+}

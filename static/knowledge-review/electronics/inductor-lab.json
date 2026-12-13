@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/inductor-lab",
+  "file": "docs/68-electronics/60-inductor-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.025195Z",
+  "summary": "全文已读；v=Ldi/dt、L/R、储能、268.3V尖峰理想估计、续流与判题已核；电气时间常数被等同机械吸合时间，练习把振荡时间尺度当作衰减时间常数。",
+  "checked_claims": [
+    "被动符号约定v=Ldi/dt，而线圈感应电动势为-Ldi/dt，二者应区别命名。",
+    "10mH、100Ω、12V得τ=0.1ms、i0=120mA、储能72µJ。",
+    "忽略损耗、假定初始杂散电容能量可忽略时，i0√(L/Cs)在2nF下268.3V、47nF下55.4V。",
+    "欠阻尼串联RLC包络时间常数2L/R，振荡周期2π√(LC)是另一时间尺度。"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics 2 §14.4 RL Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits",
+      "supports": "RL时间常数、指数电流与磁场储能。"
+    },
+    {
+      "title": "OpenStax University Physics 2 §14.5 Oscillations in an LC Circuit",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-5-oscillations-in-an-lc-circuit",
+      "supports": "理想LC能量守恒与周期。"
+    },
+    {
+      "title": "OpenStax University Physics 2 §14.6 RLC Series Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits",
+      "supports": "欠阻尼包络exp(-Rt/2L)与阻尼频率。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "比较47nF/2nF振荡四分之一周期与RLC包络。",
+      "result": "理想T/4分别34.05µs和7.02µs；若仍含100Ω线圈电阻，包络τenv=2×0.01/100=0.2ms，不能将34µs称为衰减时间常数。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第129行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=稳态电流 120 mA，储能 72.0 µJ\nCs(nF)   尖峰(V)\n  0.5      536.7\n    1      379.5\n    2      268.3\n    5      169.7\n   10      120.0\n   47       55.4"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第175行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=268.3"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 93,
+      "claim": "2. **时间常数**：$\\tau = L/R = 0.010/100 = 10^{-4}$ s = 0.1 ms（继电器吸合大约在 3τ ≈ 0.3 ms 内完成）；",
+      "reason": "3L/R只表示电流约达最终值95%；仅有L和R无法推出继电器机械触点的吸合完成时刻。",
+      "suggestion": "删除0.3ms机械吸合结论，注明实际吸合还受磁力、衔铁惯性、行程和阈值影响并查器件手册。"
+    },
+    {
+      "severity": "error",
+      "line": 186,
+      "claim": "**练习 2**：同样是 12 V / 100 Ω / 10 mH 的继电器，若在触点两端并联一颗 47 nF 的缓冲电容，电流衰减的时间常数大约变成多少？与不加缓冲时相比快了还是慢了？",
+      "reason": "题目问电流衰减时间常数，答案191~194只给LC振荡周期和峰值时间；两者不等价，有电阻时衰减包络应由RLC决定。",
+      "suggestion": "将问题改为估算振荡周期/峰值时间，或给出含R的模型计算2L/R及阻尼修正。"
+    },
+    {
+      "severity": "warning",
+      "line": 146,
+      "claim": "六行输出把这个反直觉的结论钉死：**杂散电容越小，尖峰越高**。加到 47 nF（相当于在触点两端并一颗 47 nF 的缓冲电容），尖峰从 537 V 降到 55 V。这就是为什么继电器触点要配 RC 缓冲、MOSFET 漏极要加吸收电路——**不是在\"吸收\"能量，而是在给能量一个更大的容器，让电压涨不起来。**",
+      "reason": "与开头2nF默认尖峰268V对比，却在此以0.5nF的537V为起点；RC缓冲还会在R上耗散能量，不只有扩容。",
+      "suggestion": "标明537V对应0.5nF，并区分纯C缓冲储能与RC缓冲耗散。"
+    },
+    {
+      "severity": "warning",
+      "line": 211,
+      "claim": "$$v = -L\\frac{di}{dt}$$",
+      "reason": "此处v表示感应电动势，而第62行v为被动参考端电压，未重定义就反号。",
+      "suggestion": "感应电动势改用εL，明确εL=-vL。"
+    }
+  ]
+}

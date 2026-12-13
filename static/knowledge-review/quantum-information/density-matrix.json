@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "quantum-information/density-matrix",
+  "file": "docs/59-quantum-information/45-density-matrix.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:22:38.312599+00:00",
+  "summary": "全文已读；外积/混合、纯度、偏迹与Bloch纯度公式核对，全部Python及解答一致。把一般退相干描述为到球心及不改变测量概率过强，本课纯dephasing只固定计算基对角元。",
+  "checked_claims": [
+    "ρ=Σp|ψ><ψ|半正定迹1",
+    "纯态ρ²=ρ与Trρ²=1",
+    "Bell偏迹I/2、单比特纯度(1+|r|²)/2"
+  ],
+  "sources": [
+    {
+      "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+      "url": "https://www.markwilde.com/qit-notes.pdf",
+      "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+    },
+    {
+      "title": "IBM Quantum课程镜像：Bloch sphere",
+      "url": "https://qiskit.qotlabs.org/learning/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere",
+      "supports": "原站拦截后实际抓取课程镜像全文：纯/混态Bloch表示、极点参数不唯一、全局相位商"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行纯混平方、Bell偏迹、衰减及解答",
+      "result": "纯度1/.5；约化[.5,0,0,.5]；修正c=.2、纯度.58"
+    },
+    {
+      "kind": "counterexample",
+      "description": "对|0>纯dephasing及对|+>换X基测量",
+      "result": "|0>原封不动不向球心；|+>退相干后X基P(+):1→.5，非所有基测量概率不变"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 45,
+      "claim": "**退相干**（噪声）干的事，就是把箭从球面慢慢拽向球心。",
+      "reason": "纯dephasing保z，最终一般落z轴而非球心；其他噪声如振幅阻尼可趋纯态极点。",
+      "suggestion": "限定本文初始|+>和相位阻尼模型才趋球心，并区分一般噪声通道。"
+    },
+    {
+      "severity": "error",
+      "line": 204,
+      "claim": "退相干没收的是非对角元（相位账），测量分布不变",
+      "reason": "只对该优选/计算基分布成立；X/Y基概率会变，正是干涉损失可测的原因。",
+      "suggestion": "补计算基，并说明其他测量基可观察概率变化。"
+    }
+  ]
+}

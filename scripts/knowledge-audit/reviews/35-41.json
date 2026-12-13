@@ -1,0 +1,2358 @@
+{
+  "schema_version": 1,
+  "reviewer": "knowledge-35-41",
+  "scope": "35-41",
+  "reviews": [
+    {
+      "file": "docs/35-coding-theory/10-channel-model.md",
+      "lesson_id": "coding-theory/channel-model",
+      "sha256": "d9f77cf09f5b7b73778fcecac9c5b871700b145b508cf13d5f6b86cd10c4f4eb",
+      "reviewed_at": "2026-12-11T17:50:08.770910+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对独立BSC的转移概率、块无错概率和期望错数，示例与练习解答一致；未运行浏览器交互。",
+      "checked_claims": [
+        "BSC两方向翻转概率相同；独立n次无错概率(1-p)^n",
+        "E[错误数]=np；p=0.01,n=100时无错约0.366，期望1",
+        "练习逐位模2加法与测验np从0.01到1"
+      ],
+      "sources": [
+        {
+          "title": "David MacKay — Repetition codes",
+          "url": "http://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html",
+          "supports": "已抓取教材正文；BSC上的模2噪声、三重复码多数表决与码率1/3。"
+        },
+        {
+          "title": "Erdal Arıkan — Channel polarization (原论文)",
+          "url": "https://arxiv.org/html/0807.3917v5",
+          "supports": "已抓取原论文；定理1好信道比例I(W)，公式(6)给BEC容量递推，§I-C给SC译码达对称容量。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "Arıkan的BSC定义及MacKay模2噪声模型与课文一致；独立性已明确写出。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L91 python: sent    = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]\nreceived= [0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0]\nerrors  = [0, 4, 16]\ncount   = 3；L132 exercise: received=[1, 1, 1, 1, 1]\ncount=5；L166 python: received=[1, 1, 1, 1, 1]\ncount=2"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/15-redundancy-detection.md",
+      "lesson_id": "coding-theory/redundancy-detection",
+      "sha256": "02761a584d561aa66536109b73db3e3e73ccac3c9d99eadda497ca2caa892073",
+      "reviewed_at": "2026-12-11T17:50:08.771937+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对二元块码的k/n码率、冗余位数、检错纠错区别及三方案例题；未验证器件工程叙述。",
+      "checked_claims": [
+        "码率R=k/n，冗余位n-k",
+        "偶校验检奇数错，三重复码保证纠一错",
+        "4/16=0.25，16-4=12"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        },
+        {
+          "title": "David MacKay — Repetition codes",
+          "url": "http://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html",
+          "supports": "已抓取教材正文；BSC上的模2噪声、三重复码多数表决与码率1/3。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU定义4及偶校验例1、重复码例3对应课文；练习解答数值一致。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L85 python: raw    = [1, 0, 1, 1] rate = 1.0\nparity = [1, 0, 1, 1, 1] rate = 0.8\ntriple = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1] rate = 0.3333333333333333；L118 exercise: rate=64\nextra=20；L144 py: rate=0.25\nextra=12"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/20-repetition-code.md",
+      "lesson_id": "coding-theory/repetition-code",
+      "sha256": "982ed496128fb1b86085a783916d4fad67d4e7940a27f3f1aebed7807ba143e3",
+      "reviewed_at": "2026-12-11T17:50:08.773157+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对奇数重复码多数表决、纠错半径和独立BSC误码多项式，5重复码例题及平票边界一致。",
+      "checked_claims": [
+        "n=2t+1重复码能保证纠t错",
+        "三重复码独立错误概率3p²(1-p)+p³=3p²-2p³",
+        "偶数长度可能平票；五位11111受两错仍译1"
+      ],
+      "sources": [
+        {
+          "title": "David MacKay — Repetition codes",
+          "url": "http://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html",
+          "supports": "已抓取教材正文；BSC上的模2噪声、三重复码多数表决与码率1/3。"
+        },
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "MacKay明确多数表决及两错失败；CMU给重复码[n,1,n]，与本课距离/半径一致。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L85 python: codeword = [1, 1, 1, 1, 1]\nreceived = [1, 0, 1, 1, 0]\ndecoded  = 1；L121 exercise: decoded=0\nvotes=4；L144 python: decoded=1\nvotes=3"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/25-parity-check.md",
+      "lesson_id": "coding-theory/parity-check",
+      "sha256": "2368b740100b8cc96f3b4ab42436c6e15c15c4b38c9fb849c74a9a81879dbf12",
+      "reviewed_at": "2026-12-11T17:50:08.774518+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对偶校验位、单比特校验子、奇数错检出和偶数错漏检，逐步例题及练习答案一致。",
+      "checked_claims": [
+        "p=Σd_i mod2，合法码字总奇偶为0",
+        "奇数翻转将校验子变1，偶数翻转保持0",
+        "1011校验码11011；双翻转11101仍通过"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU例1将偶校验写成[n,n-1,2]，说明只能保证检一错、不能定位；课文已提醒通过不等于无错。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L77 python: parity   = 1\ncodeword = [1, 1, 0, 1, 1]\nreceived = [1, 1, 0, 0, 1]\nsyndrome = 1；L111 exercise: parity=0\nsyndrome=0；L138 python: parity=1\nsyndrome=1"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/30-hamming-distance.md",
+      "lesson_id": "coding-theory/hamming-distance",
+      "sha256": "87a10f2b4084e98fc2e4b7ba4517c1475553a414fabe98654ccf6010dc6c8230",
+      "reviewed_at": "2026-12-11T17:50:08.775391+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对等长串逐位距离、二元重量、三角不等式、Hamming球体积以及练习/测验答案。",
+      "checked_claims": [
+        "d(x,y)为不相同位置个数，wt(x)=d(x,0)",
+        "二元d(x,y)=wt(x XOR y)，满足三角不等式",
+        "n位半径t球体积ΣC(n,i)；练习距离3、1及重量2"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU定义1、2、Hamming球定义和界的计数论证支持本课；三位枚举与练习已实跑。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L94 python: words = [[0, 0, 0], [0, 0, 1], [0, 1, 0], [0, 1, 1], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]]\npairs = [((0, 0, 0), (0, 0, 1), 1), ((0, 0, 0), (0, 1, 0), 1), ((0, 0, 0), (0, 1, 1), 2), ((0, 0, 0), (1, 0, 0), 1), ((0, 0, 0), (1, 0, 1), 2), ((0, 0, 0), (1, 1, 0), 2), ((0, 0, 0), (1, 1, 1), 3), ((0, 0, 1), (0, 1, 0), 2), ((0, 0, 1), (0, 1, 1), 1), ((0, 0, 1), (1, 0, 0), 2), ((0, 0, 1), (1, 0, 1), 1), ((0, 0, 1), (1, 1, 0), 3), ((0, 0, 1), (1, 1, 1), 2), ((0, 1, 0), (0, 1, 1), 1), ((0, 1, 0), (1, 0, 0), 2), ((0, 1, 0), (1, 0, 1), 3), ((0, 1, 0), (1, 1, 0), 1), ((0, 1, 0), (1, 1, 1), 2), ((0, 1, 1), (1, 0, 0), 3), ((0, 1, 1), (1, 0, 1), 2), ((0, 1, 1), (1, 1, 0), 2), ((0, 1, 1), (1, 1, 1), 1), ((1, 0, 0), (1, 0, 1), 1), ((1, 0, 0), (1, 1, 0), 1), ((1, 0, 0), (1, 1, 1), 2), ((1, 0, 1), (1, 1, 0), 2), ((1, 0, 1), (1, 1, 1), 1), ((1, 1, 0), (1, 1, 1), 1)]；L135 exercise: d_ab=4\nd_bc=4\nweight_b=1；L174 py: d_ab=3\nd_bc=1\nweight_b=2"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/35-nearest-neighbor-decoding.md",
+      "lesson_id": "coding-theory/nearest-neighbor-decoding",
+      "sha256": "a19c22b3bc6632701e895679bd727a79a894ff8a859dc3490797b2ce64c4dea2",
+      "reviewed_at": "2026-12-11T17:50:08.776406+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文并核对偶校验码三方平票；误把指定BSC条件下与最大似然严格等价说成近似。",
+      "checked_claims": [
+        "C={000,011,101,110}对001的距离为1,1,1,3",
+        "独立BSC且0<p<1/2时P(r|c)=p^d(1-p)^(n-d)，精确单调递减",
+        "平票不能保证还原；超过半径可能误译"
+      ],
+      "sources": [
+        {
+          "title": "David MacKay — Repetition codes",
+          "url": "http://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html",
+          "supports": "已抓取教材正文；BSC上的模2噪声、三重复码多数表决与码率1/3。"
+        },
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "由课文已给出的独立BSC模型直接乘积推导是等式；最近邻就是该条件下ML解，而不是ML近似。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L91 python: table   = [((0, 0, 0), 1), ((0, 1, 1), 1), ((1, 0, 1), 1), ((1, 1, 0), 3)]\nbest    = 1\nwinners = [(0, 0, 0), (0, 1, 1), (1, 0, 1)]\nunique  = False；L143 exercise: best=4\nwinners=4；L170 python: best=1\nwinners=3"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 135,
+          "claim": "它只是最大似然的近似",
+          "reason": "本课第48行限定独立BSC且p<1/2；此时最小汉明距离与最大似然完全等价。第200行的“大约含因子”也应改成精确似然。",
+          "suggestion": "改为“在独立BSC且p<1/2时，它等价于最大似然译码；最大似然仍可能误判”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/35-coding-theory/40-linear-codes.md",
+      "lesson_id": "coding-theory/linear-codes",
+      "sha256": "4c24b51bcf78d643a1836f2a750eac44bcbfd391ab59f0d61e5beb49d4282154",
+      "reviewed_at": "2026-12-11T17:50:08.777333+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对F2子空间、基与2^k个码字；选读把接收向量减候选后的码成员关系误作候选排除依据。",
+      "checked_claims": [
+        "F2线性码为k维子空间，有2^k码字",
+        "基110、101生成000,110,101,011",
+        "对c∈C有r-c∈C当且仅当r∈C，不能据此区分候选"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU子空间定义支持反例：C={000,111},r=001，r-000=001及r-111=110均不属于C，但000是唯一最近邻。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L96 python: g1 = [1, 1, 0]\ng2 = [1, 0, 1]\ncode = [[0, 0, 0], [1, 0, 1], [1, 1, 0], [0, 1, 1]]；L139 exercise: c_xor=[1, 1, 2, 1]\nin_code=False；L178 python: c_xor=[1, 1, 0, 1]\nin_code=True"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 210,
+          "claim": "接收块减去候选码字后，若结果不在码中，就能排除该候选。",
+          "reason": "线性C对任意候选c有r-c∈C iff r∈C；有噪接收r不在C时这条规则会排除所有候选，包括真实发送码字。",
+          "suggestion": "改用r-c作为候选错误向量比较重量/似然；或说明校验子仅约束错误所属陪集。"
+        }
+      ]
+    },
+    {
+      "file": "docs/35-coding-theory/45-generator-parity-matrices.md",
+      "lesson_id": "coding-theory/generator-parity-matrices",
+      "sha256": "a09d7a792b4273729ed35af823797dcfd1a364573f8476ff5e57a3983299a8af",
+      "reviewed_at": "2026-12-11T17:50:08.778131+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文并实算G/H示例与校验子；正式定义漏掉H满行秩，所列条件不足以推出码空间恰为核。",
+      "checked_claims": [
+        "行消息编码mG，校验Hc^T，必要关系GH^T=0",
+        "课文G/H示例满足正交，单错列指纹互异",
+        "要有ker H=C，(n-k)×n的H还须满行秩"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU§3.1 Exercise3明确full row rank；反例H=0始终满足GH^T=0，却接受全部2^n向量。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L94 python: codeword = [1, 1, 0, 1, 1]\nsyndrome = [0, 0, 0]；L146 exercise: codeword=[1, 1, 1, 0, 0]\nsyndrome=[1, 0, 1]；L182 py: codeword=[1, 1, 1, 0, 0]\nsyndrome=[0, 0, 0]"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 51,
+          "claim": "它的校验矩阵 $H$ 是 $(n-k)\\times n$ 矩阵，满足：",
+          "reason": "与GH^T=0合用仍未要求rank(H)=n-k；如取同形状零矩阵，就不能推出第55行的“恰好”相等。",
+          "suggestion": "补H满行秩rank(H)=n-k，或直接定义ker H=C。"
+        }
+      ]
+    },
+    {
+      "file": "docs/35-coding-theory/50-hamming-74-code.md",
+      "lesson_id": "coding-theory/hamming-74-code",
+      "sha256": "f0446cd2dcc4e77b9cabe8df50f4b06df98315eb793b2836a83076fa0665c61d",
+      "reviewed_at": "2026-12-11T17:50:08.780695+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对位置布局、三个校验方程、低位优先地址、单错修复、d=3与完美码计数；多错风险已有说明。",
+      "checked_claims": [
+        "校验位置1/2/4，数据1011编码0110011",
+        "第6位错产生(s1,s2,s3)=(0,1,1)，地址6",
+        "16个半径1球每球8点，16×8=2^7，单错可纠"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU§3.2逐列用1至7的二进制编号定位单错，且给[7,4,3]与Hamming界取等；仅约定地址位顺序不同。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L94 python: codeword  = [0, 1, 1, 0, 0, 1, 1]\nreceived  = [0, 1, 1, 0, 0, 0, 1]\nsyndrome  = (0, 1, 1)\naddress   = 6\ncorrected = [0, 1, 1, 0, 0, 1, 1]；L136 exercise: address=3\ncorrected=[0, 1, 1, 1, 0, 0, 1]；L162 python: address=6\ncorrected=[0, 1, 1, 0, 0, 1, 1]"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/55-minimum-distance.md",
+      "lesson_id": "coding-theory/minimum-distance",
+      "sha256": "a5bae61fc88f5eec4095a6f2897855ab50ed9345e071089c014db694e1ac2e09",
+      "reviewed_at": "2026-12-11T17:50:08.782711+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对不同码字最小距离、检d-1错、纠floor((d-1)/2)错及球填充界；例码和练习正确。",
+      "checked_claims": [
+        "d_min取两个不同码字，线性码等于最小非零重量",
+        "二元球填充|C|ΣC(n,i)≤2^n",
+        "例C={00000,11100,00111,11011}有d=3,t=1,detect=2"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU定义5及Lemma13与本课一致；例题实际最小距离3；d=6检5纠2的测验正确。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L92 python: d_min = 3\npair  = (0, 1)\nt     = 1\ndetect= 2；L139 exercise: d_min=5\nt=2；L169 py: d_min=3\nt=1"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/60-convolutional-preview.md",
+      "lesson_id": "coding-theory/convolutional-preview",
+      "sha256": "e62c766bbb9bd0e5d0a01c0534dbe9e3e6f3a795779735b13d40b5f837675d7c",
+      "reviewed_at": "2026-12-11T17:50:08.783646+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对带一位记忆的[1,1+D]前馈编码器、初始状态、输出与终止位；定位Viterbi为全路径累计代价。",
+      "checked_claims": [
+        "c_j=(u_j,u_j XOR u_(j-1))，u0=0",
+        "101→11,01,11；加终止0再输出01",
+        "未终止L输入2L输出，名义码率1/2"
+      ],
+      "sources": [
+        {
+          "title": "Komm — ConvolutionalCode 官方文档",
+          "url": "https://komm.dev/ref/ConvolutionalCode/",
+          "supports": "已抓取；二元卷积编码器的前馈多项式、状态表示、输入输出数与终止状态。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "Komm官方状态空间定义与本课相符；本课明确区分补终止位的额外输出，代码与手算一致。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L86 python: input  = [1, 0, 1]\noutput = [1, 1, 0, 1, 1, 1]\nstate  = 1；L120 exercise: output=[1, 0, 0, 0, 1, 0]\nfinal_state=1；L145 python: output=[1, 1, 0, 1, 1, 1]\nfinal_state=1"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/65-cyclic-polynomial-codes.md",
+      "lesson_id": "coding-theory/cyclic-polynomial-codes",
+      "sha256": "16118b2cd6dd9f765e0f3cbb87b72d66aa950c74cb0173c8b30cb0adc7f48a9c",
+      "reviewed_at": "2026-12-11T17:50:08.784379+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对循环线性码生成多项式及F2长除法；练习将最高次系数翻转误说成最低位翻转。",
+      "checked_claims": [
+        "g|x^n+1，deg m<n-deg g，余式用于检错",
+        "低次在前约定下received_bad最后一位对应x^4",
+        "长除正确余数[0,0]，受损例[0,1]"
+      ],
+      "sources": [
+        {
+          "title": "Komm — CyclicCode 官方文档",
+          "url": "https://komm.dev/ref/CyclicCode/",
+          "supports": "已抓取；循环码是线性块码，g(X)h(X)=X^n+1，码率与纠错半径。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "官方循环码定义需线性；课文核心生成式正确。代码数组由[1,1,0,1,1]改为[1,1,0,1,0]，翻的是x^4系数；若真翻常数项则余式应[1,0]。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L86 python: remainder = [1, 0, 0]\nis_clean  = False；L129 exercise: remainder=[1, 1]\nis_clean=False\nremainder_bad=[0, 1]\nbad_is_clean=False"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 180,
+          "claim": "最低位从 1 翻成 0，长除剩下的尾巴是 $[0,1]$",
+          "reason": "本课明确系数低次在前；当前数组只改了末尾x^4系数，不是最低位。常数项翻转会得到[1,0]，不是[0,1]。",
+          "suggestion": "把第153/180行“最低位”改为“最高次项x^4的系数”，并保留当前输入与余式。"
+        }
+      ]
+    },
+    {
+      "file": "docs/35-coding-theory/70-ldpc-preview.md",
+      "lesson_id": "coding-theory/ldpc-preview",
+      "sha256": "8186cd75b99040dea9b508b90157b739770ec1b8301bbb41cb0f8f4055eed5b0",
+      "reviewed_at": "2026-12-11T17:50:08.786696+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对稀疏H、Tanner二部图与玩具校验指纹；把单错定位说成重复码做不到不成立。",
+      "checked_claims": [
+        "合法码字满足Hc^T=0，Tanner图变量节点与检查节点",
+        "玩具星型检查在单错假设下定位2号或1号",
+        "重复码在其纠错半径内也可由多数恢复再定位错误"
+      ],
+      "sources": [
+        {
+          "title": "David MacKay — Good Error-Correcting Codes based on Very Sparse Matrices",
+          "url": "https://www.inference.org.uk/mackay/abstracts/mncN.html",
+          "supports": "已抓取作者原论文摘要；稀疏矩阵与实用sum-product迭代译码，最优译码的容量性质。"
+        },
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "MacKay原论文摘要支持sum-product和稀疏矩阵；CMU重复码[n,1,n]可纠t错，恢复后即可逐位比较定位，并非不能定位。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L92 python: syndrome = [('A', 1), ('B', 0), ('C', 0)]\nalarms   = ['A']\nsuspect  = bit 2；L134 exercise: alarms=[]；L165 py: alarms=['B']"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 86,
+          "claim": "这正是重复码做不到的定位能力。",
+          "reason": "重复码虽不必先定位，但能在纠错半径内唯一恢复原码字，再定位错误。如收到101，三重复码恢复111并知第2位错。",
+          "suggestion": "改为“与重复码不同，这里通过稀疏局部校验的指纹定位，并可扩展至高码率长块”；不要声称重复码不能定位。"
+        }
+      ]
+    },
+    {
+      "file": "docs/35-coding-theory/72-reed-solomon.md",
+      "lesson_id": "coding-theory/reed-solomon",
+      "sha256": "47369637ba06a6a398cd5b660028eecbb93bb5888038085374705367bc6efef9",
+      "reviewed_at": "2026-12-11T17:50:08.787641+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文并实跑GF(256)系统编码与GF(8)乘法；求值定义、循环根约定和例题译码不一致，超半径及二维码遮挡断言过强。",
+      "checked_claims": [
+        "RS互异点求值定义及MDS距离n-k+1",
+        "错误能力floor((n-k)/2)，擦除能力n-k",
+        "当前系统编码伴随式确实全0，但不能修复正文求值码/根约定混用"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 6: Reed-Solomon, BCH, Reed-Muller, and concatenated codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes6.pdf",
+          "supports": "已下载PDF并读取§1；RS求值码定义、n个互异取值点、d=n-k+1；满长求值码对应根α至α^(n-k)而非包含1的根集合。"
+        },
+        {
+          "title": "DENSO WAVE — QR Code Error Correction Feature",
+          "url": "https://www.qrcode.com/en/about/error_correction.html",
+          "supports": "已抓取发明方原文；纠错百分比以总码字数计，不能直接当图像任意遮挡面积保证。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "CMU Notes6 Theorem3在n=q-1、低次在前时对应根α,...,α^(n-k)；当前正文求值码却配含1的根。DENSO明确恢复比例按总码字，非任意图案面积。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L114 python: 生成多项式系数(高次在前): [1, 8, 36, 120, 85]\n信息: [2, 5, 1]\n码字: [2, 5, 1, 123, 126, 167, 164]\n接收: [2, 5, 54, 123, 126, 167, 164]\n无错时的伴随式: [0, 0, 0, 0]\n接收的伴随式:   [55, 106, 144, 83]；L232 exercise: 6\n3\n0；L254 python: 6\n6\n0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 69,
+          "claim": "码字多项式 $c(x)$ 必须被 $g(x)$ 整除。",
+          "reason": "第63行由m(1),m(α),...定义求值码，第67行g却取根1,α,...,α^(n-k-1)；二者不能直接作同一码的条件。GF(8),n=7,k=3,m(x)=1时码字全1，而c(1)=1，非0。第81–89行例题沿用该矛盾。",
+          "suggestion": "统一为求值码并按正确对偶/根约定校验，或完整改用当前GF(256)系统编码口径；说明码长限制、系数方向和等价变换，不把两者归结成简单下标平移。"
+        },
+        {
+          "severity": "error",
+          "line": 216,
+          "claim": "此时只能检测到\"太多错\"但无法纠正",
+          "reason": "超过唯一纠错半径后可能误纠或变成另一合法码字而不被发现；不保证检测出“太多错”。",
+          "suggestion": "改为“超过保证半径可能译码失败、误纠或漏检；擦除/错误混合保证条件2e+s≤n-k”。"
+        },
+        {
+          "severity": "error",
+          "line": 277,
+          "claim": "H 级可在 30% 被遮挡下正常扫描",
+          "reason": "DENSO原文说明30%以总码字恢复率计，不能保证任意30%图像面积，尤其定位图案等结构遭破坏时。",
+          "suggestion": "写“约30%的总码字恢复能力，实际可扫描性还取决于损坏位置和定位图案”。"
+        },
+        {
+          "severity": "error",
+          "line": 115,
+          "claim": "GF(2^8) 用本原多项式 x^8+x^4+x^3+x+1(0x11B),与 AES 相同",
+          "reason": "0x11B不可约但不是本原多项式；课文下一行自身指出根2的阶只有51，与“本原多项式”定义矛盾。取3作本原元素可使代码正确，但不能把该模多项式称本原。",
+          "suggestion": "将“本原多项式”改为“不可约多项式”，保留本原元素3。"
+        }
+      ]
+    },
+    {
+      "file": "docs/35-coding-theory/74-modern-codes.md",
+      "lesson_id": "coding-theory/modern-codes",
+      "sha256": "b0f1de15d858f8d5944041598081df594430377351507620c6130b904fad624f",
+      "reviewed_at": "2026-12-11T17:50:08.788407+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文并实跑BER和极化递推；发现高斯输入/BPSK容量混用、将趋零误码极限当任意BER曲线不可越线及普遍一半极化错误。",
+      "checked_claims": [
+        "BEC递推I-=I²，I+=2I-I²，层平均容量守恒",
+        "一般好信道占比趋I(W)，不是恒等于1/2",
+        "Gaussian-input容量0.5log2(1+2Rγ)，BI-AWGN容量不同",
+        "相同Eb/N0硬判决重复码数值比无编码差，代码吻合"
+      ],
+      "sources": [
+        {
+          "title": "Erdal Arıkan — Channel polarization (原论文)",
+          "url": "https://arxiv.org/html/0807.3917v5",
+          "supports": "已抓取原论文；定理1好信道比例I(W)，公式(6)给BEC容量递推，§I-C给SC译码达对称容量。"
+        },
+        {
+          "title": "Komm — Shannon limit of binary antipodal signaling",
+          "url": "https://komm.dev/gallery/shannon-limit/",
+          "supports": "已抓取；区分高斯输入、二元反相信号软/硬判决容量；R=1/2分别约0、0.19、1.77dB。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "Arıkan定理1明确两类比例I(W)与1-I(W)，SC非迭代达容量；Komm列R=1/2的Gaussian/BI-AWGN阈值0/0.19dB。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L115 python: Eb/N0(dB)    无编码      重复3（硬判决）\n     0      0.0784       0.1118\n     2      0.0381       0.0632\n     4      0.0124       0.0282\n     6      0.0023       0.0077；L152 python: 层数 4（16 条信道）：容量超过 0.9 的占 0.250\n层数 6（64 条信道）：容量超过 0.9 的占 0.344\n层数 8（256 条信道）：容量超过 0.9 的占 0.398\n层数 10（1024 条信道）：容量超过 0.9 的占 0.435\n好信道与坏信道两条极端都在变多，占比一路朝容量 0.5 爬；L198 exercise: 0.51\n0.09；L219 python: 0.5 0.0 dB\n0.25 -0.82 dB"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 41,
+          "claim": "对 BPSK 加性高斯白噪声（AWGN）信道，容量（每维比特数）为",
+          "reason": "后面的0.5log2(1+SNR)是允许高斯输入的实AWGN容量；BPSK受限输入的互信息更小，R=1/2门槛约0.19dB而非0dB。",
+          "suggestion": "把模型改为“允许高斯输入的实AWGN”并统一例题，或改用二元输入AWGN互信息积分并修正门槛。"
+        },
+        {
+          "severity": "error",
+          "line": 45,
+          "claim": "所有实用码的 BER 曲线只能无限逼近这条竖线，永远不能越过",
+          "reason": "容量界限制固定速率下能否令误码任意小；有限BER曲线当然可延伸到-1.59dB以下，只是误码不趋0。",
+          "suggestion": "改为“在错误概率趋零且R趋零的极限下，最小Eb/N0为ln2”；图示不能画作所有BER点的硬墙。"
+        },
+        {
+          "severity": "error",
+          "line": 53,
+          "claim": "一半趋近容量 1（无差错），一半趋近 0（全废）",
+          "reason": "一般比例是I(W)和1-I(W)，仅容量0.5的例子才各占一半。",
+          "suggestion": "先写普遍比例，再注明下文例题I(W)=0.5所以各半。"
+        },
+        {
+          "severity": "error",
+          "line": 35,
+          "claim": "一句话记住胜负手：**\"迭代\"**。",
+          "reason": "Polar的经典达容量构造使用非迭代successive cancellation；把三种码共同机制概括为迭代会误解其理论依据。",
+          "suggestion": "分别表述Turbo/LDPC的迭代软信息译码与Polar的信道极化、SC/SCL译码。"
+        }
+      ]
+    },
+    {
+      "file": "docs/35-coding-theory/75-entropy-redundancy.md",
+      "lesson_id": "coding-theory/entropy-redundancy",
+      "sha256": "1b4f9a7eb734e49e9eb88ea0a8a4b18f8b75242dfc856f79c3fdfb3388c5aa7e",
+      "reviewed_at": "2026-12-11T17:50:08.789049+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对离散熵、0log0约定、二元端点和最大值、信源编码与信道编码分工；例题与练习计算一致。",
+      "checked_claims": [
+        "H=-Σp log2p，零概率项按极限记0",
+        "二元熵端点0，p=1/2时1bit",
+        "0.5,0.25,0.125,0.125熵1.75；练习1.5，节省0.5"
+      ],
+      "sources": [
+        {
+          "title": "Komm — entropy 官方文档",
+          "url": "https://komm.dev/ref/entropy/",
+          "supports": "已抓取；离散熵Σp log(1/p)，默认底2及bit单位。"
+        },
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "Komm给熵公式及bit单位；CMU导论说明信源去冗余与信道纠错存在性边界。实跑熵和解答吻合。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L89 python: entropy = 1.75\nfixed   = 2.0\nsaving  = 0.25；L121 exercise: entropy=-1.5\nsaving=1.5；L151 py: entropy=1.5\nsaving=0.5"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/35-coding-theory/80-method-map.md",
+      "lesson_id": "coding-theory/method-map",
+      "sha256": "5a03048c5e2560e54327bce5fac619dec754924006ea92d3b660cf1b5bb096cc",
+      "reviewed_at": "2026-12-11T17:50:08.792067+00:00",
+      "status": "needs_verification",
+      "summary": "已读全文并核对码率/距离、演示打分和练习条件；图中Polar/Turbo固定强度排名及工程选型缺少具体信道/码长/译码性能依据，尚不足以验证。",
+      "checked_claims": [
+        "R=k/n与最小距离的不同用途",
+        "给定人工权重时Python排序与ldpc练习输出一致",
+        "交织分散突发错误、RS按符号纠错的方向有来源支持"
+      ],
+      "sources": [
+        {
+          "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+          "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+        },
+        {
+          "title": "CMU Coding Theory — Notes 6: Reed-Solomon, BCH, Reed-Muller, and concatenated codes",
+          "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes6.pdf",
+          "supports": "已下载PDF并读取§1；RS求值码定义、n个互异取值点、d=n-k+1；满长求值码对应根α至α^(n-k)而非包含1的根集合。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+          "result": "代数参数和玩具排序可复算，但“可靠性优先Polar冠军”等排名未给可校准性能数据；丢一位也未区分比特翻转与删除，需确认场景。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+          "result": "L87 python: scores = {'parity': 0.79, 'hamming': 1.31, 'conv': 1.9, 'ldpc': 2.55}\nbest   = ldpc；L135 exercise: choice=parity\nreason=lowest-complexity；L160 python: choice=ldpc\nreason=high-reliability-and-good-rate"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 83,
+          "claim": "冠军落到 Polar，Turbo 紧随其后",
+          "reason": "没有指定信道、码长、码率和译码器，无法从容量性质推出这项固定性能排名。",
+          "suggestion": "明确标注评分完全为教学自定，并补排名适用配置或改成可编辑示意属性。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/10-axioms.md",
+      "lesson_id": "probability-advanced/axioms",
+      "sha256": "3b317a372b6f1f13a16fc649c281967e6e9a2362545589fa5a5ef27248273423",
+      "reviewed_at": "2026-12-11T18:30:29.724181+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对概率三公理、容斥/单调性证明、两骰子枚举及练习；正式正文省略事件σ代数，选读已补充。",
+      "checked_claims": [
+        "非负、归一、可数可加；P(空集)=0",
+        "两骰子A并B为24/36=2/3",
+        "补集、单调性证明成立；和7或11共8种"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT§1.2与§1.3支持各公式；独立枚举同得2/3及8/36；仅将有限骰子作为当前例题，不采信“本卷例子全有限”的泛称。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L98 python: P(A)=0.5, P(B)=0.3055555555555556, P(A∩B)=0.1388888888888889\nP(A∪B) 直接数 = 0.6667\nP(A)+P(B)−P(A∩B) = 0.6667；L147 exercise: 6\n0.1667"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"union\": 0.6666666666666666, \"exercise\": [8, 0.2222]}"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/36-probability-advanced/20-bayes.md",
+      "lesson_id": "probability-advanced/bayes",
+      "sha256": "f4072469f4b0ea0de9fafd68d8e0f294f296a85a415f8c09c6ed74f777a65343",
+      "reviewed_at": "2026-12-11T18:30:29.729217+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对一次筛查、全概率/贝叶斯公式、机床例题及复查数值；复查独立性须限定为给定患病状态的条件独立。",
+      "checked_claims": [
+        "P(A|B)要求P(B)>0；独立定义为交概率乘积",
+        "机床总次品率0.014，后验3/7",
+        "复查0.9075是在疾病状态条件独立假设下得到"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT§1.5明确独立与条件独立互不推出；两次同样灵敏度检测在混合人群中不可能按此概率边缘独立。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L109 python: ModuleNotFoundError: No module named 'matplotlib'；L131 python: 患者 10 人，其中阳性 10 人\n健康 9990 人，其中误报阳性 100 人\n阳性总计 110 人，其中真患者占 0.0909；L171 exercise: 0.014\n0.01"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"single\": 0.09016393442622951, \"conditional_independent_double\": 0.9075, \"marginal_positive\": 0.01098, \"exercise\": [0.014, 0.4286]}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 186,
+          "claim": "两次独立",
+          "reason": "后面把患者的0.99及健康者的0.01各自平方，所需的是给定疾病状态后的条件独立。按本题参数两次边缘独立甚至矛盾：P(两阳)至少0.001×0.98=0.00098，却会被边缘独立算成0.01098²≈0.00012056。",
+          "suggestion": "改为“给定是否患病，两次检测结果条件独立，且两次灵敏度与假阳性率相同”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/30-random-variable.md",
+      "lesson_id": "probability-advanced/random-variable",
+      "sha256": "8061ac846b01a812ea9e158c2e39fcd6049250461e5b159e7cb3bab48f99a3ba",
+      "reviewed_at": "2026-12-11T18:30:29.736369+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对随机变量、pmf/CDF和骰子分布；交互映射把正正与反反的正面计数颠倒，并混淆同分布与同一变量。",
+      "checked_claims": [
+        "两硬币正面个数映射应为2,1,1,0",
+        "CDF= P(X≤x)，离散质量为跳跃高度",
+        "同CDF只保证同分布，不确定与其他变量的联合关系"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT§2.1与§3.2；表格骰子分布正确，但图的箭头与X定义相反。用对称X和-X说明相同CDF仍可使联合计算不同。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L94 python: ModuleNotFoundError: No module named 'matplotlib'；L130 python: 2 | ## 0.027 (理论 0.0278)\n 3 | ##### 0.0543 (理论 0.0556)\n 4 | ######## 0.0832 (理论 0.0833)\n 5 | ########### 0.1129 (理论 0.1111)\n 6 | ############# 0.1369 (理论 0.1389)\n 7 | ################ 0.1664 (理论 0.1667)\n 8 | ############## 0.1403 (理论 0.1389)\n 9 | ########### 0.1119 (理论 0.1111)\n10 | ######## 0.0835 (理论 0.0833)\n11 | ##### 0.0553 (理论 0.0556)\n12 | ## 0.0283 (理论 0.0278)；L178 exercise: 0.375\n0.375"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"correct_mapping\": [2, 1, 1, 0], \"exercise\": [0.125, 0.875], \"same_cdf_not_same_joint\": {\"E_X_plus_X_squared\": 1.3333333333333333, \"E_X_minus_X_squared\": 0}}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 46,
+          "claim": "\"arrows\": [[0, 0], [1, 1], [2, 1], [3, 2]]",
+          "reason": "左侧按正正、正反、反正、反反，右侧0、1、2；当前图把正正映到0、反反映到2，与“正面个数”定义相反。",
+          "suggestion": "改为[[0,2],[1,1],[2,1],[3,0]]。"
+        },
+        {
+          "severity": "error",
+          "line": 206,
+          "claim": "在本卷的一切计算里就视为同一个",
+          "reason": "同分布不等于同一随机变量；仅单变量分布计算等价，不能替换联合/条件期望。例如X对称，X与-X同分布，但E[(X+X)²]与E[(X-X)²]不同。",
+          "suggestion": "限制为“单变量分布问题中等价；联合与条件计算仍须知道依赖结构”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/40-expectation-variance.md",
+      "lesson_id": "probability-advanced/expectation",
+      "sha256": "e4bd89d6cbdfab1f6e697e1a468654cefff623a7c7e54a98f19026a094e468f6",
+      "reviewed_at": "2026-12-11T18:30:29.740494+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对期望线性、方差/矩、转盘及彩票计算；练习2标准差缩放算错。",
+      "checked_claims": [
+        "转盘E=-3、Var=396",
+        "Var(aX+b)=a²VarX，标准差乘|a|",
+        "彩票期望-2.5；Var(2X+1)=16且标准差4"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT§2.4明确标准差为方差平方根；√16=4，非8。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L88 python: 100000 次的平均点数 = 3.5001\n理论期望 E[X]   = 3.5；L105 python: E[X]=3.5, E[X²]=15.1667\n定义版 Var = 2.9167\n捷径版 E[X²]−μ² = 2.9167；L152 exercise: 2.2"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise1\": -2.499999999999999, \"transformed_variance\": 16, \"transformed_standard_deviation\": 4.0}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 167,
+          "claim": "标准差从 2 变 8",
+          "reason": "原方差4对应标准差2；变换后方差16对应标准差4。把方差缩放4倍误用到标准差。",
+          "suggestion": "改成“标准差从2变4”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/42-conditional-expectation.md",
+      "lesson_id": "probability-advanced/conditional-expectation",
+      "sha256": "1d263366b67839ea55e9144cb461ca63a269dd65646ba0fc93527048c30a96d0",
+      "reviewed_at": "2026-12-11T18:30:29.743432+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对离散条件均值、随机变量记号、总期望、塔性质及有限方差下最小均方预测；两骰子例题和练习复算一致。",
+      "checked_claims": [
+        "E[X|Y=y]为数，E[X|Y]为g(Y)",
+        "骰子和给定第二枚y的条件均值y+3.5，总均值7",
+        "至少一枚6时和的条件均值102/11",
+        "有限方差下条件期望为L2最佳预测"
+      ],
+      "sources": [
+        {
+          "title": "Pishro-Nik — Conditional Expectation (Revisited) and Conditional Variance",
+          "url": "https://probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php",
+          "supports": "已抓取全文；E[X|Y]为Y的函数、总期望公式、独立性及总方差公式。"
+        },
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "抓取教材的g(Y)和总期望推导与本文相符；独立枚举及分组加权均得到7和102/11。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L109 python: 7.0\n7.0\n7.0；L160 exercise: 2.0\n3.5"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [4.0, 3.5], \"at_least_one_six\": 9.272727272727273}"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/36-probability-advanced/45-joint-distributions.md",
+      "lesson_id": "probability-advanced/joint-distributions",
+      "sha256": "76e2d2e65cdadd3c874085aaf902365d8e2f84eb2cb89cd7e5b3228d39eddaa7",
+      "reviewed_at": "2026-12-11T18:30:29.750574+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对联合/边缘/条件公式、独立性和天气表；热力图最大格及“三个分数同分子”说明错误。",
+      "checked_claims": [
+        "天气表联合45/200、雨边缘60/200、雨给定热45/120",
+        "条件世界11格，P(6,6)=1/11而边缘积36/121",
+        "联合正态密度独立乘积1/(2π)exp(-(x²+y²)/2)"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT§2.5–2.7支持公式；当前weather数组最大75而不是左上45；边缘雨天分子为60，与另外两项45不同。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L95 python: 11\n1 1\n0.0909 0.2975；L128 python: ModuleNotFoundError: No module named 'matplotlib'；L153 exercise: 0.2250\n0.3000\n0.2250；L174 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [\"0.2250\", \"0.3000\", \"0.3750\"], \"largest_heatmap_cell\": 75, \"largest_cell_position\": \"row0,col1\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 138,
+          "claim": "左上角那格最亮",
+          "reason": "weather=[[45,75],[15,65]]且viridis随数值变亮，最大格为右上75。",
+          "suggestion": "改为“右上角又热又干75天最亮；左上45表示又热又雨”。"
+        },
+        {
+          "severity": "error",
+          "line": 178,
+          "claim": "三个分数共用同一个分子 45",
+          "reason": "本行刚列的三个分数为45/200、60/200、45/120；第二项分子60。",
+          "suggestion": "说明联合与条件共用45，边缘须先求列和60。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/50-discrete-distributions.md",
+      "lesson_id": "probability-advanced/discrete-distributions",
+      "sha256": "36fb5bf80969802bbb578bdf5bd128c2b2b4e4d08dad7cfb473b246b6615cbc7",
+      "reviewed_at": "2026-12-11T18:30:29.753570+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对伯努利/二项/几何/泊松公式、几何计次约定、泊松极限及练习；“均值方差相等是泊松独有”不成立。",
+      "checked_claims": [
+        "Bin(n,p)均值np方差np(1-p)",
+        "Geometric从1计次，均值1/p、方差(1-p)/p²",
+        "Poisson均值方差均λ；不构成唯一分布鉴别",
+        "B(5,.1)三次次品0.0081；Poisson(2)零次0.1353"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT分布汇总支持公式；反例P(X=0)=P(X=2)=1/2有均值1方差1但非Poisson。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L96 python: ModuleNotFoundError: No module named 'matplotlib'；L127 python: 5000 回合平均尝试 5.033 次\n理论期望 1/p = 5.0；L171 exercise: 0.2707"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"binom5_3\": 0.008100000000000001, \"exercise1\": 0.1353, \"non_poisson_equal_mean_variance\": {\"support\": [0, 2], \"p\": [0.5, 0.5], \"mean\": 1, \"variance\": 1}}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 69,
+          "claim": "这是它独有的指纹",
+          "reason": "均值=方差只是泊松的必要矩特征，并不能唯一辨认泊松；两点0和2等概率即反例。",
+          "suggestion": "改为“泊松的一个必要特征，可作排除检查；相等不证明服从泊松”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/52-gamma-beta.md",
+      "lesson_id": "probability-advanced/gamma-beta",
+      "sha256": "ec8dcd22d192f98af6750e2cfbd78ca34749d8cfa3a32e09498bed366f1f31ad",
+      "reviewed_at": "2026-12-11T18:30:29.758692+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，对照SciPy核对密度、rate/scale、均值方差、卡方及共轭形式；指数和的Gamma结论漏掉共同速率前提。SciPy/绘图本机未装，程序仍待浏览器核验。",
+      "checked_claims": [
+        "Gamma(α,β)采用速率β，scale=1/β，均值α/β方差α/β²",
+        "χ²(k)=Gamma(k/2,1/2)",
+        "Beta密度归一化及均值a/(a+b)、方差ab/[(a+b)²(a+b+1)]",
+        "独立指数和仅同速率时为Erlang"
+      ],
+      "sources": [
+        {
+          "title": "SciPy — scipy.stats.gamma 官方文档",
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gamma.html",
+          "supports": "已抓取：Gamma密度、shape>0、rate参数化与scale=1/rate、Erlang特例。"
+        },
+        {
+          "title": "SciPy — scipy.stats.beta 官方文档",
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.beta.html",
+          "supports": "已抓取：Beta的Gamma归一化密度及a,b>0，支持分布参数核对。"
+        },
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "SciPy明确参数化；来自同一泊松过程的间隔才是共同速率指数。不同速率指数之和一般hypoexponential，不是一个Gamma分布。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L98 python: ModuleNotFoundError: No module named 'matplotlib'；L126 python: ModuleNotFoundError: No module named 'matplotlib'；L147 python: ModuleNotFoundError: No module named 'matplotlib'；L177 python: ModuleNotFoundError: No module named 'matplotlib'；L249 exercise: ModuleNotFoundError: No module named 'scipy'"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [\"Gamma mean: 2.5\", \"Beta mean: 0.4\"], \"Gamma_3_2_mean_var\": [1.5, 0.75], \"Beta_2_5_mean_var\": [0.2857142857142857, 0.025510204081632654], \"unequal_exp_rates_sum_mgf_t_negative1\": 0.3333333333333333}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 40,
+          "claim": "如果每次事件之间的等待时间独立且服从指数分布，那么总共等 $k$ 次的总时间就服从 Gamma 分布。",
+          "reason": "独立并不足够，还需相同速率；Exp(1)+Exp(2)的MGF为1/[(1-t)(1-t/2)]，不是单个Gamma的(1-t/β)^(-α)。",
+          "suggestion": "补“独立同分布于Exp(β)，则和服从Gamma(k,β)”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/55-covariance-correlation.md",
+      "lesson_id": "probability-advanced/covariance-correlation",
+      "sha256": "f45c56c63ee5ea53aa415bab48e931e07098482fac7a06cba149636905cb54df",
+      "reviewed_at": "2026-12-11T18:30:29.765118+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对协方差双线性、不相关反例、条件骰子分数、练习与Cauchy–Schwarz证明；相关系数漏正方差前提。",
+      "checked_claims": [
+        "Cov=E[XY]-EXEY，独立⇒不相关但逆不成立",
+        "11格骰子Cov=-225/121，ρ=-45/76",
+        "练习均值3/5、Cov2.4、ρ0.9487",
+        "ρ定义需0<VarX,VarY<∞"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        },
+        {
+          "title": "Aditya Mahajan (McGill) — Probability inequalities",
+          "url": "https://adityam.github.io/probability-and-random-signals/inequalities.html",
+          "supports": "已抓取：Markov、Chebyshev有限正方差标准化形式，正阈值Chernoff/Hoeffding及有界IID条件。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT§4.2明确positive variances；X常数时原“期望方差都存在”成立但ρ分母为0，|ρ|≤1也无定义。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L104 python: cov(red,total) ≈ 2.9\n理论锚点: 2.9167\n相关系数 = 0.7035\n理论 ρ = 0.7071；L138 python: -1.8595 -0.5921；L177 exercise: 3.0000\n5.0000\n0.4800\n0.1897；L217 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [\"3.0000\", \"5.0000\", \"2.4000\", \"0.9487\"], \"zero_variance_rho\": \"0/0 undefined\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 53,
+          "claim": "设 $X,Y$ 的期望与方差都存在。",
+          "reason": "相关系数还要求两个方差严格为正；零方差允许协方差，却使第62行ρ=0/0未定义。",
+          "suggestion": "写有限二阶矩；并在ρ定义前另加σX>0,σY>0，常变量不定义相关系数。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/58-modes-of-convergence.md",
+      "lesson_id": "probability-advanced/modes-of-convergence",
+      "sha256": "fd799a070a4da27a1b57a7c9e35b5f4da9bde118c2f0950cbc1b04b4703e9e24",
+      "reviewed_at": "2026-12-11T18:30:29.771842+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对四种收敛关系与反例、Borel–Cantelli；实验将未标准化二项列当依分布趋正态，强律四次矩证明未声明额外矩条件。",
+      "checked_claims": [
+        "a.s.与Lp各推出概率，概率推出分布；a.s.与Lp不可比",
+        "分布收敛仅要求极限CDF连续点",
+        "尖峰概率1/n但二阶矩n；1/n²命中版a.s.却非L2",
+        "未标准化Bin(n,.5)均值n/2趋∞，不收敛到固定正态"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Convergence of random variables",
+          "url": "https://adityam.github.io/probability-and-random-signals/convergence-of-random-variables.html",
+          "supports": "已抓取大学课程讲义：a.s./概率/分布/Lp的定义关系、反例、Borel–Cantelli及四次矩证明明确额外假设。"
+        },
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill完整定义、滑窗与四次矩证明对照：标准化不可少，四次矩证明注明M4<∞；课文表格关系正确，示例/证明适用范围需改。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L119 python: n            命中概率         E[X²]\n       1        1.000000           1.0\n      10        0.100000          10.0\n     100        0.010000         100.0\n    1000        0.001000        1000.0\n   10000        0.000100       10000.0；L138 python: 最少被覆盖次数： 6\n最多被覆盖次数： 6\n区间总宽度递减，但每个点都被反复扫到 → 不收敛，只是概率趋于 0；L168 python: n =   10：中心处概率 0.24609，分布宽度约 1.58\nn =   40：中心处概率 0.12537，分布宽度约 3.16\nn =  160：中心处概率 0.06298，分布宽度约 6.32；L212 exercise: 10000 0.000100 1.0；L237 python: n=   10  1/n = 0.10000   1/n^2 = 0.0100000\nn=  100  1/n = 0.01000   1/n^2 = 0.0001000\nn= 1000  1/n = 0.00100   1/n^2 = 0.0000010\n1/n 的和发散、1/n^2 的和收敛 → Borel-Cantelli 给出 a.s. 结论"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise1\": \"10000 0.000100 10000.0\", \"unstandardized_binomial\": [{\"n\": 10, \"mean\": 5.0, \"variance\": 2.5}, {\"n\": 40, \"mean\": 20.0, \"variance\": 10.0}, {\"n\": 160, \"mean\": 80.0, \"variance\": 40.0}]}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 180,
+          "claim": "这正是依分布收敛的图景",
+          "reason": "实验只画未中心化/标准化的Bin(n,.5)，其均值n/2及方差n/4都发散，不向任何固定正态分布依分布收敛。",
+          "suggestion": "改为Z_n=(Bin(n,.5)-n/2)/√(n/4)，并说明原始计数钟形化仅是正态近似。"
+        },
+        {
+          "severity": "error",
+          "line": 265,
+          "claim": "先证明 $E|\\bar X_n - \\mu|^4 = O(1/n^2)$",
+          "reason": "一般有限均值/有限方差的IID强律并不保证四阶矩有限，不能无条件使用该衰减式。",
+          "suggestion": "补“在额外E|X|⁴<∞时的一种简化证明”；一般强律另述。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/60-continuous-normal.md",
+      "lesson_id": "probability-advanced/continuous-distributions",
+      "sha256": "ab03a6335389bd38f13e5fcf24dd0653c512b47d4804a8deeb840d7a8691c6a8",
+      "reviewed_at": "2026-12-11T18:30:29.777604+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对密度面积、均匀/指数/正态参数和练习；开头仅从平均班距5分钟就推出等待不超过5分钟，缺少固定班距假设。绘图未实跑。",
+      "checked_claims": [
+        "概率为密度积分，单点概率0",
+        "U[a,b]均值(a+b)/2；Exp(λ)均值1/λ与无记忆",
+        "正态密度归一与68%区间",
+        "若公交泊松到达均值5分钟，等待大于5分钟概率e^-1而非0"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT连续分布及泊松间隔模型支持反例；例题第74行标近似均匀，但开头“平均每5分钟”不能保证等待只在0到5。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L108 python: ModuleNotFoundError: No module named 'matplotlib'；L157 exercise: 0.125\n0.25"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [0.1667, 0.3333], \"poisson_arrivals_mean5_wait_over5\": 0.36787944117144233}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 32,
+          "claim": "等待时间可以取 0 到 5 分钟之间的**任何**实数",
+          "reason": "只有固定每5分钟一班且随机到站等前提才是0–5均匀；“平均”间隔5可能是指数/不规则班距，等待可超过5。",
+          "suggestion": "改场景为“严格每5分钟一班车，乘客到站相位在一个班距内均匀，忽略误点”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/65-moment-generating.md",
+      "lesson_id": "probability-advanced/moment-generating",
+      "sha256": "5e542019bf32bffdb73c8e872c61642a44c1750f39ddb9c140df49991f8b809c",
+      "reviewed_at": "2026-12-11T18:30:29.782627+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对MGF邻域存在、导数与矩、独立乘积、正态/指数表和差分练习；对数正态反例存在域及证明文字有误。",
+      "checked_claims": [
+        "0邻域有限保证各阶矩与换导合法、MGF唯一性",
+        "指数MGF λ/(λ-t)，正态exp(µt+σ²t²/2)",
+        "骰子矩3.5、91/6、35/12，差分修正后3.5000/15.1667/2.9166",
+        "对数正态t<0时MGF有限，不是所有非零t都爆炸"
+      ],
+      "sources": [
+        {
+          "title": "Scott Sheffield — MIT 18.175 Lecture 10: Characteristic functions and central limit theorem",
+          "url": "https://math.mit.edu/~sheffield/2016175/Lecture10.pdf",
+          "supports": "已下载并读取：矩母、特征函数、矩存在时导数、Lévy连续性定理与非退化有限方差IID CLT。"
+        },
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "对正值对数正态t<0有0<exp(tX)≤1直接保证有限；同矩反例的换元后带e^(nu)，并非直接奇函数。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L115 python: 3.5\n3.5076；L134 python: 28.004\n28.0；L165 exercise: 3.5000\n7.5833\n4.0833；L193 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [\"3.5000\", \"15.1667\", \"2.9166\"], \"lognormal_n1_integrand_at_u1\": -4.0382024536981373e-16, \"lognormal_negative_t_mgf_le1\": true}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 70,
+          "claim": "矩母却在 0 的任何邻域内（除 0 外）一律爆掉",
+          "reason": "后文所举对数正态只有t>0发散；t<0期望≤1。原点不存在双侧有限邻域不意味着邻域中每个非零点都发散。",
+          "suggestion": "改为“在0的任何开邻域内都有使MGF发散的t，例如对数正态的任意t>0”。"
+        },
+        {
+          "severity": "error",
+          "line": 222,
+          "claim": "奇函数正负相消，逐阶都得 0",
+          "reason": "换元u=ln x后为e^(nu-u²/2)sin(2πu)，n>0时不是奇函数。结论虽对，但所写理由不成立。",
+          "suggestion": "先配方平移v=u-n，利用n为整数使sin(2π(v+n))=sin(2πv)，再用奇函数积分为0。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/66-characteristic-function.md",
+      "lesson_id": "probability-advanced/characteristic-function",
+      "sha256": "6c9878e110b5de6b2f7592887a3ce9a707ff95c220bda177bc21469f160cadb2",
+      "reviewed_at": "2026-12-11T18:30:29.788756+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对特征函数存在性、唯一性、独立乘积与正态分部积分；取矩公式缺绝对矩有限条件，CLT收官需Lévy连续性定理。",
+      "checked_claims": [
+        "φ=E exp(itX)总存在、φ(0)=1、|φ|≤1",
+        "独立和特征函数相乘、相同φ等价同分布",
+        "E|X|^n<∞时可换导取矩",
+        "φ_n逐点趋正态φ要由Lévy连续性推出分布收敛"
+      ],
+      "sources": [
+        {
+          "title": "Scott Sheffield — MIT 18.175 Lecture 10: Characteristic functions and central limit theorem",
+          "url": "https://math.mit.edu/~sheffield/2016175/Lecture10.pdf",
+          "supports": "已下载并读取：矩母、特征函数、矩存在时导数、Lévy连续性定理与非退化有限方差IID CLT。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT讲义明确“If X has mth moment”和Lévy continuity theorem；Cauchy的φ=e^{-|t|}在0不可导，反驳无前提取矩。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L95 python: -0.0459\n-0.0172\n0.0491；L114 python: 0.6072\n0.1311；L159 exercise: 0.3679\n0.0498"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [0.6065, 0.0111], \"cauchy_phi_derivative_at0\": \"exp(-abs(t)) has one-sided derivatives -1 and +1\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 54,
+          "claim": "$\\varphi^{(n)}(0)=i^nE[X^n]$",
+          "reason": "本课宣称对任意重尾分布，取矩行却没有加E|X|^n<∞；Cauchy特征函数存在但原点一阶导和均值均不存在。",
+          "suggestion": "给取矩公式及求导性质加“相应n阶绝对矩有限时”。"
+        },
+        {
+          "severity": "error",
+          "line": 210,
+          "claim": "无条件唯一性出面收案",
+          "reason": "唯一性只处理两个特征函数完全相等，不能单凭它从逐点收敛推出分布收敛；需要Lévy连续性定理，极限在0连续。",
+          "suggestion": "明确引用Lévy连续性定理，正态φ在0连续，再由唯一性识别极限。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/68-inequalities.md",
+      "lesson_id": "probability-advanced/inequalities",
+      "sha256": "016a1fd979f91339541153d1e6a0e47f4abcf4977f65e4e3df4fd2dbd87de902",
+      "reviewed_at": "2026-12-11T18:30:29.792729+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对Markov、Chebyshev、Chernoff、Hoeffding及练习；标准化Chebyshev漏有限正方差，学习泛化应用还须补IID有界损失。",
+      "checked_claims": [
+        "非负X、a>0的Markov EX/a",
+        "Chebyshev阈值a>0；用kσ形式时σ>0",
+        "独立[0,1]和的乘法Chernoff与Hoeffding缩放",
+        "有限固定假设空间的统一界需IID及[0,1]损失"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        },
+        {
+          "title": "Aditya Mahajan (McGill) — Probability inequalities",
+          "url": "https://adityam.github.io/probability-and-random-signals/inequalities.html",
+          "supports": "已抓取：Markov、Chebyshev有限正方差标准化形式，正阈值Chernoff/Hoeffding及有界IID条件。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill标准化Chebyshev明确σ²>0。令X恒0,k=2时课式左边P(0≥0)=1，右边1/4，直接反例。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L97 python: 实际 P(X>=10.0): 0.0064\nMarkov 上界: 0.2000；L122 python: ModuleNotFoundError: No module named 'scipy'；L141 python: ModuleNotFoundError: No module named 'scipy'；L195 exercise: Chebyshev bound for k=2: 0.5000\nChebyshev bound for k=3: 0.3333"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [\"Chebyshev bound for k=2: 0.2500\", \"Chebyshev bound for k=3: 0.1111\"], \"constant_chebyshev_k2_lhs_rhs\": [1, 0.25]}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 54,
+          "claim": "对任意随机变量 $X$ 和 $k>0$",
+          "reason": "非有限方差或σ=0不允许该标准化形式；X恒0,k=2给1≤1/4的假结论。",
+          "suggestion": "改为“0<Var(X)<∞的X，k>0”；或写P(|X-µ|≥a)≤Var/a²,a>0。"
+        },
+        {
+          "severity": "error",
+          "line": 229,
+          "claim": "假设训练集大小为 $n$，假设空间大小为",
+          "reason": "未说明训练样本IID、h固定且损失有界[0,1]；仅样本量和假设个数不足以适用Hoeffding，相关样本或无界平方损失可失败。",
+          "suggestion": "加IID同分布与0–1/归一有界损失、有限且预先固定H，并令t>0。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/70-clt.md",
+      "lesson_id": "probability-advanced/clt",
+      "sha256": "25cb579763cb6653a7f8a006789a6ee137863bb711dfdbdc9166afe12294ce9b",
+      "reviewed_at": "2026-12-11T18:30:29.802141+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对IID CLT、LLN、标准误、骰子尾概率与练习；CLT正式前提漏正方差，并把LLN与CLT的条件强弱关系倒置。",
+      "checked_claims": [
+        "IID且0<σ²<∞时标准化均值依分布到N(0,1)",
+        "骰子100次均值SE≈0.1708，z≈1.9908，尾概率≈0.0233",
+        "LLN可仅要求可积，CLT不提供任意有限n完整分布"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        },
+        {
+          "title": "Scott Sheffield — MIT 18.175 Lecture 10: Characteristic functions and central limit theorem",
+          "url": "https://math.mit.edu/~sheffield/2016175/Lecture10.pdf",
+          "supports": "已下载并读取：矩母、特征函数、矩存在时导数、Lévy连续性定理与非退化有限方差IID CLT。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT 18.175的CLT明确σ²∈(0,∞)，MIT书强律仅有限均值；LLN不是CLT的普遍“余波”，二者条件不同。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L85 python: ModuleNotFoundError: No module named 'matplotlib'；L117 python: ModuleNotFoundError: No module named 'matplotlib'；L170 exercise: 0.0292\n11.66"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [0.1708, 1.99], \"z_tail\": 0.023249451890968265}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 55,
+          "claim": "均值 $\\mu$、方差 $\\sigma^2$ 都有限",
+          "reason": "还需要σ²>0才可在下一式除以σ；常数随机变量满足现前提但标准化0/0未定义。",
+          "suggestion": "把CLT前提写为0<σ²<∞；σ²=0单列为退化LLN情形。"
+        },
+        {
+          "severity": "error",
+          "line": 70,
+          "claim": "CLT 管\"摆姿\"（有限 n 时的完整分布）。前者是后者的极限余波。",
+          "reason": "CLT是n→∞的标准化极限定理，不决定有限n完整分布；LLN可在无有限方差时成立，不能普遍说成CLT余波。",
+          "suggestion": "改为“LLN给均值收敛；在更强条件下CLT给标准化误差的极限分布，并支持有误差的有限样本近似”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/75-transformations-of-rv.md",
+      "lesson_id": "probability-advanced/transformations",
+      "sha256": "16193e36f37d52cbf6a83e05d7034e71ad4183557e559c81ba601213b61760c8",
+      "reviewed_at": "2026-12-11T18:30:29.809815+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对离散像概率合并、CDF法、单调/多支密度换元、负对数及平方例题；结尾“任何仿射仍均匀”漏非零斜率。",
+      "checked_claims": [
+        "pY(y)=Σ_{g(x)=y}pX(x)",
+        "可逆密度换元乘反函数导数绝对值",
+        "U[-1,1]平方密度1/(2√y)，U[0,1]负log为Exp(1)",
+        "a=0仿射把连续分布压成点质量"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT§4.1线性密度变换明确a≠0；本课末尾遗漏导致常数变换误判。数值平方积分实际为0.9970，是可预期中点误差。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L97 python: 1.0\n0.3679 0.3679；L123 python: 0.997；L149 exercise: 0.3333\n0.2929 0.7500；L175 py: 0.5000 0.5000"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [\"0.3333\", \"0.5000 0.5000\"], \"zero_slope_uniform_transform\": \"0*U=0 is point mass, not continuous uniform\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 215,
+          "claim": "均匀过任何仿射仍是均匀",
+          "reason": "仿射aX+b在a=0时为点质量δ_b，不能套连续均匀密度；MIT明确非零斜率。",
+          "suggestion": "写“非退化仿射(a≠0)后仍为相应区间均匀；a=0是退化常数”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/36-probability-advanced/85-inverse-transform-sampling.md",
+      "lesson_id": "probability-advanced/inverse-transform-sampling",
+      "sha256": "c67f89339ef734c2e165efd944ee33b2ba8c4ed4469bdab33bcc8d5ec629fb84",
+      "reviewed_at": "2026-12-11T18:30:29.826019+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对逆CDF定理、广义逆、指数/离散采样、分位数与Box–Muller；实现使用可能含0的均匀数直接log，未落实自身边界要求。绘图本机待核验。",
+      "checked_claims": [
+        "连续严格增CDF逆变换证明；一般CDF用广义逆",
+        "指数分位数-ln(1-u)/λ；-ln U/λ仅同分布替换",
+        "指数练习6.931/13.863/11.513，离散权重频率约.5/.3/.1/.1",
+        "U=0必须防止log0；一维逆CDF可数学上采任意一维分布"
+      ],
+      "sources": [
+        {
+          "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+          "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+          "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+        },
+        {
+          "title": "Pishro-Nik — Conditional Expectation (Revisited) and Conditional Variance",
+          "url": "https://probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php",
+          "supports": "已抓取全文；E[X|Y]为Y的函数、总期望公式、独立性及总方差公式。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "分布变换由MIT CDF法直接推出。课文第118行明写rng.uniform的区间[0,1)，但第120行log(u)没有端点保护；与误区二自身要求冲突。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L112 python: ModuleNotFoundError: No module named 'matplotlib'；L136 python: 1 0.4984\n2 0.301\n3 0.1001\n4 0.1004；L177 exercise: 0.069\n0.029\n0.021；L198 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+          "result": "{\"exercise\": [\"6.931\", \"13.863\", \"11.513\"], \"u_zero_log\": \"-log(0) is undefined/infinite; needs endpoint guard\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 120,
+          "claim": "y = -np.log(u) / lam",
+          "reason": "u由[0,1)采样，可能为0；一旦出现即产生inf并污染均值/直方图。不能以理论连续U恰好取0概率0替代有限精度实现保护。",
+          "suggestion": "用-np.log1p(-u)/lam，或先生成1-rng.random使输入在(0,1]，或显式过滤零。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/10-markov-chain.md",
+      "lesson_id": "stochastic-processes/markov-chain",
+      "sha256": "9aefca6341f7ee2cf9f3b1cf390bd1be64d5fc1c46f1e07e7599d9acc737e09e",
+      "reviewed_at": "2026-12-11T19:02:45.940375+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对有限状态马尔可夫性/齐次性、行随机矩阵和pP演化，天气分布及练习；历史叙述未逐史料核实，绘图未运行。",
+      "checked_claims": [
+        "给定当前状态条件下未来与过去无关",
+        "齐次P每行非负和1，分布为行向量p_{t+1}=p_tP",
+        "天气p1=(.8,.2)、p2=(.74,.26)，平稳(5/7,2/7)"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Markov chains",
+          "url": "https://adityam.github.io/probability-and-random-signals/markov-chains.html",
+          "supports": "已抓取：行随机矩阵、p_n=p_0P^n、C-K、平稳分布、吸收基本矩阵、分布收敛与时间平均的区别。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill Markov定义、§11.1–11.2与课文公式一致；独立矩阵复算和练习行和1/转雨.2一致。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L104 python: 60 天中晴天占比 ≈ 0.8667；L132 python: ModuleNotFoundError: No module named 'matplotlib'；L176 exercise: 0.95\n0.15"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"p1\": [0.8, 0.2], \"p2\": [0.7400000000000001, 0.26], \"exercise\": [1.0, 0.2]}"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/37-stochastic-processes/20-chapman-kolmogorov.md",
+      "lesson_id": "stochastic-processes/chapman-kolmogorov",
+      "sha256": "7b2c1501adb627de396835e3c9367830027b9cb8ad1ae5840764b75d0e5f630d",
+      "reviewed_at": "2026-12-11T19:02:45.941883+00:00",
+      "status": "verified",
+      "summary": "已读全文，核对齐次链C-K路径求和、矩阵幂、P0、两态闭式及天气/电梯例题，周期反例成立；绘图未实跑。",
+      "checked_claims": [
+        "pij^(m+n)=Σpik^(m)pkj^(n)，依赖齐次前提",
+        "同矩阵幂可交换而一般矩阵不可",
+        "天气P²=[[.74,.26],[.65,.35]]；电梯两步一到三.35",
+        "双向开关P^n不收敛"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Markov chains",
+          "url": "https://adityam.github.io/probability-and-random-signals/markov-chains.html",
+          "supports": "已抓取：行随机矩阵、p_n=p_0P^n、C-K、平稳分布、吸收基本矩阵、分布收敛与时间平均的区别。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill§11.2给C-K和p0P^n，§11.6区别周期分布与时间平均；数值复算吻合。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L98 python: ModuleNotFoundError: No module named 'matplotlib'；L145 exercise: [0.5, 0.5]"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"P2\": [[0.7400000000000001, 0.26], [0.65, 0.35]], \"P10\": [[0.7142874014000004, 0.2857125986000001], [0.7142814965000003, 0.2857185035000001]], \"exercise\": [0.65, 0.35]}"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/37-stochastic-processes/30-stationary-distribution.md",
+      "lesson_id": "stochastic-processes/stationary-distribution",
+      "sha256": "fcb573fcceeb2a8a368eea5c413238fe2183c62c93cb17f3d4469b5ce719996a",
+      "reviewed_at": "2026-12-11T19:02:45.944132+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对不动点、有限不可约非周期分布收敛和时间占比；选读P^n外积顺序/维数错误，方程独立条数也过度泛化。",
+      "checked_claims": [
+        "πP=π及归一非负",
+        "不可约非周期有限链分布收敛，各行极限为π",
+        "时间平均在不可约周期链仍收敛",
+        "行π约定下极限矩阵为1π"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Markov chains",
+          "url": "https://adityam.github.io/probability-and-random-signals/markov-chains.html",
+          "supports": "已抓取：行随机矩阵、p_n=p_0P^n、C-K、平稳分布、吸收基本矩阵、分布收敛与时间平均的区别。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill明确极限P^n每行等于π。课文π是行向量，π1^T为标量1，不可能等于N×N的P^n；独立方程数仅不可约等单闭类时N-1。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L96 python: ModuleNotFoundError: No module named 'matplotlib'；L119 python: 晴天时间占比 = 0.7139\n理论值 5/7   = 0.7143；L166 exercise: 0.5\n0.5"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"row_limit\": [[0.7142857142857163, 0.28571428571428636], [0.7142857142857162, 0.28571428571428636]], \"exercise\": [0.4286, 0.5714], \"identity_rank\": 0}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 195,
+          "claim": "$P^n=\\pi\\mathbf{1}^\\top+(\\text{衰减项})$",
+          "reason": "本课π为1×N行向量，π1^T是1×1标量；若勉强当列π则外积也会得到每列等π而非每行。",
+          "suggestion": "改成P^n=1π+衰减项，其中1是N×1列向量；或明确列π时1π^T。"
+        },
+        {
+          "severity": "error",
+          "line": 76,
+          "claim": "$N$ 个状态的不动点方程只有 $N-1$ 条独立",
+          "reason": "一般有限可约链独立平稳方程可少于N-1，如P=I全部方程0=0。",
+          "suggestion": "限定不可约/唯一闭常返类的情形，或说“至少一条冗余，秩须具体检查”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/40-absorbing-chains.md",
+      "lesson_id": "stochastic-processes/absorbing-chains",
+      "sha256": "9d0c5c167a23cf9d153e3cf0e2eeef25f95222b6d165ae94139ef1d9b8c339c0",
+      "reviewed_at": "2026-12-11T19:02:45.945578+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对首步分析、赌徒破产、Q基本矩阵/NR、偏置公式及模拟；把出现吸收态一概说成平稳分布不唯一错误。",
+      "checked_claims": [
+        "公平赌徒h_i=i/N、t_i=i(N-i)",
+        "N=(I-Q)^-1需Q确为暂过且ρ(Q)<1",
+        "p=.45,i2,N5成功约.28588",
+        "单个吸收类可有唯一平稳分布"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Markov chains",
+          "url": "https://adityam.github.io/probability-and-random-signals/markov-chains.html",
+          "supports": "已抓取：行随机矩阵、p_n=p_0P^n、C-K、平稳分布、吸收基本矩阵、分布收敛与时间平均的区别。"
+        },
+        {
+          "title": "Hao Wu (MIT) — 18.445 Lecture 16: Optional stopping theorem",
+          "url": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/ddeda684b0dd6a1422418c7eca3ce843_MIT18_445S15_lecture16.pdf",
+          "supports": "已下载并读取：鞅需适应且可积，上/下鞅不等号，有界停时E[X_T]=E[X_0]和赌徒破产公式。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill§11.4–11.5：多闭类才导致多平稳分布。P=[[0,1],[0,1]]有吸收态但唯一π=(0,1)。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L96 python: 3000 名赌徒中获胜 1178 人，胜率 ≈ 0.3927\n理论胜率 i/N = 0.4\n平均局数 ≈ 6.0，理论 i×(N−i) = 6；L125 python: ModuleNotFoundError: No module named 'matplotlib'；L171 exercise: 0.4\n3"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"fair_example\": [0.4, 6], \"exercise\": [0.6, 6], \"p045_win\": 0.2858767475147545, \"single_absorber_counterexample_P\": [[0, 1], [0, 1]], \"unique_stationary\": [0, 1]}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 33,
+          "claim": "平稳分布不再唯一",
+          "reason": "仅有吸收态不足以推多解；若所有状态最终进入同一个吸收态，平稳分布唯一。第159行无穷混合同样仅多吸收态时成立。",
+          "suggestion": "限定“有两个及以上可分离闭类/吸收态时，平稳分布不唯一”；说明吸收链要求每个非吸收态可达吸收集。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/50-pagerank.md",
+      "lesson_id": "stochastic-processes/pagerank",
+      "sha256": "1bf9d10203aae8167eff985e6576fe186c61706f268d872bfe951f3aca4a6238",
+      "reviewed_at": "2026-12-11T19:02:45.951810+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对列随机Google矩阵、阻尼和全部例题数值；正式分量式遗漏悬挂页补偿项，分数“复制保留”描述违背迭代。",
+      "checked_claims": [
+        "0<d<1且M列随机时G正、平稳唯一",
+        "五页排名C .357854,A .356350,B .181449,D/E .052174",
+        "纯投票三页π=(.25,.5,.25)，d=.85时Y=.486486",
+        "悬挂列改均匀后其质量必须出现在分量更新式"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Markov chains",
+          "url": "https://adityam.github.io/probability-and-random-signals/markov-chains.html",
+          "supports": "已抓取：行随机矩阵、p_n=p_0P^n、C-K、平稳分布、吸收基本矩阵、分布收敛与时间平均的区别。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill PageRank说明先假定每页有出链或完成列修补；对悬挂页零列仅加teleport后列和为1-d而非1。迭代rank=nxt不在旧值上复制累加。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L100 python: ModuleNotFoundError: No module named 'matplotlib'；L142 python: d=0.85 各轮变化量: [1.9, 1.615, 1.373, 1.167, 0.992, 0.843, 0.717, 0.609, 0.518, 0.44, 0.374, 0.318]\nd=1.00 各轮变化量: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]；L197 exercise: 0.33\n0.33\n0.33"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"rank\": {\"A\": 0.3563496940054599, \"B\": 0.1814486199523131, \"C\": 0.3578538599552704, \"D\": 0.052173913043478265, \"E\": 0.052173913043478265}, \"exercise\": [0.25, 0.5, 0.25], \"Y_d085\": 0.48648648648648646, \"rank_sum\": 1.0, \"dangling_2page_G_column_sums_if_not_fixed\": [1, 0.15]}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 60,
+          "claim": "\\pi_i=(1-d)\\cdot\\frac{1}{N}+d\\sum_{j\\to i}\\frac{\\pi_j}{\\text{outdeg}(j)}",
+          "reason": "第47行要求悬挂列替换为均匀，展开Gπ必须另加d/N Σ_{dangling j}π_j；当前分量式漏掉全部悬挂页流量，与G矩阵等价号不成立。",
+          "suggestion": "加悬挂项，或注明此式仅无悬挂页时成立。"
+        },
+        {
+          "severity": "error",
+          "line": 187,
+          "claim": "自己一分不少地留在原地继续参与下一轮",
+          "reason": "PageRank每轮由流入重新计算，概率质量守恒；向外分发后并无把原权重另外留在原地的机制。出链结构改变也能改变自己的不动点分数。",
+          "suggestion": "改为“出链不作为额外扣分项；下一轮分数由入链和瞬移重新决定，总概率质量保持1”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/55-sample-paths.md",
+      "lesson_id": "stochastic-processes/sample-paths",
+      "sha256": "f2d8f1d3dcacea6090d0d128f801b6a7995616fedcd88374ce1a3b936624d83e",
+      "reviewed_at": "2026-12-11T19:02:45.958768+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对样本路径、FDD、同边缘不同联合和枚举；“FDD决定任何路径统计”在连续时间缺正则版本前提，且固定种子均线并未贴零。",
+      "checked_claims": [
+        "甲乙同一维边缘而全正概率1/2与1/8、和方差9与3",
+        "三步游走P(X1=-1,X2=2)=0，边缘积1/8",
+        "不可数时间索引同FDD可有不同路径连续性",
+        "seed7六条终点[20,2,4,28,20,-10]均值10.6667"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Stochastic processes",
+          "url": "https://adityam.github.io/probability-and-random-signals/stochastic-processes.html",
+          "supports": "已抓取：样本路径、FDD、弱/严平稳、随机游走增量、平稳性的总体定义。"
+        },
+        {
+          "title": "Marek Biskup (UCLA) — MATH 275D, Chapter 3: Continuity Criteria",
+          "url": "https://math.ucla.edu/~biskup/275d.1.25f/PDFs/ch3.pdf",
+          "supports": "已下载并读取§3.1：连续时间不可数索引下，同FDD/不同版本不能决定路径连续事件；需连续版本等正则条件。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "UCLA§3.1明确FDD不能单独决定连续样本路径性质；反例X_t=0与Y_t=1{t=U}同FDD，后者每路径有尖峰。Python种子终点平均也非接近0。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L96 python: ModuleNotFoundError: No module named 'matplotlib'；L137 python: 8\n0\n0.125；L175 exercise: 0.125\n0.125\n3\n3；L203 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"seed7_six_ends\": [20, 2, 4, 28, 20, -10], \"endpoint_mean\": 10.666666666666666, \"exercise\": [0.5, 0.125, 9, 3], \"fdd_counterexample\": \"X_t=0; Y_t=1{t=U}, U~Uniform(0,1). Every finite-dimensional law is all zero a.s.; Y has a spike in every path.\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 57,
+          "claim": "知道了全部有限维分布，过程涉及的任何统计问题（含极限行为）原则上都能作答",
+          "reason": "连续时间索引不可数，FDD只决定柱σ代数上的法则，不自动决定路径连续/上确界等事件。相同FDD的不同版本可路径性质不同。",
+          "suggestion": "限定可数索引，或先指定连续/càdlàg等可分路径空间与正则版本；扩展定理只保证过程存在。"
+        },
+        {
+          "severity": "error",
+          "line": 131,
+          "claim": "集体平均几乎贴着零爬行",
+          "reason": "所列六个终点之和64，平均10.6667，相比终点平均的理论SD√(200/6)=5.77已约1.85SD；不能把一次小样本曲线解释成均值必贴零。",
+          "suggestion": "报告实际平均10.67及标准误，并说明总体期望0不保证样本均线接近0。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/60-brownian-motion.md",
+      "lesson_id": "stochastic-processes/brownian-motion",
+      "sha256": "761adc9c5cb888375fa96e1df0dd8e518234eec696072c254ca3c9bcd8c1e3de",
+      "reviewed_at": "2026-12-11T19:02:45.961575+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对布朗运动增量、公理、方差时间缩放、正态区间和练习；把±c√t作为路径包络及“越界被吸回”误导为确定界/均值回复。",
+      "checked_claims": [
+        "B0=0、独立N(0,t-s)增量及连续路径",
+        "Var B_t=t，SD√t，B4在±4概率约.9545",
+        "固定t的±√t仅68.27%概率带，非全路径包络",
+        "布朗运动无向0回复漂移"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Brownian motion",
+          "url": "https://adityam.github.io/probability-and-random-signals/brownian-motion.html",
+          "supports": "已抓取：布朗运动起点、独立正态增量、连续性、Var=t及Cov=min(s,t)、无普通导数。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill给独立平稳增量且无漂移；P(|B_t|≤c√t)=P(|Z|≤c)<1。有限σ带不能保证整个路径夹住，也不存在越界后的吸引力。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L100 python: ModuleNotFoundError: No module named 'matplotlib'；L138 exercise: 0.25\n9\n16；L157 python: 0.5\n3.0\n4.0"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"exercise\": [0.5, 3.0, 4.0], \"P_fixed_time_within_1sd\": 0.6826894921370859, \"seed7_fraction_inside_sqrt_envelope\": [0.985, 0.7725, 0.9825, 0.8525, 0.6275]}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 83,
+          "claim": "真实花粉的轨迹就被夹在这样的 $\\pm c\\sqrt{t}$ 喇叭口里。",
+          "reason": "√t是边际标准差/典型尺度，固定c的带不约束整条路径；标准布朗运动会越界且不受回复力吸回。",
+          "suggestion": "写成“固定时刻的概率带/典型尺度”，给c=1约68%、c=2约95%，删除包络和吸回措辞。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/66-renewal-process.md",
+      "lesson_id": "stochastic-processes/renewal-process",
+      "sha256": "07ffc533d4a1a82a263905d6164509b81daa38d01d538edd1fa3c02ea2b21769",
+      "reviewed_at": "2026-12-11T19:02:45.968077+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对更新计数/方程、长期速率、二阶常数、年龄/报酬与实跑输出；误区三错误否定等价的报酬率写法，直觉也允许了负间隔正态。",
+      "checked_claims": [
+        "IID非负且正有限均值间隔，N(t)=max{n:S_n≤t}",
+        "m(t)/t→1/µ，非算术有限二阶矩时常数为σ²/(2µ²)-1/2",
+        "长时随机观察年龄E[T²]/(2E[T])",
+        "IID循环报酬可与本循环时长相关，率E[R]/E[T]"
+      ],
+      "sources": [
+        {
+          "title": "Robert Gallager (MIT) — Discrete Stochastic Processes, Chapter 4: Renewal Processes",
+          "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf",
+          "supports": "已下载并读取§4.4/4.6：更新报酬率E[cycle reward]/E[cycle length]、年龄/余寿命及更新函数常数修正。"
+        },
+        {
+          "title": "Aditya Mahajan (McGill) — Poisson processes",
+          "url": "https://adityam.github.io/probability-and-random-signals/poisson-processes.html",
+          "supports": "已抓取：Poisson(λt)、独立平稳增量、IID指数间隔、Bernoulli稀事件极限及更新/检查悖论。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "Gallager§4.4允许循环内reward是T的函数，长期率仍是每循环平均报酬×每时间循环数；两种写法完全代数等价。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L135 python: 1.979\n2.1628\n1.0914；L182 exercise: 2.5\n1.25；L200 py: 0.4\n1.7"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"example_rate\": 0.5, \"second_order_offset\": -0.4583333333333333, \"age\": 1.0833333333333333, \"exercise\": [0.4, 1.7], \"reward_identity\": \"E[R]*(1/E[T]) = E[R]/E[T], whether R,T independent or correlated\", \"counterexample_R_equals_T\": [1, 4], \"E_R_times_rate\": 1.0}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 174,
+          "claim": "不能拆成\"平均报酬 × 平均速率\"",
+          "reason": "若更新速率指上一节1/E[T]，则E[R]×1/E[T]恰等于所称正确E[R]/E[T]，与R,T相关与否无关。不能将它和E[R/T]或E[1/T]混为一谈。",
+          "suggestion": "改成“长期率=每循环平均报酬×长期更新速率=E[R]/E[T]；通常不等于E[R/T]，也不是E[R]E[1/T]”。"
+        },
+        {
+          "severity": "error",
+          "line": 44,
+          "claim": "均匀、正态、Gamma、三点分布都行",
+          "reason": "普通非退化正态有负值，不能当非负更新间隔，违背正式定义。",
+          "suggestion": "改为“非负分布，如正区间均匀、Gamma、正值离散分布”；正态需截断。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/70-poisson-process.md",
+      "lesson_id": "stochastic-processes/poisson-process",
+      "sha256": "0685c48c03cfa5d439602e3f8a6ebf161a1baef600cb8e3eaa885a7f46298b1e",
+      "reviewed_at": "2026-12-11T19:02:45.971902+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对独立平稳增量、Poisson计数、指数间隔与练习；用p=.5的一分钟Bernoulli分格当泊松模拟会将方差减半，细化趋势解释也相反。",
+      "checked_claims": [
+        "N(t)~Poisson(λt)，均值方差λt",
+        "IID指数间隔尾e^-λτ，无记忆",
+        "每小时30用60个p=.5格得到Bin(60,.5)，方差15而非30",
+        "分格细化n增大,p=λ/n时方差λ(1-λ/n)增向λ"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Poisson processes",
+          "url": "https://adityam.github.io/probability-and-random-signals/poisson-processes.html",
+          "supports": "已抓取：Poisson(λt)、独立平稳增量、IID指数间隔、Bernoulli稀事件极限及更新/检查悖论。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill§13.1给稀事件极限；当前每分钟最多一件且p=.5并非稀疏，Bin/Poisson相差显著。独立计算P0也不同。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L111 python: ModuleNotFoundError: No module named 'matplotlib'；L142 py: NameError: name 'cells_per_hour' is not defined；L163 exercise: 0.05\n12.5\n16.0；L186 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"example\": [4.5399929762484854e-05, 0.36787944117144233], \"exercise\": [5.0, 0.0842, 0.1353], \"binomial60_p05_variance\": 15.0, \"poisson30_variance\": 30, \"prob0_binomial60_p05\": 8.673617379884035e-19, \"prob0_poisson30\": 9.357622968840175e-14}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 146,
+          "claim": "锯齿会越来越温和",
+          "reason": "固定均值30时Bin(n,30/n)方差从15向30增大，并不会因分格变细而噪声变温和；细化是纠正粗粒度最多一件的抑制波动偏差。",
+          "suggestion": "明确为Bernoulli离散近似，选足够小p；写细化后计数方差趋于泊松30，不宣称更平滑。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/75-ctmc.md",
+      "lesson_id": "stochastic-processes/ctmc",
+      "sha256": "4f29175eeb0277e8bd40fe3232523dc37d575e60f700969708b6be9420b1b5f9",
+      "reviewed_at": "2026-12-11T19:02:45.975320+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对Q行和0、指数停留、嵌入链、有限队列与时间加权模拟；把有限缓冲队列误套无限队列ρ稳定条件，固定n概率随ρ下降也错误。",
+      "checked_claims": [
+        "qij≥0、qii=-Σoffdiag、P(t)=exp(tQ)",
+        "M/M/1/3 π=(27,18,12,8)/65",
+        "嵌入链占比需停留时间加权，二态π=(.6,.4)",
+        "有限K任意正λ/µ均有正规稳态，包括ρ=1均匀"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Continuous-time Markov chains",
+          "url": "https://adityam.github.io/probability-and-random-signals/continuous-time-markov-chains.html",
+          "supports": "已抓取：生成元、指数停留/吸收态例外、嵌入链、exp(tQ)、有限容量队列任意ρ的稳态。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill§14.5给有限K任意ρ的闭式，ρ=1单列1/(K+1)。无限容量ρ<1才可归一。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L106 python: 理论稳态: [0.4154, 0.2769, 0.1846, 0.1231]\n模拟稳态: [0.4184, 0.2765, 0.182, 0.1231]；L183 exercise: 0.5\n0.5"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"pi\": [0.4153846153846154, 0.27692307692307694, 0.18461538461538463, 0.12307692307692308], \"exercise\": [0.6, 0.4], \"rho_ge1_finite_counterexample\": \"lambda=mu=1,K=3 gives pi=(1/4,1/4,1/4,1/4), finite stationary queue\", \"pi3_rho_at_02_04\": [0.006400000000000002, 0.03840000000000001]}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 165,
+          "claim": "$\\rho\\ge1$ 时队列无限增长",
+          "reason": "本课主例有限容量3，人数不会超过K且有限不可约链对任意正λ/µ有稳态；ρ<1是无限容量M/M/1条件。",
+          "suggestion": "明确限定无限容量M/M/1；有限容量讨论阻塞率、有效到达率及ρ=1的均匀稳态。"
+        },
+        {
+          "severity": "error",
+          "line": 102,
+          "claim": "每个固定 $n$ 的 $\\pi_n$ 反而被压低",
+          "reason": "对π_n=(1-ρ)ρ^n，n>0时在ρ=n/(n+1)达峰；从.2到.4，π3由.0064增到.0384。",
+          "suggestion": "改为“各固定n在ρ→1时趋0；随ρ一般先升后降，n=0才单调下降”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/80-hmm-viterbi.md",
+      "lesson_id": "stochastic-processes/hmm-viterbi",
+      "sha256": "708899e63e4a40d55435b57f3a1c45560728f445519d5810650fac64c277d474",
+      "reviewed_at": "2026-12-11T19:02:45.980576+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，对照Stanford核对HMM条件结构、Viterbi递推回溯、联合路径目标和全部例题；测验解释把3^100夸大到宇宙原子数量以上。",
+      "checked_claims": [
+        "δ1=πb、δt=max_i δprev aij bj，记录来源回溯",
+        "给定观测最大联合路径等价MAP路径，不等于边际众数组合",
+        "枚举8条心情路径验证好好好分数.07186725，贪心.0012675",
+        "Viterbi O(TN²)"
+      ],
+      "sources": [
+        {
+          "title": "Jurafsky & Martin (Stanford) — Speech and Language Processing, Appendix A: Hidden Markov Models",
+          "url": "https://web.stanford.edu/~jurafsky/slp3/A.pdf",
+          "supports": "已下载读取§A.4：Viterbi递推、最大联合路径与回溯、与前向算法sum/max区别。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "Stanford§A.4与本文递推一致。3^100实算约5.15×10^47，只能说明远大于900，无法支持“远超宇宙原子数”的常见10^80量级断言。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L100 python: 第 2 天得分：好=0.1229 差=0.09\n第 3 天得分：好=0.0719 差=0.0405\n好好好\n0.071867；L156 exercise: 好差好\n0.1268；L204 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"exhaustive_best_path\": [0.07186725000000001, [0, 0, 0]], \"exercise\": [\"好好好\", 0.0719], \"greedy_good_bad_good\": 0.0012675000000000002, \"3_power100\": 515377520732011331036461129765621272702107522001}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 219,
+          "claim": "3 的 100 次方远超宇宙原子数",
+          "reason": "3^100≈5.15×10^47，数量级不支持该比喻；可直接使用实算数值表达组合爆炸，不需宇宙估计。",
+          "suggestion": "改为“3^100约5.15×10^47，远超可直接枚举的规模”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/82-time-series-models.md",
+      "lesson_id": "stochastic-processes/time-series-models",
+      "sha256": "1e2b757417e06f92eff25c9e47f4a5a1f2307df0ec4ceba33895e7febd6a2dcd",
+      "reviewed_at": "2026-12-11T19:02:45.982205+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对AR/MA/ARMA、根条件、AR1方差/ACF、PACF概念和AR2练习实跑；误把0.99称单位根非平稳。",
+      "checked_claims": [
+        "因果AR稳定根在单位圆外，AR1为|φ|<1",
+        "AR1 φ=.6 Var=σ²/.64，ACF=.6^k",
+        "MA1 θ=.5 Var=1.25σ²",
+        "AR2修正符号输出[.6477,1.8469,.495]及前100方差1.069"
+      ],
+      "sources": [
+        {
+          "title": "statsmodels — ArmaProcess.isstationary 官方文档",
+          "url": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.arima_process.ArmaProcess.isstationary.html",
+          "supports": "已抓取：AR多项式根全在单位圆外时因果ARMA平稳。"
+        },
+        {
+          "title": "Aditya Mahajan (McGill) — Stochastic processes",
+          "url": "https://adityam.github.io/probability-and-random-signals/stochastic-processes.html",
+          "supports": "已抓取：样本路径、FDD、弱/严平稳、随机游走增量、平稳性的总体定义。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "statsmodels明确根外判据；φ=.99对应根1/.99≈1.0101>1，若按平稳分布初始化仍平稳但高度持续，非单位根。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L88 python: ModuleNotFoundError: No module named 'matplotlib'；L154 python: 真实 φ = 0.7\n估计 φ̂ = 0.7693；L202 exercise: x[2:5] = [0.6477, 1.8469, 0.8836]\n前 100 步的方差 = 1.6776"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"exercise\": [\"x[2:5] = [0.6477, 1.8469, 0.495]\", \"前 100 步的方差 = 1.069\"], \"phi099_root\": 1.0101010101010102, \"phi099_var_if_noisevar1\": 50.25125628140696}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 184,
+          "claim": "理论上边界上不平稳（单位根）",
+          "reason": "上一行指|φ|=.99，并未在边界|φ|=1。φ=.99满足因果平稳条件，建议<.95不是数学要求。",
+          "suggestion": "写“.99理论上仍平稳但近单位根、混合慢；只有|φ|=1属边界，有限样本估计须谨慎”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/85-time-series-stationarity.md",
+      "lesson_id": "stochastic-processes/time-series-stationarity",
+      "sha256": "f344d04aead55b620be95485ba3d5762ef1c80b96b7beb5f4900ea206efa7e79",
+      "reviewed_at": "2026-12-11T19:02:45.984266+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对弱平稳总体定义、差分随机游走和实跑分段数值；把有限样本分段均值阈值当确定平稳性判据，误解随机游走非平稳根因。",
+      "checked_claims": [
+        "有限二阶矩、常均值、自协方差仅lag为弱平稳",
+        "IID零均值游走EX_t=0恒定但VarX_t随t增长",
+        "样本分段均值有抽样波动，不能逻辑证明总体平稳",
+        "差分IID游走得白噪声，样本数值与课文吻合"
+      ],
+      "sources": [
+        {
+          "title": "Aditya Mahajan (McGill) — Stochastic processes",
+          "url": "https://adityam.github.io/probability-and-random-signals/stochastic-processes.html",
+          "supports": "已抓取：样本路径、FDD、弱/严平稳、随机游走增量、平稳性的总体定义。"
+        },
+        {
+          "title": "Aditya Mahajan (McGill) — Brownian motion",
+          "url": "https://adityam.github.io/probability-and-random-signals/brownian-motion.html",
+          "supports": "已抓取：布朗运动起点、独立正态增量、连续性、Var=t及Cov=min(s,t)、无普通导数。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "McGill强调平稳是ensemble property，与样本路径统计须区分。随机游走总体均值恒0，不能说必败于均值关；即使样本均值/方差近似相等仍需自协方差条件。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L100 python: ModuleNotFoundError: No module named 'matplotlib'；L161 exercise: 1.0\n1.0\nTrue；L188 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"experiment_output\": {\"white\": [0.02, -0.03, 0.25, 0.249], \"trend\": [1.44, 4.51, 0.787, 0.816], \"walk\": [0.5, 2.54, 0.298, 2.282]}, \"exercise\": [1.5, 5.5, false], \"random_walk_mean\": \"0 for every t; nonstationarity comes from Var(X_t)=t*Var(epsilon)\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 95,
+          "claim": "随机游走始终过不了均值那一关",
+          "reason": "零漂移随机游走总体均值恒0，违反弱平稳的是方差/协方差；某次分段样本均值相近亦完全可能，不能作必然判据。",
+          "suggestion": "改为“样本分段检查只是线索；理论上VarX_t=tσ²导致非平稳”；注明启发阈值可能误报/漏报。"
+        },
+        {
+          "severity": "error",
+          "line": 72,
+          "claim": "三问全过 → 平稳范本",
+          "reason": "只比较一条四点实现的两个样本均值/方差，根本未检任意时刻总体矩及lag协方差，无法裁定过程平稳。",
+          "suggestion": "把裁决改成“样本无明显水平/波动差异，仅示意，不能由此证明平稳”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/90-martingale-intuition.md",
+      "lesson_id": "stochastic-processes/martingale-intuition",
+      "sha256": "db0eba55958cc2d8d19455dcccd467858db97a224c52e022765fa0482b2cbae5",
+      "reviewed_at": "2026-12-12T02:40:15.494944+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，核对鞅/上/下鞅方向、下注条件均值、赌徒练习、有界停止；正式定义漏可积和停止结论混用条件/无条件期望。模拟的倍投实证范围尚待复核。",
+      "checked_claims": [
+        "鞅须适应信息流、E|X_t|<∞、E[X_(t+1)|Ft]=X_t a.s.",
+        "公平下注为可预测且可积时条件均值守恒",
+        "骰子收益均值-1/3，财富为上鞅",
+        "有界停时保证E[X_T]=E[X_0]，非给终局信息后的条件均值等本金"
+      ],
+      "sources": [
+        {
+          "title": "Hao Wu (MIT) — 18.445 Lecture 16: Optional stopping theorem",
+          "url": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/ddeda684b0dd6a1422418c7eca3ce843_MIT18_445S15_lecture16.pdf",
+          "supports": "已下载并读取：鞅需适应且可积，上/下鞅不等号，有界停时E[X_T]=E[X_0]和赌徒破产公式。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "MIT Lecture16明确adapted/integrable，停止定理E[X_T|F_S]=X_S对S≤T。现文没有说条件相对于哪个信息，不可写终局条件期望本金。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L99 python: ModuleNotFoundError: No module named 'matplotlib'；L133 python: ModuleNotFoundError: No module named 'matplotlib'；L176 exercise: 1.0\n下鞅；L196 py: 无打印输出"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"seed7_ten_ends\": [108, 112, 88, 114, 98, 106, 112, 116, 110, 110], \"mean\": 107.4, \"exercise\": [-0.3333, \"上鞅\"], \"bounded_stopping_expectation\": \"E[X_T]=E[X_0]; not E[X_T|F_T]=X_0\"}"
+        },
+        {
+          "kind": "source",
+          "description": "复核并发frontmatter变更：已读取git diff和新课文，确认仅在prereqs新增conditional-expectation；该先修已全文审查且lesson_id存在。",
+          "result": "依赖与第64行条件期望回链一致；正文未改，原有数学问题仍成立；两条问题行号由49/219顺延50/220，新hash和时间按当前文件更新。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 50,
+          "claim": "若对一切 $t$：",
+          "reason": "定义没有E|X_t|<∞及适应信息流条件；重尾变量时条件期望未必存在。此处不能靠等式补出可积性。",
+          "suggestion": "先设过程适应(Ft)，每t可积，再令条件等式a.s.成立。"
+        },
+        {
+          "severity": "error",
+          "line": 220,
+          "claim": "那一刻的资金条件期望仍等于初始本金",
+          "reason": "给终局Ft的条件期望就是X_T；可选停止提供的是无条件E[X_T]=E[X0]，或以初始F0为条件E[X_T|F0]=X0。",
+          "suggestion": "改成“停时T有界且财富过程为可积鞅时，E[X_T]=E[X_0]”；说明下注可预测并保持可积。"
+        }
+      ]
+    },
+    {
+      "file": "docs/37-stochastic-processes/95-garch-volatility.md",
+      "lesson_id": "stochastic-processes/garch-volatility",
+      "sha256": "340315282993ada5d0d417369d8382b196a4227e8302d2758a8fb122422f66a0",
+      "reviewed_at": "2026-12-11T19:02:45.992214+00:00",
+      "status": "needs_correction",
+      "summary": "已读全文，对照arch核对方差递推、例题/练习及窗口输出；把无条件长期方差写作长期条件方差，并暗示实际条件方差路径趋常数。",
+      "checked_claims": [
+        "σ²_t=ω+αε²_(t-1)+βσ²_(t-1)，ε_t=σ_t z_t须标准化",
+        "α+β<1给有限无条件Var ε=ω/(1-α-β)",
+        "多步条件方差预测趋长期均值，实际σ_t²仍随机演化",
+        "例题下一步.13204、长期1；练习输出.132/1.0"
+      ],
+      "sources": [
+        {
+          "title": "Kevin Sheppard — arch 官方文档: ARCH Modeling",
+          "url": "https://arch.readthedocs.io/en/latest/univariate/univariate_volatility_modeling.html",
+          "supports": "已抓取：GARCH(1,1)完整模型ε_t=σ_t e_t、标准化误差与条件方差递推。"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+          "result": "arch官方完整模型把ε与标准化创新相连。取期望方能解无条件方差；单条条件方差不会一般收敛常数。Python输出11个窗口与正文一致，最后窗口未包含。"
+        },
+        {
+          "kind": "code",
+          "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+          "result": "L100 python: 0.026\n0.1095\n0.072\n0.1066\n0.085\n0.1369\n0.1764\n0.1136\n0.0912\n0.0934\n0.3136；L128 exercise: 0.1\n1.0"
+        },
+        {
+          "kind": "calculation",
+          "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+          "result": "{\"exercise\": [0.132, 1.0], \"longrun_omega001_alpha012_beta082\": 0.16666666666666652, \"expected_conditional_variance\": \"E[sigma_t^2] tends to omega/(1-alpha-beta), realized sigma_t^2 remains random\"}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 60,
+          "claim": "长期条件方差为：",
+          "reason": "ω/(1-α-β)是平稳无条件方差(也等Eσ²)，或无限预测期方差的极限；σ_t²本身仍随机，并非“长期条件方差”固定值。",
+          "suggestion": "改为“平稳无条件方差/平均条件方差”；区分多步预测回归与实现路径。"
+        }
+      ]
+    }
+  ]
+}

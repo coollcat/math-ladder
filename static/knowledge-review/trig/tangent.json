@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "trig/tangent",
+  "file": "docs/07-trigonometry/15-tangent.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:07:37.201501+00:00",
+  "summary": "全文已读，正切比值、周期、坡度例题和修正练习1.732已核实；本机缺matplotlib，实验3实际绘图与分支分隔尚待浏览器核验，未判为教材错误。",
+  "checked_claims": [
+    "tanθ=sinθ/cosθ且cosθ≠0",
+    "tan周期π；10%坡水平50米上升5米，12%坡80米上升9.6米",
+    "tan60°=√3≈1.732；数学tan90°无定义与浮点近似不同"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 第5章核心概念",
+      "url": "https://openstax.org/books/precalculus/pages/5-key-concepts",
+      "supports": "正切比值定义"
+    },
+    {
+      "title": "OpenStax Precalculus 第6章核心概念",
+      "url": "https://openstax.org/books/precalculus/pages/6-key-concepts",
+      "supports": "正切周期π"
+    },
+    {
+      "title": "Python 官方 math 文档",
+      "url": "https://docs.python.org/3/library/math.html",
+      "supports": "tan使用弧度"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "07-checks.json修正练习实跑",
+      "result": "round(tan(radians(60)),3)=1.732"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/07-trigonometry-code.json",
+      "result": "L87: 45°: 手算 1.0 | 官方 1.0；L158: 0.32；L102: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n    import matplotlib.pyplot as plt   # 画图工具箱（00 章 20 课登场过）\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'\n"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 104,
+      "claim": "import matplotlib.pyplot as plt",
+      "reason": "本机实跑因缺matplotlib中止，未核实该图的实际分支连线及浏览器效果。",
+      "suggestion": "在带matplotlib的Pyodide环境核验此图；不据此判课文错误。"
+    }
+  ]
+}

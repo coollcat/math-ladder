@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "exponents/fractional-exponent",
+  "file": "docs/03-exponents/30-fractional-exponent.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:27.047045+00:00",
+  "summary": "已读全文，核对分数指数的根式含义及正底数幂律、全部数值代码；正式定义将x=0连同所有有理指数纳入，漏掉负指数和零指数的边界。",
+  "checked_claims": [
+    "正底数x的x^(m/n)=(n次主根x)^m",
+    "9^0.5=3，8^(1/3)=2，16^(3/4)=8，4^1.5=8",
+    "Python64^(1/3)约3.9999999999999996",
+    "0的负有理幂无定义"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Algebra：Radicals and Rational Exponents",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents",
+      "supports": "根指数为正整数，有理指数的根式定义及偶次根实数限制"
+    },
+    {
+      "title": "OpenStax College Algebra：整数指数",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation",
+      "supports": "负幂底数必须非零"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行5个代码块和修正练习，补测0^(-1/2)。",
+      "result": "sqrt对照5行True；平方根自乘有已说明的浮点尾差；16**0.5输出4.0；0**(-0.5)抛ZeroDivisionError，故不在定义域。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 42,
+      "claim": "这样每个分数指数都在实数里连续且唯一。",
+      "reason": "第30行仅设x≥0，m/n未限正数；x=0且m=-1,n=2时0^-1/2无定义，0^0也未按本书约定定义。因此不能称每个分数指数均适用。",
+      "suggestion": "明确n为正整数、m为整数；x>0时允许任意有理指数，x=0仅允许正指数，并说明选择非负主根。"
+    }
+  ]
+}

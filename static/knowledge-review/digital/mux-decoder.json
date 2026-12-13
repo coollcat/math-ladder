@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/mux-decoder",
+  "file": "docs/69-digital-systems/50-mux-decoder.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.358429+00:00",
+  "summary": "已全文读取；MUX/one-hot公式、译码表与练习正确；例题把not S1代成0导致1×0×1=1的算术错误。",
+  "checked_claims": [
+    "4:1 Y=ΣDi mi，恰一最小项有效。",
+    "3→8译码在EN1时out_i=1[s=i]。",
+    "EN拉低恒0仅对应本课AND门控模型，真实器件有效电平/高阻需按手册。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.111, Combinational Logic",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
+      "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑译码8行和MUX练习",
+      "result": "每行一个1；练习索引5输出1，错误只看低2位索引1输出0。"
+    },
+    {
+      "kind": "calculation",
+      "description": "手算S=101",
+      "result": "S1=0故notS1=1；m5=1×1×1=1。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 73,
+      "claim": "2. 第 5 个最小项 $m_5 = S_2 \\bar{S_1} S_0 = 1 \\cdot 0 \\cdot 1 = 1$；",
+      "reason": "not S1应为1；当前连等1×0×1=1不成立。",
+      "suggestion": "改1×1×1=1。"
+    }
+  ]
+}

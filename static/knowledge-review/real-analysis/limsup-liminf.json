@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "real-analysis/limsup-liminf",
+  "file": "docs/19-real-analysis/28-limsup-liminf.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:24.169849+00:00",
+  "summary": "已读全文；有界列的上下极限定义、子列最大最小与充要判据正确，修复练习输出一致；把所有子列都说成收敛，且把limsup=1称为真正上界均错误。绘图未运行。",
+  "checked_claims": [
+    "limsup=lim尾部sup，liminf=lim尾部inf",
+    "有界列收敛当且仅当limsup=liminf",
+    "(−1)^n(1+1/n)上下极限±1，但整列及混合奇偶子列均可发散"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl — Basic Analysis §2.3 Limit superior, limit inferior, and Bolzano–Weierstrass",
+      "url": "https://jirka.org/ra/html/sec_bw.html",
+      "supports": "尾部确界定义、上下极限/子列刻画、收敛判据与B-W二分证明；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "取原数列本身作为下标n_k=k的子列",
+      "result": "奇偶项分别趋−1和1，此子列不收敛；反驳“其他子列必收敛”"
+    },
+    {
+      "kind": "calculation",
+      "description": "检查n=2、a=1",
+      "result": "a₂=1.5>1，因此1不是上界，只是尾部上确界的极限"
+    },
+    {
+      "kind": "code",
+      "description": "练习b_seq[:10]改最后十项",
+      "result": "输出(a)2/0，(b)1.0/1.0；原图依赖缺失未报为课程错"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 80,
+      "claim": "其他子列必收敛到这两个值之一",
+      "reason": "任何子列都可能继续混合奇偶而不收敛；正确的是“所有收敛子列的极限只能为±1”。",
+      "suggestion": "补充“收敛的”限定。"
+    },
+    {
+      "severity": "error",
+      "line": 181,
+      "claim": "橙虚线是上界 1，也就是 limsup",
+      "reason": "a>0时所有偶数项均大于1，故1并非上界；它只描述渐近上极限。",
+      "suggestion": "改为“上极限参考线1；有限尾部的上确界仍高于1”。"
+    }
+  ]
+}

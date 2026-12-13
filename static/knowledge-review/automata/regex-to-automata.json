@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "automata/regex-to-automata",
+  "file": "docs/31-automata/55-regex-to-automata.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:51:45.900950+00:00",
+  "summary": "全文已读；表达式递归、优先级、Kleene等价、Thompson零件拼接与ε-NFA原表均核对；10态12边计数一致，所有Python与故障代码实跑。",
+  "checked_claims": [
+    "空语言不含ε；R*一定含ε；*高于连接高于选择",
+    "a(b|c)*d包括ad但拒绝abc/adb",
+    "ε闭包含自身，符号move后再次闭包"
+  ],
+  "sources": [
+    {
+      "title": "ODU CS390, Nondeterministic Finite Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/nfa/",
+      "supports": "存在接受语义、ε闭包、子集构造与指数状态上界"
+    },
+    {
+      "title": "Cornell CS4120, Automating Lexical Analysis",
+      "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
+      "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行手写匹配及ε-NFA",
+      "result": "ad/abd/acd/abcbd为True，abc/adb为False；故障(ab)*程序True/True/False而目标True/False/True"
+    },
+    {
+      "kind": "calculation",
+      "description": "枚举NFA节点与边",
+      "result": "S,A,L,B,C,B2,C2,E,T,F共10；多目标空边分开计总12"
+    }
+  ],
+  "issues": []
+}

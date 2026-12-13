@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "coding-theory/generator-parity-matrices",
+  "file": "docs/35-coding-theory/45-generator-parity-matrices.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:50:08.778131+00:00",
+  "summary": "已读全文并实算G/H示例与校验子；正式定义漏掉H满行秩，所列条件不足以推出码空间恰为核。",
+  "checked_claims": [
+    "行消息编码mG，校验Hc^T，必要关系GH^T=0",
+    "课文G/H示例满足正交，单错列指纹互异",
+    "要有ker H=C，(n-k)×n的H还须满行秩"
+  ],
+  "sources": [
+    {
+      "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+      "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+      "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+      "result": "CMU§3.1 Exercise3明确full row rank；反例H=0始终满足GH^T=0，却接受全部2^n向量。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+      "result": "L94 python: codeword = [1, 1, 0, 1, 1]\nsyndrome = [0, 0, 0]；L146 exercise: codeword=[1, 1, 1, 0, 0]\nsyndrome=[1, 0, 1]；L182 py: codeword=[1, 1, 1, 0, 0]\nsyndrome=[0, 0, 0]"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 51,
+      "claim": "它的校验矩阵 $H$ 是 $(n-k)\\times n$ 矩阵，满足：",
+      "reason": "与GH^T=0合用仍未要求rank(H)=n-k；如取同形状零矩阵，就不能推出第55行的“恰好”相等。",
+      "suggestion": "补H满行秩rank(H)=n-k，或直接定义ker H=C。"
+    }
+  ]
+}

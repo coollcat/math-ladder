@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/trees-forests",
+  "file": "docs/29-graph-theory/40-trees-forests.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:33.523820+00:00",
+  "summary": "全文已读；树/森林、n−1边、m=n−c判据及删叶归纳一致；运行示例与故意边数误判练习。",
+  "checked_claims": [
+    "有限简单无向树连通无环且m=n−1",
+    "森林m=n−c；不能仅凭m=n−1判树",
+    "度1叶；根树无孩子叶的直观约定"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+      "supports": "简单图、度、握手、路径/通路、连通与树定义"
+    },
+    {
+      "title": "Sedgewick & Wayne, Algorithms 4e §4.3 Minimum Spanning Trees",
+      "url": "https://algs4.cs.princeton.edu/43mst/",
+      "supports": "生成树、MST割性质、Kruskal/Prim、唯一性"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行三棵树边数与分类故障程序",
+      "result": "差值三次均为1；第三故障图m=n−1但c=2含三角，程序误报tree，提示能纠正"
+    }
+  ],
+  "issues": []
+}

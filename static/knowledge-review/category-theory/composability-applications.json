@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "category-theory/composability-applications",
+  "file": "docs/67-category-theory/80-composability-applications.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:45:32.214278+00:00",
+  "summary": "已全文读取；类型/函数与组合、fold示例正确，文中也主动声明类比有限；但仅保持类型合同即保证行为的自然性主张仍错误。",
+  "checked_claims": [
+    "类型匹配保证在指定函数范畴内可复合，不保证替换实现等价。",
+    "函数复合结合律只允许改变括号，不允许任意改内部计算如量化。",
+    "自然性要求交换方形的等式，不能由接口同型自动推出。"
+  ],
+  "sources": [
+    {
+      "title": "Emily Riehl, Category Theory in Context",
+      "url": "https://emilyriehl.github.io/files/context-v1.pdf",
+      "supports": "已下载1471006字节PDF并pdftotext；实际读取定义1.1.1、1.3.1、1.4.1、定理2.2.4、定义3.1.2/3.1.5/3.1.6及5.1.1，核对范畴/函子/自然变换、Yoneda、极限余极限和Monad。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑合同流、fold和练习修复",
+      "result": "probs/True、deep-learning-meets-category/4；练习label/15/True。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "保持同一类型却改变行为的反例",
+      "result": "整数→整数的f(x)=x与f′(x)=x+1，输入输出类型相同，后接恒等时结果不同；不存在仅凭类型得到的自然性交换保证。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 72,
+      "claim": "4. **交叉观察**：换掉中间任何一枚工位实现，只要合同不变，首尾行为依旧稳定——这正是自然性的工程化身；",
+      "reason": "相同输入输出类型只保证能接，不能保证首尾行为稳定或自然性；f=id与f′=加一同型但改变复合结果。",
+      "suggestion": "改为“类型合同不变保证接口仍能接；若要行为等价/自然性还须证明相应交换方形”。"
+    },
+    {
+      "severity": "error",
+      "line": 71,
+      "claim": "3. **ML 视角**：三层工位整体是个大复合函数；因为复合满足结合律，你既可以把它当整块调度，也可以拆成任意两段分别缓存、迁移、量化——工程红利直接由公理背书；",
+      "reason": "结合律保证同一组函数换括号，不保证量化后函数相同；数值量化一般改变计算。",
+      "suggestion": "把缓存/迁移限定为语义保持实现，量化另用误差指标验收，不能由公理直接背书。"
+    }
+  ]
+}

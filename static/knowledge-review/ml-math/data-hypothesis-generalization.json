@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/data-hypothesis-generalization",
+  "file": "docs/45-ml-math/50-data-hypothesis-generalization.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；期望/经验风险及同分布假设正确。实验把无截断高斯当作平方损失样本，实际产生负数，违反损失定义；无偏性也不表示每个种子下平均和极差必单调。",
+  "checked_claims": [
+    "R=E[L]、Rhat样本均值，固定f的无偏性须相对抽样机制",
+    "有限总体无放回均值期望是袋内均值，不自动恰为设定48",
+    "平方损失非负，高斯随机变量支持全实线"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：Cross-validation",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "supports": "训练/验证/测试分工、折内预处理与评估选择偏差"
+    },
+    {
+      "title": "scikit-learn官方用户指南：Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics",
+      "supports": "均值/中位数对应损失，P/R/F1公式与零分母边界"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "按种子2026重建原bag并检查最小值/总体均值。",
+      "result": "min(bag)=-27.13070936818076；总体均值48.27376234801765；因此该袋不是合法单件平方损失表。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第112行；单块限7秒），滑块按默认值。",
+      "result": "n=  4: 平均 47.7 | 落差 55.8\nn= 16: 平均 47.9 | 落差 29.6\nn=100: 平均 48.1 | 落差 8.3"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 118,
+      "claim": "bag = [random.gauss(48, 20) for _ in range(600)]",
+      "reason": "注释声明为平方损失，但非退化正态会产生负值；本种子实际出现-27.13。",
+      "suggestion": "从真实误差平方生成非负袋，或明确这是可正可负统计量并同步改场景/风险叙述。"
+    }
+  ]
+}

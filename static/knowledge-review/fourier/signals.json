@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "fourier/signals",
+  "file": "docs/16-fourier/10-periodic-signals.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:42.236982+00:00",
+  "summary": "已读全文；谐波周期、频率可公度例题和容差判题核对正确；周期函数定义误把最小正周期作为必要条件，排除了常数等周期函数。绘图环境缺matplotlib，另按原文数值部分独立复算。",
+  "checked_claims": [
+    "谐波频率为1/T整数倍；1、2、3Hz合成基周期1秒",
+    "0.5Hz和1.3Hz可公度，基周期10秒",
+    "周期存在与最小正周期存在需区别"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.330 Chapter 6 Fourier analysis",
+      "url": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/dd43d0af438b8b2aa288022b0064c550_MIT18_330S12_Chapter6.pdf",
+      "supports": "已下载PDF并pdftotext成功，读取§6.1正逆变换与平移、§6.2采样和DFT及Parseval；逆变换另要求频谱可积"
+    },
+    {
+      "title": "MIT 18.03 Gibbs’ Phenomenon — Jeremy Orloff",
+      "url": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_gibbs_phenom.pdf",
+      "supports": "已下载PDF并读取正文：奇次谐波截断、峰位π/(2N)、过冲约跳幅9%及正弦积分极限"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "常函数f(t)=1的周期集合",
+      "result": "任意T>0均为周期，没有最小正周期，但它是周期函数且傅里叶级数只有常数项"
+    },
+    {
+      "kind": "code",
+      "description": "原练习改为abs差>1e−9；非绘图数值另算",
+      "result": "修复输出True/False；原始绘图因本机缺包未运行，不作为课程错误"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 48,
+      "claim": "**周期性**：若存在最小正数 $T$ 使得对所有 $t$ 都有",
+      "reason": "周期函数只要求存在正周期；常函数任意T>0均为周期却无最小正周期。",
+      "suggestion": "先定义存在T>0即周期；若最小正周期存在，再称它为基本周期。"
+    }
+  ]
+}

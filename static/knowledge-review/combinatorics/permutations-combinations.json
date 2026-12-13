@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "combinatorics/permutations-combinations",
+  "file": "docs/28-combinatorics/20-permutations-combinations.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:51:53.419863+00:00",
+  "summary": "全文已读；核对P/C/多重集、组长例题、对称与递推；主Python输出210/True一致。圆桌镜像除2缺n≥3边界，n=1、2产生非整数错误。",
+  "checked_claims": [
+    "P(n,k)=n!/(n−k)!与C(n,k)=P/k!（0≤k≤n）",
+    "志愿者两种计数10C(9,3)=4C(10,4)=840",
+    "MISSISSIPPI排列34650；LEVEL排列30"
+  ],
+  "sources": [
+    {
+      "title": "Grassl & Levin, Pascal’s Triangle and Binomial Coefficients",
+      "url": "https://discrete.openmathbooks.org/more/mdm/sec_counting-binom.html",
+      "supports": "组合数、二项式系数、帕斯卡递推与子集解释"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行组合数Python、初始LEVEL练习",
+      "result": "输出210/True；初始LEVEL输出60，按两类重复除去后应为30"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查圆桌镜像商的最小规模",
+      "result": "n=2只有一种座位循环；(n−1)!/2=1/2，不是方案数"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 160,
+      "claim": "若再规定左右镜像也算同一种（手镯问题），还要除以 2。",
+      "reason": "可区分人物的二面体作用在n=1、2不是每个轨道均含两种旋转类，不能统一再除2。",
+      "suggestion": "明确n≥3且所有人物可区分；n=1、2单独说明均为1。"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/gear-train",
+  "file": "docs/71-mechanical-engineering/150-gear-train.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.636036+00:00",
+  "summary": "全文已读；简单惰轮链和行星相对速度公式核对；把简单首末齿数比泛称所有定轴轮系，与自身分级减速方案矛盾；齿轮必须平行或相交也被交错轴齿轮反证。",
+  "checked_claims": [
+    "简单齿轮串惰轮齿数相消，转向由外啮合次数决定",
+    "复合定轴轮系需连乘各主动/从动齿数比",
+    "Willis(ωs-ωc)/(ωr-ωc)=-Zr/Zs",
+    "k=3给1+k=4、1+1/k=1.333、架固定-3"
+  ],
+  "sources": [
+    {
+      "title": "CMU: Gears",
+      "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html",
+      "supports": "普通定轴轮系分简单/复合，惰轮消去仅适用于简单串；相交/平行/交错轴均可用齿轮"
+    },
+    {
+      "title": "KHK: Planetary Gear Mechanism",
+      "url": "https://khkgears.net/new/gear_knowledge/gear_technical_reference/planetary_gear_mechanism.html",
+      "supports": "通过固定太阳轮/内齿圈/行星架改变速比；相对架转换为定轴轮系"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "构造两级复合轮系齿数20:60、20:60",
+      "result": "中间60和20共轴，总比3×3=9而末/首60/20=3；不能套用简单轮系首末比。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=Z = [20, 40]         i = 2.0000 | 输出  50.00 rpm = 5.24 rad/s | 反向\nZ = [20, 40, 30]     i = 1.5000 | 输出  66.67 rpm = 6.98 rad/s | 同向\nZ = [20, 40, 30, 60] i = 3.0000 | 输出  33.33 rpm = 3.49 rad/s | 反向\n行星排 k = 3.000 | 齿圈固定 i = 4.000 → 25.00 rpm | 太阳固定 i = 1.333 → 75.00 rpm | 架固定 i = -3.000（反向）\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=i = 1.333\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 63,
+      "claim": "$$i_{1n} = \\frac{\\omega_{入}}{\\omega_{出}} = \\frac{z_{末}}{z_{首}},\\qquad \\text{转向} = (-1)^{\\text{外啮合次数}}$$",
+      "reason": "定轴轮系包含复合轮系，首末比仅适用于每轴一轮的简单齿轮串。",
+      "suggestion": "限定简单定轴齿轮串，另列复合轮系总比=各级比乘积。"
+    },
+    {
+      "severity": "error",
+      "line": 248,
+      "claim": "齿轮靠齿与齿的啮合传动，准确、紧凑、能承受大扭矩——但它要求两根轴离得近，而且必须严格平行（或严格相交）。",
+      "reason": "CMU教材列明crossed-helical、hypoid及worm gears用于既不平行也不相交的轴。",
+      "suggestion": "限定本课讨论的平行轴圆柱齿轮，或补交错轴齿轮类别。"
+    }
+  ]
+}

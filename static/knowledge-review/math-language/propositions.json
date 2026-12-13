@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "math-language/propositions",
+  "file": "docs/18-math-language/10-propositions-connectives.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:26.768275+00:00",
+  "summary": "已读全文；命题/联结词真值条件、逆命题不等价及真空蕴含与教材一致；所有Python、解答和修复练习实跑吻合。",
+  "checked_claims": [
+    "p⇒q仅在p真q假时假",
+    "∨为包容或，⇔表示两命题同真同假",
+    "逆命题需独立证明，不能由原蕴含直接推出"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin — Discrete Mathematics 4e §1.1 Mathematical Statements",
+      "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-statements.html",
+      "supports": "已抓取正文：命题、包容或、蕴含真值表、谓词、论域与量词"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐行对照Levin真值条件表",
+      "result": "五类联结词条件与测验正确选项一致"
+    },
+    {
+      "kind": "code",
+      "description": "实跑示例、解答与练习改表达式顺序",
+      "result": "示例与修复均False/True/False；初始练习True/False/True"
+    }
+  ],
+  "issues": []
+}

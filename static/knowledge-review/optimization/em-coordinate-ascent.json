@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "optimization/em-coordinate-ascent",
+  "file": "docs/43-optimization/96-em-coordinate-ascent.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+  "summary": "已读全文；混合似然（省略参数无关因子）、责任公式、M步、Jensen下界与单调性已逐项核对，两个程序数值一致。含“最近的峰”及对称初始化必定原地的表述过强，尚待更完整边界复核。",
+  "checked_claims": [
+    "π=1/2使责任中先验相消",
+    "手算责任0.9/0.1给M步0.7/0.3；五数据实际收敛0.7799/0.2201",
+    "坐标上升针对ELBO；E步贴紧，M步提高下界从而似然不降"
+  ],
+  "sources": [
+    {
+      "title": "CMU 10-702, EM Algorithm for MLE, slides 4–8（已下载原文）",
+      "url": "https://cs.cmu.edu/~tom/10-702/em1.pdf",
+      "supports": "E/M步骤与似然单调性，以及收敛点需额外正则条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "移除绘图调用后计算原似然序列。",
+      "result": "6.4133125195e-12→7.2416641903e-12→7.2417262767e-12；末位浮点扰动不作理论反例。"
+    },
+    {
+      "kind": "source",
+      "description": "阅读CMU讲义E/M与单调性证明。",
+      "result": "课文主要推导一致；教材只保证适当条件下极限为驻点，并不保证几何最近峰。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第116行；单块限7秒），滑块按默认值。",
+      "result": "第1轮: A=0.7796 B=0.2204\n第2轮: A=0.7799 B=0.2201\n第3轮: A=0.7799 B=0.2201\n第4轮: A=0.7799 B=0.2201\n第5轮: A=0.7799 B=0.2201\n第6轮: A=0.7799 B=0.2201"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 206,
+      "claim": "它只保证爬到**最近的**一座峰",
+      "reason": "局部收敛吸引域不等于欧氏最近峰，且文中自己允许鞍点；“最近”不是已证明结论。",
+      "suggestion": "改为依赖初始化的驻点/局部解，不声称最近。"
+    }
+  ]
+}

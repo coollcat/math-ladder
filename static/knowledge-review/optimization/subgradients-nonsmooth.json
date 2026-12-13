@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "optimization/subgradients-nonsmooth",
+  "file": "docs/43-optimization/95-subgradients-nonsmooth.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:31:51.209986+00:00",
+  "summary": "已读全文；凸次微分、判零门槛与软阈值推导正确，c=0可按原点分支单独处理。支撑线实验却将原点区间条件无条件推广到可移动切点，及“最优点原地踏步”列为错误策略，需修正。",
+  "checked_claims": [
+    "凸定义下0∈∂f当且仅当全局最小",
+    "|w|+(cw-b)²/2的∂f(0)=[-1-cb,1-cb]",
+    "|x|在非零点次微分为单点，[-1,1]仅适用于原点"
+  ],
+  "sources": [
+    {
+      "title": "Boyd & Vandenberghe, Convex Optimization（已下载原文，核对§3.1、§3.3、§4.2、§5.5、§9、§11.2）",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "supports": "凸性、最优性、对偶及中心路径的原定义和适用条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "用本课允许的x0=2、gg=-0.75计算支撑候选线在x=0的值。",
+      "result": "候选线=2-0.75(0-2)=3.5>|0|，虽gg∈[-1,1]仍不合法。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 129,
+      "claim": "只要滑杆 gg 落在 $[-1,1]$ 区间内，虚线就全程不冒头",
+      "reason": "实验明确允许同时拖x0；条件仅在x0=0成立。上一实验虽说明非零点需g=1，当前操作结论仍绝对化。",
+      "suggestion": "加“保持x0=0时”；非零点分别用sign(x0)。"
+    },
+    {
+      "severity": "warning",
+      "line": 178,
+      "claim": "看似聪明实则原地踏步",
+      "reason": "本例|x|原点已是全局最优，选择零次梯度停止是正确行为，不能以“原地踏步”反驳策略。",
+      "suggestion": "说明非零次梯度不一定给下降方向，选零时应检查最优性。"
+    }
+  ]
+}

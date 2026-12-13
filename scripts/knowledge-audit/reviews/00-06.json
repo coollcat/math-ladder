@@ -1,0 +1,1628 @@
+{
+  "schema_version": 1,
+  "reviewer": "knowledge-00-06",
+  "scope": "00-06",
+  "reviews": [
+    {
+      "file": "docs/00-python-tools/05-console-playground.md",
+      "status": "needs_verification",
+      "summary": "已读全文，核对赋值、range 累加及 1 至 330 的和；源码支持滑块 260ms 防抖与代码变量回填。尚未在浏览器实测快捷键、变量持久化、重置与判题保存，交互说明仍待核验。",
+      "checked_claims": [
+        "range(1, top + 1) 包含 top",
+        "1+…+330=54615",
+        "enhancer.js 的滑块 input 事件在 260ms 后触发重跑，requestSyncFromCode 先运行再回填变量"
+      ],
+      "sources": [
+        {
+          "title": "Python 官方教程：控制流与 range",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "supports": "range 右端不包含；for 累加与函数定义"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "逐段执行本课三个 Python 块，按注释注入默认滑块值；另核对当前 enhancer.js 620—759 行。",
+          "result": "默认累加输出 5050；覆盖 top=200 输出 20100；源码存在 260ms 防抖与同步回填。未运行浏览器端交互。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 117,
+          "claim": "两者配合，代码和组件永远保持一致。",
+          "reason": "源码只回填有限数值并限制在滑块范围内，且存在运行/同步失败路径；尚未验证本课完整浏览器操作。",
+          "suggestion": "限定为示例中的有效参数，并补浏览器实测记录。"
+        }
+      ],
+      "lesson_id": "python-tools/console-playground",
+      "sha256": "c7014d76f60d601962e91669b04149d1095579e832591911b33d17b4a1cbd36d",
+      "reviewed_at": "2026-12-11T18:34:27.007020+00:00"
+    },
+    {
+      "file": "docs/00-python-tools/10-conventions.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对 range、函数、for/while、sum 以及偶数和练习；数值输出一致，但 while 示例对漏写 n 更新的解释错误。浏览器专有输入与显示行为未实测。",
+      "checked_claims": [
+        "add_up_to(100/1000/10000)=5050/500500/50005000",
+        "range(1,101) 含 1 至 100",
+        "偶数 2 至 100 的和为 2550",
+        "while total < target 在 total 达到目标时停止"
+      ],
+      "sources": [
+        {
+          "title": "Python 官方教程：控制流",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "supports": "range、for、def 与 return 语义"
+        },
+        {
+          "title": "Python 官方教程：初步编程",
+          "url": "https://docs.python.org/3/tutorial/introduction.html",
+          "supports": "赋值、while 条件与 print 行为"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑本课示例与偶数求和修正答案；检查 while 循环体在 n 不变时的递推。",
+          "result": "函数与 sum 输出符合正文；修正偶数练习得到 2550。若删掉 n=n+1 而保留 n=1，total 每轮仍加 1，不会停在原地，且对正目标仍会结束。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 96,
+          "claim": "n = n + 1              # 计数器前进一步——忘了这行，total 就永远停在原地",
+          "reason": "上一行 total=total+n 在 n=1 时仍每轮加 1；漏写此行会改变被累加的数列，不会使 total 不变。",
+          "suggestion": "改为：忘记这行会一直加 1，算不到 1+2+… 的累加和。"
+        },
+        {
+          "severity": "warning",
+          "line": 149,
+          "claim": "从 1 开始数到 100 之前停下，共 100 个数。",
+          "reason": "range(1,101) 实际包含 100，在 101 前停止；本句与正确答案及前文矛盾。",
+          "suggestion": "改为从 1 数到 100，在 101 前停止。"
+        }
+      ],
+      "lesson_id": "python-tools/conventions",
+      "sha256": "0d41f0ab9ba28b247ee6bc71e57b47e500db312cff925d4d398beeda0ec698a1",
+      "reviewed_at": "2026-12-11T18:34:27.009168+00:00"
+    },
+    {
+      "file": "docs/00-python-tools/15-modeling-loop.md",
+      "status": "needs_verification",
+      "summary": "已读全文，独立核对套餐分段式、单位、唯一交点 9GB、降价后 8GB 与所有给定费用；核心算例一致。建模流程及连续近似的普遍性表述未获得成功抓取的对应权威原文，暂不标整体核实。",
+      "checked_claims": [
+        "A=30+5 max(x-5,0)，B=50+3 max(x-20,0)，x≥0",
+        "原套餐唯一等费点 x=9；B 月租45时唯一等费点 x=8",
+        "5/15/25GB 的月费分别为 A:30/80/130，B:50/50/65",
+        "费用系数单位为元/GB"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：坐标与图像",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs",
+          "supports": "以输入输出坐标描点并通过代入检查关系式；不作为建模五步普遍性的证据"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑本课默认、练习初始及降价例代码，手动逐段解等费方程。",
+          "result": "默认 usage=9 输出50、50；初始故意错码输出105、50；降价循环在8GB时两者为45；x>20 的候选分别为-7.5与-10，均不在该段。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 34,
+          "claim": "而它恰恰是唯一能抓住错误的环节。",
+          "reason": "回代可以抓计算错误，但提出问题、审查假设和量纲检查等阶段也能发现错误；唯一性的断言缺少支持。",
+          "suggestion": "改为回代是不能省略的重要查错环节。"
+        },
+        {
+          "severity": "warning",
+          "line": 180,
+          "claim": "当\"离散步长\"远小于结论要回答的精度时，用连续量作近似既省事又安全。",
+          "reason": "本例分界点落在格点上可成立；普遍结论还取决于计费取整方式和模型对输入的敏感性，本轮尚未核实这些前提。",
+          "suggestion": "保留本例结论，明确近似是否可用需检查取整规则与误差传播。"
+        }
+      ],
+      "lesson_id": "python-tools/modeling-loop",
+      "sha256": "8c5d2c744e1658a58ff085a51aefcd4cb419d2d5c6a873e2f978ca1d5b3a3ea1",
+      "reviewed_at": "2026-12-11T18:34:27.010059+00:00"
+    },
+    {
+      "file": "docs/00-python-tools/20-matplotlib.md",
+      "status": "needs_verification",
+      "summary": "已读全文，官方文档支持 plot、scatter、标注与自动显示依赖环境；平方列表练习已实算。当前 Python 缺 matplotlib，未验证图形、直方分箱与本站自动捕获，因此待核验。",
+      "checked_claims": [
+        "plot 连接数据点，scatter 绘散点",
+        "1至10累加和55，平方列表[1,4,9,16]",
+        "随机双骰子的和7拥有最多的等可能组合，但有限样本不保证峰值总为7"
+      ],
+      "sources": [
+        {
+          "title": "Matplotlib 官方 Quick start guide",
+          "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+          "supports": "plot/scatter、pyplot 常用接口，show 可由运行环境自动处理"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "尝试运行全部本课 Python 块；独立计算修正练习平方列表。",
+          "result": "7个绘图块因本机缺 matplotlib 返回 ModuleNotFoundError（环境限制，非课文错误）；平方练习修正计算为[1,4,9,16]。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 133,
+          "claim": "7 稳坐峰顶",
+          "reason": "7 是理论众数；n≤2000 的随机样本仍可能由其他和值出现最多。尚未验证该段图形实验。",
+          "suggestion": "改为整体趋近中间高两边低，7 通常最高，有限样本可能例外。"
+        }
+      ],
+      "lesson_id": "python-tools/matplotlib",
+      "sha256": "1851f2dfdcefa1a1407faf1ba3e7432245e9291f87a37e090ca77929df75dbce",
+      "reviewed_at": "2026-12-11T18:34:27.012701+00:00"
+    },
+    {
+      "file": "docs/00-python-tools/30-formula-sheet.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对基础运算、根式、求根公式及幂律边界；幂的幂未给底数/指数条件，在实数范围已有反例。对数、投影和高阶公式的全部前提及 DFT 归一化尚未逐项完成跨章复核。",
+      "checked_claims": [
+        "sqrt 的乘积律需非负条件（原表已列）",
+        "平方差与完全平方公式",
+        "求根公式需要 a≠0",
+        "任意实数底数和实数指数不能无条件使用(a^m)^n=a^(mn)"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Radicals and Rational Exponents",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents",
+          "supports": "主平方根为非负值、偶次根限制及有理指数定义需要适当的实数定义域"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "取 a=-1,m=2,n=1/2，比较幂的幂两侧主实数值。",
+          "result": "左边 sqrt((-1)^2)=1，右边(-1)^(2×1/2)=-1；两个表达式均为实数而不相等。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 51,
+          "claim": "$(a^m)^n=a^{m\\times n}$",
+          "reason": "无底数与指数的限制会包含反例 a=-1,m=2,n=1/2，此时两边分别为1和-1。",
+          "suggestion": "给这一组幂律统一加 a>0（实数指数）等明确条件，另说明整数指数时的更广适用范围。"
+        },
+        {
+          "severity": "warning",
+          "line": 58,
+          "claim": "$\\log_a(xy)=\\log_a x+\\log_a y$",
+          "reason": "本表未声明实对数的底 a>0且a≠1、真数x,y>0；也未全面核实表中微积分、投影及傅里叶公式的适用前提。",
+          "suggestion": "在各主题表前列统一条件，并完成高阶部分交叉复核。"
+        }
+      ],
+      "lesson_id": "python-tools/formula-sheet",
+      "sha256": "5fdd72fd823a0f27bfd6813b923ea6110ad89db3927d95e081424ff84946d082",
+      "reviewed_at": "2026-12-11T18:34:27.013525+00:00"
+    },
+    {
+      "file": "docs/00-python-tools/40-python-index.md",
+      "status": "needs_correction",
+      "summary": "已读全文，按 Python 官方文档和实跑核对 round、pow、abs 等工具；round 的四舍五入描述错误，标准库与第三方分类也混淆。出生课链接的全卷首现顺序未完整核验。",
+      "checked_claims": [
+        "pow(a,n) 与 a**n 对应",
+        "abs 为绝对值",
+        "round 对精确中点采用就近取偶，非通常四舍五入",
+        "random、statistics 属于 Python 标准库"
+      ],
+      "sources": [
+        {
+          "title": "Python 官方 Built-in Functions",
+          "url": "https://docs.python.org/3.12/library/functions.html#round",
+          "supports": "round、pow、abs 等内置函数规则；round 段原文另从 CPython 官方源码抓取并保存"
+        },
+        {
+          "title": "CPython 官方 functions.rst（3.12）",
+          "url": "https://raw.githubusercontent.com/python/cpython/3.12/Doc/library/functions.rst",
+          "supports": "round 在两候选等距时取偶数，以及二进制浮点的舍入限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行 round(2.5)、round(3.5)、round(2.675,2)，并抓取官方 rst 的 round 段。",
+          "result": "结果为2、4、2.67；与普通逢5进1的规则不同。官方原文保存在独立临时目录。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 26,
+          "claim": "四舍五入到指定小数位",
+          "reason": "Python round 采用就近舍入且中点取偶，例如 round(2.5)=2，不是3；浮点表示还会影响十进制边界。",
+          "suggestion": "改为按指定位数就近舍入，中点取偶，并链接本书的浮点说明。"
+        },
+        {
+          "severity": "warning",
+          "line": 59,
+          "claim": "`random` | 生成随机数，模拟\"运气\"的机器",
+          "reason": "它与下一行statistics被列入第三方库，实际上均属标准库；math.floor/ceil也被放在内置函数表中。",
+          "suggestion": "调整分组名称或把标准库与第三方库分开。"
+        }
+      ],
+      "lesson_id": "python-tools/python-index",
+      "sha256": "9fb0bd2f3e1f87fc68931ba68926a28922572003d1e1327eeffc38ea20bcfc2f",
+      "reviewed_at": "2026-12-11T18:34:27.014228+00:00"
+    },
+    {
+      "file": "docs/00-python-tools/50-glossary.md",
+      "status": "needs_correction",
+      "summary": "已读全文，复核算术、函数及 Taylor 术语的关键边界；Taylor 条目把光滑性当作级数逼近保证，不成立。其余涉及概率、声学与微积分的所有术语未逐项完成权威原文核对。",
+      "checked_claims": [
+        "组合不计选出元素的排列顺序",
+        "交换律、分配律与函数唯一输出的基本口径",
+        "光滑函数不必等于自身的 Taylor 级数"
+      ],
+      "sources": [
+        {
+          "title": "Stanford CCRMA：Points of Infinite Flatness",
+          "url": "https://ccrma.stanford.edu/~jos/examples/Points_Infinite_Flatness.html",
+          "supports": "e^(-1/x²)在0处补0后所有阶导数为0，所有Maclaurin截断均为零，不能逼近其非零值"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "对照已抓取的 Stanford 教材中无限平坦函数反例。",
+          "result": "f(0)=0，x≠0时f(x)=e^(-1/x²)；它光滑，0点的任意阶Taylor多项式均为0，但非零x处f(x)>0，次数增加不改善误差。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 133,
+          "claim": "用多项式在某一点附近模仿光滑函数，次数越高模仿得越像",
+          "reason": "光滑并不保证Taylor级数收敛到原函数；Stanford教材给出无限平坦反例，任意阶截断仍是零。",
+          "suggestion": "区分有限阶Taylor近似、余项估计与解析函数的Taylor展开；把次数越高越像改为在余项趋零等条件下成立。"
+        },
+        {
+          "severity": "warning",
+          "line": 100,
+          "claim": "表示变换把面积/体积放大了几倍",
+          "reason": "有向面积/体积的比例为行列式，普通面积/体积比例为其绝对值；当前一句话未交代负号。",
+          "suggestion": "补充绝对值为缩放倍数，符号表示定向变化。"
+        }
+      ],
+      "lesson_id": "python-tools/glossary",
+      "sha256": "632209f5e30308a79e6d3600bf8562f9b6681c570c1cabd19a03177fb8d200ed",
+      "reviewed_at": "2026-12-11T18:34:27.017694+00:00"
+    },
+    {
+      "file": "docs/01-arithmetic/10-addition.md",
+      "status": "verified",
+      "summary": "已读全文，核对自然数加法递归、交换/结合/单位元、十进制进位、例题与奇数和练习。逐步检查选读归纳证明，基本与归纳步成立；未验证绘图外观。",
+      "checked_claims": [
+        "a+0=a，a+(k+1)=(a+k)+1 的自然数递归",
+        "交换律与结合律及零单位元",
+        "47+38=85，98+37=135",
+        "前5/10个奇数和25/100，移位引理归纳推导成立"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Add Whole Numbers",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/1-2-add-whole-numbers",
+          "supports": "加数、和、零单位元、加法交换律与按位进位"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑非绘图示例与修正奇数和答案，并逐等号审查归纳证明。",
+          "result": "随机10000对全部满足交换律；结合例输出1000/1000和100/100；初始练习输出15/55，修正为奇数后25/100。绘图因本机缺包未运行，不作为数学结论证据。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "arithmetic/addition",
+      "sha256": "f9ad862a978a8cbebe994b5ed23115932a25d7bf63fefe29c5f4b47db20529b5",
+      "reviewed_at": "2026-12-11T18:34:27.024709+00:00"
+    },
+    {
+      "file": "docs/01-arithmetic/20-subtract-negative.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对相反数、减法定义、负数方向、连续减法与练习；结果一致。但误区段把单个负因子的公式当作负负得正规则，且随机抽查注释误称能证明处处成立。",
+      "checked_claims": [
+        "a-b=a+(-b)，-(-b)=b",
+        "3-8=-5，-5-(-2)=-3",
+        "10-4-3=3而10-(4-3)=9",
+        "股票收盘22/17/20；a-b=b-a在实数中当且仅当a=b"
+      ],
+      "sources": [
+        {
+          "title": "Python 官方教程：数值与运算",
+          "url": "https://docs.python.org/3/tutorial/introduction.html",
+          "supports": "减法与有符号整数运算的Python语义"
+        },
+        {
+          "title": "OpenStax Prealgebra：Key Concepts 第2章",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+          "supports": "数轴大小关系、加减与等式同加同减性质"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑整数示例与练习答案，逐代入核对符号规则。",
+          "result": "随机抽查10000组相等；4-(-9)和4+9均13；练习修正输出5/-5/8；股票输出22/17/20。a×(-b)=-(ab)正确，但它并未表达两个负因子相乘的结论。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 189,
+          "claim": "它是**两条**规则的简称：$-(-b)=b$（相反数的相反数）和 $a \\times (-b) = -(ab)$（乘法，第 2 章）。",
+          "reason": "第二式表达一个因子取相反数使乘积取相反数，不能作为两个负数相乘为正的规则；应为(-a)(-b)=ab，且这里a,b通常取正数。",
+          "suggestion": "把第二式改成(-a)×(-b)=ab，并明确正数a,b的语境。"
+        },
+        {
+          "severity": "warning",
+          "line": 79,
+          "claim": "一万组都记上了，才说明定义处处成立",
+          "reason": "有限随机样本不能证明对全部整数成立；这里恒等本来来自定义。",
+          "suggestion": "改为抽查与定义一致，普遍性由定义保证。"
+        }
+      ],
+      "lesson_id": "arithmetic/subtract",
+      "sha256": "ebe20827a6de90e574b6aa3a5abc57462ce03989674e48daa3b776b381d725a7",
+      "reviewed_at": "2026-12-11T18:34:27.026710+00:00"
+    },
+    {
+      "file": "docs/01-arithmetic/30-multiplication.md",
+      "status": "verified",
+      "summary": "已读全文，在本课自然数点阵语境核对连加定义、交换结合分配律与矩形拼接证明；所有给定算例与练习一致。绘图和拖拽外观未实测。",
+      "checked_claims": [
+        "a×b在自然数语境为b个a相加",
+        "交换律、结合律、a(b+c)=ab+ac",
+        "7×13=70+21=91；6×15=90",
+        "乘0为0、乘1不变；y=ax的斜率为a"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Key Concepts 第2章",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+          "supports": "乘积/因数记号、自然数乘法的语言与运算规则"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "按点阵分块逐项核算分配律算例，并实跑判题修正答案。",
+          "result": "初始练习print(7*10)输出70；修正print(7*10+7*3)输出91；6*15实算90。矩形分割对正整数成立，负数扩张在后续课程处理。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "arithmetic/multiplication",
+      "sha256": "137d2aca3750b99d46f3f122159690a82b5bcb3aeab256571b26f070a0e6ab88",
+      "reviewed_at": "2026-12-11T18:34:27.027682+00:00"
+    },
+    {
+      "file": "docs/01-arithmetic/40-division.md",
+      "status": "verified",
+      "summary": "已读全文，核对正除数的带余除法定义、余数范围、唯一性证明、分糖及星期循环例题；练习输出符合答案。Python普通除法被称精确仅作入门措辞，浮点精度须沿后章说明理解。",
+      "checked_claims": [
+        "a整数、b正整数时唯一a=bq+r且0≤r<b",
+        "38=6×6+2，24=4×6",
+        "47//5=9、47%5=2",
+        "两个合法余数之差在(-b,b)内，只能是0这个b倍数",
+        "31-10=21为7的倍数，星期相同"
+      ],
+      "sources": [
+        {
+          "title": "Python 官方教程：数值运算",
+          "url": "https://docs.python.org/3/tutorial/introduction.html",
+          "supports": "//、%以及商×除数+余数的关系；/返回浮点数"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行发糖、初始除法和解答块；检查唯一性论证。",
+          "result": "23颗分到[6,6,6,5]总计23；初始47/5输出9.4；解答输出9和2。0≤r_i<b给|r2-r1|<b，唯一性推导无遗漏。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "arithmetic/division",
+      "sha256": "1ced93a795ea37125e982b65eb519b98ee8874f5df0212eac3c968af1b3c73d7",
+      "reviewed_at": "2026-12-11T18:34:27.028397+00:00"
+    },
+    {
+      "file": "docs/01-arithmetic/45-factors-multiples.md",
+      "status": "verified",
+      "summary": "已读全文，在明确正整数范围内核对因数/倍数/整除、公因数和最小公倍数、配对扫描终止理由；例题与全部数值答案一致。网页滑块实际范围未手测。",
+      "checked_claims": [
+        "b整除a意为a=bq",
+        "正整数的因数有限且成对，正倍数无限",
+        "36的9个因数和91；24有8个因数",
+        "12与18最大公因数6、最小公倍数36",
+        "30与45公因数[1,3,5,15]；4和6的公倍数为12倍数"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Key Concepts 第2章",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+          "supports": "因数配对扫描、整除、因数与最小公倍数概念"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行因数、公因数收集器与练习初始及解答代码。",
+          "result": "36因数列表[1,2,3,4,6,9,12,18,36]，个数9、总和91；12/18公因数[1,2,3,6]；练习初始7/12、修正8/24；30/45公因数[1,3,5,15]。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "arithmetic/factors-multiples",
+      "sha256": "7c68cb69bf446794865e6c6e9f4e706f21eb6c2879980cdd1a142c0ba0b77997",
+      "reviewed_at": "2026-12-11T18:34:27.030532+00:00"
+    },
+    {
+      "file": "docs/01-arithmetic/50-precedence.md",
+      "status": "verified",
+      "summary": "已读全文，对照教材运算优先级与Python规则，核对括号、乘除同级左结合、幂右结合及例题/测验。核心答案一致；滑块图像未作浏览器实测。",
+      "checked_claims": [
+        "括号先算，乘除先于加减，同级左结合（幂例外）",
+        "12÷3×2=8",
+        "2+3×4-8÷2=10，(2+3×4-8)÷2=3",
+        "(6+12)÷3×2=12",
+        "a+bx与(a+b)x在a≠0时交于x=1，a=0时重合"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Order of Operations",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+          "supports": "括号、指数、乘除、加减的级别与同级顺序"
+        },
+        {
+          "title": "Python 官方教程：数值运算",
+          "url": "https://docs.python.org/3/tutorial/introduction.html",
+          "supports": "Python表达式分组与算术执行结果"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑对比与判题初始/解答；代数求两图差a(1-x)。",
+          "result": "对比输出14/20/True；判题初始3，解答10。两图差a(1-x)，正a时唯一交点x=1；a=0时全域重合，正文另有说明。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "arithmetic/precedence",
+      "sha256": "da00cff766559ee7600247faccf31507e4fddb251925b966bc29fab6ddc1d88b",
+      "reviewed_at": "2026-12-11T18:34:27.031238+00:00"
+    },
+    {
+      "file": "docs/02-fractions/05-negative-multiply.md",
+      "status": "verified",
+      "summary": "已读全文，核对有符号整数乘除、乘-1为取相反数、零因子和连续乘积的符号；测验及练习数值均一致。归纳观察与严格证明已在选读中区分。",
+      "checked_claims": [
+        "非零同号乘积为正、异号为负，有零因子积为0",
+        "(-a)b=-(ab)，(-a)(-b)=ab",
+        "(-1)n=-n，非零除数的商继承乘法符号",
+        "(-2)^3=-8，(-3)×(-4)=12"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Multiply and Divide Integers",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/3-4-multiply-and-divide-integers",
+          "supports": "有符号乘除、乘-1与整数混合运算"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑符号矩阵、乘积矩阵、默认滑块块以及修正练习。",
+          "result": "负行符号++0--、零行00000、正行--0++；默认2×(-3)=-6；练习修正分别-6/100/24，与@check相符。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "fractions/negative-multiply",
+      "sha256": "a826958ee3e5a952c4b82bd21f64f7694660f777f434122d23259f3147526d9c",
+      "reviewed_at": "2026-12-11T18:34:27.034295+00:00"
+    },
+    {
+      "file": "docs/02-fractions/08-precedence-practice.md",
+      "status": "verified",
+      "summary": "已读全文，逐式核对负数混合运算、括号作用范围、测验及四组练习；给定答案正确。经验性九成措辞没有统计来源，不影响算术结论。",
+      "checked_claims": [
+        "100-3(4-10)=118",
+        "20-8-3=9；-(3-4)=1",
+        "混合练习结果-9/21/23与-32/80",
+        "9-3×2+1添加一对括号可取最大13"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Multiply and Divide Integers",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/3-4-multiply-and-divide-integers",
+          "supports": "有符号整数的优先级和括号混合运算"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑中间变量示例、两个初始练习、解答和提示表达式，并穷查不拆数的一对括号位置。",
+          "result": "中间值-6/-18/118；长练习初始-57/40，修正-32/80；提示长式实算23；可改变运算的括号方案最大13。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "fractions/precedence-practice",
+      "sha256": "55c23909f8405590d6debd9e3e1fcd603e3299d292e96c2b92e799f00d1508bd",
+      "reviewed_at": "2026-12-11T18:34:27.035125+00:00"
+    },
+    {
+      "file": "docs/02-fractions/10-fraction-as-division.md",
+      "status": "verified",
+      "summary": "已读全文，核对分数与除法、非零分母、披萨平分、假分数转带分数及同分子正分数比较；代码与答案一致。",
+      "checked_claims": [
+        "a/b表示a÷b，分母b≠0",
+        "3张披萨四人平分每人3/4，7/2=3+1/2",
+        "3/4>3/5，5/6>5/7（本课正分数）",
+        "a=bq+r推出a/b=q+r/b"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Fractions Key Concepts",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/4-key-concepts",
+          "supports": "分数、假分数与带分数转换、非零分母"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行披萨编号、刻度尺、练习初始与解答。",
+          "result": "每人3块且块号不重不漏；3/4与7/2输出0.75/3.5；初始5/8输出0.625，解答按整数对输出5/8。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "fractions/fraction-as-division",
+      "sha256": "8db4b1a216c2e9280dcbcbee04081a88ab8a4ca832ece87106115f36adc06105",
+      "reviewed_at": "2026-12-11T18:34:27.035822+00:00"
+    },
+    {
+      "file": "docs/02-fractions/15-ratio-proportion.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对比值、交叉乘积、占比、比例尺及匀速例题；数值一致。正比例定义允许负系数，却称同增为必要条件，存在明确反例。",
+      "checked_claims": [
+        "a:b=a/b且b≠0；比相等交叉乘积相等",
+        "16/40=2/5=40%",
+        "正比例y=kx按文中定义k可为负且非零",
+        "1:50000图上3厘米对应150000厘米；75km/h行5小时375km"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Percent and Proportions Key Concepts",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-key-concepts",
+          "supports": "比例定义、交叉相乘与百分比"
+        },
+        {
+          "title": "OpenStax College Algebra：Rates of Change",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/3-3-rates-of-change-and-behavior-of-graphs",
+          "supports": "正负变化率分别对应同向和反向变化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "取文中允许的k=-1，比较x=1与2；另实跑米水比值与交叉乘积练习。",
+          "result": "y=-x的比值恒为-1、过原点，但x从1增到2时y从-1降到-2。米水比值每次1.5；交叉乘积12/12。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 129,
+          "claim": "\"同增\"只是必要条件。",
+          "reason": "本课第40行定义k为非零常数，允许k<0；y=-x符合定义但一增一减，故同增并非必要条件。",
+          "suggestion": "改为对正比例系数k>0时同增是必要非充分条件；一般情形判断固定比值。"
+        }
+      ],
+      "lesson_id": "fractions/ratio-proportion",
+      "sha256": "be78ce8556a7f139031599907289f35a1f3b3ae4edfa3fccc4b9e0ffe9b4b27b",
+      "reviewed_at": "2026-12-11T18:34:27.036448+00:00"
+    },
+    {
+      "file": "docs/02-fractions/20-fraction-arithmetic.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对通分约分、分数四则、面积模型与全部算例；给定非零除数例题正确。正式规则只声明分母非零，遗漏除数分子c≠0，造成0分数也被声称有倒数。",
+      "checked_claims": [
+        "同乘非零数的等值分数性质",
+        "1/2+1/3=5/6；12/18=2/3",
+        "3/4×2/5=3/10；2/3÷4/5=5/6",
+        "5/6-1/3=1/2，水桶例最终8L"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Fractions Key Concepts",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/4-key-concepts",
+          "supports": "分数除法明确要求b≠0、c≠0、d≠0；乘法、加减和约分"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "以精确Fraction运算复算四则例题，检查零除数边界。",
+          "result": "输出5/6、1/2、3/10、5/6，与答案一致。c=0,d=1满足正文已列分母条件，但其倒数1/0与除以0无定义。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 55,
+          "claim": "$\\frac{c}{d}$ 的倒数是 $\\frac{d}{c}$。",
+          "reason": "第47行只声明b,d非零，没有要求c非零；0/d没有倒数，第53行除法规则也因此缺少必要前提。",
+          "suggestion": "为倒数与除法明确加c≠0，并解释0不能作除数。"
+        }
+      ],
+      "lesson_id": "fractions/fraction-arithmetic",
+      "sha256": "592904ec8b216dd035506c047dedf48058db380474d31f9dd43996563fce14a9",
+      "reviewed_at": "2026-12-11T18:34:27.037052+00:00"
+    },
+    {
+      "file": "docs/02-fractions/30-decimals.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对十进制位值、有限/循环分数、round与浮点行为；本课误区段正确提到中点取偶，但前文把它与四舍五入说成逻辑完全相同，且把所有小数都称近似，存在反例。",
+      "checked_claims": [
+        "3.14=3+1/10+4/100，3/8=0.375",
+        "最简有理分数十进制有限需分母仅含2与5",
+        "round(3.6)=4，round(2.71,1)=2.7，round(158,-1)=160",
+        "round中点取偶；二进制float可精确存0.5而不能精确存0.1"
+      ],
+      "sources": [
+        {
+          "title": "Python 官方浮点教程",
+          "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+          "supports": "部分二进制分数可精确表示，多数十进制分数需就近舍入；显示与存储有别"
+        },
+        {
+          "title": "CPython官方round文档原文",
+          "url": "https://raw.githubusercontent.com/python/cpython/3.12/Doc/library/functions.rst",
+          "supports": "round中点取偶和2.675例外"
+        },
+        {
+          "title": "OpenStax Prealgebra：Rational and Irrational Numbers",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/7-1-rational-and-irrational-numbers",
+          "supports": "有理数十进制必终止或最终循环，无理数不循环"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行本课所有代码；补算round(2.5)、0.5与0.1的精确整数比。",
+          "result": "示例输出0.37/0.6/0.375/0.3333333333333333；round块4/3/2.7/160；练习修正4/2.7。round(2.5)=2，(0.5).as_integer_ratio()=(1,2)，0.1对应3602879701896397/36028797018963968。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 89,
+          "claim": "屏幕上的小数永远是近似值",
+          "reason": "0.5、0.375等在二进制浮点中可精确表示；官方文档明确区分多数不可精确的十进制分数与可精确的二进制分数。",
+          "suggestion": "改为本例1/3的输出只是近似值；许多有限小数也不能精确存储。"
+        },
+        {
+          "severity": "warning",
+          "line": 137,
+          "claim": "逻辑一模一样，代码量天差地别。",
+          "reason": "手写分支按逢5进位，round在中点取偶；后文虽说明差异，这里仍造成前后矛盾。",
+          "suggestion": "改为这两个非中点示例结果相同，完整规则见误区三。"
+        }
+      ],
+      "lesson_id": "fractions/decimals",
+      "sha256": "6b34c13a82eeb1b2d961112645f61a1dad6852863dece1d6567b974418aaa6f3",
+      "reviewed_at": "2026-12-11T18:34:27.037826+00:00"
+    },
+    {
+      "file": "docs/02-fractions/40-percent.md",
+      "status": "verified",
+      "summary": "已读全文，核对百分数/千分数定义、互化、同基数与复合折扣、占比互斥补集以及练习答案；数学与代码结果一致。百分号词源与历史解释未作为核验结论，绘图未实测。",
+      "checked_claims": [
+        "p%=p/100；p‰=p/1000",
+        "80的45%=36；240的45%=108",
+        "连涨10%两次累计21%",
+        "320先减25%再返10%为216",
+        "40人其余25%为10人"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Percent and Proportions Key Concepts",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/6-key-concepts",
+          "supports": "百分数定义互化、以原量为基数的增减和折扣计算"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行互化及判题初始/修正代码，使用精确分数复核折扣和补集例题。",
+          "result": "互化0.45/6.0/75.0%，公交108人；初始百分比练习3，修正36；精确复算最终216元与高度近视10人。绘图缺matplotlib未执行。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "fractions/percent",
+      "sha256": "578bb2f53256bef1f3d3ce3ae4839fd7ee782b233065960eb95e06cb90165fdd",
+      "reviewed_at": "2026-12-11T18:34:27.038550+00:00"
+    },
+    {
+      "file": "docs/03-exponents/10-power.md",
+      "status": "verified",
+      "summary": "已读全文，核对正整数指数的连乘定义、同底积、零次幂前提、负底数奇偶性和Python乘方优先级；各算例、判题及纸厚换算一致。历史与天文距离只作近似背景，未作为数学证据。",
+      "checked_claims": [
+        "a^n为n个a相乘；同底积指数相加（本课正整数指数）",
+        "(-2)^2=4、(-2)^3=-8、-2^2=-4",
+        "非零a的a^0=1",
+        "2^10=1024；0.1mm×2^42约439804.65km"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation",
+          "supports": "整数指数规律与非零底数零次幂"
+        },
+        {
+          "title": "Python官方表达式参考：power operator",
+          "url": "https://docs.python.org/3/reference/expressions.html#the-power-operator",
+          "supports": "**与pow及负号的优先级，整数指数的结果类型"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行本课全部6个代码块，另运行累乘器result=1的修正版本。",
+          "result": "手写幂输出1024/81/125；括号示例16/-16；随机同底积10000次成立。初始练习0/1024，修正1024/1024；纸厚439804.65111040004km。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "exponents/power",
+      "sha256": "907a32b53d223617229029b74247b181d913292617a70b115580b30893ef4c27",
+      "reviewed_at": "2026-12-11T18:34:27.044370+00:00"
+    },
+    {
+      "file": "docs/03-exponents/15-negative-exponent.md",
+      "status": "verified",
+      "summary": "已读全文，核对非零底数负整数幂、商指数相减、倒数可逆性、正负底数及零排除；所有算例与实跑一致。描述正值的段落按其2为底例子理解。",
+      "checked_claims": [
+        "a≠0、n正整数时a^-n=1/a^n",
+        "非零底数整数幂相除指数相减",
+        "2^-3=0.125，1/(2^-3)=8",
+        "(-2)^-3=-1/8，0负幂无定义",
+        "0.003=3×10^-3、0.0007=7×10^-4"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation",
+          "supports": "负整数指数定义、非零限制、商法则"
+        },
+        {
+          "title": "Python官方表达式参考",
+          "url": "https://docs.python.org/3/reference/expressions.html#the-power-operator",
+          "supports": "负整数指数转换为浮点，零负幂抛ZeroDivisionError"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行全部7个代码块及练习解答。",
+          "result": "2的幂表8/4/2/1/0.5/0.25/0.125；同底积8.0与8比较True；初始练习8/0.125，解答0.125/8.0；负底数输出-0.125。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "exponents/negative-exponent",
+      "sha256": "23169acfbf8ef4ff95ea2d77ae719f68b89007ca8035e6adbc0fa70d16a284ff",
+      "reviewed_at": "2026-12-11T18:34:27.045309+00:00"
+    },
+    {
+      "file": "docs/03-exponents/20-sqrt.md",
+      "status": "verified",
+      "summary": "已读全文，核对算术平方根非负定义、负被开方数排除、二分区间减半、根号2无理性的反证，以及例题/练习。非绘图代码和数值正确；绘图外观未验证。",
+      "checked_claims": [
+        "sqrt(a)是非负主平方根，a≥0；正数有正负两平方根",
+        "sqrt144=12，sqrt0.25=0.5",
+        "根号不能分配到加法",
+        "二分3轮区间宽1/8，9轮1/512",
+        "最简p/q平方等于2会迫使p,q同时偶，矛盾"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Radicals and Rational Exponents",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents",
+          "supports": "非负主平方根与实数开方定义"
+        },
+        {
+          "title": "Python官方math文档",
+          "url": "https://docs.python.org/3/library/math.html",
+          "supports": "sqrt返回浮点、负输入实数开方报错"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行试数、sqrt、int、二分、练习代码，审查无理性反证。",
+          "result": "试数1.41、平方1.9880999999999998；sqrt输出1.4142135623730951/12.0/0.5；二分3轮[1.375,1.5]。练习初始3，修正12；根号10试数3.16。绘图缺包未执行。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "exponents/sqrt",
+      "sha256": "9c8ddee3f84befe325982d4a97ced6e16ae49e400f9175987e19af1953ad997f",
+      "reviewed_at": "2026-12-11T18:34:27.046180+00:00"
+    },
+    {
+      "file": "docs/03-exponents/30-fractional-exponent.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对分数指数的根式含义及正底数幂律、全部数值代码；正式定义将x=0连同所有有理指数纳入，漏掉负指数和零指数的边界。",
+      "checked_claims": [
+        "正底数x的x^(m/n)=(n次主根x)^m",
+        "9^0.5=3，8^(1/3)=2，16^(3/4)=8，4^1.5=8",
+        "Python64^(1/3)约3.9999999999999996",
+        "0的负有理幂无定义"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Radicals and Rational Exponents",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents",
+          "supports": "根指数为正整数，有理指数的根式定义及偶次根实数限制"
+        },
+        {
+          "title": "OpenStax College Algebra：整数指数",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation",
+          "supports": "负幂底数必须非零"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行5个代码块和修正练习，补测0^(-1/2)。",
+          "result": "sqrt对照5行True；平方根自乘有已说明的浮点尾差；16**0.5输出4.0；0**(-0.5)抛ZeroDivisionError，故不在定义域。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 42,
+          "claim": "这样每个分数指数都在实数里连续且唯一。",
+          "reason": "第30行仅设x≥0，m/n未限正数；x=0且m=-1,n=2时0^-1/2无定义，0^0也未按本书约定定义。因此不能称每个分数指数均适用。",
+          "suggestion": "明确n为正整数、m为整数；x>0时允许任意有理指数，x=0仅允许正指数，并说明选择非负主根。"
+        }
+      ],
+      "lesson_id": "exponents/fractional-exponent",
+      "sha256": "5d9d498929d53af5c0845e0925f21340b2e9d72d8f0e7d421e30f4be7a1afbde",
+      "reviewed_at": "2026-12-11T18:34:27.047045+00:00"
+    },
+    {
+      "file": "docs/03-exponents/35-power-function.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对幂函数和指数函数区别、定点、正半轴单调性及指数比较；有理指数定义域表漏掉负分子的零点排除。4与4.0的显示差异已核对当前判题器，数值比较可接受。",
+      "checked_claims": [
+        "所有实幂在x>0上有意义且过(1,1)",
+        "正指数在正半轴递增，负指数递减",
+        "x>1指数越大值越大；0<x<1反序",
+        "有理指数需先化最简，负指数必须排除0"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Radicals and Rational Exponents",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents",
+          "supports": "最简有理指数与根式、偶分母限制"
+        },
+        {
+          "title": "Python官方power operator",
+          "url": "https://docs.python.org/3/reference/expressions.html#the-power-operator",
+          "supports": "整数正幂结果为int；负底数非整数幂走complex"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "对表中m/n取-1/2和-1/3，代入x=0；实跑练习初始及图表数值。",
+          "result": "表写偶分母x≥0、奇分母R，但0^(-1/2)与0^(-1/3)均无定义。仅修正第一行后练习输出0.25/4；当前enhancer.js 399—454行按数值容差比较，故4与期望4.0可接受。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 61,
+          "claim": "$\\frac{m}{n}$（最简），$n$ 为偶数 | $x^{1/2}$ 这一型 | $x \\ge 0$",
+          "reason": "未设m>0，m<0时x=0必须排除；下一行奇分母写R同样遗漏零点。",
+          "suggestion": "按分子正负细分：m<0时均排除0，偶分母为x>0，奇分母为R\\{0}。"
+        }
+      ],
+      "lesson_id": "exponents/power-function",
+      "sha256": "ff2de42b97cde82ca48e292c54968bf8a02bb15d35c617fe1d810696f37fde98",
+      "reviewed_at": "2026-12-11T18:34:27.048280+00:00"
+    },
+    {
+      "file": "docs/03-exponents/40-log.md",
+      "status": "needs_verification",
+      "summary": "已读全文，核对对数的底/真数条件、反函数恒等式、换底、乘积法则及细胞离散答案30轮10小时；实跑一致。选读把FFT的快速归因于对数压低乘法次数，算法性表述未得到原始算法证据支持，故待核验。",
+      "checked_claims": [
+        "log_bN=x等价b^x=N，b>0且b≠1、N>0",
+        "log2 32=5，log3 81=4，log5(1/25)=-2",
+        "log_b(MN)=log_bM+log_bN（正真数）",
+        "10亿连续阈值约29.897轮，整轮分裂第一次超过为30轮10小时"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Exponential and Logarithmic Key Concepts",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/6-key-concepts",
+          "supports": "对数与指数互逆、换底、对数法则与增长模型"
+        },
+        {
+          "title": "Python官方math文档",
+          "url": "https://docs.python.org/3/library/math.html",
+          "supports": "math.log参数顺序、默认底e及log2/log10"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行本课7个代码块和改正参数顺序后的判题。",
+          "result": "log输出3.3219280948873626/10.0/29.897352853986263；连续模型9.965784284662087小时；整数循环30轮、10.0小时；修正练习int(log(8,2))=3。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 225,
+          "claim": "底层同样是对数在压低乘法次数。",
+          "reason": "FFT复杂度中的log来自递归分治层数，并非使用对数恒等式将乘法改为加法；本轮尚未抓取对应原论文或算法教材段落。",
+          "suggestion": "改为分治将DFT计算量降到NlogN量级，并以算法来源完成核验。"
+        }
+      ],
+      "lesson_id": "exponents/log",
+      "sha256": "a02501f449986739540b1d3059dfdbb11f748f1f1784e296e32cdab5566b1be2",
+      "reviewed_at": "2026-12-11T18:34:27.050456+00:00"
+    },
+    {
+      "file": "docs/03-exponents/45-exp-log-functions.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对指数/对数定义域值域、逆函数对称、复利、半衰期形式与全部数字输出；两处核心图像解释错误：底数小于1时渐近方向相反，指数函数在x=0附近为1而非贴地。",
+      "checked_claims": [
+        "a>0且a≠1时指数/对数互逆且图像关于y=x对称",
+        "指数域R值域正实数，对数反之；底数小于1递减",
+        "8%十年10000变21589.25，连续延拓翻倍9.01年",
+        "(1+1/n)^n样例向e约2.71828增长"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Exponential/Logarithmic Key Concepts",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/6-key-concepts",
+          "supports": "底数两种范围的渐近方向、单调性、反函数与复利模型"
+        },
+        {
+          "title": "OpenStax College Algebra：Inverse Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/3-7-inverse-functions",
+          "supports": "横纵坐标交换对应y=x反射；水平线反射为竖直线"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "代入a=1/2,x=-10和x=0；实跑本课5个Python块。",
+          "result": "(1/2)^(-10)=1024而非趋0；任意正a都有a^0=1。默认21589.25/9.01；三尺8.9/100/1000；练习初始0.11、修正9.01，恒等式6行回到N。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 52,
+          "claim": "x 越来越小（趋向负无穷）时，y 无限贴近 0",
+          "reason": "只对a>1成立；0<a<1时x→负无穷，a^x→正无穷，趋0发生在x→正无穷。第188行重复此错误。",
+          "suggestion": "按a>1与0<a<1分别写左右尾部方向。"
+        },
+        {
+          "severity": "error",
+          "line": 144,
+          "claim": "蓝线在 x=0 附近几乎贴地（渐近线是 x 轴）",
+          "reason": "蓝线为a^x，x→0时趋1，恒过(0,1)，渐近贴地发生在相应无穷远端。",
+          "suggestion": "改为在x=0处经过(0,1)，a>1时向负无穷延伸才趋0。"
+        },
+        {
+          "severity": "error",
+          "line": 186,
+          "claim": "一条横线照镜子还是横线",
+          "reason": "本课镜子为y=x，y=1的镜像为x=1，是竖线，正因其不表示y关于x的函数才无反函数。",
+          "suggestion": "改为横线关于y=x反射成竖线，通不过竖线检验。"
+        }
+      ],
+      "lesson_id": "exponents/exp-log-functions",
+      "sha256": "0f5145e9762cf394f2e77fc21333699e6decccebcfc17fc24997545831ad8715",
+      "reviewed_at": "2026-12-11T18:34:27.051392+00:00"
+    },
+    {
+      "file": "docs/03-exponents/50-sci-notation.md",
+      "status": "needs_verification",
+      "summary": "已读全文，核对正数科学计数法范围、位数/阶码、转换与地月质量算式；代码和练习正确。常数精度、地球质量及费米估算历史的原始来源未全部核实，未标整体通过。",
+      "checked_claims": [
+        "正N=a×10^n且1≤a<10、n整数",
+        "299792458=2.99792458×10^8",
+        "正整数阶码=位数-1",
+        "给定近似地月质量比约81.22449",
+        "阿伏伽德罗常量精确值6.02214076×10^23 mol^-1，课文6.022为近似"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Exponents and Scientific Notation",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation",
+          "supports": "整数指数规律和科学记数法"
+        },
+        {
+          "title": "NIST CODATA：Avogadro constant",
+          "url": "https://physics.nist.gov/cgi-bin/cuu/Value?na",
+          "supports": "阿伏伽德罗常量精确值与mol^-1单位"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行本课5个代码块，修正循环为while N>=10。",
+          "result": "10^k位数=k+1；350000000写成3.5×10^8；练习初始9、修正8；光速转换有已说明浮点尾差；地月给定数比81.22448979591837。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 50,
+          "claim": "得到 602200000000000000000000——阿伏伽德罗常量",
+          "reason": "这是精确常量的4位有效数字近似，且缺mol^-1单位；NIST精确值为6.02214076×10^23 mol^-1。",
+          "suggestion": "写约6.022×10^23 mol^-1，并明确演示仅保留4位有效数字。"
+        },
+        {
+          "severity": "warning",
+          "line": 172,
+          "claim": "实际约百人级——拆到每一步都只保数量级，误差居然只有几倍。",
+          "reason": "实际人数未给统计时点和来源，且估算10^3与百人级可能差约十倍；本轮未核实。",
+          "suggestion": "列示估计年份与人数出处，或将其明确写成演示假设。"
+        }
+      ],
+      "lesson_id": "exponents/sci-notation",
+      "sha256": "6829ef231b04090eb57ee9c90baec5d1d82433ecdf9d4095a7b6d602ed1bc1b4",
+      "reviewed_at": "2026-12-11T18:34:27.052638+00:00"
+    },
+    {
+      "file": "docs/03-exponents/60-three-curves.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对指数最终超过固定多项式的比值思路、2^x与x²交点和1.5^x的整数反超；核心渐近结论成立。但练习把最终增长顺序直接用于当前绘图区间，log2与sqrt次序有明确反例。",
+      "checked_claims": [
+        "正区间2^x与x²在2和4相交，x>4指数领先",
+        "1.5^x与x²在整数x≥2的再次反超为13",
+        "指数每步比例恒定，多项式每步比例趋1",
+        "对数最终慢于正幂，不等于整个区间逐点较小"
+      ],
+      "sources": [
+        {
+          "title": "Illustrative Mathematics：Exponential growth versus polynomial growth",
+          "url": "https://tasks.illustrativemathematics.org/content-standards/tasks/367",
+          "supports": "固定底数大于1的指数最终超过固定多项式，以及比较相邻值比率的论证"
+        },
+        {
+          "title": "Python官方math文档",
+          "url": "https://docs.python.org/3/library/math.html",
+          "supports": "sqrt与log2的数值意义"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "实算绘图区间x=3、4、8、16的函数值，运行非绘图块与1.5反超循环。",
+          "result": "x=8时log2=3>sqrt8≈2.828；x=3时x²=9>2^x=8；x=4、16时log2=sqrt。1.5反超输出13；修正log判题输出100；绘图缺包未执行。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 201,
+          "claim": "$\\log_2 x < \\sqrt{x} < x^2 < 2^x$",
+          "reason": "本段绘图区间1≤x≤10并不满足此严格链：x=8时log2x>sqrtx，x=3时x²>2^x，且x=4有等号。",
+          "suggestion": "明确这是x充分大时的最终次序，并单独说明有限区间的交叉和等号；如x>16可满足该链。"
+        }
+      ],
+      "lesson_id": "exponents/three-curves",
+      "sha256": "4c8d7afeedbef0f124364c985544f52c469900f3e608230086e4a68a549987f4",
+      "reviewed_at": "2026-12-11T18:34:27.053384+00:00"
+    },
+    {
+      "file": "docs/04-algebra/05-sets-logic-language.md",
+      "status": "verified",
+      "summary": "已读全文，核对集合关系/运算、充分必要方向、量词否定及罗素悖论的两支矛盾；例题、测验与集合代码一致。交互真值表未浏览器实测。",
+      "checked_claims": [
+        "交集公共、并集去重、补集相对于全集；元素与子集关系不同",
+        "p⇒q意为p充分、q必要，逆命题未必成立",
+        "非全称等价存在反例，非存在等价全称否定",
+        "社团交集2人、并集4人；x²=1是x=1的必要不充分条件"
+      ],
+      "sources": [
+        {
+          "title": "Sundstrom（GVSU）Quantifiers and Negations",
+          "url": "https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_(Sundstrom)/02%3A_Logical_Reasoning/2.04%3A_Quantifiers_and_Negations",
+          "supports": "量词含义、否定互换与反例判定"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行集合示例，修正练习并手列四种p/q真值组合。",
+          "result": "交集小明/小刚，并集四人、差集小红；初始练习4人，改&后2人。p⇒q仅真/假一行是假；x=-1反驳x²=1⇒x=1。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/sets-logic-language",
+      "sha256": "b8c7d0aca50dc170bb20a766d1c4408a42480ab72f7c19316f15f06b74409c88",
+      "reviewed_at": "2026-12-11T18:54:11.931685+00:00"
+    },
+    {
+      "file": "docs/04-algebra/10-letters.md",
+      "status": "verified",
+      "summary": "已读全文，核对变量代入、省略乘号、连加与乘方区别、线性表达式增量以及例题与练习。历史背景未作为数学依据。",
+      "checked_claims": [
+        "2x与xy表示乘法，求值需按运算次序代入",
+        "x=3,y=5时2x+3y=21",
+        "8+3×12=44；3×6+2×4=26",
+        "2x+3在x每增1时增2，车费多5km增加15元"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Algebra Key Concepts",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+          "supports": "代数运算记号、表达式求值和同类项语言"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行全部5个代码块并改正x/y赋值练习。",
+          "result": "滑块默认值1；批量输出-1/1/3/5/7；初始求值19，修正21；出租车44、购物26。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/letters",
+      "sha256": "6400ed529c4ef2059637f239ec0384f192fa97a665d34288ba585fb072146216",
+      "reviewed_at": "2026-12-11T18:54:11.937680+00:00"
+    },
+    {
+      "file": "docs/04-algebra/12-coordinate-paper.md",
+      "status": "verified",
+      "summary": "已读全文，核对有序数对、描点、折线与实测点区别、平均变化率及练习数据。数学结论成立；动画与绘图外观未验证。",
+      "checked_claims": [
+        "数对先横后纵，交换坐标通常改变点",
+        "实测点间连线是助读示意，不能确定点间真实变化",
+        "8到12点平均增温0.175℃/h，12到16点0.2℃/h",
+        "新表的最高实测点在16点38.6℃"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Rectangular Coordinate Systems and Graphs",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs",
+          "supports": "坐标顺序、原点、按坐标描点"
+        },
+        {
+          "title": "OpenStax College Algebra：Rates of Change",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/3-3-rates-of-change-and-behavior-of-graphs",
+          "supports": "平均变化率为纵差除横差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "复核表格时间间隔、两段斜率及练习值。",
+          "result": "实际表每4小时一测（开头称两小时是文字笔误）；斜率0.7/4=0.175与0.8/4=0.2。练习原输出36.7/20.0，修正t4=37.0后为36.7/37.0；3个绘图块因本机缺包未运行。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/coordinate-paper",
+      "sha256": "6e7e1b92a9e5b587ab5bad2ebb233e5962cc960c0850e7268d864efd6d1e8dce",
+      "reviewed_at": "2026-12-11T18:54:11.938574+00:00"
+    },
+    {
+      "file": "docs/04-algebra/20-combine-expand.md",
+      "status": "verified",
+      "summary": "已读全文，核对项/系数/同类项、分配律与负号展开、全部算例、反证及练习；数值实跑与代数恒等推导一致。",
+      "checked_claims": [
+        "ax+bx=(a+b)x；-(x-y)=-x+y",
+        "5x+2y-3x+y=2x+3y；-2(3x-4)=-6x+8",
+        "(2x+3)+(5x-1)=7x+2",
+        "x+x²不能恒等写成某固定kx²，x=1和2所需k矛盾"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Algebra Key Concepts",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+          "supports": "合并同类项和表达式展开的基础规则"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑4个代码块并核算判题目标。",
+          "result": "10000个整数抽查全成立；默认x=-2时两式均-12；练习初始6，分开系数与常数后7/2；另一练习三组比较True。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/combine-expand",
+      "sha256": "3383a8d9b50ebdba58dd2c3943842f47144df5f659fa6d9aaae1a346e468a3c3",
+      "reviewed_at": "2026-12-11T18:54:11.939403+00:00"
+    },
+    {
+      "file": "docs/04-algebra/25-factoring.md",
+      "status": "verified",
+      "summary": "已读全文，核对分配律逆用、公因式、和积法、平方差/完全平方及整数分解边界；全部给定因式与例题正确。",
+      "checked_claims": [
+        "(x+p)(x+q)=x²+(p+q)x+pq",
+        "x²+7x+12=(x+3)(x+4)；x²-x-6=(x-3)(x+2)",
+        "x²-A²=(x+A)(x-A)，完全平方中间系数±2A",
+        "12x²+18x=6x(2x+3)；x²+4x+5无整数线性分解"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Quadratic Equations",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations",
+          "supports": "因式分解、首项1的和积条件、公因式与平方差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑5个代码块，展开核对所有因式。",
+          "result": "穷举得到(3,4)/(4,3)；练习p=3,q=5的和8；验证三组14/-6/14两侧相等；公因式解答6/[2,3]。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/factoring",
+      "sha256": "1e687410e8794b348f76fb38c6896c10bbb03278e786914f8ec5ba3c97bdd402",
+      "reviewed_at": "2026-12-11T18:54:11.940107+00:00"
+    },
+    {
+      "file": "docs/04-algebra/26-polynomial-division.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对多项式长除、恒等验算与唯一性；算例正确。但除法定理漏掉非零除式，停止理由误写为不允许分数系数。",
+      "checked_claims": [
+        "多项式带余除法需g非零，r=0或deg r<deg g",
+        "(x²+3x+5)=(x+1)(x+2)+3",
+        "x³-4x²+x+6=(x-1)(x²-3x-2)+4",
+        "x³-1=(x-1)(x²+x+1)"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Dividing Polynomials",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/5-4-dividing-polynomials",
+          "supports": "带余除法明确需非零多项式除数，允许余式0与分数系数"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "核对g=0时的定理陈述、x除以2的商，并实跑4块。",
+          "result": "f=1,g=0无法满足通常余式次数条件；x÷2可有合法商x/2，说明分数系数本身不是停止原因。代码输出1 2/3及True；练习修正1/3/2。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 40,
+          "claim": "对多项式 $f(x)$ 除以 $g(x)$，存在唯一的商 $q(x)$ 与余式 $r(x)$",
+          "reason": "没有排除零多项式g=0，零不能作除式；还需明确余式允许为0，零多项式的次数通常不定义。",
+          "suggestion": "设g为非零实系数多项式，存在唯一q,r，r=0或deg r<deg g。"
+        },
+        {
+          "severity": "error",
+          "line": 60,
+          "claim": "再除下去商就要出现\"分数系数\"",
+          "reason": "实系数或有理系数多项式允许分数系数；当余式次数低于除式时继续除首项会引入负整数指数/有理函数，不是普通分数系数。",
+          "suggestion": "改为继续相除将离开多项式范围，出现负指数或分母含x的项。"
+        }
+      ],
+      "lesson_id": "algebra/polynomial-division",
+      "sha256": "20da939c14820ab7cfa69f3f9b6eb3b0716d449861da8ac97fab38c74c2cbc8a",
+      "reviewed_at": "2026-12-11T18:54:11.946693+00:00"
+    },
+    {
+      "file": "docs/04-algebra/27-remainder-theorem.md",
+      "status": "verified",
+      "summary": "已读全文，核对一次除式的余数定理、因式定理及两行证明；全部给定三次分解、余数、根与测验正确。零多项式例外已提示但建议明说。",
+      "checked_claims": [
+        "除以x-a余数为f(a)",
+        "x-a整除f当且仅当f(a)=0",
+        "x³+2x²-13x+10=(x+5)(x-1)(x-2)",
+        "2a³-9a²+7a-11在a=3值-17；x^45-1除x-1余0"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Zeros of Polynomial Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/5-5-zeros-of-polynomial-functions",
+          "supports": "余数定理、因式定理、非零多项式根数的次数约束"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行全部5块并按分配律展开因式。",
+          "result": "整数根[-5,1,2]且三点全0；直接与Horner均-17；判题初始120/120/False，解答120/0/True；45次式余0。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/remainder-theorem",
+      "sha256": "c6b265ab027e1d9baace800ca5dd88334845e553a7a80df3c21669f112cfd1c6",
+      "reviewed_at": "2026-12-11T18:54:11.948682+00:00"
+    },
+    {
+      "file": "docs/04-algebra/30-linear-equation.md",
+      "status": "verified",
+      "summary": "已读全文，核对等式变形、移项、一次方程a≠0时存在唯一解及a=0退化情形；例题、二分与练习正确。图像把过原点比喻成骑在横轴不作整线重合理解。",
+      "checked_claims": [
+        "等式两边同加减保持成立，同除需非零",
+        "ax+b=0且a≠0唯一解-b/a；a=0时全解或无解",
+        "3x-5=7解4；2x+3=11解4",
+        "二分10轮误差小于0.01，车费23对应5km"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax Prealgebra：Algebra Key Concepts",
+          "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+          "supports": "等式同加同减与代入检验解"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行4块、修正猜数练习，并检查存在唯一性证明。",
+          "result": "/与//输出4.0/4；二分mid=3.994140625，误差0.005859375；修正练习4；出租车5。证明用a非零约去，无遗漏。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/linear-equation",
+      "sha256": "68009a5355a6ba2380772e319a3fc10ea4036e4a7a0de4a4e5e93ca5039580aa",
+      "reviewed_at": "2026-12-11T18:54:11.949472+00:00"
+    },
+    {
+      "file": "docs/04-algebra/35-system-of-equations.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对代入/加减消元、共同解及三种解数；算例与练习正确。但把保持方程组交集错误解释成每条直线均不改变。",
+      "checked_claims": [
+        "解必须同时满足两式；交线/平行/重合对应1/0/无穷多解",
+        "3x+2y=19且x+y=7给(5,2)",
+        "可逆行替换保持整个方程组解集，但单独一式可改变",
+        "鸡23兔12；票价18和8"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Systems of Linear Equations Two Variables",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/7-1-systems-of-linear-equations-two-variables",
+          "supports": "代入与加减消元、共同解和三类系统"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "以正文双票系统做R1←R1-2R2，并实跑代码。",
+          "result": "3x+2y=19变为x=5，原斜线变竖线；保留R2后共同交点仍(5,2)。鸡兔输出23/12；票价解答18/8/60。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 88,
+          "claim": "矩阵里的数字被你随意揉捏，但两条直线**在图上一毫米都不挪**——所有合法操作都在\"保持解集\"",
+          "reason": "行加减改变单个方程的直线；只保持两式的共同解。正文自己的R1-2R2将一条斜线变成x=5的竖线即可反驳。",
+          "suggestion": "写为两条变换后的直线仍通过相同的共同解，原始线若保留绘制则应明确仅作参考。"
+        }
+      ],
+      "lesson_id": "algebra/system-of-equations",
+      "sha256": "e993e809320937e3ceba18db6853e6bb1ea0deffd35b3342fa82486f32175c52",
+      "reviewed_at": "2026-12-11T18:54:11.950462+00:00"
+    },
+    {
+      "file": "docs/04-algebra/40-inequality.md",
+      "status": "verified",
+      "summary": "已读全文，核对不等式加减、正乘除不变号与负乘除翻号、解集端点和整数现实约束；例题及证明成立。绘图未实测。",
+      "checked_claims": [
+        "加减同数不变方向，乘除负数方向反转",
+        "3x-5>4解x>3；-2x+1>7解x<-3",
+        "8n+36≤100且n非负整数给0至8",
+        "x>y同加-x-y推出-x<-y"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Linear Inequalities and Absolute Value Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities",
+          "supports": "不等式性质、负乘翻号及区间解集"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行比较代码，修正判题方向，代入区间内外及边界。",
+          "result": "示例True/False/True；练习2*4>7为True；x=-4满足负系数不等式，x=0不满足；n=8恰好100kg、n=9超载。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/inequality",
+      "sha256": "6fb7e7609ebfb9f933a2496bcf59f00b1e0fbe85e2f80a881beb46c93e9809b4",
+      "reviewed_at": "2026-12-11T18:54:11.952496+00:00"
+    },
+    {
+      "file": "docs/04-algebra/42-fraction-expressions.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对分式通分/约分、保留原始禁值及全部算例；核心代数正确。但滑块含k=0时仍称x=a为无穷悬崖，忽略可去间断情形。",
+      "checked_claims": [
+        "分母非零是定义前提，约分须保留原始排除点",
+        "1/(x-1)+1/(x+1)=2x/(x²-1)，x≠±1",
+        "(x²+5x+6)/(x+2)=x+3，x≠-2",
+        "k/(x-a)仅在k≠0时有x=a竖直渐近线"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Dividing Polynomials",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/5-4-dividing-polynomials",
+          "supports": "分式化简与原非零除式限制"
+        },
+        {
+          "title": "OpenStax College Algebra：Inverse Functions",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/3-7-inverse-functions",
+          "supports": "含分母函数的定义域和渐近线依实际函数而定"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "取滑块允许的k=0；执行4个代码块和修正约分练习。",
+          "result": "0/(x-a)在x≠a时恒0，x→a极限0，未冲向无穷。数值通分1.25/1.25比较True；约分默认7.0/7，修正判题True。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 92,
+          "claim": "再拖 $k$：曲线整体抬高压低，但**悬崖的位置纹丝不动**——分母说了算的地方，分子管不着。",
+          "reason": "k滑块允许0；此时函数是去掉x=a一点的零函数，没有竖直渐近线，分子确实改变该间断类型。",
+          "suggestion": "限定k≠0说明竖直渐近线，另演示k=0仅留空点且不发散。"
+        }
+      ],
+      "lesson_id": "algebra/fraction-expressions",
+      "sha256": "845827beaae516b595fa7117cd2c5d8e8a0685ba1678f898f177dec64c48a988",
+      "reviewed_at": "2026-12-11T18:54:11.953772+00:00"
+    },
+    {
+      "file": "docs/04-algebra/50-quadratic-formula.md",
+      "status": "verified",
+      "summary": "已读全文，逐等式核对配方、求根公式、判别式三分、韦达公式及实际宽度选根；所有代码和练习正确。",
+      "checked_claims": [
+        "ax²+bx+c=0需a≠0，配方得到(x+b/2a)²=Δ/(4a²)",
+        "根为(-b±sqrtΔ)/(2a)，实根数量由Δ正零负决定",
+        "菜地根4与-6，现实宽取4m",
+        "两根和-b/a、积c/a"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Quadratic Equations",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations",
+          "supports": "配方、平方根法、求根公式与判别式"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行全部5个代码块，修正判别式练习，审查负a时±分支交换不改变解集。",
+          "result": "根4.0/-6.0，代回均0.0；Δ16/0/-8分类正确；练习初始49、修正1；后续根3.0/2.0，和5积6。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/quadratic-formula",
+      "sha256": "2493674ef834eafa3fbc91b2876e15d30bf2ba078daad358320f7398afd1b6ac",
+      "reviewed_at": "2026-12-11T18:54:11.956313+00:00"
+    },
+    {
+      "file": "docs/04-algebra/55-quadratic-inequality.md",
+      "status": "needs_correction",
+      "summary": "已读全文，核对双根/重根/无根的符号区间、负首项翻号及投篮算例；解集和数值正确。但选读中双根之间两个因式的正负标签写反。",
+      "checked_claims": [
+        "a>0且双根x1<x2时外正内负",
+        "重根时除根点外同a号，无实根时处处同a号",
+        "x²-2x-3<0解(-1,3)，负首项例解(-2,3)",
+        "20t-5t²>3解约(0.15609,3.84391)，时长3.68782s"
+      ],
+      "sources": [
+        {
+          "title": "OpenStax College Algebra：Quadratic Equations",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations",
+          "supports": "因式分解、根与判别式"
+        },
+        {
+          "title": "OpenStax College Algebra：Linear Inequalities",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities",
+          "supports": "乘负数翻号、严格与非严格端点"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "逐因式判正负，执行4块及修正练习，并计算投篮根。",
+          "result": "x1<x<x2时x-x1>0、x-x2<0，乘积负。符号表6/-6/6；练习修正True/False；投篮两根0.1560911085/3.8439088915。"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 213,
+          "claim": "$x_1<x<x_2$：左负右正，$f<0$；",
+          "reason": "按第210行因式顺序(x-x1)(x-x2)，中间区间应左正右负；乘积负的结论仍正确，但解释标签颠倒。",
+          "suggestion": "改为左正右负。"
+        }
+      ],
+      "lesson_id": "algebra/quadratic-inequality",
+      "sha256": "657b1d5e9b5c61848fbe44815e7759ff6c8b164485ac32dcbf87b4546fe304b4",
+      "reviewed_at": "2026-12-11T18:54:11.958697+00:00"
+    },
+    {
+      "file": "docs/04-algebra/57-am-gm.md",
+      "status": "verified",
+      "summary": "已读全文，逐步核对二元非负AM-GM、取等条件、三类最值用法、正数均值链与受限域例题；证明和数值成立。几何半弦的延后证明未实测交互。",
+      "checked_claims": [
+        "a,b≥0时sqrt(ab)≤(a+b)/2，等号当且仅当a=b",
+        "正x的x+1/x最小2；x≥2时最小2.5",
+        "周长24m矩形最大面积36m²；x+y=1正数倒数和最小4",
+        "正数H≤G≤A≤Q，等号均为a=b"
+      ],
+      "sources": [
+        {
+          "title": "Dumas/McCarthy大学教材：Arithmetic-Geometric Inequality",
+          "url": "https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Transition_to_Higher_Mathematics_(Dumas_and_McCarthy)/04%3A_New_Page/4.04%3A_New_Page",
+          "supports": "AM-GM及固定周长矩形最大面积在正方形取得"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行4块并按提示修正两个练习，逐式核查均值链证明。",
+          "result": "默认H3.2/G4/A5/Q5.8310，链True；修正篱笆长6宽6面积36；倒数练习修正4.0/6.25。x≥2的单调性可由差(y-x)(1-1/(xy))>0确认。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/am-gm",
+      "sha256": "9f32a2143d88c9d261dcf0b012c8679e430a8c6acaeddd43ea973dd3762e169a",
+      "reviewed_at": "2026-12-11T18:54:11.959761+00:00"
+    },
+    {
+      "file": "docs/04-algebra/59-cauchy-ineq.md",
+      "status": "verified",
+      "summary": "已读全文，核对二维柯西差额恒等式、包括零向量的取等条件、范围/最值和分式形式；全部例题及实跑正确。n元与积分形式按选读示意核对，不包含交互外观。",
+      "checked_claims": [
+        "(a²+b²)(c²+d²)-(ac+bd)²=(ad-bc)²≥0，取等ad=bc",
+        "零对也取等，成比例简述需零例外",
+        "x²+y²=25时3x+4y最大25于(3,4)",
+        "u,v>0时p²/u+q²/v≥(p+q)²/(u+v)",
+        "1/x+4/(1-x)在(0,1)最小9于x=1/3"
+      ],
+      "sources": [
+        {
+          "title": "De Anza College：Dot and Cross Product",
+          "url": "https://math.libretexts.org/Courses/De_Anza_College/Linear_Algebra%3A_A_First_Course/04%3A_R/4.02%3A_Dot_and_Cross_Product",
+          "supports": "柯西施瓦茨不等式、零向量与线性相关的取等条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "执行4块，修正平方上界与取等判题，并核对全部代数变形。",
+          "result": "256组中最小差0、取等32组，差额恒等式True；默认25-16=9；修正上界25.0/取等25（数值判题接受），修正取等True/False；x=1/3精确值9。"
+        }
+      ],
+      "issues": [],
+      "lesson_id": "algebra/cauchy-ineq",
+      "sha256": "d68cfd865601d53359560041f27d404b88e71bef50dd31698e795020d5099ab3",
+      "reviewed_at": "2026-12-11T18:54:11.960750+00:00"
+    }
+  ]
+}

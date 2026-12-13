@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/expectation",
+  "file": "docs/36-probability-advanced/40-expectation-variance.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.740494+00:00",
+  "summary": "已读全文，核对期望线性、方差/矩、转盘及彩票计算；练习2标准差缩放算错。",
+  "checked_claims": [
+    "转盘E=-3、Var=396",
+    "Var(aX+b)=a²VarX，标准差乘|a|",
+    "彩票期望-2.5；Var(2X+1)=16且标准差4"
+  ],
+  "sources": [
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "MIT§2.4明确标准差为方差平方根；√16=4，非8。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L88 python: 100000 次的平均点数 = 3.5001\n理论期望 E[X]   = 3.5；L105 python: E[X]=3.5, E[X²]=15.1667\n定义版 Var = 2.9167\n捷径版 E[X²]−μ² = 2.9167；L152 exercise: 2.2"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise1\": -2.499999999999999, \"transformed_variance\": 16, \"transformed_standard_deviation\": 4.0}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 167,
+      "claim": "标准差从 2 变 8",
+      "reason": "原方差4对应标准差2；变换后方差16对应标准差4。把方差缩放4倍误用到标准差。",
+      "suggestion": "改成“标准差从2变4”。"
+    }
+  ]
+}

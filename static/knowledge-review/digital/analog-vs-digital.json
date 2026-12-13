@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/analog-vs-digital",
+  "file": "docs/69-digital-systems/10-analog-vs-digital.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.354640+00:00",
+  "summary": "已全文读取；端点包含式均匀量化、误差界及音频字节量正确，代码匹配；“位数每加1数据量精确翻倍”与自己的数据量公式矛盾。",
+  "checked_claims": [
+    "L=2^b，端点含±1时Δ=2/(L−1)，最近量化误差≤Δ/2。",
+    "3bit量化.8得码6、q5/7、误差.085714。",
+    "PCM总比特fs×b×声道×秒，因此b→b+1只乘(b+1)/b。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.111, Combinational Logic",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
+      "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑量化RMS及练习修复",
+      "result": "b1/2/3/4时RMS .4773/.1734/.0790/.0353；练习10584000字节。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "由文中数据公式检查位数增长",
+      "result": "16→17bit数据量1.0625倍，3→4bit为4/3倍，均非2倍。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 63,
+      "claim": "采样率怎么选，第 61 章的奈奎斯特定理已经给了答案：$f_s$ 必须大于信号最高频率的两倍，否则混叠。量化位数怎么选，就是本课要回答的：位数每加 1，电平数翻倍、台阶减半、误差大约减半——但数据量也**精确地**翻倍。",
+      "reason": "数据量正比每样本位数b，增加1bit不翻倍；翻倍的是电平数。",
+      "suggestion": "改“数据量按(b+1)/b增长”；同改125/140行重复断言。"
+    }
+  ]
+}

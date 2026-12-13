@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/random-walk-preview",
+  "file": "docs/29-graph-theory/115-random-walk-preview.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:15:33.536906+00:00",
+  "summary": "全文已读；列随机矩阵约定、度比例平稳分布代入和6000次模拟已核对。直接权威随机游走讲义抓取PDF失败，且须进一步明确样本访问频率与周期链瞬时分布不收敛的差别，保留待核。",
+  "checked_claims": [
+    "P_ij=A_ij/d(j)，每列和1，Pπ=π",
+    "P3的π=(1/4,1/2,1/4)",
+    "P3二周期，访问频率可稳定但P^kp一般振荡"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+      "url": "https://algs4.cs.princeton.edu/42digraph/",
+      "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行seed7路径随机游走",
+      "result": "[0.254,0.5,0.246]与原文实测一致；初始exercise除3得[0.33,0.67,0.33]"
+    },
+    {
+      "kind": "calculation",
+      "description": "直接代入平稳式",
+      "result": "Pπ=(1/4,1/2,1/4)；初态端点时偶数时刻中点概率0、奇数时刻1，瞬时分布不收敛"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 113,
+      "claim": "严谨讨论需要不可约、非周期等条件。",
+      "reason": "应区分平稳分布存在/唯一、单条轨迹频率收敛和瞬时分布收敛；非周期仅是后一类常用条件。",
+      "suggestion": "明确本例是访问频率，P3有周期2；列出进一步要核查的不同收敛定理。"
+    }
+  ]
+}

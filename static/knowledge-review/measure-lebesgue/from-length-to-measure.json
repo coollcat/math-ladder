@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lesson_id": "measure-lebesgue/from-length-to-measure",
+  "file": "docs/25-measure-lebesgue/10-from-length-to-measure.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:41:49.103720+00:00",
+  "summary": "全文审读，在Lebesgue长度归一化的上下文中核对单点/可数集零测、测度公理与有限容斥；实跑重叠练习6、5。一般测度可有原子，课程58行已区分计数/点测度。绘图因本机缺matplotlib未运行。",
+  "checked_claims": [
+    "测度需定义在σ-代数上、取非负扩展实值、空集为0、可数可加；定义域在后课专讲",
+    "长度归一化λ([a,b])=b-a额外给出单点及可数集零测，非一般测度结论",
+    "递减集连续性须初始测度有限，收缩有限区间满足该前提",
+    "有限测度下容斥与重叠长度计算3+3-1=5成立"
+  ],
+  "sources": [
+    {
+      "title": "Princeton MAT425 §2.4，Theorem2.29",
+      "url": "https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf",
+      "supports": "测度、连续性（递减时须µ(A1)<∞）、计数及Dirac测度"
+    },
+    {
+      "title": "John K. Hunter：Measure Theory §§1.4、2.1–2.4",
+      "url": "https://math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf",
+      "supports": "长度测度、可数集零测与一般原子测度区别"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "结合长度归一化上下文核对单点公式",
+      "result": "课程58行已声明区间归一化只属Lebesgue测度；62–64行按此范围理解成立，不能推广到计数/Dirac测度"
+    },
+    {
+      "kind": "code",
+      "description": "按题解修复并执行区间并集练习",
+      "result": "实跑输出6、5，与@check一致；绘图区间账本因ModuleNotFoundError:matplotlib未执行"
+    }
+  ],
+  "issues": []
+}

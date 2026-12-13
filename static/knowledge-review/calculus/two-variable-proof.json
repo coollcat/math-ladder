@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "lesson_id": "calculus/two-variable-proof",
+  "file": "docs/13-derivatives/60-two-variable-proof.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:25:59.730038+00:00",
+  "summary": "全文逐式核对对称构造、比值换元、两次导数判号、根和与根积证明及对数均值不等式；数学主结论正确，交互说明把a增大时两根靠拢写成分开，参数方向反了。",
+  "checked_claims": [
+    "xe^(−x)在x1峰值1/e；0<m<1/e有两正根分居1两侧",
+    "F(x)=f(2−x)−f(x)在(0,1)导数负、F1=0，故根和>2",
+    "t=x2/x1>1需两根为正；(1+t)ln t−2(t−1)>0由h″=(t−1)/t²证明",
+    "lnx−ax两零点0<a<1/e的根积>e²",
+    "正异数对数平均严格介于几何平均与算术平均"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus 1 第4章核心概念",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-key-concepts",
+      "supports": "单调性和极值判据支持两条构造证明"
+    },
+    {
+      "title": "OpenStax Calculus 1 第3章核心公式",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-equations",
+      "supports": "exp与ln求导"
+    },
+    {
+      "title": "NIST DLMF §4.13 Lambert W-Function",
+      "url": "https://dlmf.nist.gov/4.13",
+      "supports": "We^W=z的两实分支支持0<m<1/e的两根结构"
+    },
+    {
+      "title": "Wolfram MathWorld：Arithmetic-Logarithmic-Geometric Mean Inequality",
+      "url": "https://mathworld.wolfram.com/Arithmetic-Logarithmic-GeometricMeanInequality.html",
+      "supports": "几何均值<对数均值<算术均值及正数条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "13-checks.json二分复算与全部修正判题",
+      "result": "m.2根.2591711和2.5426414，和2.80181246；a.3根1.63134076和5.93779008，积9.68655896；F四点.1937/.1049/.0314/.0002"
+    },
+    {
+      "kind": "counterexample",
+      "description": "13-checks.json检验a变化方向与负根比值",
+      "result": "a从.05到.35时零点差从88.94099降到1.80880，是靠拢；x1=−2<x2=−1时比值.5而非>1"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/13-derivatives-code.json",
+      "result": "L156: m = 0.2: x1 = 0.2592, x2 = 2.5426\nx1 + x2 = 2.8018  >  2 ?  True；L215: x=0.1: F = -0.1937\nx=0.26: F = -0.1049\nx=0.5: F = -0.0314\nx=0.9: F = -0.0002；L239: x=0.1: F = 0.1937\nx=0.26: F = 0.1049\nx=0.5: F = 0.0314\nx=0.9: F = 0.0002"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 152,
+      "claim": "零点越分越开",
+      "reason": "在0<a<1/e时，a增加使小根向右、大根向左，趋1/e两根在e合并；原文正好反向。",
+      "suggestion": "改为零点越靠越近，乘积从较大值降向e²。"
+    },
+    {
+      "severity": "error",
+      "line": 52,
+      "claim": "约定 $x_1 < x_2$ 才保证 $t > 1$",
+      "reason": "仅大小次序不够；第44行还允许同号负根，此时比值<1。所有实际例题均正根，但通用表需补正性。",
+      "suggestion": "写0<x1<x2才推出t>1；同为负时另设变量或分情况。"
+    }
+  ]
+}

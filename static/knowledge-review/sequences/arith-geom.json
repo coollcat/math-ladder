@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sequences/arith-geom",
+  "file": "docs/08-sequences/10-arith-geom.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:12:05.211308+00:00",
+  "summary": "已全文核对等差/等比定义、非零前提、n−1下标、细胞与对折例题；交叉项数实算吻合。绘图示例因缺matplotlib未完成，纸厚超过珠峰的断言也缺纸厚前提，列待核验。",
+  "checked_claims": [
+    "等差a_n=a1+(n−1)d，等比a_n=a1*r^(n−1)",
+    "比值定义要求a1≠0、r≠0；r=1求和另算",
+    "8小时16轮分裂=65536，20次对折=1048576",
+    "默认增长在第8项反超，r=1.05在第112项反超"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 2e 第11章公式",
+      "url": "https://openstax.org/books/precalculus-2e/pages/11-key-equations",
+      "supports": "等差等比通项与求和"
+    },
+    {
+      "title": "OpenStax Precalculus 第11章核心概念",
+      "url": "https://openstax.org/books/precalculus/pages/11-key-concepts",
+      "supports": "数列的递推和显示定义"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "08-checks.json：重新计算默认增长和修正练习",
+      "result": "第20项分别39、2216.84；修正座位题输出210；首次反超为8和112"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/08-sequences-code.json",
+      "result": "L137: 212；L87: Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n    import matplotlib.pyplot as plt  # 画图库\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'\n"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 88,
+      "claim": "import matplotlib.pyplot as plt",
+      "reason": "本机缺包未绘图；已另算数值，不把环境问题计为课文错误。",
+      "suggestion": "在Pyodide中补验绘图。"
+    },
+    {
+      "severity": "warning",
+      "line": 153,
+      "claim": "对折 27 次厚度就超过珠峰",
+      "reason": "需要初始纸厚，全文本课未给；未抓取足够资料核验该经验量级。",
+      "suggestion": "给出初始厚度及珠峰高度来源后复核。"
+    }
+  ]
+}

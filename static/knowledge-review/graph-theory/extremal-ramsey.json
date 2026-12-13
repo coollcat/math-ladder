@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/extremal-ramsey",
+  "file": "docs/29-graph-theory/128-extremal-ramsey.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:15:33.539284+00:00",
+  "summary": "全文已读；Mantel/Turán表达式、R33上下界证明和32768着色程序均核对；原论文已把R55上界从48降到46，课文“精确值在43与48、空5格”已过时。Turán全面定理未取得直接正文来源，公式仅由部大小直接计算核验。",
+  "checked_claims": [
+    "ex(5,K3)=6；R(3,3)=6的C5构造与三邻点分色证明",
+    "n=qr+s时完全r部边数=(1−1/r)n²/2−s(r−s)/(2r)",
+    "R55目前直接核得43≤R55≤46；精确值未定"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin, Coloring",
+      "url": "https://discrete.openmathbooks.org/dmoi4/sec_coloring.html",
+      "supports": "顶点正常着色、奇环、团下界、四色及贪心上界"
+    },
+    {
+      "title": "Angeltveit & McKay, R(5,5)≤46, arXiv:2409.15709v2",
+      "url": "https://arxiv.org/html/2409.15709",
+      "supports": "原论文定理1.1证明上界46；引言给下界43及R(4,5)=25"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行5点全子图与K6全二着色穷举",
+      "result": "最大无三角边数6；K6无单色三角着色0；K5五边形双色三角0；故障Turan练习2/3/4"
+    },
+    {
+      "kind": "calculation",
+      "description": "直接从r个部大小计算边数",
+      "result": "s部q+1，其余q；(n²−[s(q+1)²+(r−s)q²])/2整理成正文精确式"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 233,
+      "claim": "$R(5,5)$ 的精确值在 43 与 48 之间，上下界之间空了 5 格，几十年没人填上",
+      "reason": "Angeltveit–McKay原论文定理1.1已证明≤46，课文把48当当前上界并描述几十年无进展错误。",
+      "suggestion": "更新为已知43≤R(5,5)≤46，并引用arXiv:2409.15709；避免无日期的当前纪录断言。"
+    },
+    {
+      "severity": "warning",
+      "line": 37,
+      "claim": "想躲开三角形，\"均匀地分两拨\"是最省边的策略。",
+      "reason": "此处求的是允许无三角形时尽量多边，“最省边”把优化方向写反。",
+      "suggestion": "改成“保持无三角形时最能多连边的策略”。"
+    }
+  ]
+}

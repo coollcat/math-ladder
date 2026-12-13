@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numerical-analysis/interpolation",
+  "file": "docs/44-numerical-analysis/40-interpolation.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+  "summary": "已读全文；Lagrange公式、不同节点唯一性与增点三次多项式全部核对，程序输出一致。Runge药方把Chebyshev节点聚集方向写反。",
+  "checked_claims": [
+    "不同n+1节点唯一确定≤n次多项式",
+    "原三点P=x²+1；加(3,11)后P=x²+1+x(x-1)(x-2)/6，P(0.5)=21/16",
+    "Chebyshev节点应靠近两端更密"
+  ],
+  "sources": [
+    {
+      "title": "Fundamentals of Numerical Computation, Stability of polynomial interpolation",
+      "url": "https://fncbook.com/stability-1/",
+      "supports": "Runge现象以及Chebyshev节点在端点聚集"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "用有理数核对增点多项式和半点。",
+      "result": "展开为x³/6+x²/2+x/3+1，四点均命中；半点21/16=1.3125。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第102行；单块限7秒），滑块按默认值。",
+      "result": "1.0\n5.0\n1.25\n3.25"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 228,
+      "claim": "切比雪夫节点（往中间挤）",
+      "reason": "权威教材给t_k=-cos(kπ/n)，节点在两端聚集，用来缓解端部误差；文中方向相反。",
+      "suggestion": "改为“往两端聚集”，给余弦节点公式或示意。"
+    }
+  ]
+}

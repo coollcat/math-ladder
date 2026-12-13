@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "lesson_id": "trig/radian",
+  "file": "docs/07-trigonometry/20-radian.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:07:37.203930+00:00",
+  "summary": "全文核对弧度定义、换算、弧长和练习输出均正确；选读把Tau Manifesto归给两人共同发起，原文作者与2001年前作需区分。",
+  "checked_claims": [
+    "θ=s/r，π rad=180°，τ=2π",
+    "90度取整为2；25分钟的转角5π/6≈2.618",
+    "math.tau官方定义与加入版本说明"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 第5章核心概念",
+      "url": "https://openstax.org/books/precalculus/pages/5-key-concepts",
+      "supports": "度弧换算与弧长"
+    },
+    {
+      "title": "Python 官方 math 文档",
+      "url": "https://docs.python.org/3/library/math.html",
+      "supports": "tau=2π与radians"
+    },
+    {
+      "title": "Michael Hartl, The Tau Manifesto 原文及参考文献",
+      "url": "https://www.tauday.com/tau-manifesto",
+      "supports": "宣言署名Michael Hartl、2010发表；引用Palais 2001年的Pi Is Wrong"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "07-checks.json实跑换算",
+      "result": "90度换弧度取整=2，25/60*τ保留三位=2.618"
+    },
+    {
+      "kind": "source",
+      "description": "读取宣言署名、首次发布日期与参考文献[1]",
+      "result": "作者Michael Hartl；2010-06-28推出；Palais论文为2001年"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/07-trigonometry-code.json",
+      "result": "L89: 6.283185307179586\n3.141592653589793\n0° = 0.0 rad\n30° = 0.5236 rad\n45° = 0.7854 rad\n60° = 1.0472 rad\n90° = 1.5708 rad\n180° = 3.1416 rad\n360° = 6.2832 rad；L106: 60° = 1.0472 rad\n半径 1 时，弧长 ≈ 1.0472；L157: 5157"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 192,
+      "claim": "2010 年前后，数学家 Bob Palais 与 Michael Hartl 发起了著名的 \"Tau Manifesto\"",
+      "reason": "宣言原文署名仅Michael Hartl，并明确基于Bob Palais 2001年的文章；此句混合作者、先驱与年份，Hartl自述为物理学家。",
+      "suggestion": "改为Palais于2001年倡议改用2π，Hartl于2010年发表The Tau Manifesto。"
+    }
+  ]
+}

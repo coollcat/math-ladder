@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/adsr-shaper",
+  "file": "docs/73-audio-acoustics/70-adsr-shaper.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；ADSR参数与弦乐例题/六个输出已实跑。S=0时把调度总长度当实际可闻时长，使钢琴练习1.955s与本课公式矛盾。",
+  "checked_claims": [
+    "A/D/R为时间，S为振幅电平",
+    "线性弦乐模型t=1.6s包络.4",
+    "S=0时衰减结束后延音及释放包络均为0"
+  ],
+  "sources": [
+    {
+      "title": "Sound On Sound Synth Secrets: Envelopes, Gates & Triggers",
+      "url": "https://www.soundonsound.com/techniques/envelopes-gates-triggers",
+      "supports": "ADSR包络A/D/R是时间、S是持续电平；gate控制松键时刻，早松键与重触发必须考虑"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑envelope与修正练习求和",
+      "result": "弦乐输出.14/.5/.9/.8/.4/0；求和1.955但这只是调度区间长度"
+    },
+    {
+      "kind": "counterexample",
+      "description": "将钢琴S=0代本课分段式",
+      "result": "A+D=1.405s后e(t)=0，hold和R没有声音；t=1.5s也为0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 145,
+      "claim": "**练习 1**：钢琴预设 $A=0.005$，$D=1.4$，$S=0$，$T_{hold}=0.2$，$R=0.35$。敲一下琴键，这个音从响到完全消失一共多久？输出应为 `1.955`。",
+      "reason": "按课文自己的S=0分段模型，A+D=1.405s已经归零，后续hold和R无可闻信号，不能计作响到消失时长。",
+      "suggestion": "若题目要调度总时长则明确命名；若问消失时刻应为1.405s；另说明松键可早于衰减结束。"
+    }
+  ]
+}

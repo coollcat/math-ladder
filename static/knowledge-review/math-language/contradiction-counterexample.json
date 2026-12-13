@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "math-language/contradiction-counterexample",
+  "file": "docs/18-math-language/50-contradiction-counterexample.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:26.775349+00:00",
+  "summary": "已读全文；反例否定全称、经典逻辑反证结构与√2既约分数矛盾证明正确；练习标签仅作为结构模拟，正文明确不等同数学推理。",
+  "checked_claims": [
+    "2是素数且偶数，否定所有素数奇",
+    "√2=p/q既约推出p,q均偶，与既约矛盾",
+    "反证从¬C推矛盾后得C，区别于构造一个反例"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin — Discrete Mathematics 3e §3.2 Proofs",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_logic-proofs.html",
+      "supports": "已抓取直接、逆否、反证、反例和分情况证明说明及整数奇偶例题"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐项核对Levin反证/反例说明与√2式推导",
+      "result": "使用偶平方反推偶和既约前提，逻辑闭合"
+    },
+    {
+      "kind": "code",
+      "description": "运行反例搜索、完整解答及提示修复",
+      "result": "修复counterexample/no counterexample/contradiction"
+    }
+  ],
+  "issues": []
+}

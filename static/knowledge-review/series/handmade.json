@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "series/handmade",
+  "file": "docs/15-series-taylor/40-handmade-sincosexp.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:56:21.759891+00:00",
+  "summary": "已读全文；递推因子、四组普通输入和cos练习修复实跑一致；阈值并不自动给exp绝对误差保证，固定循环与浮点相消使大参数实现确实失灵，不能仅用级数处处收敛否认。",
+  "checked_claims": [
+    "sin、cos、exp相邻项递推因子正确",
+    "数学级数收敛不保证固定项数浮点计算稳定",
+    "绝对截断误差应由尾和/余项界控制，不能只检测单项"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 2 — 6.3 Taylor and Maclaurin Series",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+      "supports": "泰勒余项上界含全区间导数上界M"
+    },
+    {
+      "title": "OpenStax Calculus Volume 2 — 5.6 Ratio and Root Tests",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests",
+      "supports": "比值小于1可用几何尾界；与每项阈值、有限计算精度是不同条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑所有常规例题及cos练习改负号",
+      "result": "0.47942554；12组误差约5.1e−13至4.7e−11；修复练习0.5"
+    },
+    {
+      "kind": "counterexample",
+      "description": "从当前课文提取原始my_sin/my_cos/my_exp，boundary15.py测试40、100、−20",
+      "result": "详见boundary15.py的实际终端输出；固定循环大参数不能保证精度，数学收敛不足以保证该实现"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 159,
+      "claim": "**误区三**：\"你以为 $x$ 很大时手搓版会失灵。\" 其实 $\\sin/\\cos/e^x$ 的泰勒级数对一切实数收敛",
+      "reason": "此处用数学无限级数收敛否认有限循环浮点实现失灵；本课代码没有实际做归约，项数上限和大数相消都会导致显著错误。",
+      "suggestion": "承认当前教学实现只适合小参数；实际加入归约、数值稳定性处理和未达阈值标志，再讨论大参数。"
+    },
+    {
+      "severity": "error",
+      "line": 25,
+      "claim": "剩下的\"没加的部分\"叫截断误差，被我们主动控制在阈值以内",
+      "reason": "对exp正项尾和，仅首个漏项<ε不意味着全部尾和<ε；应再估后续比值或直接算拉格朗日界，浮点误差还须另计。",
+      "suggestion": "对进入单调区的交错sin/cos可用交错余项界；对exp用尾和≤首漏项/(1−q)，并独立说明浮点误差。"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/heat-transfer",
+  "file": "docs/71-mechanical-engineering/58-heat-transfer.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.624798+00:00",
+  "summary": "全文已读；三机制公式、热阻/指数冷却与辐射算术复现；把室内外空气温差直接当玻璃表面温差夸大窗口损失，常温辐射可忽略的普遍说法被教材人体例反证。",
+  "checked_claims": [
+    "q=-kAdT/dx，qconv=hAΔT",
+    "Rcond=L/kA、Rconv=1/hA",
+    "εσA(T⁴-Tsur⁴)使用开尔文",
+    "所给纯导热壁模型1.675K/W与11.94W"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics: Mechanisms of Heat Transfer",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer",
+      "supports": "导热-对流-辐射、导热热阻串联、εσAT^4与环境净辐射；常温人体例净辐射99W不可忽略"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "给玻璃补示例空气膜热阻h_in=h_out=10W/m²K",
+      "result": "R=1/(10*2)+.006/(.8*2)+1/(10*2)=.10375K/W，q=240.96W，非6667W；6667只适用于两玻璃表面维持20/-5°C。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=总热阻 1.6750 K/W，热流 11.94 W\n  第1层（厚 2 mm, k=0.8）：R=0.0250（占 1.5%）  20.00°C → 19.70°C\n  第2层（厚 24 mm, k=0.6）：R=0.4000（占 23.9%）  19.70°C → 14.93°C\n  第3层（厚 5 mm, k=0.04）：R=1.2500（占 74.6%）  14.93°C → 0.00°C\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=时间常数 τ = 1435.20 s\n   t (s)    T (°C)         理论值\n      20    197.58      197.58\n      40    195.19      195.19\n      60    192.83      192.83\n      80    190.51      190.51\n     100    188.22      188.22\n     120    185.96      185.96\n     140    183.73      183.74\n     160    181.54      181.54\n     180    179.37      179.37\n     200    177.23      177.24\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块2；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=     温度 °C      温度 K        辐射功率 W\n        27     300.1         414.2\n       127     400.1        1308.3\n       327     600.1        6620.1\n       727    1000.1       51060.6\n       927    1200.2      105868.7\n注意 927°C 与 27°C 的比值 —— 温度涨 4 倍，辐射涨约 256 倍\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块3；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=0.09\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块4；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=  第1层：L=3 mm, k=0.8, R=0.0019 K/W\n  第2层：L=12 mm, k=0.026, R=0.2308 K/W\n  第3层：L=3 mm, k=0.8, R=0.0019 K/W\n总热阻 0.2345 K/W，热流 106.60 W\n对比单层 6666.67 W，降幅 98.40%\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 95,
+      "claim": "**单层玻璃损失 6.7 kW**——这就是双层玻璃存在的理由（中间夹一层空气，$k$ 从 0.8 掉到 0.026）。",
+      "reason": "题设室内/室外空气温度不能直接作为玻璃两侧表面温度；遗漏膜热阻却将纯导热值断言真实窗损失。",
+      "suggestion": "明确例题为规定表面温度的纯导热理想模型；真实单/双层窗均补对流/辐射热阻再比较。"
+    },
+    {
+      "severity": "error",
+      "line": 214,
+      "claim": "所有有温度的物体**都在**辐射，包括你自己（红外热像仪就是这么看你的）。只是辐射功率 $\\propto T^4$，低温时小到可忽略——**\"可忽略\"不等于\"不发生\"**。",
+      "reason": "教材常温人体与室内净辐射约99W，占人体热量显著部分；能否忽略还依赖发射率与对流条件。",
+      "suggestion": "改为比较hrad=εσ(T+Tsur)(T²+Tsur²)与h，按场景判断。"
+    },
+    {
+      "severity": "error",
+      "line": 152,
+      "claim": "    print(f\"  第{i+1}层（厚 {L*100:.0f} mm, k={k}）：R={R:.4f}（占 {share:.1f}%）\"",
+      "reason": "L单位m转mm应乘1000，代码乘100实际把20/240/50mm打印成2/24/5mm。",
+      "suggestion": "将L*100改L*1000。"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "lesson_id": "generative/diffusion-denoising",
+  "file": "docs/49-generative-models/40-diffusion-denoising.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:57:09.612092+00:00",
+  "summary": "全文核对DDPM前向系数、均值方差、三步数值与判题；选读把score加负号并把采样描述成沿密度下坡，训练噪声也混淆单步噪声与累计噪声。",
+  "checked_claims": [
+    "x_t=√(1-β)x_{t-1}+√βε_t；独立噪声使单位方差保持",
+    "三步为7.905694、7.183772、7.131353；衰减半幅23步",
+    "DDPM常规ε预测目标是x_t=√abar x0+√(1-abar)ε中的累计标准噪声"
+  ],
+  "sources": [
+    {
+      "title": "Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models, Eqs.2,4,6–14 / Algorithms1–2",
+      "url": "https://arxiv.org/html/2006.11239v2",
+      "supports": "前向跳步式、已知x0的高斯后验、累计噪声训练、加权ELBO与简化MSE"
+    },
+    {
+      "title": "Song et al., Score-Based Generative Modeling through SDEs, §§2–4",
+      "url": "https://arxiv.org/html/2011.13456v2",
+      "supports": "score=∇log p_t、去噪拟合的是扰动后边缘分布；朗之万小步极限与概率流ODE"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "独立重算三步前向过程",
+      "result": "[7.905694150420948,7.183772233983162,7.131352501395691]；与例题舍入一致。"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行95）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行133）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行189）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 8.1\n-7.9 | hint_corrected: 7.91\n-7.27"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行216）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 23"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 235,
+      "claim": "把\"预测噪声\"换算一下就是\"预测密度坡度\"：对高斯加噪模型可以推出，最优去噪方向恰好等于数据对数密度的梯度 $-\\nabla_x \\log p(x)$，文献里称**分数**（score）。于是扩散采样等价于沿着学习到的\"概率坡面\"向下滚落、边滚边抖动——这就是 score matching 与朗之万动力学的入口。",
+      "reason": "score按原论文定义是+∇log p_t(x)，不是-∇log p(x)；沿+score是向高密度移动。",
+      "suggestion": "改为s_t=∇log p_t，ε最优预测=-√(1-abar_t)s_t；区分原始和加噪边缘分布。"
+    },
+    {
+      "severity": "error",
+      "line": 59,
+      "claim": "2. **训练目标**：网络 $\\varepsilon_\\theta(x_t, t)$ 学的是\"看着被污染的 $x_t$，猜出本步掺入的 $\\varepsilon$\"。损失就是猜错程度（均方误差），它是变分下界的简化形式——极大似然家族的现代成员。",
+      "reason": "这里ε紧接单步公式，DDPM原论文Algorithm1却预测从x0直达xt所用的累计噪声；两者一般不同。",
+      "suggestion": "明确引入abar_t与累计ε，勿称“本步”实际增量。"
+    }
+  ]
+}

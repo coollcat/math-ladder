@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/karnaugh",
+  "file": "docs/69-digital-systems/30-karnaugh.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.356932+00:00",
+  "summary": "已全文读取；多数表决、奇偶不可合并与四角环绕直觉正确；4变量例题将消去的变量写错，分组规则也误称两两相邻。",
+  "checked_claims": [
+    "多数表决Σm3,5,6,7=AB+AC+BC。",
+    "K-map分组对应布尔子立方体，二维表示为边长2幂的可环绕矩形，并非任意2幂个相连格。",
+    "四变量m2,3,6,7对应A0/C1，消去B、D而保留A。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.111, Combinational Logic",
+      "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
+      "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑奇偶12条边与练习",
+      "result": "12对相邻全异；修补notB后0处不一致。"
+    },
+    {
+      "kind": "calculation",
+      "description": "代入四变量四格圈",
+      "result": "0010/0011/0110/0111中A恒0、C恒1、B/D可变，结果notA C；不能说消掉A。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 165,
+      "claim": "先圈四格：$(2,3,6,7)$ 消掉 A 得 $\\bar{A}C$，$(10,11,14,15)$ 消掉 A 得 $AC$；再把两个四格圈合成一个**八格圈**（C=1 的整两列，$\\bar{A}$ 与 $A$ 各占一半），A 被彻底消掉：",
+      "reason": "两组四格分别消掉B、D而非A；得出的notA C/AC本身还含A，与文字矛盾。",
+      "suggestion": "改为每个四格圈消B、D，再合并八格消A。"
+    },
+    {
+      "severity": "error",
+      "line": 131,
+      "claim": "你以为越界的圈都非法——其实合法性看的是\"$2^k$ 个两两相邻的格\"，翻边、跨四角都算数。4 变量下有些圈视觉上断成两截，逻辑上却是一整块。",
+      "reason": "合法四格子立方体的对角格相差两位，不是“两两相邻”；只有邻边相邻，任意连通2幂格也不必合法。",
+      "suggestion": "用“形成固定若干变量的子立方体/可环绕矩形”定义合法圈。"
+    }
+  ]
+}

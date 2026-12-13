@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "lesson_id": "arithmetic/multiplication",
+  "file": "docs/01-arithmetic/30-multiplication.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:27.027682+00:00",
+  "summary": "已读全文，在本课自然数点阵语境核对连加定义、交换结合分配律与矩形拼接证明；所有给定算例与练习一致。绘图和拖拽外观未实测。",
+  "checked_claims": [
+    "a×b在自然数语境为b个a相加",
+    "交换律、结合律、a(b+c)=ab+ac",
+    "7×13=70+21=91；6×15=90",
+    "乘0为0、乘1不变；y=ax的斜率为a"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Key Concepts 第2章",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+      "supports": "乘积/因数记号、自然数乘法的语言与运算规则"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "按点阵分块逐项核算分配律算例，并实跑判题修正答案。",
+      "result": "初始练习print(7*10)输出70；修正print(7*10+7*3)输出91；6*15实算90。矩形分割对正整数成立，负数扩张在后续课程处理。"
+    }
+  ],
+  "issues": []
+}

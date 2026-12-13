@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/sorting-lower-bound",
+  "file": "docs/30-algorithms/40-sorting-lower-bound.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:11.589645+00:00",
+  "summary": "全文已读；二叉比较树n!叶下界、Θ(nlogn)、小规模策略与程序核对。上下夹逼差被误称线性；归并精确最坏比较式未限定n为2的幂。",
+  "checked_claims": [
+    "高度h二叉树≤2^h叶，故h≥ceil(log2n!)",
+    "n3需3比较、n4需5；非比较键值排序不受此模型约束",
+    "归并最坏nceil(log2n)−2^ceil(log2n)+1"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Mergesort",
+      "url": "https://algs4.cs.princeton.edu/22mergesort/",
+      "supports": "归并nlogn、比较排序lg(n!)下界及非二幂规模边界"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行叶子和sort3",
+      "result": "n4下限5，n10下限22，n20下限62；sort3示例比较2/2/3"
+    },
+    {
+      "kind": "calculation",
+      "description": "上下界差与n3归并精确值",
+      "result": "nlog2n−(n/2)(log2n−1)=(n/2)log2n+n/2，为Θ(nlogn)；n3归并最坏3，nlog2n−n+1≈2.755"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 88,
+      "claim": "两条边界的差只有约一半的线性项，而主项 $n\\log n$ 完全一致",
+      "reason": "差为(n/2)log2n+n/2，非线性；主项系数也分别1和1/2。",
+      "suggestion": "改成两界相差常数倍但均属Θ(nlogn)，或换Stirling得到线性误差。"
+    },
+    {
+      "severity": "error",
+      "line": 194,
+      "claim": "归并排序最坏只用 $n\\log_2 n - n + 1$ 次比较",
+      "reason": "该精确式要求n是2的幂；n=3实际最坏3，不能≤2.755。",
+      "suggestion": "添加n=2^k，或写一般n的nceil(log2n)−2^ceil(log2n)+1。"
+    }
+  ]
+}

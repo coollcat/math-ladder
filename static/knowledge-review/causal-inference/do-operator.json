@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "causal-inference/do-operator",
+  "file": "docs/42-causal-inference/70-do-operator.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+  "summary": "已读全文；八世界do分布与均值实跑一致。解释柱图时左右柱之差写错，且截断式作为含X的全联合分布时遗漏干预支撑条件。",
+  "checked_claims": [
+    "do只替换目标方程并保留出边；Markovian模型可用截断因子化",
+    "A=1观察均值2；do(A=1)均值1.75；do(A=0)均值0.75",
+    "真实效应1；观察选择偏差2-1.75=0.25"
+  ],
+  "sources": [
+    {
+      "title": "Pearl (2010), An Introduction to Causal Inference, Corollary 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+      "supports": "截断因子化及干预一致取值的条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "按图中三柱顺序核对差值。",
+      "result": "左-右=2-0.75=1.25；左-中=2-1.75=0.25，只有后者是观察A=1的选择差异。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第90行；单块限7秒），滑块按默认值。",
+      "result": "看 A=1 样本: [2, 2]\ndo A=1 分布: 2 个不旺, 6 个大卖\ndo A=0 分布: 2 个冷清, 6 个平稳\n三种均值: 2.0 1.75 0.75"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 86,
+      "claim": "左右两柱之差（0.25 杯）全是天气择优的功劳",
+      "reason": "柱值顺序[2,1.75,0.75]，左右差为1.25；天气选择造成的0.25对应左中差。",
+      "suggestion": "把“左右”改为“左中”。"
+    },
+    {
+      "severity": "warning",
+      "line": 54,
+      "claim": "P_{do(X{=}x)}(v)",
+      "reason": "若v包含X，全联合还应对v_X≠x置零（乘指示/Dirac）；若仅写排除X后的V的分布须明确。且截断局部条件分布要求Markovian模型。",
+      "suggestion": "使用p(v_{-X}|do(x))记号或补1[v_X=x]与独立外生误差前提。"
+    }
+  ]
+}

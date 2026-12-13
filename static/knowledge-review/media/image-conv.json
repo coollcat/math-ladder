@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/image-conv",
+  "file": "docs/75-image-video/40-image-conv.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；互相关/卷积区分、盒滤波和锐化例题与Python/练习正确。Sobel被说成不可分离，核和1被说成无条件保持全图均值，均有直接反例。",
+  "checked_claims": [
+    "不翻核式是互相关，偶对称核与卷积相同",
+    "Sobel-X=[1,2,1]^T[-1,0,1]是可分离核",
+    "归一核保留无限/合适边界下常数DC，补零same裁切不保证全图均值"
+  ],
+  "sources": [
+    {
+      "title": "SciPy: signal.convolve2d",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.convolve2d.html",
+      "supports": "二维离散卷积、same/valid/full边界及补零/循环/镜像模式，复梯度示例；边界约定不可忽略"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑盒滤波与修正锐化练习",
+      "result": "内层输出22.222/33.333/50；练习5*50-20-80-40-60=50"
+    },
+    {
+      "kind": "counterexample",
+      "description": "外积与补零边界",
+      "result": "[1,2,1]^T[-1,0,1]逐项正是Sobel-X；3×3全1图归一盒滤波same补零后均值49/81≈.60494，不是1"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 195,
+      "claim": "账很好算：$3\\times 3$ 整核每像素 9 次乘加，拆开是 $3 + 3 = 6$ 次；核越大省得越狠——$15 \\times 15$ 的核是 225 次对 30 次，**差 7.5 倍**。真实图像库里的高斯模糊全都走这条路。不是所有核都可分离（锐化核、Sobel 拆不开），但\"先看能不能拆\"应当是本能——这和 61 章用 FFT 把卷积变乘法是同一种思维：**换一种计算的组织方式，同样的数学结果，代价天差地别**。",
+      "reason": "Sobel-X和Sobel-Y都是可分离核，外积可逐项核对；后课还明确Sobel由平滑与差分组成。",
+      "suggestion": "删除Sobel不可分离，举锐化/一般满秩核作非可分离例子。"
+    },
+    {
+      "severity": "error",
+      "line": 145,
+      "claim": "你以为平均会\"平均掉\"亮度——其实只要核系数和为 1，全图的平均亮度一个不差地保留（第 4 节 $45/9=5$ 就是证据）。会改变亮度的是**归一化没做**：系数和是 2 就整体变亮，是 0.5 就整体变暗。",
+      "reason": "核系数和1只保证DC增益1，有限图补零再取same会丢边缘质量；本课已允许补零边界，不能说全图均值一个不差。",
+      "suggestion": "限定循环/合适边界或全卷积求和；明确边缘处理影响有限图均值。"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "stochastic-processes/time-series-stationarity",
+  "file": "docs/37-stochastic-processes/85-time-series-stationarity.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:02:45.984266+00:00",
+  "summary": "已读全文，核对弱平稳总体定义、差分随机游走和实跑分段数值；把有限样本分段均值阈值当确定平稳性判据，误解随机游走非平稳根因。",
+  "checked_claims": [
+    "有限二阶矩、常均值、自协方差仅lag为弱平稳",
+    "IID零均值游走EX_t=0恒定但VarX_t随t增长",
+    "样本分段均值有抽样波动，不能逻辑证明总体平稳",
+    "差分IID游走得白噪声，样本数值与课文吻合"
+  ],
+  "sources": [
+    {
+      "title": "Aditya Mahajan (McGill) — Stochastic processes",
+      "url": "https://adityam.github.io/probability-and-random-signals/stochastic-processes.html",
+      "supports": "已抓取：样本路径、FDD、弱/严平稳、随机游走增量、平稳性的总体定义。"
+    },
+    {
+      "title": "Aditya Mahajan (McGill) — Brownian motion",
+      "url": "https://adityam.github.io/probability-and-random-signals/brownian-motion.html",
+      "supports": "已抓取：布朗运动起点、独立正态增量、连续性、Var=t及Cov=min(s,t)、无普通导数。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "McGill强调平稳是ensemble property，与样本路径统计须区分。随机游走总体均值恒0，不能说必败于均值关；即使样本均值/方差近似相等仍需自协方差条件。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L100 python: ModuleNotFoundError: No module named 'matplotlib'；L161 exercise: 1.0\n1.0\nTrue；L188 py: 无打印输出"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+      "result": "{\"experiment_output\": {\"white\": [0.02, -0.03, 0.25, 0.249], \"trend\": [1.44, 4.51, 0.787, 0.816], \"walk\": [0.5, 2.54, 0.298, 2.282]}, \"exercise\": [1.5, 5.5, false], \"random_walk_mean\": \"0 for every t; nonstationarity comes from Var(X_t)=t*Var(epsilon)\"}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 95,
+      "claim": "随机游走始终过不了均值那一关",
+      "reason": "零漂移随机游走总体均值恒0，违反弱平稳的是方差/协方差；某次分段样本均值相近亦完全可能，不能作必然判据。",
+      "suggestion": "改为“样本分段检查只是线索；理论上VarX_t=tσ²导致非平稳”；注明启发阈值可能误报/漏报。"
+    },
+    {
+      "severity": "error",
+      "line": 72,
+      "claim": "三问全过 → 平稳范本",
+      "reason": "只比较一条四点实现的两个样本均值/方差，根本未检任意时刻总体矩及lag协方差，无法裁定过程平稳。",
+      "suggestion": "把裁决改成“样本无明显水平/波动差异，仅示意，不能由此证明平稳”。"
+    }
+  ]
+}

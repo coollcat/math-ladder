@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/fem-intro",
+  "file": "docs/71-mechanical-engineering/180-fem.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.639757+00:00",
+  "summary": "全文已读；弱形式、刚度组装与端部收敛表核对；代码回代索引错，端点虽碰巧正确却内部位移全部0；线性元二阶收敛及偏刚不能无条件泛化。",
+  "checked_claims": [
+    "杆元Ke=EA/Le[[1,-1],[-1,1]]",
+    "组装须同时满足节点位移协调及节点力平衡",
+    "给定变截面端位移解析1.386294mm、N4近似1.382440mm",
+    "解向量N个未知应映射至节点1..N"
+  ],
+  "sources": [
+    {
+      "title": "MIT/Roylance: Finite Element Analysis",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/05%3A_General_Stress_Analysis/5.03%3A_Finite_Element_Analysis",
+      "supports": "组装节点内力平衡Ku=f，形函数、刚度积分、圆孔应力Kt=3且网格加密可收敛"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "调用正文fem(4)并与u_exact在全部节点比较",
+      "result": "返回[0,0,0,0,.0013824398]m，内部节点应约[.0002671,.0005754,.0009400]；仅检查端点掩盖回代错误。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=解析解 u(L) = 1.3863 mm\n N     u(L)/mm    相对误差\n 1    1.33333     3.8203%\n 2    1.37143     1.0723%   阶 1.83\n 4    1.38244     0.2780%   阶 1.95\n 8    1.38532     0.0702%   阶 1.99\n16    1.38605     0.0176%   阶 2.00\n32    1.38623     0.0044%   阶 2.00\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=u(L) = 1.0000 mm\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 163,
+      "claim": "        u[i] = dp[i] - cp[i] * u[i + 1]",
+      "reason": "dp[i]对应未知节点i+1，回代却写u[i]并引用u[i+1]；从i=N−2起u[N−1]仍0，递推导致内部全部0。",
+      "suggestion": "写u[i+1]=dp[i]-cp[i]*u[i+2]；验证全部节点及固定端而非只看u[N]。"
+    },
+    {
+      "severity": "error",
+      "line": 238,
+      "claim": "4. **但要小心**：局部加密会在\"粗网格 / 细网格\"的交界处产生**不协调的节点**（悬挂节点），位移连续性被破坏，需要引入约束方程或过渡单元；",
+      "reason": "本课是一维串联杆，端部单元二分并不会产生二维边上的悬挂节点；此处无条件描述错误。",
+      "suggestion": "限定二维/三维非协调局部细化；一维相邻粗细单元共享端点即可协调。"
+    }
+  ]
+}

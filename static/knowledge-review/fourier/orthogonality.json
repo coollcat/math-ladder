@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "fourier/orthogonality",
+  "file": "docs/16-fourier/20-orthogonality.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-12T02:45:45.658510+00:00",
+  "summary": "已重读当前全文并检查git diff：仅新增先修trig/double-angle，回读该先修的降幂公式与本课平方和推导吻合；1≤m,n<N/2内正交表、N/2范数和判题结论保持。已实跑原代码，交互渲染未单独验收。",
+  "checked_claims": [
+    "等距整周期样本复指数几何和为0",
+    "1≤m,n<N/2时sin、cos异频正交，平方和N/2",
+    "截少一个采样点破坏该整周期正交和"
+  ],
+  "sources": [
+    {
+      "title": "SciPy User Guide — Discrete Fourier Transforms",
+      "url": "https://docs.scipy.org/doc/scipy/tutorial/fft.html",
+      "supports": "DFT定义、1/N归一化、正交矩阵、实信号共轭对称及Nyquist桶；已抓取官方全文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "用SciPy官方DFT矩阵F*F=NI与复指数拆分核对",
+      "result": "给定频率范围消除了零频、Nyquist和混叠例外"
+    },
+    {
+      "kind": "code",
+      "description": "运行正交表与练习改sin(2x)",
+      "result": "异频0.0，同频32.0；练习修复0.0"
+    },
+    {
+      "kind": "source",
+      "description": "恢复后重读当前全文、检查git diff并复核新前置课程内容",
+      "result": "仅新增trig/double-angle；已回读先修第43行sin²a=(1−cos2a)/2，与当前课文第144行降幂推导一致，未新增数学循环。正文公式、代码与测验未变。"
+    }
+  ],
+  "issues": []
+}

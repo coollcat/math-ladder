@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/ohm-lab",
+  "file": "docs/68-electronics/20-ohm-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.016868Z",
+  "summary": "全文已读；欧姆性前提、功率、铜线电阻、LED限流、测验及Python/修复练习已核；选读的电子漂移推导符号自相矛盾，且把电阻比值定义排除掉。",
+  "checked_claims": [
+    "恒温欧姆性器件V=IR，G=1/R；均匀导线R=ρl/A。",
+    "5 V、Vf=2 V、20 mA得150 Ω与60 mW；20m/1.5mm²铜线得0.224Ω、2.24V、22.4W。",
+    "同一参考方向下电子电荷q=-e，J=nqvd；不能把负的vd直接代入+neAvd。",
+    "100Ω、0.25W的功率上限电压为5 V。"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics 2 §9.3 Resistivity and Resistance",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance",
+      "supports": "明确将R≡V/I定义为电阻，给出铜ρ=1.68×10^-8与温度系数0.0039/K。"
+    },
+    {
+      "title": "OpenStax University Physics 2 §9.1 Electrical Current",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+      "supports": "常规电流与负载流子方向相反。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "将第204行的vd=-eEτ/m代入第208行。",
+      "result": "neAvd=-ne²AEτ/m，与第208行右侧正号相反；应为I=-neAvd，或把vd定义为速度大小。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第115行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=R= 220 Ω  V= 5 V  I=   22.7 mA  P= 113.6 mW  安全\nR= 220 Ω  V=12 V  I=   54.5 mA  P= 654.5 mW  ⚠ 超标\nR=1000 Ω  V=12 V  I=   12.0 mA  P= 144.0 mW  安全\nR= 150 Ω  V= 3 V  I=   20.0 mA  P=  60.0 mW  安全"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第133行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=线径 0.1 mm  →  R = 2139.044 mΩ/m\n线径 0.5 mm  →  R = 85.562 mΩ/m\n线径 1.0 mm  →  R = 21.390 mΩ/m\n线径 2.0 mm  →  R = 5.348 mΩ/m"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第172行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=150.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 208,
+      "claim": "$$I = n e A v_d = \\frac{n e^2 \\tau A}{m} \\cdot \\frac{V}{l}$$",
+      "reason": "本课第204行已把vd写成带负号的电子漂移速度，第208行的neAvd应为负，不等于后面的正值。",
+      "suggestion": "保留矢量/有符号速度时改I=-neAvd；或全段明确用漂移速度大小并移除前式负号。"
+    },
+    {
+      "severity": "error",
+      "line": 48,
+      "claim": "电阻 $R$ 越大，电流越小。**但要注意一个因果陷阱**：不是\"电压决定电阻\"，电压和电流才是被外在条件决定的一对，电阻是器件自己的属性（材料、长度、截面积、温度）。公式写成 $R = V/I$ 时，它是在**量**电阻，不是在**定义**电阻——就像用体重除以身高量出一个人的胖瘦，胖瘦本身不由这个除法定义。",
+      "reason": "将R=V/I说成不是定义，与教材明确的R≡V/I定义相反；欧姆定律增加的是恒温下此比值为常数。",
+      "suggestion": "区分“电阻的比值定义”和“欧姆性器件的恒定电阻规律”。"
+    }
+  ]
+}

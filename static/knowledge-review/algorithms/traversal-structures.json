@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/traversal-structures",
+  "file": "docs/30-algorithms/60-stack-queue-traversal.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:11.599016+00:00",
+  "summary": "全文已读；LIFO/FIFO、0基堆父子索引、上浮/下沉、logn操作、线性heapify及Python pop(0)边界均与原文一致。示例、故障练习和完整修正版均实跑。",
+  "checked_claims": [
+    "堆孩子2i+1/2i+2，父floor((i−1)/2)",
+    "小根堆仅父≤子并不完全排序",
+    "数组栈扩容常数为均摊；deque两端O(1)，list.pop(0)O(n)",
+    "Σk n/2^(k+1)=O(n)支持heapify"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Priority Queues",
+      "url": "https://algs4.cs.princeton.edu/24pq/",
+      "supports": "完全二叉堆上下浮、logn操作、线性heapify及动态数组均摊"
+    },
+    {
+      "title": "Python documentation, collections.deque",
+      "url": "https://docs.python.org/3/library/collections.html#collections.deque",
+      "supports": "deque两端约O(1)，list.pop(0)有O(n)搬移"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行栈队列及两套堆程序",
+      "result": "栈dcba、队列abcd；最终[1,3,9,7,5]；故障堆[8,4,6,2]，修正版四快照与@check完全一致"
+    }
+  ],
+  "issues": []
+}

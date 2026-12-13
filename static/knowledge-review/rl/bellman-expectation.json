@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "rl/bellman-expectation",
+  "file": "docs/50-reinforcement-learning/90-bellman-expectation.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:50.592650+00:00",
+  "summary": "全文核对固定策略Bellman两式、条件期望推导及确定链同步备份；例题、代码与判题一致。奖励R按给定转移的期望/确定奖励理解。",
+  "checked_claims": [
+    "Vπ按π对动作、按P对后继求期望",
+    "Qπ=E[r+γVπ(s_next)|s,a]",
+    "固定策略评估不负责max改进；终点价值0"
+  ],
+  "sources": [
+    {
+      "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+      "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+    },
+    {
+      "title": "UC Berkeley CS188, §4.4 Policy Iteration",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html",
+      "supports": "策略评估、贪心改进及策略稳定时最优"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "核对确定链实跑不动点",
+      "result": "第1轮[0,1,0]，第2轮[.9,1,0]后稳定；练习7.4。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行81）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: sweep 1 [0.0, 1.0, 0.0]\nsweep 2 [0.9, 1.0, 0.0]\nsweep 3 [0.9, 1.0, 0.0]\nsweep 4 [0.9, 1.0, 0.0]\nsweep 5 [0.9, 1.0, 0.0]\nsweep 20 [0.9, 1.0, 0.0]"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行117）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 2 | hint_corrected: 7.4"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "generative/normalizing-flows",
+  "file": "docs/49-generative-models/60-normalizing-flows.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:57:09.641172+00:00",
+  "summary": "全文核对变量替换、仿射密度与耦合层数值Jacobian；公式和判题数值正确，测验解释错误地说出现整条零列，整零列会使行列式为零而不可逆。",
+  "checked_claims": [
+    "log pX=log pZ(T^-1 x)-log|det JT|",
+    "仿射x=1+2z在x3密度0.1210、log密度-2.1121",
+    "二维耦合J=[[1,0],[0.8099,1.3499]]，行列式e^.3"
+  ],
+  "sources": [
+    {
+      "title": "Papamakarios et al., Normalizing Flows for Probabilistic Modeling and Inference, §2.1–2.3",
+      "url": "https://arxiv.org/html/1912.02762v2",
+      "supports": "可逆变换的密度公式、条件链分解及负对数似然与正向KL的关系"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "比对Flow综述变换公式和三角Jacobian性质",
+      "result": "对角元非零，上右块为零；示例第二列实际为[0,1.3499]，并非全零。"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行99）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: x=  3: ln p=-2.1121, p=0.121\nx=  1: ln p=-1.6121, p=0.1995\nx= -1: ln p=-2.1121, p=0.121\n数值积分的总面积: 0.999"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行131）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 雅可比上排: [1.0, 0.0]\n雅可比下排: [0.8099, 1.3499]\n数值行列式: 1.3499\n理论值 exp(0.3*a): 1.3499"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行183）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: -1.42\n-0.92 | hint_corrected: -2.11\n-1.61"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 166,
+      "claim": "? 上半块原样通过使雅可比出现整条零列，矩阵退化成三角形；三角阵的行列式就是沿对角线的乘积，百万维也只有百万次乘法。",
+      "reason": "耦合层是右上块（二维为一个非对角元）为0，而非整条零列。若整列为0，det J=0，不可能是本课可逆流。",
+      "suggestion": "改为“右上非对角块为零、形成分块三角阵”。"
+    }
+  ]
+}

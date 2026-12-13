@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/frame-diff",
+  "file": "docs/75-image-video/100-frame-diff.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；绝对差分、阈值、两像素例题和程序正确；三帧差分交集会恢复真实轮廓的断言，在本课同一亮块模型上直接失败。",
+  "checked_claims": [
+    "D=|It-It-1|，阈值掩膜报告变化而非完整物体",
+    "宽2右移1时每次差分2个位置",
+    "相邻差分交集不保证物体轮廓，停留物体需背景模型条件"
+  ],
+  "sources": [
+    {
+      "title": "Bernd Girod, Stanford EE398A: Interframe Coding",
+      "url": "https://web.stanford.edu/class/ee398a/handouts/lectures/11-InterframeCoding.pdf",
+      "supports": "实际下载1077961字节PDF并提取、阅读第13页模式代价与运动补偿部分；每块最小化D+λR，总码率不只残差，差分只能检测变化区域"
+    },
+    {
+      "title": "scikit-image: A crash course on NumPy for images",
+      "url": "https://scikit-image.org/docs/stable/user_guide/numpy_images.html",
+      "supports": "图像作为数组、灰度可为uint8的0..255、按row/col索引且左上为原点，彩色多一通道维；视频为时间轴图像序列"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑移动亮块与修正练习",
+      "result": "A→B位置2/4，B→C位置3/5；每次2，练习2"
+    },
+    {
+      "kind": "counterexample",
+      "description": "将本课三帧的两张差分掩膜求交",
+      "result": "{2,4}∩{3,5}=空集，当前物体在{3,4}；不是快速位移才失败，同宽2移1已失败"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 159,
+      "claim": "**三帧差分**专治\"细针\"问题：对 $I_{t-1}, I_t, I_{t+1}$ 做两次两帧差分再取交集，两个\"一进一出\"的针脚重叠出物体的**真实轮廓**。代价是需要延迟一帧才出结果，且快速物体两次差分不重叠时反而漏检——工程上常与两帧差分并联使用。",
+      "reason": "所给三帧合成例里两根针集合交为空，不会重叠出真实轮廓；低位移也可失败，非仅快速物体问题。",
+      "suggestion": "改成三帧交集可减少部分虚影但会漏检，不能恢复完整轮廓；配合背景模型/形态学需说明假设。"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python-tools/matplotlib",
+  "file": "docs/00-python-tools/20-matplotlib.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:34:27.012701+00:00",
+  "summary": "已读全文，官方文档支持 plot、scatter、标注与自动显示依赖环境；平方列表练习已实算。当前 Python 缺 matplotlib，未验证图形、直方分箱与本站自动捕获，因此待核验。",
+  "checked_claims": [
+    "plot 连接数据点，scatter 绘散点",
+    "1至10累加和55，平方列表[1,4,9,16]",
+    "随机双骰子的和7拥有最多的等可能组合，但有限样本不保证峰值总为7"
+  ],
+  "sources": [
+    {
+      "title": "Matplotlib 官方 Quick start guide",
+      "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+      "supports": "plot/scatter、pyplot 常用接口，show 可由运行环境自动处理"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "尝试运行全部本课 Python 块；独立计算修正练习平方列表。",
+      "result": "7个绘图块因本机缺 matplotlib 返回 ModuleNotFoundError（环境限制，非课文错误）；平方练习修正计算为[1,4,9,16]。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 133,
+      "claim": "7 稳坐峰顶",
+      "reason": "7 是理论众数；n≤2000 的随机样本仍可能由其他和值出现最多。尚未验证该段图形实验。",
+      "suggestion": "改为整体趋近中间高两边低，7 通常最高，有限样本可能例外。"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "trig/inverse-trig",
+  "file": "docs/07-trigonometry/55-inverse-trig.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:07:37.216066+00:00",
+  "summary": "全文核对反三角主值、四象限方向和判题；发现任意负x的直角三角形证明不成立，且Python atan2可返回−π，与声称的开端点范围不一致。",
+  "checked_claims": [
+    "asin值域[−π/2,π/2]、acos值域[0,π]与互余恒等式",
+    "atan2先y后x；西北/西南目标修正输出±143",
+    "asin(x)+acos(x)=π/2在[−1,1]成立，但现有证明仅覆盖非负内部值"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 第6章核心概念",
+      "url": "https://openstax.org/books/precalculus/pages/6-key-concepts",
+      "supports": "反三角主值与裁剪定义域"
+    },
+    {
+      "title": "Python 官方 math 文档",
+      "url": "https://docs.python.org/3/library/math.html",
+      "supports": "asin、acos、atan、atan2的官方行为与范围"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "07-checks.json检查负x证明与atan2边界",
+      "result": "x=−.5时不能作为边长，恒等式实算仍为π/2；atan2(−0.,−1.)返回−π"
+    },
+    {
+      "kind": "code",
+      "description": "四象限与参考答案实跑",
+      "result": "目标(−4,3)及(−4,−3)的atan2舍入为143与−143，原atan为−37与37"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/07-trigonometry-code.json",
+      "result": "L114: 目标 (-4, 3)：atan2 报 143 度｜裸 atan 报 -37 度\n目标 (-4, -3)：atan2 报 -143 度｜裸 atan 报 37 度\n目标 (4, 3)：atan2 报 37 度｜裸 atan 报 37 度\n目标 (4, -3)：atan2 报 -37 度｜裸 atan 报 -37 度\n角色在原点面朝正东：负角顺时针转、正角逆时针转；L142: -37\n37；L165: 143\n-143；L73: Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    import matplotlib.pyplot as plt\nModuleNotFoundError: No module named 'matplotlib'\n"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 196,
+      "claim": "任取 $x \\in [-1, 1]$。画一个直角三角形：斜边为 1，某直角边长为 $x$。",
+      "reason": "负数不能充当边长；x=0或1也对应退化三角形，因此这段证明并未证明声明的整个闭区间。",
+      "suggestion": "用θ=asin x并利用cos(π/2−θ)=x及主值范围证明，或分符号并补端点。"
+    },
+    {
+      "severity": "error",
+      "line": 35,
+      "claim": "\\operatorname{atan2}(y, x) \\to (-\\pi, \\pi]",
+      "reason": "该课直接讲Python math.atan2；官方文档范围包含−π，带负零的y和负x可实际返回−π。原点的几何方位也应单独约定。",
+      "suggestion": "区分几何主辐角约定与Python范围[−π,π]，另列原点无确定方位。"
+    }
+  ]
+}

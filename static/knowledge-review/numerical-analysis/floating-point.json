@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numerical-analysis/floating-point",
+  "file": "docs/44-numerical-analysis/10-floating-point.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+  "summary": "已读全文；binary64的1/11/52布局、53位有效位、ε和单位舍入误差及0.1示例实跑正确。表格对次正规数相对误差界和引子的语言/格式范围未明确，本次保留边界待核实。",
+  "checked_claims": [
+    "binary64正常数含隐含首位共53位精度",
+    "ε=2^-52，最近偶数舍入的单位误差2^-53",
+    "0.1+0.2与0.3不等是二进制近似的结果"
+  ],
+  "sources": [
+    {
+      "title": "Python官方教程：Floating-Point Arithmetic",
+      "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+      "supports": "binary64有效位、0.1表示和容差比较"
+    },
+    {
+      "title": "Oracle Numerical Computation Guide, IEEE Arithmetic",
+      "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html",
+      "supports": "binary64正常/次正规、渐进下溢及相对误差限制"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "核对实际上邻间距及边界。",
+      "result": "1处ULP=2^-52；2^52处为1、2^53处为2。正规数外进入次正规区后绝对间距恒定，相对界不再统一。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第82行；单块限7秒），滑块按默认值。",
+      "result": "单位舍入误差约为: 1.1102230246251565e-16\n对照 2 的 -53 次方: 1.1102230246251565e-16\nFalse\n0.30000000000000004"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 57,
+      "claim": "舍入保证它不超过 $\\varepsilon_{mach}/2$",
+      "reason": "前文谈规格化，但本表未限定正常范围和最近舍入；次正规/下溢场景不满足统一相对误差界。引子“任何语言/所有IEEE754”也需限定binary浮点，decimal可精确算0.1+0.2。",
+      "suggestion": "注明本课主要讨论正常范围binary64、最近偶数舍入，补次正规例外与格式范围。"
+    }
+  ]
+}

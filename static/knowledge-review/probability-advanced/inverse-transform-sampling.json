@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/inverse-transform-sampling",
+  "file": "docs/36-probability-advanced/85-inverse-transform-sampling.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.826019+00:00",
+  "summary": "已读全文，核对逆CDF定理、广义逆、指数/离散采样、分位数与Box–Muller；实现使用可能含0的均匀数直接log，未落实自身边界要求。绘图本机待核验。",
+  "checked_claims": [
+    "连续严格增CDF逆变换证明；一般CDF用广义逆",
+    "指数分位数-ln(1-u)/λ；-ln U/λ仅同分布替换",
+    "指数练习6.931/13.863/11.513，离散权重频率约.5/.3/.1/.1",
+    "U=0必须防止log0；一维逆CDF可数学上采任意一维分布"
+  ],
+  "sources": [
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    },
+    {
+      "title": "Pishro-Nik — Conditional Expectation (Revisited) and Conditional Variance",
+      "url": "https://probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php",
+      "supports": "已抓取全文；E[X|Y]为Y的函数、总期望公式、独立性及总方差公式。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "分布变换由MIT CDF法直接推出。课文第118行明写rng.uniform的区间[0,1)，但第120行log(u)没有端点保护；与误区二自身要求冲突。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L112 python: ModuleNotFoundError: No module named 'matplotlib'；L136 python: 1 0.4984\n2 0.301\n3 0.1001\n4 0.1004；L177 exercise: 0.069\n0.029\n0.021；L198 py: 无打印输出"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise\": [\"6.931\", \"13.863\", \"11.513\"], \"u_zero_log\": \"-log(0) is undefined/infinite; needs endpoint guard\"}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 120,
+      "claim": "y = -np.log(u) / lam",
+      "reason": "u由[0,1)采样，可能为0；一旦出现即产生inf并污染均值/直方图。不能以理论连续U恰好取0概率0替代有限精度实现保护。",
+      "suggestion": "用-np.log1p(-u)/lam，或先生成1-rng.random使输入在(0,1]，或显式过滤零。"
+    }
+  ]
+}

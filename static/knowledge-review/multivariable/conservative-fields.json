@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "multivariable/conservative-fields",
+  "file": "docs/20-multivariable-calc/62-conservative-fields.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:22:38.886704+00:00",
+  "summary": "已读全文；势函数与端点公式、两主例、有洞零旋度反例均正确，代码与练习吻合；未限定无其他外力和时不变势时，把保守闭路零功与机械能守恒写成无条件等价不成立。",
+  "checked_claims": [
+    "F=∇φ的线积分为φ(B)−φ(A)",
+    "(y,x)势xy，从(0,0)到(2,3)功6",
+    "(2xy,x²)势x²y，同端点功12；去原点旋涡零旋度却非保守"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 3 — 6.3 Conservative Vector Fields",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+      "supports": "梯度势函数、线积分基本定理、路径无关、开连通域前提；已实际抓取教材正文"
+    },
+    {
+      "title": "OpenStax Calculus Volume 3 — 6.4 Green’s Theorem",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+      "supports": "Green环流公式、正向简单闭边界与连续偏导前提；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照线积分基本定理、势函数与路径无关",
+      "result": "数学端点结论一致；教材把重力保守与人行走中摩擦肌肉做功明确区分"
+    },
+    {
+      "kind": "counterexample",
+      "description": "竖直下落物体只受重力这一保守场并另受空气阻力",
+      "result": "重力闭路功仍0，但阻力负功使K+U减少；保守场的存在并不足以保证整个系统机械能守恒"
+    },
+    {
+      "kind": "code",
+      "description": "运行两条路径与势函数、练习改x²y",
+      "result": "三路径结果6.0/6.0/6.0；修复12.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 199,
+      "claim": "保守场沿闭路零净功 $\\iff$ 机械能守恒",
+      "reason": "机械能守恒还需总非保守力不做净功、势能无显式时间依赖等物理条件；场闭路功零不能无条件推出带外力/阻力系统机械能守恒。",
+      "suggestion": "限定仅受时不变保守力的系统，或写Δ(K+U)=W_nonconservative。"
+    }
+  ]
+}

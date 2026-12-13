@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/speech-enhancement",
+  "file": "docs/74-speech-audio/145-speech-enhancement.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；谱底算法、维纳增益与余弦相似度例题实跑正确。把复频谱相加等同幅度相加是错误推导；维纳公式缺不相关信号噪声前提，ICA出口也不是一般0–1实掩膜。",
+  "checked_claims": [
+    "STFT线性Y=X+D是复数恒等式",
+    "一般|X+D|≠|X|+|D|；独立不相关假设才有期望功率可加",
+    "维纳MSE增益ξ/(1+ξ)及谱底数值正确"
+  ],
+  "sources": [
+    {
+      "title": "DSPRelated: Wiener Filter",
+      "url": "https://www.dsprelated.com/glossary/wiener-filter",
+      "supports": "不相关信号噪声的二阶统计假设下H=Sxx/(Sxx+Snn)，最小均方误差；复谱线性相加不代表幅度相加"
+    },
+    {
+      "title": "SciPy: check_COLA",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.check_COLA.html",
+      "supports": "周期Hann在50%重叠等条件满足COLA，对称Hann不严格满足；加权逆STFT仅需更弱NOLA，不能把重叠百分比当一般充要条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑谱减与维纳两段及练习修正",
+      "result": "[2.5,7.4,.65,.4,.2,.15,.1,.06]，整流6；H=.091/.333/.5/.8"
+    },
+    {
+      "kind": "counterexample",
+      "description": "令X=1,D=-1比较复谱与幅度",
+      "result": "Y=0，但|X|+|D|=2；复谱线性不能推出幅度可加"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 37,
+      "claim": "**加性噪声模型**：麦克风收到的是 $y[n] = x[n] + d[n]$，干净语音 $x$ 与噪声 $d$ 直接相加。时域上分不开，但切一帧做短时傅里叶之后，两者仍是叠加的——频率一样、幅度相加。",
+      "reason": "复数频谱线性相加，模长一般不可加。随后把谱减解释成精确相减，漏掉相位交叉项与统计近似。",
+      "suggestion": "改为Y=X+D；幅度/功率谱减是噪声统计与相位假设下的估计，补不相关条件。"
+    },
+    {
+      "severity": "error",
+      "line": 216,
+      "claim": "两条路的出口其实是同一个：**给每个时频点算一个 $0\\sim1$ 的权重**。区别只在权重是\"按公式算的\"还是\"从数据学来的\"。",
+      "reason": "ICA通常估计解混矩阵，对多通道做带正负/复权重的线性组合，不是必然每时频点0–1单通道保留掩膜。",
+      "suggestion": "分开解混矩阵与神经时频掩膜两种输出，说明多麦克风与可辨识条件。"
+    }
+  ]
+}

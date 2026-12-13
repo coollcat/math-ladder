@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/linear-maps",
+  "file": "docs/21-linear-algebra-advanced/90-linear-maps.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "线性映射、核像、基像和二维秩零化度例均核对一致；T(0)反例与加法保持代码实跑正确。",
+  "checked_claims": [
+    "T(u+kv)=T(u)+kT(v)",
+    "核/像定义及二维秩零化度",
+    "平移不是线性映射"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §3.3 Linear Transformations",
+      "url": "https://textbooks.math.gatech.edu/ila/linear-transformations.html",
+      "supports": "加法与数乘保持、T(0)=0、基像决定矩阵"
+    },
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §2.9 The Rank Theorem",
+      "url": "https://textbooks.math.gatech.edu/ila/rank-thm.html",
+      "supports": "rank+nullity=列数；核为零等价于列满秩，不要求方阵"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "T(u+kv)=T(u)+kT(v); 核/像定义及二维秩零化度; 平移不是线性映射"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L99: [9, 6]\n[9, 6]"
+    }
+  ],
+  "issues": []
+}

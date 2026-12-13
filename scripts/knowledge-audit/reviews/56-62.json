@@ -1,0 +1,2518 @@
+{
+  "schema_version": 1,
+  "reviewer": "knowledge-56-62",
+  "scope": "56-62",
+  "reviews": [
+    {
+      "file": "docs/56-ai-for-math/10-conjecture-proof-checkable.md",
+      "lesson_id": "ai-math/conjecture-proof",
+      "sha256": "658ea30a46ca2f5a3b863b3b526925b6f40ab42242d6b90d6388be290d1fb96c",
+      "reviewed_at": "2026-12-11T18:10:05.084228+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对有限验证与反例逻辑、哥德巴赫范围，实跑全部Python及素数判题修正；证明定义和反例区间须改正，历史细节未穷尽核对。",
+      "checked_claims": [
+        "有限抽样不能单独推出无限全称命题",
+        "27^5+84^5+110^5+133^5=144^5=61917364224",
+        "4至50共有24个偶数，当前抽查均找到素数分拆"
+      ],
+      "sources": [
+        {
+          "title": "Tomás Oliveira e Silva：Goldbach conjecture verification",
+          "url": "https://sweet.ua.pt/tos/goldbach.html",
+          "supports": "4×10^18 有限验证范围及表示法计数约定"
+        },
+        {
+          "title": "Lean 官方：Validating a Lean Proof",
+          "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+          "supports": "内核验证与陈述含义的区别、sorryAx 与公理依赖"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行原始Python与修正判题（证据56-code-original.json/56-code-corrected.json）",
+          "result": "等式两侧均61917364224；抽查24个偶数，无反例；修正判题True/False"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检视开区间内的整数和数学证明定义",
+          "result": "(4×10^18,4×10^18+2)无偶整数；机检是形式证明的验证方法而非一切数学证明的必要条件"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 172,
+          "claim": "在数学语境里，只有通过形式化校验的推理链才有资格叫证明",
+          "reason": "把数学证明错误限制为机器形式化证明；严格自然语言证明也可以是证明。Lean官方只说明其能验证形式陈述及其依赖。",
+          "suggestion": "改为AI产出的形式证明应由内核校验；保留数学证明与形式化证明的区别。"
+        },
+        {
+          "severity": "error",
+          "line": 205,
+          "claim": "第一个未验证区间 $(4\\times10^{18}, 4\\times10^{18}+2)$ 就足以藏下反例",
+          "reason": "两个端点之间唯一整数为奇数，开区间里没有偶数，不能藏下此命题的反例。",
+          "suggestion": "写首个未验证偶数4×10^18+2可能成为反例。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/20-formal-proof-assistant.md",
+      "lesson_id": "ai-math/formal-proof-assistant",
+      "sha256": "b9bb056ef64bf8033c35b1d3cad28ea887dcdc661ac1ed4664ce169433324f88",
+      "reviewed_at": "2026-12-11T18:10:05.084411+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对分离规则、内核验证边界并实跑主检查器与修正判题。合取扩展答案把参数顺序反拼且未校验所声明结论。",
+      "checked_claims": [
+        "MP从P和P→Q推出Q，再从Q和Q→R推出R",
+        "检查器应校验结论匹配且引用在前",
+        "通过内核不保证陈述符合原意"
+      ],
+      "sources": [
+        {
+          "title": "Lean 官方：Validating a Lean Proof",
+          "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+          "supports": "内核验证与陈述含义的区别、sorryAx 与公理依赖"
+        },
+        {
+          "title": "Lean 官方：Tactic Reference",
+          "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/",
+          "supports": "intro、exact、apply 的正式语义"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑主程序、修正exercise、逐行执行合取片段",
+          "result": "主程序及修正exercise打印证明成立；(\"P&Q\",\"and\",1,4)片段实际追加Q&P，且完全忽略concl"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 208,
+          "claim": "lines.append(lines[prem_row - 1] + \"&\" + lines[arrow_row - 1])",
+          "reason": "随后给出的条目(\"P&Q\",\"and\",1,4)会拼成Q&P；分支还未比较concl，允许伪造结论。原check中还须分支重构以免and被未知规则拦截。",
+          "suggestion": "按两个参数的约定构造P&Q并检查concl；提供完整的if/elif规则分派，不只给孤立片段。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/30-search-guided-proving.md",
+      "lesson_id": "ai-math/search-guided-proving",
+      "sha256": "979e976ae4ac162f4609e73887a188a7054777eaf6073191dcc1187498c9c19c",
+      "reviewed_at": "2026-12-11T18:10:05.088898+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对AlphaGeometry官方流程与25/30成绩、UCB项和24点，原始及修正练习已运行。无限搜索完备性表述缺前提。",
+      "checked_claims": [
+        "深100且分支1000的候选路径数量1000^100=10^300",
+        "UCB的N为父访问数、n为子访问数",
+        "8/(3-8/3)=24，浮点搜索得到同式"
+      ],
+      "sources": [
+        {
+          "title": "Google DeepMind：AlphaGeometry",
+          "url": "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
+          "supports": "25/30 基准、辅助构造与符号演绎交替流程"
+        },
+        {
+          "title": "MCTS research community：Basic Algorithm",
+          "url": "https://mcts.ai/about/index.html",
+          "supports": "选择、扩展、模拟、回传；UCT 为 MCTS+UCB，探索按子节点访问次数区分"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑24点程序和target=10修正版",
+          "result": "找到(8/(3-(8/3)))，5840节点；修正版输出10.0/True"
+        },
+        {
+          "kind": "calculation",
+          "description": "计算两条UCB",
+          "result": "0.6+sqrt(ln100/9)=1.31532；0+sqrt(ln100)=2.14597"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 43,
+          "claim": "**穷举**：每个岔口都试到底——保证找到但会累死",
+          "reason": "证明搜索树可无限；深度优先沿无限枝试到底不完备，且没有证明时当然不保证找到。",
+          "suggestion": "限定有限树且证明存在，或使用公平的广度优先/迭代加深搜索并说明仅半判定。"
+        },
+        {
+          "severity": "error",
+          "line": 29,
+          "claim": "仅一条路径的数量级就是 $10^{300}$",
+          "reason": "10^300是长度100的候选路径数，一条路径只有100步。",
+          "suggestion": "改成候选路径总数。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/40-conjecture-generation-machine.md",
+      "lesson_id": "ai-math/conjecture-generation",
+      "sha256": "781f4cd56658509bbc6a632c8fcce502c7f85d560e0061779815213f5a92bd47",
+      "reviewed_at": "2026-12-11T18:10:05.089090+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对Ramanujan Machine原论文摘要、NIST连分数定义并实跑所有示例与修正判题。广义连分数无条件快收敛的定义错误。",
+      "checked_claims": [
+        "数值匹配产生候选而不提供证明",
+        "q≤10的e最佳例为19/7，π例355/113",
+        "普通简单连分数误差界不能无条件推广到任意广义连分数"
+      ],
+      "sources": [
+        {
+          "title": "Raayoni 等：Generating conjectures on fundamental constants with the Ramanujan Machine",
+          "url": "https://www.nature.com/articles/s41586-021-03229-4",
+          "supports": "数值匹配不提供证明，连分数有多项式与指数等不同收敛速率"
+        },
+        {
+          "title": "NIST DLMF §1.12 Continued Fractions",
+          "url": "https://dlmf.nist.gov/1.12",
+          "supports": "广义连分数、渐近分式以及带前提的收敛判据"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑扫描器和修正练习",
+          "result": "e:19/7、误差0.004；π:355/113、误差2.7e-7；修正exercise19/7与0.004"
+        },
+        {
+          "kind": "source",
+          "description": "比较原论文Extended Data Fig.1和NIST收敛条件",
+          "result": "论文明确区分多项式与指数收敛；NIST需条件才保证广义连分数收敛"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 55,
+          "claim": "连分数 | 形如 $a_0 + \\frac{b_1}{a_1 + \\frac{b_2}{a_2+\\cdots}}$ 的嵌套表达，收敛极快",
+          "reason": "所定义的是广义连分数；任意系数并不保证收敛，更不保证极快。论文自己区分快慢收敛族。",
+          "suggestion": "删去无条件速率断言；明确简单连分数或给特定广义连分数的收敛前提。"
+        },
+        {
+          "severity": "error",
+          "line": 51,
+          "claim": "其中 $\\varepsilon$ 是远小于机器精度的门槛。",
+          "reason": "若仍用该机器精度计算，不能可靠判断比舍入误差小得多的误差。",
+          "suggestion": "说明提高工作精度，并使累计数值/截断误差显著小于ε。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/50-lean-workflow-practice.md",
+      "lesson_id": "ai-math/lean-workflow-practice",
+      "sha256": "a352ba369d484fc59049261873c42f460aa559f7de24daa683acbee5b6df5309",
+      "reviewed_at": "2026-12-11T18:10:05.089347+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；intro/exact/apply语义与Lean官方一致；主实验及修正exercise实跑通过。练习关于交换假设名顺序的说明不成立，Mathlib CI细节尚待版本化核验。",
+      "checked_claims": [
+        "intro把蕴含前件加入上下文",
+        "exact项的类型必须匹配当前目标",
+        "P→Q→P按intro h1,intro h2,exact h1可关闭"
+      ],
+      "sources": [
+        {
+          "title": "Lean 官方：Tactic Reference",
+          "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/",
+          "supports": "intro、exact、apply 的正式语义"
+        },
+        {
+          "title": "Lean 官方：Validating a Lean Proof",
+          "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+          "supports": "内核验证与陈述含义的区别、sorryAx 与公理依赖"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行玩具引擎及补exact后的练习，并交换intro顺序",
+          "result": "标准方案全部目标关闭、步数3；交换intro名字后h1:Q，exact h1不能证P"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 179,
+          "claim": "即便调换 `h1`、`h2` 谁先被引入，`exact` 也必须排在两条 `intro` 之后",
+          "reason": "给定不许改参数且目标P→Q→P，交换两个intro会使h1:Q，最后exact h1失败；只强调位置掩盖了名字绑定的语义。",
+          "suggestion": "明确intro h1必须先于intro h2，或同时把结尾改成exact h2。"
+        },
+        {
+          "severity": "warning",
+          "line": 184,
+          "claim": "文件必须显式声明这里尚未证完，CI 会一直亮着这块缺口，谁也不许把它悄悄伪装成已完成",
+          "reason": "Lean官方支持sorryAx检测，但本轮未抓取到Mathlib具体CI的允许/拒绝规则。",
+          "suggestion": "按Mathlib贡献规则注明含sorry不能作为完成证明合入，并附当前规则链接。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/60-symbolic-computation-cas.md",
+      "lesson_id": "ai-math/symbolic-computation-cas",
+      "sha256": "342d8f247d8312bf8817ea586d82f76f64a50299a547048d109886dcf50e4d10",
+      "reviewed_at": "2026-12-11T18:10:05.089514+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对假设化简与广类恒等不可判定，实跑大数相消、微型CAS和卷积展开修正。历史年份及所有机器数均为浮点数的说法须纠正。",
+      "checked_claims": [
+        "sqrt(x^2)=|x|需实数条件，进一步=x需非负",
+        "符号树改写可避免过早数值化",
+        "多项式乘法系数索引为i+j"
+      ],
+      "sources": [
+        {
+          "title": "SymPy 官方：Assumptions",
+          "url": "https://docs.sympy.org/latest/guides/assumptions.html",
+          "supports": "符号假设和不能无条件化简 sqrt(x**2)"
+        },
+        {
+          "title": "UAM Bartosz Naskręcki：Richardson theorem complete proof",
+          "url": "https://bnaskrecki.faculty.wmi.amu.edu.pl/math-comp/en/book/richardson/r2_dowod.html",
+          "supports": "含绝对值、正弦等的表达式恒等不可判定；原论文1968年"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑主程序与修正poly_mul",
+          "result": "整数1；浮点0.0；坏公式0.0；好公式5e-09；修正展开x^3+3x^2+3x+1、[1,3,3,1]"
+        },
+        {
+          "kind": "source",
+          "description": "检查Richardson原论文书目信息（大学讲义引用）",
+          "result": "Some undecidable problems... JSL33(1968),514–520，非1969"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 28,
+          "claim": "第 44 章告诉我们机器里的数全是有舍入误差的浮点数",
+          "reason": "Python整数和有理符号对象都可精确，且本课后文直接用big展示整数精确；该全称断言错误。",
+          "suggestion": "限定很多数值计算使用有限精度浮点数。"
+        },
+        {
+          "severity": "error",
+          "line": 255,
+          "claim": "Richardson 1969 年构造出一类含绝对值、指数与正弦的表达式",
+          "reason": "原论文发表于1968年，大学讲义明确给出JSL33(1968),514–520。",
+          "suggestion": "把1969改1968。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/70-llm-math-reasoning-hallucination.md",
+      "lesson_id": "ai-math/llm-math-reasoning-hallucination",
+      "sha256": "27fb72421a41dd70ef2326a5f727c44f812b8e25aac4c72e2441d470721d4a3d",
+      "reviewed_at": "2026-12-11T18:10:05.096599+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；独立Bernoulli模型下best-of-n与二项尾计算已核对，投票练习实跑一致；高温采样必选最大值及把自洽简化为对错过半需修正。",
+      "checked_claims": [
+        "可靠验证器且独立采样下至少一次正确概率1-(1-p)^n",
+        "二元独立p=.4、n=3多数正确概率.352",
+        "真实自洽按相同最终答案的众数聚合"
+      ],
+      "sources": [
+        {
+          "title": "Wang 等：Self-Consistency Improves Chain of Thought Reasoning",
+          "url": "https://arxiv.org/html/2203.11171v2",
+          "supports": "温度采样是随机采样；自洽使用答案的 plurality/majority，不能等同答对人数过半"
+        },
+        {
+          "title": "Yao 等：ReAct（原论文全文）",
+          "url": "https://arxiv.org/html/2210.03629v3",
+          "supports": "语言推理、环境动作、观察历史；环境交互并不要求确定性或无误差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "按提示修正多数表决并运行",
+          "result": "solo=.568，majority=.626，匹配@check"
+        },
+        {
+          "kind": "counterexample",
+          "description": "三个答案概率为正确.4、错误甲.3、错误乙.3",
+          "result": "p<.5时正确答案仍是众数，自洽样本增多可趋向正确；不能把真实自洽普遍等同二元答对/答错表决"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 77,
+          "claim": "温度偏高或默认贪心都会选中最高的那项",
+          "reason": "高温采样按分布抽取，不能保证抽到最高概率项；贪心才选择argmax。",
+          "suggestion": "区分高温随机采样和贪心解码，并说该次采样可能抽到虚构项。"
+        },
+        {
+          "severity": "error",
+          "line": 55,
+          "claim": "一个 p 小于半数的系统投再多票也是稳定的错误多数",
+          "reason": "仅对本文二元正确性投票模型成立；真实自洽按答案众数聚合，错误票分散时正确概率不足.5也可获胜。原论文明确使用plurality。",
+          "suggestion": "把结论限于二分类/同一错误答案假设，并补充多答案众数情形。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/80-mcts-proof-strategy.md",
+      "lesson_id": "ai-math/mcts-proof-strategy",
+      "sha256": "651197fa9ee918fa1444802a634119cab7c060cf96ee174e77c932ff16bebd44",
+      "reviewed_at": "2026-12-11T18:10:05.096799+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；MCTS四阶段与UCT账目核对，全部Python与修正判题已实跑。习题对同一父节点子节点探索差异的解释错误。",
+      "checked_claims": [
+        "MCTS维护访问数与回报累计并沿路径回传",
+        "未访问动作需特别处理，n=0不可直接代入UCB",
+        "示例十二轮访问分布[2,7,3]、第二臂均值.84"
+      ],
+      "sources": [
+        {
+          "title": "MCTS research community：Basic Algorithm",
+          "url": "https://mcts.ai/about/index.html",
+          "supports": "选择、扩展、模拟、回传；UCT 为 MCTS+UCB，探索按子节点访问次数区分"
+        },
+        {
+          "title": "Google DeepMind：AlphaGeometry",
+          "url": "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
+          "supports": "25/30 基准、辅助构造与符号演绎交替流程"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行十二轮示例、按len(gains)修正判题",
+          "result": "示例推荐0基索引1，均值.84、访问[2,7,3]；修正exercise岔口A/.9"
+        },
+        {
+          "kind": "calculation",
+          "description": "同父N=100时n=1与n=9探索项对比",
+          "result": "sqrt(ln100/1)=2.14597，sqrt(ln100/9)=.71532；同父节点就会有不同补贴"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 203,
+          "claim": "**同父节点下白纸优先**；不同父节点间的比较才轮到访问悬殊带来的补贴差。",
+          "reason": "UCT正是在同一父节点的子节点之间，依据各自n的不同产生探索补贴差；不同父节点的兄弟候选不在一次局部选择中比较。",
+          "suggestion": "改为本轮同父且三个子节点访问数都为1所以补贴相同；以后子节点访问数不同就出现补贴差。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/90-autoformalization-corpus.md",
+      "lesson_id": "ai-math/autoformalization-corpus",
+      "sha256": "cd5b9c554e9c8611ba975f58e301a215cf53d6fcb4e63b58a41fe1a998a2577a",
+      "reviewed_at": "2026-12-11T18:10:05.096919+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对量词、否定作用域、内核不保证语义忠实，实跑依赖闭包和修正判题。子群判别漏逆元，否定等价译文被字符串检查误拒。",
+      "checked_claims": [
+        "n>1存在素因子需要全称自然数与存在素数的量词",
+        "¬∀r P(r)在经典逻辑等价∃r ¬P(r)",
+        "非空乘法封闭无限子集未必为子群"
+      ],
+      "sources": [
+        {
+          "title": "Lean 官方：Validating a Lean Proof",
+          "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+          "supports": "内核验证与陈述含义的区别、sorryAx 与公理依赖"
+        },
+        {
+          "title": "J. S. Milne：Group Theory §1.3 Subgroups",
+          "url": "https://math.libretexts.org/Workbench/Group_Theory_4e_(Milne)/01%3A_Basic_Definitions_and_Results/1.03%3A_Subgroups",
+          "supports": "非空子集须对乘法和逆元封闭；无限情形只有乘法封闭不足"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行依赖闭包与修正练习",
+          "result": "归纳原理闭包6；丙/乙/甲输出3/3"
+        },
+        {
+          "kind": "counterexample",
+          "description": "取(Z,+)的非负整数子集",
+          "result": "非空且加法封闭，1的逆元-1不在子集中，所以不是子群"
+        },
+        {
+          "kind": "source",
+          "description": "Milne子群判别与原练习对比",
+          "result": "Milne要求S1运算封闭及S2逆元封闭，且明确N⊂Z为无限反例"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 207,
+          "claim": "忠实版本是\"对一切非空子集 H，若 H 对运算封闭，则 H 构成子群\"",
+          "reason": "无限群中非空与运算封闭不够，还须逆元封闭；N在Z加法群里就是反例。",
+          "suggestion": "加入对逆元封闭，或写非空且对ab^{-1}封闭；若只用运算封闭须加有限性前提。"
+        },
+        {
+          "severity": "error",
+          "line": 165,
+          "claim": "if OPTIONS[i][ans_map[i]] == CANON[i]:",
+          "reason": "第3条甲¬∀与丙∃¬在经典逻辑都正确，逐字比较却把丙标为失真；不能据此宣称机器已识别语义失真。",
+          "suggestion": "接受逻辑等价候选，并明确本程序仅做模板匹配，不是语义核验。"
+        }
+      ]
+    },
+    {
+      "file": "docs/56-ai-for-math/95-llm-agent-react.md",
+      "lesson_id": "ai-math/llm-agent-react",
+      "sha256": "2dd482e47ffe54651519040d7f4a2daa47b01d3ea4ddde91a65928a7f186d93e",
+      "reviewed_at": "2026-12-11T18:10:05.097024+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；对照ReAct原论文核对历史条件化、动作和观察；Python与修正练习已实跑。工具确定性与可靠性被当作定义保证，须修正。",
+      "checked_claims": [
+        "ReAct交替推理和外部动作，观察加入上下文",
+        "sqrt(3.7)*891≈1713.8727199，保留一位1713.9",
+        "玩具回喂3→9→4.5→20.25→10.125"
+      ],
+      "sources": [
+        {
+          "title": "Yao 等：ReAct（原论文全文）",
+          "url": "https://arxiv.org/html/2210.03629v3",
+          "supports": "语言推理、环境动作、观察历史；环境交互并不要求确定性或无误差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行玩具循环、修正double(o1)练习及算术",
+          "result": "循环结果10.125；修正练习6/12/10；1.923538*891=1713.872358"
+        },
+        {
+          "kind": "source",
+          "description": "比对ReAct §2环境交互定义",
+          "result": "原文以环境观测o_t和动作a_t为一般模型，没有工具必须确定性、返回值必为真事实的约束"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 53,
+          "claim": "计算器、检索、代码执行……**确定性**的外部函数",
+          "reason": "ReAct动作可与交互环境及变化的外部系统交互；检索和含随机/时变状态的工具不保证同输入同输出，确定性也不等于正确。",
+          "suggestion": "把确定性限定为本课平方/减半玩具工具，通用观察写成环境或工具反馈并需核验。"
+        },
+        {
+          "severity": "error",
+          "line": 177,
+          "claim": "Agent 的可靠部件是**工具**：计算器与代码解释器执行的是确定性程序，同样输入永远同样输出。",
+          "reason": "代码解释器可执行随机程序，浮点与状态依赖也需前提；返回Observation只说明收到反馈，不意味着已证实的事实。",
+          "suggestion": "说明工具有各自语义、前提、误差和失败方式；正确性来自核验而非工具身份。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/10-param-curve-arc-length.md",
+      "lesson_id": "differential-geometry/param-curve-arc-length",
+      "sha256": "f9bc15e3d785e2bd2c40d64be51627789444a9f72ec07c26422b70fdf9bc4dc0",
+      "reviewed_at": "2026-12-11T18:29:43.918287+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对弧长、速度、单位圆与抛物线，修正练习实跑1.479。重参数化显示公式对反向参数漏积分限方向；绘图块因本机缺matplotlib未直接运行，非课程错误。",
+      "checked_claims": [
+        "速度为位置逐分量导数；弧长积分速率",
+        "单位圆周长2π；抛物线弧长约1.478943",
+        "重参数化需要区间与方向匹配"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "修正小弦累加练习并实跑（57-code.json）",
+          "result": "输出1.479"
+        },
+        {
+          "kind": "counterexample",
+          "description": "令r(t)=(t,0)，t(u)=1-u，u从0到1",
+          "result": "左侧速率积分=1；原式右侧从t0=1到t1=0积分1得-1，公式不等"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 219,
+          "claim": "\\int_{t_0}^{t_1} \\left\\| \\vec r\\,'(t) \\right\\| dt",
+          "reason": "文中允许单调递减参数并宣称绝对值处理反向，但t0=t(u0)、t1=t(u1)时右端为负长度。",
+          "suggestion": "限定t递增，或右端按min/max端点积分并说明反向区间换限。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/20-surface-tangent-space.md",
+      "lesson_id": "differential-geometry/surface-tangent-space",
+      "sha256": "ab6ad94acb6bcc7f61652db306c59e64af2ef50e673b211ae9ce0261946ca2e5",
+      "reviewed_at": "2026-12-11T18:29:43.919458+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对正则参数化、切向量张成空间与法向点积，修正判题0.0/1.0。练习把向量空间z=0与过点切平面z=3混同。绘图未直接运行（本机缺matplotlib）。",
+      "checked_claims": [
+        "ru、rv独立时张成二维切空间",
+        "圆柱法向(cos u,sin u,0)",
+        "仿射切平面是p+TpS，TpS本身是向量空间"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑柱面向量示例及修正exercise",
+          "result": "默认u0=45°给ru=[-1.414,1.414,0]；修正exercise输出0.0、1.0"
+        },
+        {
+          "kind": "counterexample",
+          "description": "平面z=3与其切向量集比较",
+          "result": "所有(a,b,0)属于z=0，位置点(u,v,3)不在该向量子空间；平移后才与原平面重合"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 200,
+          "claim": "切空间是所有 $(a,b,0)$——恰是过点 $(u,v,3)$ 的水平面",
+          "reason": "(a,b,0)集合过原点而非(u,v,3)，混同TpS与p+TpS。",
+          "suggestion": "说明切空间是与原平面平行的向量空间，过p的仿射切平面才与z=3重合。"
+        },
+        {
+          "severity": "error",
+          "line": 208,
+          "claim": "多元微积分的可微性条件保证：微小位移的主部恰好是线性组合 $\\Delta u\\,\\vec r_u+\\Delta v\\,\\vec r_v$，误差是二阶小量",
+          "reason": "仅可微保证o(||Δ||)，不能保证二阶量级；需至少有相应二阶正则性。",
+          "suggestion": "改为比一阶更小的o(||Δ||)，若坚持O(||Δ||²)补C²条件。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/30-first-fundamental-form.md",
+      "lesson_id": "differential-geometry/first-fundamental-form",
+      "sha256": "da67b6ad1a9db2604213ea540ffdd2012d5b4373ea98f8effb7f38388855519b",
+      "reviewed_at": "2026-12-11T18:29:43.921747+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；度量二次型、角度、面积微元与球柱例经Oxford讲义核对；练习修正输出4/1/6.963。热力图参数扫至π却把末行当赤道，确定错误。",
+      "checked_claims": [
+        "E=ru·ru,F=ru·rv,G=rv·rv",
+        "面积微元sqrt(EG-F²)",
+        "半径2柱度量4du²+dv²，斜线长sqrt(4π²+9)"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行修正练习；独立计算热力图循环末行",
+          "result": "练习4/1/6.963；phis[-1]=π，sin²π约1.5e-32，round=0.0，非赤道1.0"
+        },
+        {
+          "kind": "calculation",
+          "description": "比较E与实际长度缩放",
+          "result": "E=4是长度平方因子，单位u方向速率sqrt(E)=2"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 104,
+          "claim": "phis = [math.pi * k / 24 for k in range(25)]",
+          "reason": "此列表从0到π，末行是南极；115行把末行标为赤道，与118行单调渐亮描述矛盾。",
+          "suggestion": "若想只画北极到赤道，分母改48；或保留全球并标明中间第12行赤道。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/35-spherical-trig.md",
+      "lesson_id": "differential-geometry/spherical-trig",
+      "sha256": "303eacac1c5374d88b6e67625b66846b824fdf65900b7e3308b4df2ad09ffba3",
+      "reviewed_at": "2026-12-11T18:29:43.922726+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；球面余弦、角盈面积与半正矢数值及判题均核对，修正练习1081/1129。半正矢公式对c的物理含义前后不一致。交互实际页面未手测。",
+      "checked_claims": [
+        "中心角为无量纲弧度，实际距离=R×中心角",
+        "单位北极三直角三角形面积π/2",
+        "球面模型下所列京沪坐标大圆距约1081km"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        },
+        {
+          "title": "Chris Veness：Calculate distance, bearing and more",
+          "url": "https://www.movable-type.co.uk/scripts/latlong.html",
+          "supports": "半正矢公式中中心角c、物理距离d=Rc及经纬度单位，球面近似误差"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行距离程序并修正判题角度转换",
+          "result": "主程序1081/1129；修正exercise1081/1129"
+        },
+        {
+          "kind": "source",
+          "description": "核对Veness公式c=2atan2(...),d=Rc",
+          "result": "正文先定义c为边的圆心角，后写hav(c/R)多除一次R"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 66,
+          "claim": "\\operatorname{hav}(c/R)=\\operatorname{hav}(\\Delta\\varphi)",
+          "reason": "c在57行已定义为弧度制边即中心角，应直接hav(c)；只有c改为实际长度时才除R。",
+          "suggestion": "统一写hav(s/R)=...并令c=s/R，或保留c为角写hav(c)。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/40-gauss-curvature-egregium.md",
+      "lesson_id": "differential-geometry/gauss-curvature-egregium",
+      "sha256": "1e5b3c135013d0cba43179c814edb37601d9843b337721d173917c731add12a9",
+      "reviewed_at": "2026-12-11T18:29:43.923215+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对K/H、球柱例与内蕴性，修正判题0.25/1.0/-0.5。单点K=0推出局部可展及充气不改K都不成立。",
+      "checked_claims": [
+        "K=k1k2，H=(k1+k2)/2",
+        "半径R球K=1/R²，柱K=0",
+        "局部平坦需邻域内K恒为0"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑二次山地及修正练习",
+          "result": "a=1,b=-1给代理K=-4；修正exercise0.25/1.0/-0.5"
+        },
+        {
+          "kind": "counterexample",
+          "description": "图面z=x³+y²在原点及邻点的曲率",
+          "result": "K=12x/(1+9x⁴+4y²)²；原点K=0而任意邻域有非零曲率，不能局部等距展开"
+        },
+        {
+          "kind": "calculation",
+          "description": "球从R=1充气至R=2",
+          "result": "K从1变1/4，并非K不动"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 51,
+          "claim": "$K = 0$：局部摊得平，圆筒与平面在此毫无区别。",
+          "reason": "此处是在逐点分类；单点K=0不保证存在平坦邻域。Oxford定理要求整个局部曲面K恒为0。",
+          "suggestion": "限定在一个邻域内K恒等于0时局部可展。"
+        },
+        {
+          "severity": "error",
+          "line": 189,
+          "claim": "把它压扁或充气都会改变 $H$ 而 $K$ 不动",
+          "reason": "一般充气/压扁会拉伸度量并改变K；仅无拉伸的等距弯曲保持K。",
+          "suggestion": "改成无拉伸等距弯曲可改变H而保持K，例如平面卷成圆柱。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/42-second-fundamental-form.md",
+      "lesson_id": "differential-geometry/second-fundamental-form",
+      "sha256": "b22880c127153cdcad28b4d4503435f503c00e62f31eaba0353b8d79baebcbfb",
+      "reviewed_at": "2026-12-11T18:29:43.923388+00:00",
+      "status": "verified",
+      "summary": "全文已读；对照大学讲义核对I/II、法曲率、主曲率广义特征值、K/H和法向换号，球/柱/抛物面/鞍面例一致；全部Python及按提示修正exercise已实跑。未手测可视化，不代表交互验收。",
+      "checked_claims": [
+        "L=ruu·n,M=ruv·n,N=rvv·n",
+        "kn=II(X,X)/I(X,X)，Euler公式在正交单位主方向基下成立",
+        "K=(LN-M²)/(EG-F²)，H=(EN-2FM+GL)/(2(EG-F²))",
+        "反转n使II、主曲率与H换号，K不变"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行球鞍面程序及修正exercise（57-code.json）",
+          "result": "鞍面K=-4,H=0；球R=2得K=.25；修正exercise-1.0/3.0"
+        },
+        {
+          "kind": "calculation",
+          "description": "代入抛物面主曲率2与.5",
+          "result": "kn45=1.25，kn30=1.625，kn120=.875，两正交方向和2.5"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/57-differential-geometry/45-connection-covariant-derivative.md",
+      "lesson_id": "differential-geometry/connection-covariant-derivative",
+      "sha256": "ae877803300c94e893a47cb9e6aee9bed2ee752e49a361632ad677fa3fbe45d4",
+      "reviewed_at": "2026-12-11T18:29:43.923565+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对投影导数、Christoffel与测地方程，数值程序和修正判题一致。北纬60°平行移动例错用了极角60°。",
+      "checked_claims": [
+        "嵌入曲面的Levi-Civita导数可投影环境导数得到",
+        "球面Γθφφ=-sinθcosθ，Γφθφ=cotθ",
+        "平行移动DV/dt=0，测地Dγdot/dt=0"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        },
+        {
+          "title": "T. Jacobson（Maryland）：Physics 675 notes",
+          "url": "https://physics.umd.edu/grt/taj/675d/675cnotes.html",
+          "supports": "协变导数、平行移动、测地线方程；Einstein演化方程固定规范后为双曲型并有约束"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行Christoffel、协变加速度、修正exercise",
+          "result": "θ=π/4时-.5、1、0；赤道残差(0,0)，纬线(-1,0)；exercise-.5/-.433"
+        },
+        {
+          "kind": "calculation",
+          "description": "北纬60°的极角为π/6",
+          "result": "球冠立体角2π(1-cosπ/6)=.8417872145，非π；极角π/3实际北纬30°"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 228,
+          "claim": "换成北纬 60° 的小圈，偏角 $2\\pi(1-\\cos\\frac\\pi3)=\\pi$：箭头掉头。",
+          "reason": "本课θ定义为极角；北纬60°对应θ=30°=π/6，非π/3，因此偏角约.8418弧度而非π。",
+          "suggestion": "改为北纬30°，或替换极角与偏角为π/6及约48.23°。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/50-geodesic-path.md",
+      "lesson_id": "differential-geometry/geodesic-path",
+      "sha256": "378b857b048bbf35926da382dda6618a06eff9c09636d7fbacc9fc68e611966c",
+      "reviewed_at": "2026-12-11T18:29:43.923693+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；对照Oxford讲义核对弧长参数测地曲率与球柱测地线，实验及修正判题已实跑。例题把v²/r当几何测地曲率，漏了单位速率前提。",
+      "checked_claims": [
+        "弧长参数下kg为T导数在曲面切平面的投影模",
+        "柱面水平圆及螺旋线为测地线",
+        "单位球纬线无符号kg=|tanφ|，北半球为tanφ"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑纬线差分与修正exercise",
+          "result": "纬度60°实测1.732、理论1.7321；修正exercise9/11"
+        },
+        {
+          "kind": "counterexample",
+          "description": "同一平面半径r圆分别以速率1和2运动",
+          "result": "几何kg均1/r，普通加速度大小分别1/r与4/r，故v²/r不能直接叫kg"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 76,
+          "claim": "$k_g = v^2/r \\neq 0$",
+          "reason": "测地曲率是弧长导数定义的几何量，与速度大小无关；普通加速度切向分量为v²kg，仅v=1才可相等。",
+          "suggestion": "改kg=1/r；或显式令v=1并区分加速度与曲率。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/55-differential-forms.md",
+      "lesson_id": "differential-geometry/differential-forms",
+      "sha256": "06049a060533719a6ffed34f0dde3a693cf899e6bb0581f3737b35efbdf5a822",
+      "reviewed_at": "2026-12-11T18:29:43.923822+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对交替形式、外微分、Stokes与闭/恰当，全部Python及修正exercise实跑。Poincaré引理把一般阶数的星形/可缩条件弱化成单连通，且楔积函数漏相同指标归零。",
+      "checked_claims": [
+        "dx∧dy=-dy∧dx且dx∧dx=0",
+        "d²=0由交替性与混合偏导相等得到",
+        "Stokes需定向及诱导边界定向；闭不必恰当"
+      ],
+      "sources": [
+        {
+          "title": "N. Peyerimhoff（Durham）：Analysis III, Differential Forms and Stokes",
+          "url": "https://maths.dur.ac.uk/users/norbert.peyerimhoff/analysis0708/notes3.pdf",
+          "supports": "已下载原PDF并提取阅读；光滑交替多线性形式、外微分和带定向的Stokes、星形区域Poincaré引理"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行Green数值、d²与修正exercise，并检验wedge(dx,dx)",
+          "result": "环量/通量均6.283185，差3.64e-14；修正exercise0.0；wedge(dx,dx)返回(-1,(0,0))而非0"
+        },
+        {
+          "kind": "counterexample",
+          "description": "R³去掉原点上的径向反平方场所对应2形式",
+          "result": "区域单连通但球面通量4π非零；该2形式闭不恰当，说明单连通不足以保证所有阶数闭形式恰当"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 290,
+          "claim": "在**单连通区域**上，可以证明是对的（这是 Poincaré 引理的结论）",
+          "reason": "单连通保证闭1形式恰当，不保证闭2形式等；Poincaré引理的常用域条件是星形/可缩。",
+          "suggestion": "改在星形或可缩区域上（正阶）闭形式均恰当；单连通结论仅限1形式。"
+        },
+        {
+          "severity": "error",
+          "line": 175,
+          "claim": "sign = 1 if ia < ib else -1",
+          "reason": "ia==ib时需返回零，当前令dx∧dx=-dx∧dx的数值为-1，违背65行定义。",
+          "suggestion": "先判断相同指标并返回零，再处理交换符号。"
+        },
+        {
+          "severity": "error",
+          "line": 69,
+          "claim": "三条性质定死它",
+          "reason": "仅列线性、函数乘积律和d²=0不足以唯一刻画d，例如零算子也满足；需规定d在函数上等于普通微分，并给分次Leibniz律。",
+          "suggestion": "补df的标准定义与d(α∧β)=dα∧β+(-1)^degα α∧dβ。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/60-riemann-metric-manifold.md",
+      "lesson_id": "differential-geometry/riemann-metric-manifold",
+      "sha256": "7e6071dabcc78df468eb8621b411bfb1b04b736ac968e848ba08fee7a335a87d",
+      "reviewed_at": "2026-12-11T18:29:43.923925+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；核对正定光滑度量、换图与上半平面模型，修正判题13/60。边界尺度方向、球面经纬图册和一般合同变换的谱不变说法均错误。",
+      "checked_claims": [
+        "Riemann度量为光滑正定双线性型场",
+        "换坐标G′=JᵀGJ；长度角度不变但矩阵谱一般不变不了",
+        "上半平面尺度为1/v，v→0时发散"
+      ],
+      "sources": [
+        {
+          "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+          "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+          "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行本地尺子示例和修正exercise",
+          "result": "默认y0=1长sqrt2；修正exercise13/60"
+        },
+        {
+          "kind": "counterexample",
+          "description": "G=I，J=diag(2,1)作坐标缩放",
+          "result": "G′=diag(4,1)，特征值从(1,1)变(4,1)，表明合同变换不保普通特征值"
+        },
+        {
+          "kind": "calculation",
+          "description": "比较v=.5和v=4时同参数微位移",
+          "result": "长度因子分别2与.25；越靠v=0边界越昂贵，正文说反"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 107,
+          "claim": "离边界越近，同样的参数格子代表越短的真实路。",
+          "reason": "ds=||du,dv||/v，趋近边界v=0时放大而非缩水。",
+          "suggestion": "改越靠边界越长、越远离边界越短，同步修120行免费描述。"
+        },
+        {
+          "severity": "error",
+          "line": 83,
+          "claim": "把单位球的东、西两半球各设一页图（经纬度坐标）",
+          "reason": "经纬度在两极退化，两个闭半球也不是开坐标邻域；如此不能得到覆盖整个球面的光滑图册。",
+          "suggestion": "用删去南极/北极的两张球极投影图，并写出重叠过渡，或使用含极区的更多坐标图。"
+        },
+        {
+          "severity": "error",
+          "line": 205,
+          "claim": "矩阵的对称性与特征值方向在这一路乘法中原封不动",
+          "reason": "一般JᵀGJ保持对称和正定性，不保持普通特征值或特征方向；缩放反例直接否定。",
+          "suggestion": "改保对称性、正定性及几何二次型本身；谱需相对于指定背景内积比较。"
+        }
+      ]
+    },
+    {
+      "file": "docs/57-differential-geometry/70-application-outlook.md",
+      "lesson_id": "differential-geometry/application-outlook",
+      "sha256": "6f518a2baf9e2d428ae69ca19e35755e86f222f1ae551426e802b1bc3fcc1579",
+      "reviewed_at": "2026-12-11T18:29:43.925526+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；NIST确认GPS净38微秒，核对洛伦兹间隔分类与修正判题。GPS相对频率量级写错逾四个数量级，且把Einstein场方程一概说为椭圆型。",
+      "checked_claims": [
+        "(-+++)约定下类时<0、类光=0、类空>0",
+        "GPS净效应+38μs/day约相对4.4e-10",
+        "固定规范后的Einstein演化方程为双曲型并有初值约束"
+      ],
+      "sources": [
+        {
+          "title": "T. Jacobson（Maryland）：Physics 675 notes",
+          "url": "https://physics.umd.edu/grt/taj/675d/675cnotes.html",
+          "supports": "协变导数、平行移动、测地线方程；Einstein演化方程固定规范后为双曲型并有约束"
+        },
+        {
+          "title": "NIST：Putting Einstein to the Test",
+          "url": "https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test",
+          "supports": "GPS时钟每天运动效应-7μs，引力效应+45μs，净+38μs"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑间隔分类与修正exercise",
+          "result": "默认(5,3)间隔-16；修正exercise类时/类光/类空"
+        },
+        {
+          "kind": "calculation",
+          "description": "计算38μs/day分数及光程",
+          "result": "38e-6/86400=4.398148e-10；对应光程11.3921km；1e-5/day则.864秒，无法仅靠精确折算得到38μs"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 75,
+          "claim": "十万分之一量级的比例（引力位势差的真实工作区间）",
+          "reason": "GPS真实相对钟速差约4.4×10^-10，非10^-5；10^-5累计.864秒，不能精确折算为几十微秒。",
+          "suggestion": "直接用约4.4×10^-10×86400s≈38μs，并区分运动和引力贡献。"
+        },
+        {
+          "severity": "error",
+          "line": 183,
+          "claim": "先解椭圆型方程求几何，再沿所得几何积分运动方程。",
+          "reason": "一般Einstein场方程包含双曲型演化与约束，不能无条件归类椭圆型；UMD原讲义明确说明固定规范后的双曲性。",
+          "suggestion": "写先解Einstein场方程（演化/约束依问题及规范而定）再求测地线。"
+        },
+        {
+          "severity": "error",
+          "line": 63,
+          "claim": "\"最直\"的法向分量判据一字不改",
+          "reason": "欧氏嵌入曲面法向投影判据依赖环境度量与嵌入；一般伪Riemann时空无需外部法向，零测地线也不能使用弧长单位切向。",
+          "suggestion": "保留内蕴协变加速度为零的仿射参数方程，并明确欧氏曲面法向直觉不直接照搬。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/10-shape-invariants.md",
+      "lesson_id": "tdg/shape-invariants",
+      "sha256": "a214954b74a84cfd29a890b6bf2ed4cb198b05d749d75f0fa579329643369379",
+      "reviewed_at": "2026-12-11T18:41:15.431232+00:00",
+      "status": "verified",
+      "summary": "全文已读；同胚/不变量定义、圆盘与环/离散块的区别和不变量只能排除不同胚均有教材支持。原始合并缺陷明确作为教学故障，完整解答实跑输出2，未把采样当同胚证明。",
+      "checked_claims": [
+        "同胚为连续双射且逆连续",
+        "连通分支数保持于同胚；不变量相等非充分条件",
+        "单链接阈值连通须合并被新点桥接的所有旧组"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+          "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+          "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+        },
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "原始单链接、练习与完整解答逐块实跑（58-code.json）",
+          "result": "原始打印merge且保留3组；完整解答输出2，与判题一致"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/15-open-sets.md",
+      "lesson_id": "tdg/open-sets",
+      "sha256": "0e60d5ed2064a26972dd72c702ea90cfa3713532c70e783dfa6b8c748669319a",
+      "reviewed_at": "2026-12-11T18:41:15.432375+00:00",
+      "status": "verified",
+      "summary": "全文已读；拓扑公理、邻域、原像连续、开闭补集与无限交反例均核对，所有Python和完整解答实跑一致。图示仅用于普通欧氏开集直觉。",
+      "checked_claims": [
+        "开集族含空集与全空间、任意并/有限交封闭",
+        "邻域含包含该点的开子集",
+        "交(-1/n,1/n)={0}在R中非开"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+          "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+          "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "对照Hatcher开集/连续定义与闭集补集规则",
+          "result": "公式公理及连续原像判据一致"
+        },
+        {
+          "kind": "code",
+          "description": "运行区间内点与修正解答",
+          "result": "0.01/.99为True，0/1为False；解答boundary/['0','1']"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/20-connectedness.md",
+      "lesson_id": "tdg/connectedness",
+      "sha256": "8db624aafb0d589cce86a992bfddbc4d403660e69c3e8cab414aa0c11612adde",
+      "reviewed_at": "2026-12-11T18:41:15.435734+00:00",
+      "status": "verified",
+      "summary": "全文已读；连通分割、道路连通蕴含连通、R去原点的分割以及分支闭性/局部道路连通条件均与教材一致。阈值图示例和完整判题解答实跑一致；代码题头广度优先与实际末尾pop次序有命名差异，但不影响本课可达判定。",
+      "checked_claims": [
+        "不连通为两个非空不交开集覆盖",
+        "道路连通必连通，反向一般不成立",
+        "连通分支闭；局部道路连通时分支开"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+          "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+          "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行阈值可达示例与完整练习解答",
+          "result": "示例3 4，练习输出False；可达2点/总3点"
+        },
+        {
+          "kind": "source",
+          "description": "对照连通章节及局部道路连通分支论述",
+          "result": "R的直线路径、R去0分割及分支性质一致"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/25-compactness.md",
+      "lesson_id": "tdg/compactness",
+      "sha256": "84471aba7e1841e1bb7e7712deddde4f09afafff1505bdb3e5943cefce2567a7",
+      "reviewed_at": "2026-12-11T18:41:15.436621+00:00",
+      "status": "verified",
+      "summary": "全文已读；按本课非空欧氏区间语境核对有限子覆盖、Heine-Borel和连续函数极值，闭有界/非闭/无界例子及解答均一致；本课也明确一般度量空间需完备与全有界。",
+      "checked_claims": [
+        "R^n中紧致当且仅当闭且有界",
+        "连续像保持紧致；非空紧致域实连续函数取到极值",
+        "在(-2,2)上x²最小值0但上确界4不取到"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+          "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+          "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行网格搜索和标签解答",
+          "result": "最佳网格x=.2999999999999998、y=.1；标签compact/not compact/not compact"
+        },
+        {
+          "kind": "counterexample",
+          "description": "用(0,1)与[0,∞)核对两个缺陷",
+          "result": "前者缺端点，后者无界，均非紧，和课文一致"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/30-hausdorff.md",
+      "lesson_id": "tdg/hausdorff",
+      "sha256": "85c7ae0cee9abf08cc982624359be88d6ad6fe769504d693fa2f414a9b2ad75a",
+      "reviewed_at": "2026-12-11T18:41:15.437684+00:00",
+      "status": "verified",
+      "summary": "全文已读；Hausdorff/T1、极限唯一证明、度量空间分离及紧致不自动T2核对通过。程序正确说明重合点并不适用分离要求，练习解答True/False实跑一致。",
+      "checked_claims": [
+        "不同两点有不相交开邻域",
+        "Hausdorff保证序列极限至多一个",
+        "半径d/3开球可分离度量空间不同两点"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+          "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+          "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行分离区间与完整判题解答",
+          "result": "(0,2)给(-1,1)/(1,3)，重合点区间均不含1；解答True/False"
+        },
+        {
+          "kind": "source",
+          "description": "核对Hatcher Hausdorff定义与紧致子集性质",
+          "result": "T2定义与不同点量词、T1推论一致"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/35-homeomorphism.md",
+      "lesson_id": "tdg/homeomorphism",
+      "sha256": "2a6bfff6a1991bb3935ed751cfdd62706f56d2f50eaf0dee24b8b1b0f0b18e22",
+      "reviewed_at": "2026-12-11T18:41:15.442189+00:00",
+      "status": "verified",
+      "summary": "全文已读；同胚/嵌入/同伦区分、开区间与R显式互逆、圆周割点反例与有限采样限制均核对。主程序与logit完整数值解答实跑；端点夹取只作明确浮点保护，不用作全实数上的精确逆证明。",
+      "checked_claims": [
+        "同胚需双向连续",
+        "tan(π(x-1/2))与1/2+atan(y)/π互逆",
+        "圆周去一点仍连通，线段去内点不连通"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+          "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+          "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行拉伸和完整logistic/logit示例",
+          "result": "拉伸像互异；解答-1.0/0.0/2.0与@check一致"
+        },
+        {
+          "kind": "calculation",
+          "description": "解y=1/(1+exp(-x))",
+          "result": "得x=ln(y/(1-y))，在0<y<1连续"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/40-euler-characteristic.md",
+      "lesson_id": "tdg/euler-characteristic",
+      "sha256": "7f27b7c2a605019716ef87747df3d75332ea54180653aac281a5f4628739a097",
+      "reviewed_at": "2026-12-11T18:41:15.443887+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；二维Euler账本、细分变化与属数练习实跑一致。一般有限复形的定义未限制维数就省去高阶项，且称破洞网格不能算Euler，需改正。",
+      "checked_claims": [
+        "二维χ=V-E+F，一般χ=Σ(-1)^k c_k",
+        "闭连通可定向曲面χ=2-2g",
+        "三角形内部细分Δχ=1-3+2=0"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+          "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+          "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+        },
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行网格账本和属数解答",
+          "result": "四面体表面/锥/柱分别2、2、2，环面0；属数1/2/3"
+        },
+        {
+          "kind": "counterexample",
+          "description": "实心四面体作为三维单纯复形",
+          "result": "V-E+F=4-6+4=2，但还须减1个三维单形，χ=1"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 37,
+          "claim": "对有限单纯复形 $K$，令 $V,E,F$ 分别是顶点数、边数和二维面数，则：",
+          "reason": "随后χ=V-E+F只适用于维数≤2；实心四面体反例χ=1而省略体项得2。",
+          "suggestion": "补至多二维条件，或直接给各维交替和再专门化二维。"
+        },
+        {
+          "severity": "error",
+          "line": 140,
+          "claim": "网格必须有合法拼接关系，不能有重复顶点、破洞或错误粘合。",
+          "reason": "破洞/带边界的合法复形仍有Euler示性数，不必是闭曲面；不能把球面公式适用性与χ可定义性混同。",
+          "suggestion": "限定要推亏格/球面完整性时需相应流形与闭合前提；合法带孔复形仍可算χ。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/45-surface-classification.md",
+      "lesson_id": "tdg/surface-classification",
+      "sha256": "f54562779d11a49fa7e6cb6eacef4819ce4a8dc4f66e431b634e1fa0df3b0c20",
+      "reviewed_at": "2026-12-11T18:41:15.444906+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；标准球面/环面/射影平面/Klein瓶计数及完整练习实跑一致。分类陈述省略连通条件，不能覆盖一般不连通闭曲面。",
+      "checked_claims": [
+        "紧连通无边界曲面按可定向性及g/k分类",
+        "可定向χ=2-2g，不可定向χ=2-k",
+        "连通和χ(M#N)=χ(M)+χ(N)-2"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+          "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+          "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+        },
+        {
+          "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+          "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+          "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行曲面标签与完整属数解答",
+          "result": "解答sphere-g0/torus-g1/double-torus-g2"
+        },
+        {
+          "kind": "counterexample",
+          "description": "两个互不相交球面的并",
+          "result": "仍紧、无边界且可定向，但χ=4，不能写成2-2g(g≥0)，须逐连通分支分类"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 38,
+          "claim": "闭定向曲面按同胚分类由亏格 $g\\ge 0$ 决定",
+          "reason": "标准分类定理要求连通；课文未作此约定，双球面的不交并就是反例。",
+          "suggestion": "明确本课曲面均连通、紧且无边界；不连通情形先按连通分支分解。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/50-fundamental-group.md",
+      "lesson_id": "tdg/fundamental-group",
+      "sha256": "f1caccc2ba599377b47ec120177206446f49c88ef3f04c528556cfbb5595d092",
+      "reviewed_at": "2026-12-11T18:41:15.446737+00:00",
+      "status": "verified",
+      "summary": "全文已读；基点固定同伦、回路连接、换基点共轭与平面/穿孔平面/环面群均查教材核对。示例与全部绕数解答实跑一致，且数值只对所列足够稠密非过原点多边形使用。",
+      "checked_claims": [
+        "π1由固定基点回路同伦类构成",
+        "π1(R²)=0，π1(R²\\{0})=Z，π1(T²)=Z²",
+        "基点改变给同构但选择路径可差内共轭"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+          "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+          "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行角差规范与完整绕数解答",
+          "result": "示例1；顺时针/零/逆时针两圈标签全与@check一致"
+        },
+        {
+          "kind": "source",
+          "description": "对照Hatcher基本群构造及换基点",
+          "result": "定义、群例与共轭限制一致"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/55-covering-spaces.md",
+      "lesson_id": "tdg/covering-spaces",
+      "sha256": "ea35eb7b6570675558f736fe4fc79754c6de8f3cb3630e059d65662478e9e502",
+      "reviewed_at": "2026-12-11T18:41:15.447473+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；均匀覆盖邻域及R→S¹周期覆盖和数值练习均一致。万有覆盖存在性漏道路连通条件，按教材应补。",
+      "checked_claims": [
+        "p^{-1}(U)是不交开片且各片同胚到U",
+        "R→S¹映t↦(cos2πt,sin2πt)，同像 iff差整数",
+        "单连通万有覆盖存在条件含道路连通、局部道路连通及半局部单连通"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+          "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+          "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行模1与完整整数层差解答",
+          "result": "折叠.75/.25/.25/.25；解答True/False/True"
+        },
+        {
+          "kind": "counterexample",
+          "description": "取两个不交圆周作为底空间",
+          "result": "局部道路连通且半局部单连通，但道路连通的单连通空间不能连续满射到该不连通底；只能逐分支取覆盖"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 129,
+          "claim": "若空间局部道路连通且半局部单连通，则存在单连通覆盖空间",
+          "reason": "存在一个单连通（含道路连通）覆盖需底空间道路连通；Hatcher§1.3明确列此条件。",
+          "suggestion": "补道路连通，或说明对每个连通分支分别构造万有覆盖。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/58-homology-betti.md",
+      "lesson_id": "tdg/homology-betti",
+      "sha256": "b9ad6e3a8a1e30fd98ad834374cbe9ba948f5ede4eb001aeaceefb74335d83e3",
+      "reviewed_at": "2026-12-11T18:41:15.449708+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；链群/边界/商群、二维秩算法、球环面例和整数/模2区别核对。按明确要求共享上下文运行全部Python，修正练习输出(1,0,0)；误把所有基本群说成非交换、并把长寿等同真实信号。",
+      "checked_claims": [
+        "Hk=ker∂k/im∂k+1，∂²=0",
+        "二维βk=dim Ck-rank∂k-rank∂k+1",
+        "T²的β=(1,2,1)，S²=(1,0,1)",
+        "道路连通时H1是π1交换化（整数系数）"
+      ],
+      "sources": [
+        {
+          "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+          "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+          "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+        },
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "按顺序共享函数运行课程全部Python并补d2（58-extra-evidence.json）",
+          "result": "圆周(1,1,0)，实心三角形(1,0,0)，四面体表面(1,0,1)，双圈(2,2,0)；修正exercise(1,0,0)"
+        },
+        {
+          "kind": "source",
+          "description": "对照原论文统计解释段及Hatcher群例",
+          "result": "原论文明确短中条也可能有意义，长条也需统计复核；圆及环面基本群为交换群"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 32,
+          "claim": "甜甜圈上有一个\"绕圈绕不回来\"的方向",
+          "reason": "环面有两个独立基本回路方向，后面94/120行也给β1=2，开头数字与正式例矛盾。",
+          "suggestion": "改至少存在不能收缩的回路，或明确两个独立方向。"
+        },
+        {
+          "severity": "error",
+          "line": 36,
+          "claim": "而且**基本群非交换**",
+          "reason": "基本群不一定交换，圆周Z和环面Z²都交换；只能说一般可能非交换。",
+          "suggestion": "改基本群不必交换。"
+        },
+        {
+          "severity": "error",
+          "line": 393,
+          "claim": "真实结构（信号）对应的洞持久性长，噪声造出来的洞瞬间生灭。",
+          "reason": "原论文明确这不是一般正确的信号噪声判据；采样/表示偏差可长寿，短中条也可能是信号。",
+          "suggestion": "改长寿是跨尺度候选证据，须结合噪声模型与领域/统计验证。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/60-simplicial-complexes.md",
+      "lesson_id": "tdg/simplicial-complexes",
+      "sha256": "75762263f0ddd91b1be79358a5e237f729b0616692ce3ac4e08de881b70a7a15",
+      "reviewed_at": "2026-12-11T18:41:15.451679+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；单形仿射无关、面闭包和交面条件、三角形同调手算及修正代码均核对。测验第三选项若只列三角形和一条边，也违反全体面闭包，不是唯一答案。",
+      "checked_claims": [
+        "k单形需k+1个仿射无关顶点",
+        "复形需包含每个单形全部面并满足公共面交",
+        "空心三角χ=0,β1=1；填面χ=1,β1=0"
+      ],
+      "sources": [
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        },
+        {
+          "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+          "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+          "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行边规范化完整解答",
+          "result": "原始0/False，完整解答1/True"
+        },
+        {
+          "kind": "counterexample",
+          "description": "仅取{三角形abc，边ab}作为列出的单形集合",
+          "result": "缺少bc/ac和顶点面，不满足42行闭包条件；与测验解释只判相交条件冲突"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 163,
+          "claim": "- 一个三角形连同它的一条边",
+          "reason": "按42行的复形定义，必须含全部边与顶点；此选项也可能不构成复形，导致单选多解。",
+          "suggestion": "写一个三角形连同它的全部边与顶点，并在解释同时检查闭包和交面条件。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/65-cech-complexes.md",
+      "lesson_id": "tdg/cech-complexes",
+      "sha256": "0959248587d89e80fbfc109c1190b3a811cf017a19de0ab8b081a9bb9d641c6e",
+      "reviewed_at": "2026-12-11T18:41:15.452431+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；闭球公共交、最小包围圆（锐角/钝角/共线）和nerve条件与官方/论文一致，全部例子与完整解答已实跑。代码注释把叉积与平行四边形面积的倍数说错。",
+      "checked_claims": [
+        "Čech单形要求所有球公共交非空",
+        "等半径欧氏球共交 iff中心最小包围球半径≤ε",
+        "两两交不推出三重交；凸覆盖满足nerve条件"
+      ],
+      "sources": [
+        {
+          "title": "GUDHI 官方：Čech complex",
+          "url": "https://gudhi.inria.fr/doc/3.4.1/group__cech__complex.html",
+          "supports": "欧氏点云Čech以最小包围球半径过滤，公共交而非只两两交"
+        },
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "实跑原始点对及完整几何解答",
+          "result": "三条点对边；完整练习True/False/False，最小半径约.55625/1/1"
+        },
+        {
+          "kind": "calculation",
+          "description": "取直角边(1,0),(0,1)叉积",
+          "result": "绝对值1，平行四边形面积1、三角形面积.5"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 116,
+          "claim": "叉积的绝对值 = 平行四边形面积的两倍",
+          "reason": "叉积绝对值就是平行四边形面积，等于三角形面积的两倍；后面公式使用的是2Δ。",
+          "suggestion": "把平行四边形改成三角形。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/70-vietoris-rips.md",
+      "lesson_id": "tdg/vietoris-rips",
+      "sha256": "2d36f3306c9f0fd8c188c79b8057d1b9e817910ab5dfa4a7bd03442bc24ba920",
+      "reviewed_at": "2026-12-11T18:41:15.454812+00:00",
+      "status": "needs_verification",
+      "summary": "全文已读；Rips团定义、≤边界、三点过滤表、Čech⊂VR2ε及所有Python/解答核对一致。选读关于放大后Čech同伦与NSW采样恢复的笼统陈述尚缺精确版本/前提，本轮未充分核验，保留待核验。",
+      "checked_claims": [
+        "VRε单形 iff所有点对距离≤ε",
+        "随ε增大复形嵌套",
+        "任意度量中Čechε⊂VR2ε由三角不等式得出"
+      ],
+      "sources": [
+        {
+          "title": "GUDHI 官方：Rips complex user manual",
+          "url": "https://gudhi.inria.fr/python/latest/rips_complex_user.html",
+          "supports": "Rips为邻接图团复形，滤值为直径，尺度约定可能差2倍及规模限制"
+        },
+        {
+          "title": "GUDHI 官方：Čech complex",
+          "url": "https://gudhi.inria.fr/doc/3.4.1/group__cech__complex.html",
+          "supports": "欧氏点云Čech以最小包围球半径过滤，公共交而非只两两交"
+        },
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行三点团程序与完整阈值扫描解答",
+          "result": "三边与χ=1；阈值2.5/1.5/1.1边数3/2/1"
+        },
+        {
+          "kind": "source",
+          "description": "比较GUDHI与原论文尺度约定",
+          "result": "GUDHI以直径α过滤，论文另一约定2ε；本课≤ε边阈值自身一致"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 171,
+          "claim": "而 Rips 在一定条件下又与某个放大后的 Čech 同伦。",
+          "reason": "未给条件和具体尺度，不能由包含夹逼直接推出同伦等价；与后述采样定理的对应版本未核实。",
+          "suggestion": "给出准确重建定理、采样稠密度/流形reach及尺度区间，或仅保留包含关系。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/75-persistence-diagrams.md",
+      "lesson_id": "tdg/persistence-diagrams",
+      "sha256": "46b41503eb6630ea4d1c935850c6d222674c37729c4142353a8b29e0f7afbb11",
+      "reviewed_at": "2026-12-11T18:41:15.456251+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；过滤、正方形H1=[1,√2)及持久度、解答数值核对。条码死亡端点及瓶颈距离的定义需纠正，后者必须计入所有配对代价。",
+      "checked_claims": [
+        "持久度d-b；对角线距反映寿命",
+        "正方形Rips在1生环、√2填面死亡",
+        "瓶颈距离为含对角线匹配的最大L∞代价最小化"
+      ],
+      "sources": [
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        },
+        {
+          "title": "GUDHI 官方：Bottleneck distance user manual",
+          "url": "https://gudhi.inria.fr/python/2.0.0/bottleneck_distance_user.html",
+          "supports": "包括对角线的完美匹配中所有配对的最大距离取最小值"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行寿命过滤与完整格式化解答",
+          "result": "H0 0.00 1.00 1.00；H1 1.00 1.41 .41"
+        },
+        {
+          "kind": "source",
+          "description": "核对原论文Reading off the intervals与GUDHI定义",
+          "result": "原论文使用[b,d)及[b,∞)；GUDHI对所有matched points约束距离，不只未配对项"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 47,
+          "claim": "对应的 barcode 由区间 $[b_i,d_i]$ 组成。",
+          "reason": "本课用≤阈值过滤，死亡尺度d类已消失，通常条码应左闭右开[b,d)，不能无说明包含死亡端点。",
+          "suggestion": "改[b_i,d_i)，并包括永不死亡的[b_i,∞)。"
+        },
+        {
+          "severity": "error",
+          "line": 153,
+          "claim": "是最优匹配中未配对点所需最大代价",
+          "reason": "瓶颈距离还必须计入两个图内相互配对点的距离；只计未配对点会把完全配对但位置不同的图误判零距离。",
+          "suggestion": "写在补无限重对角线后所有双射匹配中，最小化最大L∞配对距离。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/80-mapper-graphs.md",
+      "lesson_id": "tdg/mapper-graphs",
+      "sha256": "1fd628b588c0ccb35b5a14b73ff0ab39d8552796484c64dd0c705a1f306de968",
+      "reviewed_at": "2026-12-11T18:41:15.458218+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；镜头、覆盖、原像聚类、正式簇交集定义与官方一致，Python及完整练习实跑。直觉步骤却以父原像相交连边，会误连互不相交簇；与44行正式定义矛盾。",
+      "checked_claims": [
+        "Mapper节点是原像中的簇",
+        "簇实际共享数据点才连边",
+        "覆盖相邻或重叠只提供连边机会，不充分"
+      ],
+      "sources": [
+        {
+          "title": "KeplerMapper 官方：Background / Mapper",
+          "url": "https://kepler-mapper.scikit-tda.org/en/latest/theory.html",
+          "supports": "镜头→重叠覆盖→原像聚类，只有簇成员相交时才连边"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行最简原型及完整成员交集解答",
+          "result": "原型[[0,1,2],[2,3,4],[4,5,6]]；练习[(0,1)]/[]"
+        },
+        {
+          "kind": "counterexample",
+          "description": "父原像Ci={a,b},Cj={b,c}，取簇v={a},w={c}",
+          "result": "Ci∩Cj={b}但v∩w为空，两个节点不应连边"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 36,
+          "claim": "两个节点所属的原像有公共点就连边。",
+          "reason": "原像相交不保证所选两个簇共享成员；官方要求簇成员交集，44行也如此。",
+          "suggestion": "改两个簇本身至少共享一个样本才连边。"
+        }
+      ]
+    },
+    {
+      "file": "docs/58-topology-data-geometry/85-tda-applications.md",
+      "lesson_id": "tdg/applications",
+      "sha256": "188a6938d6d1dff88e9404a0438432827875110eefcf4675792316bcb61abb01",
+      "reviewed_at": "2026-12-11T18:41:15.459806+00:00",
+      "status": "verified",
+      "summary": "全文已读；应用只作形状假设并明确语义限制。对五传感器样本枚举全部点对/三元/四元/五元最小包围圆并求同调，核实V5/E10/F5、无高维单形与β=(1,1,0)；练习完整解答实跑一致。",
+      "checked_claims": [
+        "Čech覆盖需高阶公共交检验而非只数边",
+        "给定近正五边形r100覆盖存在一个H1环",
+        "持久形状不能直接推因果、化学活性或公平安全"
+      ],
+      "sources": [
+        {
+          "title": "GUDHI 官方：Čech complex",
+          "url": "https://gudhi.inria.fr/doc/3.4.1/group__cech__complex.html",
+          "supports": "欧氏点云Čech以最小包围球半径过滤，公共交而非只两两交"
+        },
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        },
+        {
+          "title": "KeplerMapper 官方：Background / Mapper",
+          "url": "https://kepler-mapper.scikit-tda.org/en/latest/theory.html",
+          "supports": "镜头→重叠覆盖→原像聚类，只有簇成员相交时才连边"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "枚举给定5点所有子集的最小包围圆（58-extra-evidence.json）",
+          "result": "r≤100时单形数5/10/5/0/0；五点最小半径102.229730；β=(1,1,0)，χ=0"
+        },
+        {
+          "kind": "code",
+          "description": "运行半径敏感性与完整并查集解答",
+          "result": "100/110/130各10边；阈值1.0为3边2块，1.5为4边1块"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/58-topology-data-geometry/90-method-map.md",
+      "lesson_id": "tdg/method-map",
+      "sha256": "442ff9485450c0f8d526bb773fcdbc105451e32a9957c21f294b2c99e1b4bd1e",
+      "reviewed_at": "2026-12-11T18:41:15.460940+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；方法与对象匹配、过滤/采样报告以及案例输出核对。复杂度把任意连通性问题都说成线性，遗漏图边数及点云建图成本；硬点数门槛无通用保证。",
+      "checked_claims": [
+        "表示、度量和过滤参数决定TDA结果",
+        "固定维数单形数可多项式、无维数截断最坏指数",
+        "给定邻接表图的可达判定O(V+E)，点云构图不含在内"
+      ],
+      "sources": [
+        {
+          "title": "Otter等：A roadmap for the computation of persistent homology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
+          "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
+        },
+        {
+          "title": "GUDHI 官方：Rips complex user manual",
+          "url": "https://gudhi.inria.fr/python/latest/rips_complex_user.html",
+          "supports": "Rips为邻接图团复形，滤值为直径，尺度约定可能差2倍及规模限制"
+        },
+        {
+          "title": "KeplerMapper 官方：Background / Mapper",
+          "url": "https://kepler-mapper.scikit-tda.org/en/latest/theory.html",
+          "supports": "镜头→重叠覆盖→原像聚类，只有簇成员相交时才连边"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行保守方法标签与完整答案表",
+          "result": "coverage cech-first，embedding sample-and-mapper-first；解答connectivity/euler-ledger/mapper"
+        },
+        {
+          "kind": "counterexample",
+          "description": "n点全连接图以边表输入",
+          "result": "边数n(n-1)/2，遍历为O(V+E)=O(n²)；任意距离点云还可需全点对计算"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 152,
+          "claim": "而连通性在任何规模下都是线性时间。",
+          "reason": "只能说相对于显式图输入V+E线性，不能说相对于点数总是线性；点云邻接构造和稠密边表是平方规模。",
+          "suggestion": "明确给定邻接表图时O(V+E)，另报距离建图/近邻搜索开销。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/10-qubit-superposition.md",
+      "lesson_id": "quantum-information/qubit",
+      "sha256": "9e2e752c9d7c88c3241b7704805d6fef624062d2e95c4dc49f6a25aeb13e2e43",
+      "reviewed_at": "2026-12-11T19:22:38.308933+00:00",
+      "status": "verified",
+      "summary": "全文已读；按本课单位向量的纯态语境核对叠加、归一化、全局/相对相位、Bloch半角参数与复振幅例，主程序和全部解答实跑一致。球面表示已按全局相位识别，混合态随后专课补足；绘图因本机缺matplotlib未实跑，非课程知识错误。",
+      "checked_claims": [
+        "纯比特态单位复向量，整体相位等价",
+        "(3,4)归一化为(.6,.8)",
+        "(1+i,1-i)/2概率各1/2且相对相位与|+>不同"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        },
+        {
+          "title": "IBM Quantum课程镜像：Bloch sphere",
+          "url": "https://qiskit.qotlabs.org/learning/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere",
+          "supports": "原站拦截后实际抓取课程镜像全文：纯/混态Bloch表示、极点参数不唯一、全局相位商"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行归一化主示例及完整解答（59-code.json）",
+          "result": "模平方25→1；练习.36/.64；复态例模平方和1"
+        },
+        {
+          "kind": "source",
+          "description": "对照Bloch课程纯态表示与全局相位",
+          "result": "归一化、半角、极点及相对相位结论一致"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/59-quantum-information/20-measurement-born.md",
+      "lesson_id": "quantum-information/measurement-born",
+      "sha256": "3cca95777da5581f674680b51bb0d0d48c2e52b0c012be3bc3bcedd82b527275",
+      "reviewed_at": "2026-12-11T19:22:38.309781+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；固定计算基投影的Born概率与重复测量结论有教材支持，数值模拟和完整解答一致。误区示例将带负振幅直接相加算成1.414，且把所有测量都称必扰动，忽略本征态。",
+      "checked_claims": [
+        "计算基P0=|α|²,P1=|β|²",
+        "理想投影后立即同基复测得到同结果",
+        "独立重复制备采样才检验Born分布"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行万次抽签及完整判题解答",
+          "result": "本次0频率.7508；解答.36/.64/360"
+        },
+        {
+          "kind": "counterexample",
+          "description": "(1/√2,-1/√2)振幅及|0>计算基测量",
+          "result": "两振幅直接和0且第二项负，不是1.414；|0>以概率1保持|0>，未改变状态"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 155,
+          "claim": "两个\"概率\"加起来 1.414 > 1",
+          "reason": "所给两个振幅为+1/√2和-1/√2，直接相加为0；取模后才和√2。",
+          "suggestion": "写若直接把振幅当概率，第二个为负且总和0；或明确错误操作是先取模未平方。"
+        },
+        {
+          "severity": "error",
+          "line": 157,
+          "claim": "必然扰动状态",
+          "reason": "与被测基相容的本征态可不被理想投影测量改变；61行本就说明复测保持态。",
+          "suggestion": "改一般会扰动，特定本征态除外，并限定本课投影模型。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/30-single-qubit-gates.md",
+      "lesson_id": "quantum-information/single-qubit-gates",
+      "sha256": "32dd1210511dd3f77688d58a3dcbcd9c33b7c961a0cca1f507e9952f88be4c36",
+      "reviewed_at": "2026-12-11T19:22:38.310849+00:00",
+      "status": "verified",
+      "summary": "全文已读；对照量子教材核对理想酉门的X/Z/H、保内积、右侧先施门和Bloch旋转（忽略全局相位）；ZH显式矩阵、HZH=X、Z²=I及所有Python/完整解答一致。课程可逆承诺按其理想门定义理解，不扩展到测量/噪声。",
+      "checked_claims": [
+        "酉门U†U=I保内积且逆U†",
+        "H|0>=|+>,H|1>=|->",
+        "HZH=X、Z²=I"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        },
+        {
+          "title": "IBM Quantum课程镜像：Bloch sphere",
+          "url": "https://qiskit.qotlabs.org/learning/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere",
+          "supports": "原站拦截后实际抓取课程镜像全文：纯/混态Bloch表示、极点参数不唯一、全局相位商"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行矩阵示例、HZH、H|1>解答和ZZ",
+          "result": "ZH|0>实部[.7071,-.7071]；HZH=X；解答.7071/-.7071；ZZ=I"
+        },
+        {
+          "kind": "calculation",
+          "description": "直接计算diag(1,-1)乘H",
+          "result": "ZH=(1/√2)[[1,1],[-1,1]]? 逐行验：Z乘H第二行反号→[-1,1]，与原式一致；原式与|1>结果均正确"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/59-quantum-information/40-entanglement-bell.md",
+      "lesson_id": "quantum-information/entanglement-bell",
+      "sha256": "6f82953b0f7ded418276005b4ac6328845293f00ac71fd2100b515c0c04d671a",
+      "reviewed_at": "2026-12-11T19:22:38.311642+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；Bell态联合概率、CHSH数值与完整解答实跑一致。Bell结论遗漏局域性/测量独立性限定，并将纠缠局部描述称无定义；偏振角约定也需说明。",
+      "checked_claims": [
+        "|Φ+>=(|00>+|11>)/√2且同基结果同号",
+        "局域无通信共享随机策略满足CHSH≤2",
+        "量子上界2√2且Bell局部约化态I/2"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        },
+        {
+          "title": "IBM Quantum课程镜像：CHSH game",
+          "url": "https://qiskit.qotlabs.org/learning/courses/basics-of-quantum-information/entanglement-in-action/chsh-game",
+          "supports": "局域无通信经典策略上界、共享随机性及量子偏振基旋转"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行经典模型、CHSH及完整概率解答",
+          "result": "经典S=2，所定义cosΔ模型S=2.389；解答00/11=.5，其余.0"
+        },
+        {
+          "kind": "source",
+          "description": "对照CHSH无通信假设和密度算子描述",
+          "result": "排除局域隐变量族，不排除非局域隐变量；纠缠子系统有约化密度算子"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 158,
+          "claim": "世界无法用\"事前约定的隐变量\"解释",
+          "reason": "Bell排除的是满足局域性及测量独立等条件的隐变量模型，非一切隐变量理论；正文和测验未加局域限定导致结论过强。",
+          "suggestion": "统一改局域隐变量模型，并写明测量选择独立和无通信假设。"
+        },
+        {
+          "severity": "error",
+          "line": 168,
+          "claim": "拆开谈\"第一个比特的状态\"对纠缠态而言无定义。",
+          "reason": "局部状态有定义，为偏迹约化密度矩阵；只能说局部通常没有独立纯态向量。下一课正给I/2。",
+          "suggestion": "改不存在能与另一方纯态张量分解的局部纯态，但局部密度矩阵定义良好。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/45-density-matrix.md",
+      "lesson_id": "quantum-information/density-matrix",
+      "sha256": "433401d0b5eacba003578f4331bc2524f655e530444f4cf4b5f8fa7cd0f1a93a",
+      "reviewed_at": "2026-12-11T19:22:38.312599+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；外积/混合、纯度、偏迹与Bloch纯度公式核对，全部Python及解答一致。把一般退相干描述为到球心及不改变测量概率过强，本课纯dephasing只固定计算基对角元。",
+      "checked_claims": [
+        "ρ=Σp|ψ><ψ|半正定迹1",
+        "纯态ρ²=ρ与Trρ²=1",
+        "Bell偏迹I/2、单比特纯度(1+|r|²)/2"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        },
+        {
+          "title": "IBM Quantum课程镜像：Bloch sphere",
+          "url": "https://qiskit.qotlabs.org/learning/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere",
+          "supports": "原站拦截后实际抓取课程镜像全文：纯/混态Bloch表示、极点参数不唯一、全局相位商"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行纯混平方、Bell偏迹、衰减及解答",
+          "result": "纯度1/.5；约化[.5,0,0,.5]；修正c=.2、纯度.58"
+        },
+        {
+          "kind": "counterexample",
+          "description": "对|0>纯dephasing及对|+>换X基测量",
+          "result": "|0>原封不动不向球心；|+>退相干后X基P(+):1→.5，非所有基测量概率不变"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 45,
+          "claim": "**退相干**（噪声）干的事，就是把箭从球面慢慢拽向球心。",
+          "reason": "纯dephasing保z，最终一般落z轴而非球心；其他噪声如振幅阻尼可趋纯态极点。",
+          "suggestion": "限定本文初始|+>和相位阻尼模型才趋球心，并区分一般噪声通道。"
+        },
+        {
+          "severity": "error",
+          "line": 204,
+          "claim": "退相干没收的是非对角元（相位账），测量分布不变",
+          "reason": "只对该优选/计算基分布成立；X/Y基概率会变，正是干涉损失可测的原因。",
+          "suggestion": "补计算基，并说明其他测量基可观察概率变化。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/50-dirac-inner-product.md",
+      "lesson_id": "quantum-information/dirac-inner-product",
+      "sha256": "836ab27fc9042e5b263d3a2f38d3e65512dd3f55f8d938bb45eda53975b7165d",
+      "reviewed_at": "2026-12-11T19:22:38.313327+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；bra共轭、内积共轭对称和归一化重合度核对。实跑练习18/1正确，但非归一化向量的共线不等于只差单位模全局相位。",
+      "checked_claims": [
+        "<u|v>=Σconj(u)v",
+        "内积交换产生复共轭",
+        "Cauchy等号说明线性相关，单位态才仅差全局相位"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行复内积与完整exercise",
+          "result": "主例7-i，范数平方25/6、重合1/3；exercise18.0/1.0"
+        },
+        {
+          "kind": "calculation",
+          "description": "计算v与u的比例",
+          "result": "v=(1-i)u，比例模√2，范数平方6对3；归一化后才相差e^{-iπ/4}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 129,
+          "claim": "是否平行（即只差一个全局相位）",
+          "reason": "原向量未单位化，平行只说明差非零复比例，比例模不必1；本例模√2。",
+          "suggestion": "改先判线性相关，再将两向量归一化后比较全局相位。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/55-quantum-information-theory.md",
+      "lesson_id": "quantum-information/quantum-information-theory",
+      "sha256": "d546b9a12d1ba68380208c5ce322494c82e8dc73c40e19e0a24a557fddde2675",
+      "reviewed_at": "2026-12-11T19:22:38.314346+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；Wilde原教材核对熵与Holevo、POVM、经典容量正则化；全部程序与修正log0练习实跑。熵单位写qubit、将上界当可访问信息值、量子容量可大于经典容量等须修正。",
+      "checked_claims": [
+        "S=-Trρlog2ρ以bit计，0log0=0",
+        "Holevo χ=S(avg)-ΣpS(ρx)上界可访问信息",
+        "一般经典容量C为Holevo信息正则化，非单次χ",
+        "可传未知量子态也可传正交经典态，故同资源Q≤C"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行熵、Holevo与补lam>0练习",
+          "result": "纯0、最大混1；非正交χ=.600876；三态χ=.918296；练习1.0"
+        },
+        {
+          "kind": "source",
+          "description": "阅读Wilde§10.9.2、§20.3",
+          "result": "可访问信息优化所有POVM；HSW给C(N)=limχ(N^⊗k)/k，上界与可达值不能混同"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 65,
+          "claim": "单位是 qubit（以 2 为底）",
+          "reason": "以2为底的信息熵标准单位bit；纠缠熵可用ebit表资源，不是一般qubit。",
+          "suggestion": "改单位bit。"
+        },
+        {
+          "severity": "error",
+          "line": 143,
+          "claim": "能拿到的信息就这么多。",
+          "reason": "前面.600876是Holevo上界，单次二元非正交纯态可访问信息一般严格更小；不能把计算上界当实际达到。",
+          "suggestion": "改任何测量所得互信息不超过该数，并区分单次可访问量与多次编码容量。"
+        },
+        {
+          "severity": "error",
+          "line": 353,
+          "claim": "也可能**大于**",
+          "reason": "同样无辅助通信资源下，Q不超过C；可传Q个任意量子比特即可选正交态传Q个经典比特。超加性不能推出Q>C。",
+          "suggestion": "改Q≤C；说明二者均可能有正则化与超加性。"
+        },
+        {
+          "severity": "error",
+          "line": 352,
+          "claim": "**经典容量** $\\chi$（Holevo 容量）",
+          "reason": "一般信道经典容量是正则化Holevo量C，而单次χ仅在可加等额外条件下等于容量。",
+          "suggestion": "用C并给HSW正则化；将χ留作单次信息量。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/60-bloch-sphere.md",
+      "lesson_id": "quantum-information/bloch-sphere",
+      "sha256": "0290211b7efd6eff9e36fa8ec9d948f5599d25dd8d4470ed0ed097d70c340079",
+      "reviewed_at": "2026-12-11T19:22:38.315587+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；Bloch坐标、半角、全局相位商和门旋转有原教材支持，复振幅解答实跑一致。极点参数唯一性错误；只凭两极像无法唯一断定H旋转轴，Ry(π/2)亦为反例。",
+      "checked_claims": [
+        "纯态r=(2Reα*β,2Imα*β,|α|²-|β|²)",
+        "θ为极角，φ为方位，极点φ任意",
+        "单比特酉门在Bloch球上诱导刚体旋转"
+      ],
+      "sources": [
+        {
+          "title": "IBM Quantum课程镜像：Bloch sphere",
+          "url": "https://qiskit.qotlabs.org/learning/courses/general-formulation-of-quantum-information/density-matrices/bloch-sphere",
+          "supports": "原站拦截后实际抓取课程镜像全文：纯/混态Bloch表示、极点参数不唯一、全局相位商"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行修正Bloch投影完整解答",
+          "result": "输出0.0/1.0/0.0"
+        },
+        {
+          "kind": "counterexample",
+          "description": "θ=0及Ry(π/2)",
+          "result": "θ=0时任何φ均同|0>；Ry(π/2)将北极→+x、南极→-x，旋转轴y而非必须x+z"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 46,
+          "claim": "任何单比特态都能写成且只能写成",
+          "reason": "混态不能写纯态向量；即使限定纯态，极点φ任意，不能无条件唯一。官方课程明确极点例外。",
+          "suggestion": "限定任意纯态忽略全局相位可如此表示，除极点外角参数唯一。"
+        },
+        {
+          "severity": "error",
+          "line": 197,
+          "claim": "转轴必须与南北连线成 **45° 角**",
+          "reason": "题目仅给两极像，不能定转角和转轴；绕y轴90°满足给定像。只有已知转角π时才得x+z轴。",
+          "suggestion": "补已知该门为H或半周旋转的条件，或承认图像不足以唯一决定门。"
+        },
+        {
+          "severity": "error",
+          "line": 143,
+          "claim": "全局相位是**整颗星球一起转**（谁也看不见）",
+          "reason": "全局相位在Bloch表示里一点不动；整颗Bloch球旋转通常是可观测的酉操作。",
+          "suggestion": "改全局相位不改变Bloch球上的点，经度变化是相对相位改变。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/70-interference-hadamard.md",
+      "lesson_id": "quantum-information/interference-hadamard",
+      "sha256": "f8db3abd522f808d4327687cda4bb5e6900dd983e896027256aac940f771bc7e",
+      "reviewed_at": "2026-12-11T19:22:38.316564+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；HH=I、HZH=X与相位条纹已核对，全部Python及解答实跑一致。将一般算法错误选项概率声称为零不成立，Grover多数规模仅高概率成功。",
+      "checked_claims": [
+        "不可区分路径先加振幅再取模平方",
+        "H phase(φ) H |0>出口P0=(1+cosφ)/2",
+        "φ=π/2时两出口各.5"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        },
+        {
+          "title": "IBM Quantum课程镜像：The phase-estimation procedure",
+          "url": "https://qiskit.qotlabs.org/learning/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure",
+          "supports": "受控幂、相位回踢、QFT及相位在单位圆上按模1解释"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行HH/HZH、相位扫描及完整解答",
+          "result": "HH→(1,0)，HZH→(0,1)；P0=1/.8536/.5/.1464/0；exercise.5/.5"
+        },
+        {
+          "kind": "counterexample",
+          "description": "Grover N=8最优两轮",
+          "result": "成功率sin²(5 asin(1/√8))=.9453125，错误总概率.0546875而非0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 214,
+          "claim": "**错误选项从未有机会把模平方凑成正数**",
+          "reason": "一般量子算法有非零失败概率；Grover N8两轮便有约5.47%错误，Shor也需重复。",
+          "suggestion": "改干涉提升正确结果概率/压低错误概率，具体算法需成功概率保证。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/80-tensor-product-dimension.md",
+      "lesson_id": "quantum-information/tensor-product-dimension",
+      "sha256": "e3402d1962994a5b1bb71652ae828a7f789da429ffb90d26af1a0b461d5c09e0",
+      "reviewed_at": "2026-12-11T19:22:38.317406+00:00",
+      "status": "verified",
+      "summary": "全文已读；按一般纯态的显式状态向量存储语境核对张量顺序、2^n维与16字节复数内存账，乘积例及全部代码/完整解答正确。关于可分离等叙述按纯态语境理解；特定结构态可压缩，课文明确限定写全振幅的直接模拟。",
+      "checked_claims": [
+        "(a,b)⊗(c,d)=(ac,ad,bc,bd)",
+        "n比特纯态显式向量含2^n复振幅",
+        "n20为16MiB，n26为1GiB，n40为16TiB",
+        "一般门矩阵有4^n元素，测量结果不等于读全振幅"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        },
+        {
+          "title": "IBM Quantum课程镜像：Quantum teleportation",
+          "url": "https://qiskit.qotlabs.org/learning/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation",
+          "supports": "三比特协议、四种1/4分支、经典结果不含输入态信息及消耗纠缠"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行内存账本及完整练习解答",
+          "result": "n20维1048576、16.0MiB；n10振幅1024、矩阵元素1048576"
+        },
+        {
+          "kind": "calculation",
+          "description": "精确字节换算",
+          "result": "2^40×16/2^40=16TiB；|+>⊗|0>=(1,0,1,0)/√2，00/10各.5"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/59-quantum-information/83-qft-phase-estimation.md",
+      "lesson_id": "quantum-information/qft-phase-estimation",
+      "sha256": "ef7bf96e09efda213851d2a3f2c8d5041d14ebcfa1b3fcc4214ddb097aa2d213",
+      "reviewed_at": "2026-12-11T19:22:38.318229+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；QFT酉矩阵、O(n²)电路、相位回踢和示例分布均核对实跑。最邻格精度保证漏模1圆周距离；非格点分布不只最近两格。",
+      "checked_claims": [
+        "QFT|j>=Σexp(2πijk/N)|k>/√N",
+        "相位估计读数j/2^t按模1近似φ",
+        "φ=.25,t3得j2概率1；φ=1/3,t5峰j11概率.684"
+      ],
+      "sources": [
+        {
+          "title": "IBM Quantum课程镜像：The phase-estimation procedure",
+          "url": "https://qiskit.qotlabs.org/learning/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure",
+          "supports": "受控幂、相位回踢、QFT及相位在单位圆上按模1解释"
+        },
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行QFT矩阵、PE分布与修正exercise",
+          "result": "4维相位0/90/180/270°、概率各.25；PE两例一致；exercise4.0/.125"
+        },
+        {
+          "kind": "counterexample",
+          "description": "直接按课程pe_probs取φ=.99,t=3",
+          "result": "j0概率.9794436，普通误差|0-.99|=.99大于1/16；圆周误差.01；其余所有格也有非零概率"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 75,
+          "claim": "$|\\hat\\varphi-\\varphi|\\le\\dfrac{1}{2^{t+1}}$",
+          "reason": "相位定义模1，φ临近1时最近输出可为0，普通绝对误差不成立。",
+          "suggestion": "改min_{m∈Z}|φhat-φ+m|≤2^{-(t+1)}，并说明概率保证。"
+        },
+        {
+          "severity": "error",
+          "line": 218,
+          "claim": "读数会在最近的两个格点间分布",
+          "reason": "一般非格点相位的有限几何级数使所有输出格点可有非零概率，最近两格只占主要质量。",
+          "suggestion": "改主要集中于最近格点附近但有旁瓣/尾概率，不能限为两点。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/85-grover-shor.md",
+      "lesson_id": "quantum-information/grover-shor",
+      "sha256": "419976a7571859127acb4eceef43afa6d45bc31f6f33e32a74dbde3f1219fa97",
+      "reviewed_at": "2026-12-11T19:22:38.319176+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；Grover公式与显式N4反射、Shor15周期gcd及完整练习实跑一致。Grover角几何定义和单选解释写反；Grover并不依赖QFT，Shor恢复频率也混同N与寄存器规模。",
+      "checked_claims": [
+        "Grover Pk=sin²((2k+1)θ),sinθ=1/√N",
+        "θ是均匀态相对非目标子空间的夹角，距目标π/2-θ",
+        "模15下2的阶4，gcd(3,15)=3,gcd(5,15)=5"
+      ],
+      "sources": [
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        },
+        {
+          "title": "IBM Quantum课程镜像：The phase-estimation procedure",
+          "url": "https://qiskit.qotlabs.org/learning/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/phase-estimation-procedure",
+          "supports": "受控幂、相位回踢、QFT及相位在单位圆上按模1解释"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行N4、N8、Shor与完整练习",
+          "result": "N4概率.25/1/.25/.25；N8两轮.9453；Shor因数3/5；exercise全部匹配"
+        },
+        {
+          "kind": "calculation",
+          "description": "均匀态与唯一目标内积=1/√N",
+          "result": "真实夹角arccos(1/√N)，N4为60°，非30°；反射旋转60°后到目标"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 52,
+          "claim": "记 $\\theta$ 为均匀态与目标态的夹角，$\\sin\\theta=\\frac{1}{\\sqrt N}$",
+          "reason": "两单位向量内积=1/√N给cos夹角，非sin；后面的概率公式θ定义应相对非目标轴。",
+          "suggestion": "改θ为均匀态相对非目标均匀态的夹角，距目标π/2-θ，同步修81/185/187行。"
+        },
+        {
+          "severity": "error",
+          "line": 35,
+          "claim": "它们共用一件 hidden 工具",
+          "reason": "标准Grover由oracle与扩散反射组成，不需要QFT；此处把Shor必需的QFT错称两者共用。",
+          "suggestion": "分别说明Grover用振幅放大，Shor用QFT/相位估计作周期查找。"
+        },
+        {
+          "severity": "error",
+          "line": 249,
+          "claim": "接近 $\\frac{N}{r}$ 的整数",
+          "reason": "此处N已是待分解整数，QFT寄存器维数另为Q=2^t；测量峰在kQ/r附近，非只N/r。",
+          "suggestion": "引入Q并写读到约kQ/r，连分数需适当精度与互素等成功条件。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/87-quantum-error-correction.md",
+      "lesson_id": "quantum-information/quantum-error-correction",
+      "sha256": "af53c99270959a589ec94a415d26bc37cde39d00879f5f15e7d6ac7722273a29",
+      "reviewed_at": "2026-12-11T19:22:38.320509+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；稳定子与综合征表/相位漏检、Shor码和误差概率经原教材核对，全部Python与修正exercise实跑。一般量子码距、Y综合征和阈值例有核心错误。",
+      "checked_claims": [
+        "三比特位翻转码ZZI/IZZ检测X但单Z是重量1逻辑算符",
+        "X1/X2/X3综合征10/11/01；Y与X有相同非零综合征但残留Z",
+        "独立bit-flip下3位多数失败3p²-2p³；5位完整失败10p³-15p⁴+6p⁵"
+      ],
+      "sources": [
+        {
+          "title": "IBM Quantum课程镜像：Repetition code revisited",
+          "url": "https://qiskit.qotlabs.org/learning/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited",
+          "supports": "ZZI/IZZ稳定子、位翻转综合征、与稳定子对易却非稳定子者为逻辑错误"
+        },
+        {
+          "title": "IBM Quantum课程镜像：Stabilizer codes",
+          "url": "https://qiskit.qotlabs.org/learning/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes",
+          "supports": "稳定子生成独立性及排除-I、编码维数、Shor与五比特码"
+        },
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行所有综合征、相位程序及修正exercise",
+          "result": "三种单X均恢复111；双X误纠成000；Z1综合征00；exercise.028"
+        },
+        {
+          "kind": "counterexample",
+          "description": "按274行自身码距定义检验Z1",
+          "result": "Z1与两稳定子均对易且非稳定子，重量1，故量子距离d=1，不能称[[3,1,3]]一般量子纠错"
+        },
+        {
+          "kind": "calculation",
+          "description": "用完整3位/5位bit-flip失败多项式比较p=.3,.4,.5",
+          "result": "p.3:.216/.16308；p.4:.352/.31744；p.5:.5/.5；真正多数阈值.5，非截断近似交点.3"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 57,
+          "claim": "**三比特重复码**（码距 $d=3$）",
+          "reason": "一般Pauli量子码距为1（Z1逻辑相位），3只表示受限bit-flip/经典Hamming距离；与本课274行定义冲突。",
+          "suggestion": "明确dX=3,dZ=1、一般量子距离1，后续d≥2t+1只对完整量子码适用。"
+        },
+        {
+          "severity": "error",
+          "line": 225,
+          "claim": "$Z$ 和 $Y$ 都会从它的综合征表里溜过去",
+          "reason": "Z综合征0；Y=iXZ与相关ZZ反对易，会产生和X相同的非零综合征，能检测但无法完全纠正。",
+          "suggestion": "改Z不可见，Y可检测其X部分但纠X后仍有逻辑Z。"
+        },
+        {
+          "severity": "error",
+          "line": 147,
+          "claim": "两条曲线在 $p=0.3$ 处相交",
+          "reason": "3p²和10p³仅小p首项，交点不能当真实阈值；完整多数码在.3至.5内加长仍更好，阈值.5。",
+          "suggestion": "画完整失败概率并与p比较；将.3标近似项交点，不称阈值。"
+        },
+        {
+          "severity": "error",
+          "line": 45,
+          "claim": "$2\\alpha\\beta|01\\rangle$",
+          "reason": "两副本展开交叉项是αβ|01>+αβ|10>，不是2αβ|01>，不同正交基不能合并。",
+          "suggestion": "写完整α²|00>+αβ|01>+αβ|10>+β²|11>。"
+        }
+      ]
+    },
+    {
+      "file": "docs/59-quantum-information/90-teleportation-outlook.md",
+      "lesson_id": "quantum-information/teleportation-outlook",
+      "sha256": "2ebb5fcf313ecc6cd1596390b8367dd8728c2428f50c2da94bd831ff463ed552",
+      "reviewed_at": "2026-12-11T19:22:38.321693+00:00",
+      "status": "needs_correction",
+      "summary": "全文已读；资源1 Bell对+2经典bit、四分支与纠正顺序核对；所有Python及完整解答一致，但数值差只比较模长不能验相位，解释把输入态拆成经典说明书违反读数无信息性质。",
+      "checked_claims": [
+        "Alice四种读数各1/4且与输入αβ无关",
+        "Bob需条件X/Z后恢复任意复振幅及关联",
+        "未收经典结果时Bob约化态I/2，无超光速通信"
+      ],
+      "sources": [
+        {
+          "title": "IBM Quantum课程镜像：Quantum teleportation",
+          "url": "https://qiskit.qotlabs.org/learning/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation",
+          "supports": "三比特协议、四种1/4分支、经典结果不含输入态信息及消耗纠缠"
+        },
+        {
+          "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+          "url": "https://www.markwilde.com/qit-notes.pdf",
+          "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "code",
+          "description": "运行四分支和完整修正exercise",
+          "result": "四分支模差均0；练习.36/.64；另验Z改相位后原模差仍0说明此检查不足"
+        },
+        {
+          "kind": "source",
+          "description": "对照传态原教材分析",
+          "result": "教材明确Alice结果不含输入态信息，经典通信本身不能传未知量子态"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 42,
+          "claim": "它先在 Alice 的测量中被\"拆解成两份说明书\"",
+          "reason": "两经典bit的分布恒均匀且独立ψ，不是ψ的信息分解；传态靠纠缠加经典纠正整体实现。",
+          "suggestion": "改测量把输入态信息转移到共享关联，随机经典读数仅指定Bob纠正门，不描述振幅。"
+        },
+        {
+          "severity": "error",
+          "line": 132,
+          "claim": "diff = round(abs(abs(r[0]) - abs(alpha)) + abs(abs(r[1]) - abs(beta)), 6)",
+          "reason": "只比模长无法检出相对相位错误；例如未纠Z的(.28,-.96)也会得0，却非原态。",
+          "suggestion": "用归一化保真度|<ψ|r>|²或消去全局相位后的向量差，并加入复振幅输入。"
+        }
+      ]
+    }
+  ]
+}

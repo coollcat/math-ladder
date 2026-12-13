@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "lesson_id": "generative/optimal-transport-outlook",
+  "file": "docs/49-generative-models/84-optimal-transport-outlook.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:57:09.655217+00:00",
+  "summary": "全文核对一维运输CDF算法、KL支撑边界与练习；发现W1无条件有限的断言缺矩条件、运输定义未约束边缘、吨公里总价误称概率W1，图中高斯还漏归一化系数1/w。",
+  "checked_claims": [
+    "一维W1=∫|F-G|，概率运输耦合需固定两侧边缘",
+    "四吨例题总运输费10吨公里，归一化概率W1=2.5公里",
+    "KL方向不对称；给定离散例为0.304和inf；运输练习10/35是总费用"
+  ],
+  "sources": [
+    {
+      "title": "SciPy official reference: scipy.stats.wasserstein_distance, Notes",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html",
+      "supports": "运输耦合必须具有给定边缘；一维CDF面积定义；权重归一化成概率"
+    },
+    {
+      "title": "Papamakarios et al., Normalizing Flows for Probabilistic Modeling and Inference, §2.1–2.3",
+      "url": "https://arxiv.org/html/1912.02762v2",
+      "supports": "可逆变换的密度公式、条件链分解及负对数似然与正向KL的关系"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "重尾分布与点质量的W1反例及单位检查",
+      "result": "X为标准Cauchy、Y=0，则唯一耦合代价E|X|=∞，两者均为合法概率；四吨样本概率权重为(3/4,1/4)与(1/2,1/2)，CDF面积10/4=2.5。高斯图密度积分为w而非1。"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行93）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: KL(q_gap || p_full) = 0.304\nKL(p_full || q_gap) = inf\n两个孤立土堆相距 8 公里时 W1 = 8 ，而此时双向的 KL 都只有 inf"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行121）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: AR  条件链 = 0.2\nVAE 散度税 = 2.0\nFlow 对数密度 = -2.112\nGAN 博弈下限 = -1.386\nOT  孤立土堆 = 6"
+    },
+    {
+      "kind": "code",
+      "description": "已读代码块（起始行191）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+      "result": "original: 5\n5 | hint_corrected: 10\n35"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 53,
+      "claim": "1. **永不缺席**：任何两个合法分布之间，$W_1$ 都有限且有定义——哪怕支撑完全不相交；",
+      "reason": "合法概率分布不保证有限一阶矩；Cauchy与δ0之间W1为∞。",
+      "suggestion": "限定有限一阶矩（或当前有限支撑例子），同步修正测验的无条件表述。"
+    },
+    {
+      "severity": "error",
+      "line": 43,
+      "claim": "$$W_p(p, q) = \\left(\\min_{\\gamma} \\int d(x, y)^p \\,\\mathrm{d}\\gamma(x, y)\\right)^{1/p}, \\qquad \\text{重点观察 } p=1\\text{ 时的 } W_1$$",
+      "reason": "minγ未写γ∈Π(p,q)；任意联合分布并不确保搬运的是所给两分布。",
+      "suggestion": "明确γ的第一、第二边缘分别为p和q。"
+    },
+    {
+      "severity": "error",
+      "line": 64,
+      "claim": "4. 所以 $W_1 = 10$（总土量 $4$ 吨，人均不到 $3$ 公里）。练习里你还要亲手把这个算法交给机器跑一遍。",
+      "reason": "10是总质量4吨的总运输成本；概率W1须按总质量归一化为2.5。",
+      "suggestion": "分开报告总运输成本10吨公里与W1=2.5公里；练习函数相应命名。"
+    },
+    {
+      "severity": "error",
+      "line": 76,
+      "claim": "  \"expr\": \"exp(-((x+d)^2)/(2*w*w))/sqrt(2*pi)\",",
+      "reason": "高斯密度缺1/w，随w变化总面积变w，不是所称概率分布。",
+      "suggestion": "两条expr分母改为w*sqrt(2*pi)。"
+    }
+  ]
+}

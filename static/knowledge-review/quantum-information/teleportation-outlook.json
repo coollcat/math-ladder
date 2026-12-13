@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "quantum-information/teleportation-outlook",
+  "file": "docs/59-quantum-information/90-teleportation-outlook.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:22:38.321693+00:00",
+  "summary": "全文已读；资源1 Bell对+2经典bit、四分支与纠正顺序核对；所有Python及完整解答一致，但数值差只比较模长不能验相位，解释把输入态拆成经典说明书违反读数无信息性质。",
+  "checked_claims": [
+    "Alice四种读数各1/4且与输入αβ无关",
+    "Bob需条件X/Z后恢复任意复振幅及关联",
+    "未收经典结果时Bob约化态I/2，无超光速通信"
+  ],
+  "sources": [
+    {
+      "title": "IBM Quantum课程镜像：Quantum teleportation",
+      "url": "https://qiskit.qotlabs.org/learning/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation",
+      "supports": "三比特协议、四种1/4分支、经典结果不含输入态信息及消耗纠缠"
+    },
+    {
+      "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+      "url": "https://www.markwilde.com/qit-notes.pdf",
+      "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行四分支和完整修正exercise",
+      "result": "四分支模差均0；练习.36/.64；另验Z改相位后原模差仍0说明此检查不足"
+    },
+    {
+      "kind": "source",
+      "description": "对照传态原教材分析",
+      "result": "教材明确Alice结果不含输入态信息，经典通信本身不能传未知量子态"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 42,
+      "claim": "它先在 Alice 的测量中被\"拆解成两份说明书\"",
+      "reason": "两经典bit的分布恒均匀且独立ψ，不是ψ的信息分解；传态靠纠缠加经典纠正整体实现。",
+      "suggestion": "改测量把输入态信息转移到共享关联，随机经典读数仅指定Bob纠正门，不描述振幅。"
+    },
+    {
+      "severity": "error",
+      "line": 132,
+      "claim": "diff = round(abs(abs(r[0]) - abs(alpha)) + abs(abs(r[1]) - abs(beta)), 6)",
+      "reason": "只比模长无法检出相对相位错误；例如未纠Z的(.28,-.96)也会得0，却非原态。",
+      "suggestion": "用归一化保真度|<ψ|r>|²或消去全局相位后的向量差，并加入复振幅输入。"
+    }
+  ]
+}

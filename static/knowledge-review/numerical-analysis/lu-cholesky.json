@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numerical-analysis/lu-cholesky",
+  "file": "docs/44-numerical-analysis/60-lu-cholesky.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+  "summary": "已读全文；LU的顺序主子式充分前提、SPD-Cholesky等价、列公式和3阶完整算例正确，实跑解[1,2,3]。练习解释将l33根号下减项误写16。",
+  "checked_claims": [
+    "SPD矩阵唯一正对角下三角Cholesky分解",
+    "L=[[3,0,0],[1,2,0],[2,0,4]]，LLᵀ=A",
+    "前代[11,4,12]，回代[1,2,3]"
+  ],
+  "sources": [
+    {
+      "title": "Fundamentals of Numerical Computation, Exploiting matrix structure",
+      "url": "https://fncbook.com/structure/",
+      "supports": "Cholesky正定前提、分解与工作量"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "核对最后一个Cholesky根号。",
+      "result": "l31=2、l32=0，所以l33=sqrt(20-2²-0²)=sqrt16=4；不是sqrt(20-16)。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第90行；单块限7秒），滑块按默认值。",
+      "result": "3.0 2.0 4.0\n[11.0, 4.0, 12.0]\n[1.0, 2.0, 3.0]\nTrue"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第2块（原文第136行；单块限7秒），滑块按默认值。",
+      "result": "50 4.167e+04\n100 3.333e+05 ratio 8.0\n200 2.667e+06 ratio 8.0\n400 2.133e+07 ratio 8.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 239,
+      "claim": "$l_{33}=\\sqrt{20-16}$",
+      "reason": "sqrt(20-16)=2，与正文/代码正确值4冲突；错误来自把l31²=4写成16。",
+      "suggestion": "改为l33=sqrt(20-4-0)=4。"
+    }
+  ]
+}

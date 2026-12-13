@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "automata/pda-stack",
+  "file": "docs/31-automata/70-pda-stack.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:51:45.901227+00:00",
+  "summary": "全文已读；PDA七元组、栈顶串替换、ε输入/替换区别、空栈与终态接受约定、CFL等价和回文非确定性均核对。括号及aabb演示程序运行一致。",
+  "checked_claims": [
+    "PDA只访问栈顶但可替换为有限符号串",
+    "终态接受需耗尽输入，空栈接受也需耗尽输入",
+    "anbn还需阶段限制，abab应拒绝；平衡括号计数需要前缀非负"
+  ],
+  "sources": [
+    {
+      "title": "ODU CS390, Pushdown Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+      "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+    },
+    {
+      "title": "ODU CS390, Context-Free Grammars and Languages",
+      "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/cfg/",
+      "supports": "CFG规则、一步/多步推导、解析树、歧义与固有歧义"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行括号与栈日志",
+      "result": "括号示例accept，栈A$/AA$/A$/$；故障多类型括号3个True，第三应False，符合提示"
+    }
+  ],
+  "issues": []
+}

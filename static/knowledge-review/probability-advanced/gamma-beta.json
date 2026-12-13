@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/gamma-beta",
+  "file": "docs/36-probability-advanced/52-gamma-beta.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.758692+00:00",
+  "summary": "已读全文，对照SciPy核对密度、rate/scale、均值方差、卡方及共轭形式；指数和的Gamma结论漏掉共同速率前提。SciPy/绘图本机未装，程序仍待浏览器核验。",
+  "checked_claims": [
+    "Gamma(α,β)采用速率β，scale=1/β，均值α/β方差α/β²",
+    "χ²(k)=Gamma(k/2,1/2)",
+    "Beta密度归一化及均值a/(a+b)、方差ab/[(a+b)²(a+b+1)]",
+    "独立指数和仅同速率时为Erlang"
+  ],
+  "sources": [
+    {
+      "title": "SciPy — scipy.stats.gamma 官方文档",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gamma.html",
+      "supports": "已抓取：Gamma密度、shape>0、rate参数化与scale=1/rate、Erlang特例。"
+    },
+    {
+      "title": "SciPy — scipy.stats.beta 官方文档",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.beta.html",
+      "supports": "已抓取：Beta的Gamma归一化密度及a,b>0，支持分布参数核对。"
+    },
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "SciPy明确参数化；来自同一泊松过程的间隔才是共同速率指数。不同速率指数之和一般hypoexponential，不是一个Gamma分布。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L98 python: ModuleNotFoundError: No module named 'matplotlib'；L126 python: ModuleNotFoundError: No module named 'matplotlib'；L147 python: ModuleNotFoundError: No module named 'matplotlib'；L177 python: ModuleNotFoundError: No module named 'matplotlib'；L249 exercise: ModuleNotFoundError: No module named 'scipy'"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise\": [\"Gamma mean: 2.5\", \"Beta mean: 0.4\"], \"Gamma_3_2_mean_var\": [1.5, 0.75], \"Beta_2_5_mean_var\": [0.2857142857142857, 0.025510204081632654], \"unequal_exp_rates_sum_mgf_t_negative1\": 0.3333333333333333}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 40,
+      "claim": "如果每次事件之间的等待时间独立且服从指数分布，那么总共等 $k$ 次的总时间就服从 Gamma 分布。",
+      "reason": "独立并不足够，还需相同速率；Exp(1)+Exp(2)的MGF为1/[(1-t)(1-t/2)]，不是单个Gamma的(1-t/β)^(-α)。",
+      "suggestion": "补“独立同分布于Exp(β)，则和服从Gamma(k,β)”。"
+    }
+  ]
+}

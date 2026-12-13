@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "differential-geometry/first-fundamental-form",
+  "file": "docs/57-differential-geometry/30-first-fundamental-form.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:29:43.921747+00:00",
+  "summary": "全文已读；度量二次型、角度、面积微元与球柱例经Oxford讲义核对；练习修正输出4/1/6.963。热力图参数扫至π却把末行当赤道，确定错误。",
+  "checked_claims": [
+    "E=ru·ru,F=ru·rv,G=rv·rv",
+    "面积微元sqrt(EG-F²)",
+    "半径2柱度量4du²+dv²，斜线长sqrt(4π²+9)"
+  ],
+  "sources": [
+    {
+      "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+      "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+      "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行修正练习；独立计算热力图循环末行",
+      "result": "练习4/1/6.963；phis[-1]=π，sin²π约1.5e-32，round=0.0，非赤道1.0"
+    },
+    {
+      "kind": "calculation",
+      "description": "比较E与实际长度缩放",
+      "result": "E=4是长度平方因子，单位u方向速率sqrt(E)=2"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 104,
+      "claim": "phis = [math.pi * k / 24 for k in range(25)]",
+      "reason": "此列表从0到π，末行是南极；115行把末行标为赤道，与118行单调渐亮描述矛盾。",
+      "suggestion": "若想只画北极到赤道，分母改48；或保留全球并标明中间第12行赤道。"
+    }
+  ]
+}

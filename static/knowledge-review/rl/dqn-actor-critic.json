@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lesson_id": "rl/dqn-actor-critic",
+  "file": "docs/50-reinforcement-learning/175-dqn-actor-critic.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:50.609441+00:00",
+  "summary": "全文核对DQN回归、回放与目标网络和两组实跑；核心配方正确。但Actor-Critic被绝对定义为两个独立网络，排除了常见共享骨干；一参数玩具终点奖励时序也与本章约定不一致。",
+  "checked_claims": [
+    "DQN冻结θ−仅生成target；样例目标6.4",
+    "TD误差是优势的样本估计，Aπ真正为Qπ-Vπ",
+    "在线/冻结玩具输出逐项与文中一致，AC概率.5744、critic2.3"
+  ],
+  "sources": [
+    {
+      "title": "Dive into Deep Learning, §15.4 Deep Q-Networks",
+      "url": "https://d2l.ai/chapter_deep-reinforcement-learning/dqn.html",
+      "supports": "函数逼近/自举/off-policy、经验回放、目标网络与不保证普遍收敛"
+    },
+    {
+      "title": "OpenAI Spinning Up, Part3 Intro to Policy Optimization",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+      "supports": "无折扣reward-to-go梯度与动作无关baseline的零期望证明"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "核对玩具终点奖励时序",
+      "result": "本章规定进入终点获1、V(terminal)=0；实验在s=2才target=1，s=1→2却即时0，等同额外一步奖励，价值时序已改变。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行111）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 在线目标 w 快照: [-1.3, -8.3, -47.7, -267.9, -1499.5, -8386.8]\n冻结目标 w 快照: [0.5, 0.1, 0.5, 0.2, 0.4, 0.2]"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行156）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 更新前概率 0.5 0.5\n优势 3.0\n更新后概率 0.4256 0.5744\ncritic 新打分 2.3"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行203）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 1.0\n2.0 | hint_corrected: 6.4\n3.4"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 189,
+      "claim": "- 你以为 actor-critic 是一个更大的网络——是两个独立网络：critic 的 TD 误差顺手就是优势估计，actor 只吃这个信号，两边学习率通常分开调。",
+      "reason": "Actor-Critic按功能区分策略和价值估计，不要求两个独立网络；可共享特征网络并用两个头。",
+      "suggestion": "改为两个功能模块，可共享骨干或使用独立参数。"
+    },
+    {
+      "severity": "error",
+      "line": 121,
+      "claim": "            y = 1.0                        # 终点：目标就是奖励本身",
+      "reason": "实验已把2称终点，却在终点做目标为1的更新；与前文“进入终点奖励1、终点后价值0”相冲突。",
+      "suggestion": "让s=1转移2的即时奖励为1、2价值0，或把2改为仍能执行末次动作的非终点并加终止态。"
+    }
+  ]
+}

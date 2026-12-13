@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/inequalities",
+  "file": "docs/36-probability-advanced/68-inequalities.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.792729+00:00",
+  "summary": "已读全文，核对Markov、Chebyshev、Chernoff、Hoeffding及练习；标准化Chebyshev漏有限正方差，学习泛化应用还须补IID有界损失。",
+  "checked_claims": [
+    "非负X、a>0的Markov EX/a",
+    "Chebyshev阈值a>0；用kσ形式时σ>0",
+    "独立[0,1]和的乘法Chernoff与Hoeffding缩放",
+    "有限固定假设空间的统一界需IID及[0,1]损失"
+  ],
+  "sources": [
+    {
+      "title": "Bertsekas & Tsitsiklis — Introduction to Probability, Selected Textbook Summary Material (MIT)",
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf",
+      "supports": "已下载PDF并读取§1–5相关段落；支持概率/条件独立、分布、矩、变换、正方差相关系数、极限定理。"
+    },
+    {
+      "title": "Aditya Mahajan (McGill) — Probability inequalities",
+      "url": "https://adityam.github.io/probability-and-random-signals/inequalities.html",
+      "supports": "已抓取：Markov、Chebyshev有限正方差标准化形式，正阈值Chernoff/Hoeffding及有界IID条件。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "McGill标准化Chebyshev明确σ²>0。令X恒0,k=2时课式左边P(0≥0)=1，右边1/4，直接反例。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L97 python: 实际 P(X>=10.0): 0.0064\nMarkov 上界: 0.2000；L122 python: ModuleNotFoundError: No module named 'scipy'；L141 python: ModuleNotFoundError: No module named 'scipy'；L195 exercise: Chebyshev bound for k=2: 0.5000\nChebyshev bound for k=3: 0.3333"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise\": [\"Chebyshev bound for k=2: 0.2500\", \"Chebyshev bound for k=3: 0.1111\"], \"constant_chebyshev_k2_lhs_rhs\": [1, 0.25]}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 54,
+      "claim": "对任意随机变量 $X$ 和 $k>0$",
+      "reason": "非有限方差或σ=0不允许该标准化形式；X恒0,k=2给1≤1/4的假结论。",
+      "suggestion": "改为“0<Var(X)<∞的X，k>0”；或写P(|X-µ|≥a)≤Var/a²,a>0。"
+    },
+    {
+      "severity": "error",
+      "line": 229,
+      "claim": "假设训练集大小为 $n$，假设空间大小为",
+      "reason": "未说明训练样本IID、h固定且损失有界[0,1]；仅样本量和假设个数不足以适用Hoeffding，相关样本或无界平方损失可失败。",
+      "suggestion": "加IID同分布与0–1/归一有界损失、有限且预先固定H，并令t>0。"
+    }
+  ]
+}

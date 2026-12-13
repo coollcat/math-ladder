@@ -1,0 +1,2662 @@
+{
+  "schema_version": 1,
+  "reviewer": "knowledge-49-55",
+  "scope": "49-55",
+  "reviews": [
+    {
+      "file": "docs/49-generative-models/10-what-is-generation.md",
+      "lesson_id": "generative/what-is-generation",
+      "sha256": "e23e30a7be0a41bbf40a6e470bb3898f987c847eac808e199d78b1925a45da16",
+      "reviewed_at": "2026-12-11T17:57:09.595377+00:00",
+      "status": "verified",
+      "summary": "全文核对生成分布、显式/隐式采样能力、归一化及天气熵；练习修复值实跑一致。绘图示例因本机缺matplotlib未验证图像。",
+      "checked_claims": [
+        "离散概率非负且和为1；连续密度积分为1",
+        "隐式GAN能采样而不直接给出密度",
+        "天气分布熵1.6477309221 bit，不下雨概率0.85"
+      ],
+      "sources": [
+        {
+          "title": "Goodfellow et al., Deep Learning, Ch.3 Probability and Information Theory",
+          "url": "https://www.deeplearningbook.org/contents/prob.html",
+          "supports": "PMF/PDF归一化、条件概率链式法则、熵与高斯密度"
+        },
+        {
+          "title": "Goodfellow et al., Generative Adversarial Nets, §3 and Proposition1 / Theorem1",
+          "url": "https://arxiv.org/html/1406.2661v1",
+          "supports": "GAN目标、最优判别器、-log4+2JSD全局准则及非饱和训练"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "标准库计算天气熵并核对补事件",
+          "result": "H=-Σp log2 p=1.647730922119161；P(不下雨)=0.85"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行99）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行144）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 1.05\n0.1 | hint_corrected: 1.0\n0.05"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/49-generative-models/20-sampling.md",
+      "lesson_id": "generative/sampling",
+      "sha256": "9432c478ef1a27d68ed0a418ed74c3bb7b0bb7d70fad9baed4c99500f9089f4a",
+      "reviewed_at": "2026-12-11T17:57:09.600238+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对逆CDF的离散区间、样本分类与指数分布反解；工程上的-ln(r)写法漏掉随机数可为0的边界，普通反函数也需严格单调前提。",
+      "checked_claims": [
+        "p_k等于[c_{k-1},c_k)的长度",
+        "8个数按0.5/0.8分类为3、3、2",
+        "指数分布反解x=-ln(1-r)/λ，λ>0"
+      ],
+      "sources": [
+        {
+          "title": "Goodfellow et al., Deep Learning, Ch.3 Probability and Information Theory",
+          "url": "https://www.deeplearningbook.org/contents/prob.html",
+          "supports": "PMF/PDF归一化、条件概率链式法则、熵与高斯密度"
+        },
+        {
+          "title": "Pishro-Nik, Introduction to Probability, §4.2.2 Exponential Distribution",
+          "url": "https://www.probabilitycourse.com/chapter4/4_2_2_exponential.php",
+          "supports": "指数分布CDF为1-exp(-λx)，λ>0、x≥0"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "核对半开均匀随机数区间与对数定义域",
+          "result": "本课设r∈[0,1)，r=0合法；-ln(0)无有限值，而-ln(1-0)=0。CDF可有平台，普通逆函数不总存在。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行96）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行127）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行174）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 3\n0\n5 | hint_corrected: 3\n3\n2"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 221,
+          "claim": "经典例子是指数分布（寿命模型）：取 $F(x) = 1 - e^{-\\lambda x}$，解出 $x = -\\frac{\\ln(1-r)}{\\lambda}$。由于 $1-r$ 与 $r$ 同分布，工程上直接写 $x = -\\ln(r)/\\lambda$。两行代码就能模拟灯泡寿命、放射性衰变。",
+          "reason": "工程上直接写-ln(r)/λ未排除r=0；本课明确原料为[0,1)，该合法输出会造成math.log(0)错误。",
+          "suggestion": "保留-log1p(-r)/λ，或拒绝0并说明r∈(0,1)。"
+        },
+        {
+          "severity": "error",
+          "line": 219,
+          "claim": "2. 输出 $x = F^{-1}(r)$（反函数：从高度反查位置）。",
+          "reason": "一般连续分布的CDF可有平台而非严格单调，普通反函数未必存在。",
+          "suggestion": "补充严格单调条件，或使用广义逆F^{-1}(u)=inf{x:F(x)≥u}。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/30-maximum-likelihood.md",
+      "lesson_id": "generative/maximum-likelihood",
+      "sha256": "6b728c537ad83969d9059ad74cb6d07c9e60b5bfa01801ad1014125aa3873f98",
+      "reviewed_at": "2026-12-11T17:57:09.607014+00:00",
+      "status": "needs_verification",
+      "summary": "已全文核对伯努利MLE、对数损失与例题/判题实跑；七正三反究竟表示计数还是有序样本未交代，且“取对数后处处可微”缺少模型正性与可微前提，需澄清后复核。",
+      "checked_claims": [
+        "有序独立伯努利样本似然∝p^k(1-p)^{n-k}，MLE=k/n",
+        "负对数似然的样本平均是经验交叉熵",
+        "两组扫描输出0.7/0.0022与0.75/0.1055"
+      ],
+      "sources": [
+        {
+          "title": "Goodfellow et al., Deep Learning, Ch.3 Probability and Information Theory",
+          "url": "https://www.deeplearningbook.org/contents/prob.html",
+          "supports": "PMF/PDF归一化、条件概率链式法则、熵与高斯密度"
+        },
+        {
+          "title": "Papamakarios et al., Normalizing Flows for Probabilistic Modeling and Inference, §2.1–2.3",
+          "url": "https://arxiv.org/html/1912.02762v2",
+          "supports": "可逆变换的密度公式、条件链分解及负对数似然与正向KL的关系"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "对照伯努利独立乘积和正向KL/交叉熵恒等式",
+          "result": "中心MLE结论一致；若数据仅为成功次数，其概率需乘C(n,k)，当前文本未区分计数与序列。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行94）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 最有嫌疑的硬币: 正面率 = 0.7\n它的似然 = 0.0022\np = 0.5: L = 0.00098\np = 0.7: L = 0.00222\np = 0.95: L = 9e-05"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行138）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 0.0\n0.0 | hint_corrected: 0.7\n0.0022"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行164）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 0.75\n0.1055"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 45,
+          "claim": "设数据为 $k$ 次正面、$n-k$ 次反面。若硬币正面率为 $p$ 且每次抛掷独立，则**似然函数**为",
+          "reason": "仅给出计数k、n-k却把无组合系数表达式称为该组数据概率；MLE不受此常数影响，但概率口径需要说明。",
+          "suggestion": "写明观测为某条有序序列，或补C(n,k)并说明忽略与p无关常数。"
+        },
+        {
+          "severity": "warning",
+          "line": 189,
+          "claim": "对语言模型：每个 $x_i$ 是真实下一个词，$p_\\theta(x_i)$ 是模型给它的概率——这正是交叉熵。三条好处：(1) 连乘变累加，数值稳定；(2) 取对数后处处可微，方便梯度下降；(3) 与 KL 散度只差一个常数项（数据的熵），所以\"压损失\"等价于\"拉近模型分布与数据分布\"。",
+          "reason": "log不会使原本不可微的概率模型变成处处可微，p=0时还无定义。",
+          "suggestion": "把优点改为在pθ>0且pθ可微时方便求导；说明零概率边界。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/40-diffusion-denoising.md",
+      "lesson_id": "generative/diffusion-denoising",
+      "sha256": "616600c8a0309655f1f2705482a1a7bc40f1c7e1bcca94402967be2ee148d718",
+      "reviewed_at": "2026-12-11T17:57:09.612092+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对DDPM前向系数、均值方差、三步数值与判题；选读把score加负号并把采样描述成沿密度下坡，训练噪声也混淆单步噪声与累计噪声。",
+      "checked_claims": [
+        "x_t=√(1-β)x_{t-1}+√βε_t；独立噪声使单位方差保持",
+        "三步为7.905694、7.183772、7.131353；衰减半幅23步",
+        "DDPM常规ε预测目标是x_t=√abar x0+√(1-abar)ε中的累计标准噪声"
+      ],
+      "sources": [
+        {
+          "title": "Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models, Eqs.2,4,6–14 / Algorithms1–2",
+          "url": "https://arxiv.org/html/2006.11239v2",
+          "supports": "前向跳步式、已知x0的高斯后验、累计噪声训练、加权ELBO与简化MSE"
+        },
+        {
+          "title": "Song et al., Score-Based Generative Modeling through SDEs, §§2–4",
+          "url": "https://arxiv.org/html/2011.13456v2",
+          "supports": "score=∇log p_t、去噪拟合的是扰动后边缘分布；朗之万小步极限与概率流ODE"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "独立重算三步前向过程",
+          "result": "[7.905694150420948,7.183772233983162,7.131352501395691]；与例题舍入一致。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行95）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行133）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行189）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 8.1\n-7.9 | hint_corrected: 7.91\n-7.27"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行216）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 23"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 235,
+          "claim": "把\"预测噪声\"换算一下就是\"预测密度坡度\"：对高斯加噪模型可以推出，最优去噪方向恰好等于数据对数密度的梯度 $-\\nabla_x \\log p(x)$，文献里称**分数**（score）。于是扩散采样等价于沿着学习到的\"概率坡面\"向下滚落、边滚边抖动——这就是 score matching 与朗之万动力学的入口。",
+          "reason": "score按原论文定义是+∇log p_t(x)，不是-∇log p(x)；沿+score是向高密度移动。",
+          "suggestion": "改为s_t=∇log p_t，ε最优预测=-√(1-abar_t)s_t；区分原始和加噪边缘分布。"
+        },
+        {
+          "severity": "error",
+          "line": 59,
+          "claim": "2. **训练目标**：网络 $\\varepsilon_\\theta(x_t, t)$ 学的是\"看着被污染的 $x_t$，猜出本步掺入的 $\\varepsilon$\"。损失就是猜错程度（均方误差），它是变分下界的简化形式——极大似然家族的现代成员。",
+          "reason": "这里ε紧接单步公式，DDPM原论文Algorithm1却预测从x0直达xt所用的累计噪声；两者一般不同。",
+          "suggestion": "明确引入abar_t与累计ε，勿称“本步”实际增量。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/42-diffusion-math.md",
+      "lesson_id": "generative/diffusion-math",
+      "sha256": "4bfb975cdea8fda308ab89aae09768af3c15421bbd5b7d9eef718888367e8392",
+      "reviewed_at": "2026-12-11T17:57:09.616446+00:00",
+      "status": "verified",
+      "summary": "全文比对DDPM原论文前向、后验、均值重参数化、简化MSE及例题；三方均值与判题实跑相符。结论按本课固定反向方差的DDPM教学设定理解，未验证可视化渲染。",
+      "checked_claims": [
+        "q(xt|x0)=N(√abar_t x0,1-abar_t)",
+        "q(x_{t-1}|xt,x0)的均值与βtilde公式和原论文Eq.7一致",
+        "L_simple丢弃ELBO时间权重；并非完整ELBO逐项相等",
+        "x2=6.6238542164、后验均值7.5369600318、方差0.07142857"
+      ],
+      "sources": [
+        {
+          "title": "Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models, Eqs.2,4,6–14 / Algorithms1–2",
+          "url": "https://arxiv.org/html/2006.11239v2",
+          "supports": "前向跳步式、已知x0的高斯后验、累计噪声训练、加权ELBO与简化MSE"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "逐项比对原论文Eqs.2,4,7,11,12,14与算法",
+          "result": "前向/后验公式及采样均值一致；文中选读明确说明最终把逐项权重简化成1。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行126）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 实测均值 = 7.157 ；公式宣称 = 7.155\n实测方差 = 0.2 ；公式宣称 = 0.2"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行153）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: x0 版均值  = 7.537\nε 版均值   = 7.537\n手搓贝叶斯 = 7.537\n后验方差   = 0.0714"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行211）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 5.76\n0.28 | hint_corrected: 6.7882\n0.5292"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/49-generative-models/44-flow-matching.md",
+      "lesson_id": "generative/flow-matching",
+      "sha256": "866535d67ded7ff58659e4305b7697451609f229679762a309a0bf889d868eb5",
+      "reviewed_at": "2026-12-11T17:57:09.624316+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对CFM的条件均值与连续性方程、线性例题和代码；三角路径漏链式π/2导致判题答案错误，并错误宣称Flow Matching放弃可逆和显式密度；加随机扩散时还缺保边缘的漂移修正。",
+      "checked_claims": [
+        "线性插值目标速度x1-x0；MSE最优解为条件期望",
+        "同位置两条速度4与0取平均2，常速度Euler所有所示步数误差0",
+        "三角路径t=0.5速度应为2√2·π/2=4.442882938"
+      ],
+      "sources": [
+        {
+          "title": "Lipman et al., Flow Matching for Generative Modeling, §§2–4 and Appendix C",
+          "url": "https://arxiv.org/html/2210.02747v2",
+          "supports": "CFM条件速度边缘化、连续性方程、ODE流可逆性及似然计算；包含扩散路径"
+        },
+        {
+          "title": "Song et al., Score-Based Generative Modeling through SDEs, §§2–4",
+          "url": "https://arxiv.org/html/2011.13456v2",
+          "supports": "score=∇log p_t、去噪拟合的是扰动后边缘分布；朗之万小步极限与概率流ODE"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "对x(t)=-cos(πt/2)+3sin(πt/2)解析求导与中心差分",
+          "result": "解析4.442882938158366；h=1e-6中心差分4.442882937993886；原@check 2.8284漏π/2。"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查直接给ODE加布朗噪声是否保持边缘",
+          "result": "Fokker–Planck多出(g²/2)Δp；原漂移不变通常改变p_t，需添加(g²/2)∇log p_t等修正（g仅时间相关时）。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行133）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 位置 = 1.0 ；速度 = 4.0\n位置 = 1.0 ；速度 = 0.0\n平均速度（= 该处的场值，两对权重各半）= 2.0\n位置的标准差（看这里是不是真交汇）= 0.0\n撞到 x=0.5 附近的样本数 = 864 ；它们的平均速度 = 2.046"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行171）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 步数 = 1 ；到站位置 = 3.0 ；误差 = 0.0\n步数 = 2 ；到站位置 = 3.0 ；误差 = 0.0\n步数 = 4 ；到站位置 = 3.0 ；误差 = 0.0\n步数 = 8 ；到站位置 = 3.0 ；误差 = 0.0\n步数 = 16 ；到站位置 = 3.0 ；误差 = 0.0"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行222）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: -4.0\n-0.0\n-0.0 | hint_corrected: 4.0\n1.4142\n1.4142"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 245,
+          "claim": "第三行把同一个位置的**速度**算出来，写法与第二行一字不差——这正是要抓的第二个错误。路径的速度不能只把端点代进插值式，得先对 $t$ 求导：$\\alpha_t=\\cos\\frac{\\pi t}{2}$、$\\sigma_t=\\sin\\frac{\\pi t}{2}$，求导得 $\\dot\\alpha_t=-\\sin\\frac{\\pi t}{2}$、$\\dot\\sigma_t=\\cos\\frac{\\pi t}{2}$。代进 $t=0.5$ 与 $x_0=-1,\\ x_1=3$：$\\dot\\alpha_t x_0 + \\dot\\sigma_t x_1 = -\\frac{\\sqrt2}{2}\\times(-1) + \\frac{\\sqrt2}{2}\\times 3 = 2\\sqrt2 \\approx 2.8284$。",
+          "reason": "对cos(πt/2)、sin(πt/2)求导都漏乘π/2，速度与@check都错误。",
+          "suggestion": "两导数补π/2，第三项判题改4.4429并更新解答。"
+        },
+        {
+          "severity": "error",
+          "line": 226,
+          "claim": "# @check: 2.8284",
+          "reason": "第三个@check 2.8284与路径的真实时间导数不符。",
+          "suggestion": "使用含π/2的速度表达式并把期望改4.4429。"
+        },
+        {
+          "severity": "error",
+          "line": 258,
+          "claim": "与本章其他家族的接口也很清楚：[Normalizing Flow](./60-normalizing-flows.md) 要求变换可逆、Jacobian 可算，是硬约束；Flow Matching 放弃\"可逆 + 显式密度\"，换来任意形状的路径与更简单的损失——它没有显式似然，但也不需要。与[扩散的完整账本](./42-diffusion-math.md)相比，它把\"调度表 + 反向均值方差 + 变分下界\"三件套全部换成了一个回归目标。代价是：**没有了 $\\bar\\alpha_t$ 这本现成的账，路径形状要你自己想。** [SDE 网络](../55-scientific-ml/60-sde-networks.md)则把这条线继续往下推——那里不再只学\"一步的速度\"，而是直接学整段连续演化的漂移项。",
+          "reason": "FM原论文明确训练连续Normalizing Flow；在正则条件下流可逆、Appendix C给出似然计算，不能说放弃可逆和显式密度。",
+          "suggestion": "区分“不需要似然训练”与“不能评估似然”，说明CNF的可逆ODE及散度积分。"
+        },
+        {
+          "severity": "error",
+          "line": 256,
+          "claim": "更进一步，Flow Matching 还有一个 SDE 版本：在学到的场之上叠加一份扩散系数，就得到一族**共享同一批边缘分布**的随机过程。这意味着\"确定性的 ODE 采样\"与\"带噪声的 SDE 采样\"可以在同一个场下切换——ODE 快而稳（适合低步数、适合科学计算的确定性复现），SDE 慢但能修正累积误差（适合质量优先的生成）。扩散模型的所有采样器技巧，在这里都有对应物。",
+          "reason": "仅在场上叠加扩散项通常改变边缘分布；共享边缘需同步修正漂移。",
+          "suggestion": "给出保边缘SDE所需score修正或删除无条件结论。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/45-autoregressive-models.md",
+      "lesson_id": "generative/autoregressive-models",
+      "sha256": "c54d1146fae0b948c4662b51f3b6381aa5e3242f28f89b47576c64f36b5a4332",
+      "reviewed_at": "2026-12-11T17:57:09.632215+00:00",
+      "status": "verified",
+      "summary": "全文核对概率链式法则、条件分布归一化、teacher forcing说明、迷你条件表与练习；核心公式及实跑输出一致。并行训练按所述可同时计算前缀的模型架构理解。",
+      "checked_claims": [
+        "p(x1:T)=∏p(xt|x<t)，无需独立性假设",
+        "逐项条件归一化使固定长度联合分布归一化",
+        "0.3×0.4×0.5=0.06；练习百分比4、6"
+      ],
+      "sources": [
+        {
+          "title": "Goodfellow et al., Deep Learning, Ch.3 Probability and Information Theory",
+          "url": "https://www.deeplearningbook.org/contents/prob.html",
+          "supports": "PMF/PDF归一化、条件概率链式法则、熵与高斯密度"
+        },
+        {
+          "title": "Papamakarios et al., Normalizing Flows for Probabilistic Modeling and Inference, §2.1–2.3",
+          "url": "https://arxiv.org/html/1912.02762v2",
+          "supports": "可逆变换的密度公式、条件链分解及负对数似然与正向KL的关系"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "比对Deep Learning §3.6及Flow综述§2.2条件链分解",
+          "result": "链式分解与取负对数转成逐位损失之和一致；练习修复实跑通过。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行96）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 第 1 次逐格打字: 数学好玩\n第 2 次逐格打字: 数学真妙\n第 3 次逐格打字: 数学真妙\n猫瞪鼠 出现概率: 0.06"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行163）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 10\n6 | hint_corrected: 4\n6"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/49-generative-models/52-elbo-vae.md",
+      "lesson_id": "generative/elbo-vae",
+      "sha256": "e9394b2c418a0bc90fcd4ed967c163ab841cc8da1ef71bfb6e6f4447f9b871d6",
+      "reviewed_at": "2026-12-11T17:57:09.635382+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对ELBO恒等式、重参数化及高斯KL；核心ELBO公式正确，但例题把N(z,1)到N(0,1)的KL写成z²，漏1/2。通用ELBO总能精确求值的表述也超出成立范围。",
+      "checked_claims": [
+        "log p(x)-ELBO=KL(q||真后验)≥0",
+        "z=μ+σε把参数与辅助噪声分离",
+        "高斯KL=(μ²+σ²-1-lnσ²)/2；练习0.0、2.0、1.31"
+      ],
+      "sources": [
+        {
+          "title": "Kingma and Welling, Auto-Encoding Variational Bayes, §2 and Eq.10",
+          "url": "https://arxiv.org/html/1312.6114v11",
+          "supports": "ELBO恒等式、重参数化及高斯KL的1/2系数"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "代入同方差高斯KL与例题比较",
+          "result": "KL(N(z,1)||N(0,1))=z²/2；z=1时为0.5而非1。若重构损失保持(z-2)²，λ=1的真实最优均值是4/3而非1。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行96）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 砝码 0.2: 最优 z=1.67, 重构分 -0.11, 罚金 0.56\n砝码 1.0: 最优 z=1.0, 重构分 -1.0, 罚金 1.0\n砝码 5.0: 最优 z=0.33, 重构分 -2.79, 罚金 0.54"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行124）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行183）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 1\n5\n5 | hint_corrected: 0.0\n2.0\n1.31"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 65,
+          "claim": "最裸的玩具：旋钮只有一个实数 $z$，解码器是恒等映射，数据点 $x = 2$。取重构惩罚 $(z-2)^2$、KL 为 $z^2$（即 $N(z,1)$ 对 $N(0,1)$ 的散度），总分 $S(z) = -(z-2)^2 - \\lambda z^2$，$\\lambda$ 是 KL 的砝码重量。",
+          "reason": "同方差单位高斯的KL为z²/2，文中声称z²“即散度”少一半；后续砝码最优位置因此不是所称原目标的解。",
+          "suggestion": "把z²称为已吸收常数的正则项并调整λ定义，或使用真实KL后重算例题。"
+        },
+        {
+          "severity": "error",
+          "line": 44,
+          "claim": "两个方向的力互相拉扯，综合得分就叫 **ELBO**。它的直觉版本：我们真正想要的目标 $\\ln p(x)$ 是一间很高很高的天花板，够不着也量不准；ELBO 是天花板下方一盏挂灯的高度——**永远不高于天花板，而且随时能算出具体数值**。能把灯往上顶多高，就把优化器派上去顶多高。",
+          "reason": "一般ELBO的重构期望也难以精确积分；VAE原文使用蒙特卡洛估计器而非保证随时精确求值。",
+          "suggestion": "说明ELBO有可计算的随机估计，给出解析项与采样项的区别。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/60-normalizing-flows.md",
+      "lesson_id": "generative/normalizing-flows",
+      "sha256": "1fa674e22be05f0120103e5bf0f3473de8427717db12f1f01b04653288e50089",
+      "reviewed_at": "2026-12-11T17:57:09.641172+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对变量替换、仿射密度与耦合层数值Jacobian；公式和判题数值正确，测验解释错误地说出现整条零列，整零列会使行列式为零而不可逆。",
+      "checked_claims": [
+        "log pX=log pZ(T^-1 x)-log|det JT|",
+        "仿射x=1+2z在x3密度0.1210、log密度-2.1121",
+        "二维耦合J=[[1,0],[0.8099,1.3499]]，行列式e^.3"
+      ],
+      "sources": [
+        {
+          "title": "Papamakarios et al., Normalizing Flows for Probabilistic Modeling and Inference, §2.1–2.3",
+          "url": "https://arxiv.org/html/1912.02762v2",
+          "supports": "可逆变换的密度公式、条件链分解及负对数似然与正向KL的关系"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "比对Flow综述变换公式和三角Jacobian性质",
+          "result": "对角元非零，上右块为零；示例第二列实际为[0,1.3499]，并非全零。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行99）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: x=  3: ln p=-2.1121, p=0.121\nx=  1: ln p=-1.6121, p=0.1995\nx= -1: ln p=-2.1121, p=0.121\n数值积分的总面积: 0.999"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行131）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 雅可比上排: [1.0, 0.0]\n雅可比下排: [0.8099, 1.3499]\n数值行列式: 1.3499\n理论值 exp(0.3*a): 1.3499"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行183）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: -1.42\n-0.92 | hint_corrected: -2.11\n-1.61"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 166,
+          "claim": "? 上半块原样通过使雅可比出现整条零列，矩阵退化成三角形；三角阵的行列式就是沿对角线的乘积，百万维也只有百万次乘法。",
+          "reason": "耦合层是右上块（二维为一个非对角元）为0，而非整条零列。若整列为0，det J=0，不可能是本课可逆流。",
+          "suggestion": "改为“右上非对角块为零、形成分块三角阵”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/68-gan-minimax.md",
+      "lesson_id": "generative/gan-minimax",
+      "sha256": "f5ae6c9c55f6c336a53126dc8b84d6ad76b38c32f352503cc28da894006e1f54",
+      "reviewed_at": "2026-12-11T17:57:09.646089+00:00",
+      "status": "verified",
+      "summary": "全文比对GAN原论文目标、最优判别器、理想容量下全局最优、非饱和替代；三点博弈和模式集中玩具实跑吻合。玩具固定单峰容量仅演示模式集中，未视为一般训练收敛证明。",
+      "checked_claims": [
+        "D*=pdata/(pdata+pg)在联合支撑上成立",
+        "理想全局准则C(G)=-log4+2JSD，pg=pdata时为-log4",
+        "三档博弈值舍入-1.17/-1.35/-1.39；模式集中轨迹落在2.0"
+      ],
+      "sources": [
+        {
+          "title": "Goodfellow et al., Generative Adversarial Nets, §3 and Proposition1 / Theorem1",
+          "url": "https://arxiv.org/html/1406.2661v1",
+          "supports": "GAN目标、最优判别器、-log4+2JSD全局准则及非饱和训练"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "独立计算三格贡献及和",
+          "result": "[-0.2703367253,-0.4780356733,-0.4187887120]，和-1.1671611106。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行92）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 格 0: D*=0.8333, 贡献 -0.2703\n  格 1: D*=0.4286, 贡献 -0.478\n  格 2: D*=0.2857, 贡献 -0.4188\n出货方案 [0.1, 0.4, 0.5] → 博弈值 -1.17\n  格 0: D*=0.5952, 贡献 -0.5669\n  格 1: D*=0.4762, 贡献 -0.436\n  格 2: D*=0.3774, 贡献 -0.3513\n出货方案 [0.34, 0.33, 0.33] → 博弈值 -1.35\n  格 0: D*=0.5, 贡献 -0.6931\n  格 1: D*=0.5, 贡献 -0.4159\n  格 2: D*=0.5, 贡献 -0.2773\n出货方案 [0.5, 0.3, 0.2] → 博弈值 -1.39"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行116）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 轨迹: [3.6, 2.6, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]\n最终落脚: 2.0"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行171）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: -2.11\n-1.48\n-1.39 | hint_corrected: -1.17\n-1.35\n-1.39"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/49-generative-models/76-score-matching.md",
+      "lesson_id": "generative/score-matching",
+      "sha256": "ad68ed8f4dc73ffb7aeddd27f7eaa91644030704881dd49a456276520c4de834",
+      "reviewed_at": "2026-12-11T17:57:09.648137+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对score、高斯和双峰导数、朗之万以及练习；固定正步长的离散迭代一般有平稳偏差，去噪score应是平滑后分布。普通密度导数实验不能替代对数导数证明。",
+      "checked_claims": [
+        "score=∇log p，高斯为-(x-m)/s²",
+        "归一化正乘数在对数导数中抵消",
+        "标准ULA更新x+=(η score)+√(2η)ε；高斯练习-0.25/-2.0/-0.33"
+      ],
+      "sources": [
+        {
+          "title": "Song et al., Score-Based Generative Modeling through SDEs, §§2–4",
+          "url": "https://arxiv.org/html/2011.13456v2",
+          "supports": "score=∇log p_t、去噪拟合的是扰动后边缘分布；朗之万小步极限与概率流ODE"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "对标准正态ULA求AR(1)精确平稳方差",
+          "result": "x_{k+1}=(1-η)x_k+√(2η)ε；0<η<2时Var=2η/[1-(1-η)²]=1/(1-η/2)。η=.12给1.063829787而非1；有限步长不能靠多走步数消除此偏差。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行103）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行151）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: x=0.5: 未归一化坡度 0.48698, 缩放系数 0.398947\nx=1.5: 未归一化坡度 0.44125, 缩放系数 0.398947\nx=3.5: 未归一化坡度 -0.48698, 缩放系数 0.398947"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行198）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: -0.5\n-1.0\n-1.0 | hint_corrected: -0.25\n-2.0\n-0.33"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 57,
+          "claim": "2. **极限即目标**：$\\eta$ 足够小、步数足够多时，轨迹的平稳分布恰好是 $p(x)$ 本身；采样器与密度模型在这一刻合二为一。",
+          "reason": "“足够小”的固定非零步长仍有离散偏差，平稳分布通常不恰好等于p。",
+          "suggestion": "改为η→0且充分混合的极限；有限步长近似，或加MH校正。"
+        },
+        {
+          "severity": "error",
+          "line": 225,
+          "claim": "对高斯核 $x_{\\text{脏}} = x + \\sigma\\varepsilon$ 直接推导可证：给定脏点的条件下，最优的\"干净方向猜测\"乘上一个只依赖 $\\sigma$ 的系数后，就等于真分布在脏点处的 score ——所以扩散模型的均方误差训练是在用海量伪数据逐点撒网式地拟合全空间 score（此即 denoising score matching 的内容）。",
+          "reason": "高斯去噪条件均值对应加噪边缘pσ而非原始p_data在脏点处的score。",
+          "suggestion": "写明E[x-y|y]/σ²=∇log pσ(y)，并说明σ→0的适用极限。"
+        },
+        {
+          "severity": "error",
+          "line": 172,
+          "claim": "缩放系数恒等于 $1/\\sqrt{2\\pi} \\approx 0.39894$ 且逐位稳定：归一化常数只是给所有坡度统一打折，方向一丝未变。训练网络时大可对未归一化的能量函数径直求导——$Z$ 从头到尾没出场的机会。",
+          "reason": "实验计算f′，其大小被归一化常数缩放；score是f′/f，能量梯度还需负号，不能笼统对未归一化密度求导就当score。",
+          "suggestion": "把实验改为数值计算log f的导数或f′/f；说明E=-log未归一化密度。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/84-optimal-transport-outlook.md",
+      "lesson_id": "generative/optimal-transport-outlook",
+      "sha256": "df8b9725e7b05ac9e3971cc56034a74baf4d5f8c09ad727cc912e2747885c9c1",
+      "reviewed_at": "2026-12-11T17:57:09.655217+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对一维运输CDF算法、KL支撑边界与练习；发现W1无条件有限的断言缺矩条件、运输定义未约束边缘、吨公里总价误称概率W1，图中高斯还漏归一化系数1/w。",
+      "checked_claims": [
+        "一维W1=∫|F-G|，概率运输耦合需固定两侧边缘",
+        "四吨例题总运输费10吨公里，归一化概率W1=2.5公里",
+        "KL方向不对称；给定离散例为0.304和inf；运输练习10/35是总费用"
+      ],
+      "sources": [
+        {
+          "title": "SciPy official reference: scipy.stats.wasserstein_distance, Notes",
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html",
+          "supports": "运输耦合必须具有给定边缘；一维CDF面积定义；权重归一化成概率"
+        },
+        {
+          "title": "Papamakarios et al., Normalizing Flows for Probabilistic Modeling and Inference, §2.1–2.3",
+          "url": "https://arxiv.org/html/1912.02762v2",
+          "supports": "可逆变换的密度公式、条件链分解及负对数似然与正向KL的关系"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "重尾分布与点质量的W1反例及单位检查",
+          "result": "X为标准Cauchy、Y=0，则唯一耦合代价E|X|=∞，两者均为合法概率；四吨样本概率权重为(3/4,1/4)与(1/2,1/2)，CDF面积10/4=2.5。高斯图密度积分为w而非1。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行93）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: KL(q_gap || p_full) = 0.304\nKL(p_full || q_gap) = inf\n两个孤立土堆相距 8 公里时 W1 = 8 ，而此时双向的 KL 都只有 inf"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行121）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: AR  条件链 = 0.2\nVAE 散度税 = 2.0\nFlow 对数密度 = -2.112\nGAN 博弈下限 = -1.386\nOT  孤立土堆 = 6"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行191）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 5\n5 | hint_corrected: 10\n35"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 53,
+          "claim": "1. **永不缺席**：任何两个合法分布之间，$W_1$ 都有限且有定义——哪怕支撑完全不相交；",
+          "reason": "合法概率分布不保证有限一阶矩；Cauchy与δ0之间W1为∞。",
+          "suggestion": "限定有限一阶矩（或当前有限支撑例子），同步修正测验的无条件表述。"
+        },
+        {
+          "severity": "error",
+          "line": 43,
+          "claim": "$$W_p(p, q) = \\left(\\min_{\\gamma} \\int d(x, y)^p \\,\\mathrm{d}\\gamma(x, y)\\right)^{1/p}, \\qquad \\text{重点观察 } p=1\\text{ 时的 } W_1$$",
+          "reason": "minγ未写γ∈Π(p,q)；任意联合分布并不确保搬运的是所给两分布。",
+          "suggestion": "明确γ的第一、第二边缘分别为p和q。"
+        },
+        {
+          "severity": "error",
+          "line": 64,
+          "claim": "4. 所以 $W_1 = 10$（总土量 $4$ 吨，人均不到 $3$ 公里）。练习里你还要亲手把这个算法交给机器跑一遍。",
+          "reason": "10是总质量4吨的总运输成本；概率W1须按总质量归一化为2.5。",
+          "suggestion": "分开报告总运输成本10吨公里与W1=2.5公里；练习函数相应命名。"
+        },
+        {
+          "severity": "error",
+          "line": 76,
+          "claim": "  \"expr\": \"exp(-((x+d)^2)/(2*w*w))/sqrt(2*pi)\",",
+          "reason": "高斯密度缺1/w，随w变化总面积变w，不是所称概率分布。",
+          "suggestion": "两条expr分母改为w*sqrt(2*pi)。"
+        }
+      ]
+    },
+    {
+      "file": "docs/49-generative-models/90-world-models-video.md",
+      "lesson_id": "generative/world-models-video",
+      "sha256": "b68ad737b12ca11e6363989e8da50b36278032b5fc8ed91f1ae0fe762754f00e",
+      "reviewed_at": "2026-12-11T17:57:09.658061+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对潜在动力学、三步与八步滚动及练习；数值一致，但稳定系数0.8/0.9下误差不必指数累积。世界模型与任意文本视频生成模型等同也缺少动作可控与状态充分性条件。",
+      "checked_claims": [
+        "三步模型/真实终点1.91/1.84，差0.07",
+        "八步误差为0,.1,.07,.247,.4195,.33531,.367987,.4841547，非单调",
+        "世界模型可建模P(z_{t+1}|a_t,z_t,h_t)；潜在状态须足够包含历史"
+      ],
+      "sources": [
+        {
+          "title": "Ha and Schmidhuber, World Models, MDN-RNN and Discussion",
+          "url": "https://worldmodels.github.io/",
+          "supports": "潜在动态条件含动作和历史；预测分布、不完美动力学可被策略利用"
+        },
+        {
+          "title": "Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models, Eqs.2,4,6–14 / Algorithms1–2",
+          "url": "https://arxiv.org/html/2006.11239v2",
+          "supports": "前向跳步式、已知x0的高斯后验、累计噪声训练、加权ELBO与简化MSE"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "对同系数、恒定动作1的稳定动力学计算长期误差",
+          "result": "从0起，真实s_t=(1-.8^t)/.2，模型ŝ_t=(1-.9^t)/.1；差趋于10-5=5，不指数发散。原八步误差也在第3和第6步下降。"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行88）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "已读代码块（起始行136）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
+          "result": "original: 1.91\n3.53\n1.62 | hint_corrected: 1.91\n1.84\n0.07"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 66,
+          "claim": "3. **差距**：$1.91 - 1.84 = 0.07$——三步只差 0.07，但滚 100 步呢？动力学系数差 0.1，误差按步数**指数累积**，脑内电影很快与真实世界分道扬镳。",
+          "reason": "两个系数绝对值小于1、输入有界时，滚动状态及偏差可有界；0.1系数误差本身不推出按步数指数累积。",
+          "suggestion": "说明误差传播取决于系统稳定性/Lipschitz常数；给本例有界递推而非普遍指数增长。"
+        },
+        {
+          "severity": "error",
+          "line": 31,
+          "claim": "司机看到前车刹车灯亮起，右脚已经在挪——**他不是在等事故发生再反应，而是在脑内预演了\"接下来两秒会发生什么\"**。这种\"给动作、预言未来画面\"的能力，就是**世界模型**（world model）：一个学到\"世界怎么运转\"的内部模拟器。它也是视频生成模型（Sora 一类）的另一个名字：给一句描述，模型\"脑内推演\"出一段从未拍过的视频——推演得像不像，全看它学到的物理账本对不对。",
+          "reason": "世界模型并非任意文本视频生成器的同义词；带动作的因果推演与只拟合视频分布不能直接等同。",
+          "suggestion": "分别定义可交互动力学预测与条件视频生成，表述为可重叠研究方向；补观察非Markov时使用历史状态。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/10-sequential-decisions.md",
+      "lesson_id": "rl/sequential-decisions",
+      "sha256": "f0615abcc1c66cdb1745945e03bee7e5068143a5b16134002bf88215e1abb26d",
+      "reviewed_at": "2026-12-11T18:34:50.573803+00:00",
+      "status": "verified",
+      "summary": "全文核对序贯决策、奖励时序和责任分摊；延迟折扣阈值及有限模拟/练习实跑一致。网页交互未在浏览器执行。",
+      "checked_claims": [
+        "轨迹为s0,a0,r1,s1,…，奖励对应动作后转移",
+        "γ=.9时10γ⁴=6.561；γ=.7时2.401；临界γ=.3^(1/4)≈.7401"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "独立核对延迟奖励现值",
+          "result": "10×.9^4=6.561、10×.7^4=2.401；练习为“是”。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行89）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: t=0, 动作=-1, 新格子=A, 奖励=-1\nt=1, 动作=+1, 新格子=B, 奖励=+0\nt=2, 动作=+0, 新格子=B, 奖励=-1\nt=3, 动作=+1, 新格子=C, 奖励=+10\n总奖励 8"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行121）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 否 | hint_corrected: 是"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/100-bellman-optimality.md",
+      "lesson_id": "rl/bellman-optimality",
+      "sha256": "bc98fb2bd7a8289496289726a1d61bb64b4501f94e2503b6380fc702f1598c42",
+      "reviewed_at": "2026-12-11T18:34:50.594738+00:00",
+      "status": "verified",
+      "summary": "全文核对最优Bellman动作max在环境期望外、Q*和V*关系及贪心策略；有限两步γ=1例明确有限，样例与练习实跑一致。",
+      "checked_claims": [
+        "V*=max_a E[r+γV*(s_next)]",
+        "Q*=E[r+γV*]，V*=max Q*",
+        "两个确定backup为4/10，选择第二个"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        },
+        {
+          "title": "UC Berkeley CS188, §4.3 Value Iteration",
+          "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html",
+          "supports": "同步Bellman最优备份、γ压缩性、终点价值与策略提取"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对max与期望的次序",
+          "result": "环境的随机后继仍取期望，只有可选动作取max；输出best action1、V*=10。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行81）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: expected backups [4.0, 10.0]\nbest action 1 V* 10.0"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行122）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 4.0 | hint_corrected: 10.0"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/110-policy-iteration.md",
+      "lesson_id": "rl/policy-iteration",
+      "sha256": "079ac31d050d612e15cb1d32091947f5616a7b17af03a8839c54754e19386591",
+      "reviewed_at": "2026-12-11T18:34:50.597815+00:00",
+      "status": "verified",
+      "summary": "全文核对有限表格策略评估/贪心改进、稳定策略最优与三格例题；已实跑出现先改中格再改左格，和文中叙述一致。结论按本章折扣有限MDP适用。",
+      "checked_claims": [
+        "固定π解Vπ再对Qπ贪心改进",
+        "策略改进定理Vπ′≥Vπ",
+        "稳定且准确评估时满足Bellman最优式；平局需固定规则"
+      ],
+      "sources": [
+        {
+          "title": "UC Berkeley CS188, §4.4 Policy Iteration",
+          "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html",
+          "supports": "策略评估、贪心改进及策略稳定时最优"
+        },
+        {
+          "title": "UC Berkeley CS188, §4.3 Value Iteration",
+          "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html",
+          "supports": "同步Bellman最优备份、γ压缩性、终点价值与策略提取"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对三轮策略与价值",
+          "result": "[0,1,0]→[1,1,0]→稳定；最终V=[.9,1,0]。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行77）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: outer 1 value [0.0, 0.0, 0.0] policy [0, 1, 0]\nouter 2 value [0.0, 1.0, 0.0] policy [1, 1, 0]\nouter 3 value [0.9, 1.0, 0.0] policy [1, 1, 0]"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行126）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 不变 | hint_corrected: 改进"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/120-value-iteration.md",
+      "lesson_id": "rl/value-iteration",
+      "sha256": "1c81c2a280be65eb5a696ea6fa5a291068de8eef5314474c7d1ae60550b15b6d",
+      "reviewed_at": "2026-12-11T18:34:50.599181+00:00",
+      "status": "verified",
+      "summary": "全文核对γ压缩证明、同步备份、停止阈值后的后验误差界与四格代码。Δ_k按本轮新旧差定义时，界适用于更新后表，代码数值吻合。",
+      "checked_claims": [
+        "||Tu-Tv||∞≤γ||u-v||∞，有限表格0≤γ<1",
+        "若Δ_k=||V_k-V_{k-1}||，则||V_k-V*||≤γΔ_k/(1-γ)",
+        "四格最终V=[.81,.9,1,0]，箭头全右"
+      ],
+      "sources": [
+        {
+          "title": "UC Berkeley CS188, §4.3 Value Iteration",
+          "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html",
+          "supports": "同步Bellman最优备份、γ压缩性、终点价值与策略提取"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "从几何尾和复核后验误差界",
+          "result": "后续差≤γ^jΔ_k；总和γΔ_k/(1-γ)。实跑delta依次1,.9,.81,0。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行82）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: iter 1 values [0.0, 0.0, 1.0, 0.0] delta 1.0\niter 2 values [0.0, 0.9, 1.0, 0.0] delta 0.9\niter 3 values [0.81, 0.9, 1.0, 0.0] delta 0.81\niter 4 values [0.81, 0.9, 1.0, 0.0] delta 0.0\ngreedy arrows ['>', '>', '>']"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行128）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: left | hint_corrected: right"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/130-td-learning.md",
+      "lesson_id": "rl/td-learning",
+      "sha256": "c58efccad8f3d490c0de4cb49e74d9b5e23eb230e87ed23f59bb0ff02a055680",
+      "reviewed_at": "2026-12-11T18:34:50.600807+00:00",
+      "status": "verified",
+      "summary": "全文核对TD(0)目标、误差、自举及固定策略条件；终点V初始化0且不更新。有限训练未宣称严格收敛，单步例题和练习实跑一致。",
+      "checked_claims": [
+        "δ=r+γV(s′)-V(s)，V+=αδ",
+        "示例4→3.97；练习4→4.04",
+        "表格收敛需充分访问与合适步长；常步长样例仅演示"
+      ],
+      "sources": [
+        {
+          "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+          "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对单步数值",
+          "result": "目标3.7、δ=-.3、α=.1得3.97；练习目标4.2、α=.2得4.04。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行85）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: episode 1 v [0.0, 0.55, 0.0]\nepisode 10 v [0.246, 0.8031, 0.0]\nepisode 50 v [0.8011, 0.9902, 0.0]\nepisode 200 v [0.8844, 0.9828, 0.0]"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行133）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 4.0 | hint_corrected: 4.04"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/140-q-learning.md",
+      "lesson_id": "rl/q-learning",
+      "sha256": "48130dbd80a55f32775330df25b00b23e69eef9c25c9fd5e0f28d898d5e7c9d4",
+      "reviewed_at": "2026-12-11T18:34:50.602172+00:00",
+      "status": "verified",
+      "summary": "全文核对Q-learning离策略目标、下一状态max和收敛边界；代码终点Q始终0，正确屏蔽终止后价值。提示修法和学习出的右行策略实跑一致。",
+      "checked_claims": [
+        "Q+=α[r+γmax Q(s′,·)-Q]",
+        "行为策略与贪心目标策略可不同",
+        "有限表格、充分探索与合适步长才有收敛保证"
+      ],
+      "sources": [
+        {
+          "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+          "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+        },
+        {
+          "title": "Dive into Deep Learning, §15.4 Deep Q-Networks",
+          "url": "https://d2l.ai/chapter_deep-reinforcement-learning/dqn.html",
+          "supports": "函数逼近/自举/off-policy、经验回放、目标网络与不保证普遍收敛"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对单步更新与终点边界",
+          "result": "1+.9×6=6.4，2+.1(6.4-2)=2.44；代码终点行[0,0]未更新。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行75）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: Q table:\n[0.8374, 0.9025]\n[0.8545, 0.95]\n[0.8701, 1.0]\n[0.0, 0.0]\ngreedy actions ['R', 'R', 'R']"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行131）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 2.0 | hint_corrected: 2.44"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/150-epsilon-greedy.md",
+      "lesson_id": "rl/epsilon-greedy",
+      "sha256": "7ef2534aa0de7230908d8d93ec60c9b5be402625783ec604c56f791723aa25fe",
+      "reviewed_at": "2026-12-11T18:34:50.603484+00:00",
+      "status": "verified",
+      "summary": "全文核对ε-greedy均匀探索、贪心份额与平局约定；模拟明确固定先后打破平局，题目概率与实跑一致。",
+      "checked_claims": [
+        "唯一/固定贪心动作概率1-ε+ε/n，其他ε/n",
+        "n3、ε.3时.8/.1/.1；n2、ε.5时.75/.25",
+        "探索概率不是学习率，固定正ε保留探索成本"
+      ],
+      "sources": [
+        {
+          "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+          "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+        },
+        {
+          "title": "Dive into Deep Learning, §14.4 Exploration",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/exploration.html",
+          "supports": "ε-greedy、期望regret、UCB与Bernoulli-Beta Thompson采样"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对概率和及练习",
+          "result": "(1-ε+ε/n)+(n-1)ε/n=1；修复输出.75；模拟counts[34,966]。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行76）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: counts [34, 966]\nempirical means [0.176, 0.595]\noverall success 0.581"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行117）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 0.5 | hint_corrected: 0.75"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/160-bandit-regret.md",
+      "lesson_id": "rl/bandit-regret",
+      "sha256": "e12ca610d682b97a1e69c59ae912f809a8b6c216130bc5cc1d892b051c89f5c0",
+      "reviewed_at": "2026-12-11T18:34:50.606703+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对bandit、机会差距、UCB和数值；期望pseudo-regret公式右端少取期望，导致随机量与确定量不相等。网页“共用随机流就消除运气”也需统计限定。",
+      "checked_claims": [
+        "gap Δa=μ*-μa；期望pseudo-regret=ΣΔa E[N_T(a)]",
+        "100次选.5而最优.6的期望差10",
+        "练习(.75-.5)×120=30；单次样本差并非期望"
+      ],
+      "sources": [
+        {
+          "title": "Dive into Deep Learning, §14.4 Exploration",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/exploration.html",
+          "supports": "ε-greedy、期望regret、UCB与Bernoulli-Beta Thompson采样"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "随机动作反例",
+          "result": "T=1，μ=(0,1)，算法各半选：期望regret=.5；原式右端在一条运行取0或1，不等于.5。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行84）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: greedy reward 306.0 sample regret 474.0 counts [1200, 0, 0]\nexplore reward 753.0 sample regret 27.0 counts [46, 46, 1108]"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行134）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 0.0 | hint_corrected: 30.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 46,
+          "claim": "$$\\mathbb E[\\text{Regret}_T]=T\\mu^*-\\sum_{t=1}^{T}\\mu_{A_t}.$$",
+          "reason": "左边是期望，右边μ_{A_t}随随机动作变化；应再对动作历史取期望，才与第48行等价。",
+          "suggestion": "改为Tμ*−E[Σ_t μ_{A_t}]，或删左E称随机pseudo-regret。"
+        },
+        {
+          "severity": "warning",
+          "line": 74,
+          "claim": "怎么玩：三根臂的真实均值 0.25 / 0.45 / 0.65，两条策略共用同一条随机数流（所以差别只来自决策规则，不来自运气）。横轴是轮数，纵轴是累积 regret——那条浅色的直线是“一直拉最差臂”的参照线，斜率就是“每轮固定亏多少”。ε-greedy 前期更抖（探索是随机的），UCB1 的曲线往往更贴底部。**把 c 拖到 0，UCB1 立刻退化成纯贪心**，曲线陡成一条几乎直的斜线（斜率 ≈ 0.4）——因为它一旦落在非最优的臂上就不再回头，这一步要亲眼看到（本组参数下 c=0 的「最优臂占比」读数是 0%，regret 一路涨到 479.4，而同一局 ε-greedy 只丢 26.0）。",
+          "reason": "共同随机数是一种耦合降噪方案，不保证差异完全不含抽样运气，尤其两种策略访问不同臂。",
+          "suggestion": "明确为同一随机耦合下的演示，比较需多种子与置信区间。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/170-reinforce.md",
+      "lesson_id": "rl/reinforce",
+      "sha256": "2961a4a1325570a195ca0929ce6f4d7bbc72fc6540881d22106d522b88325e0e",
+      "reviewed_at": "2026-12-11T18:34:50.607971+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对likelihood-ratio与softmax score、手算及代码。对于本章已定义的折扣起点回报J，逐时间reward-to-go式漏外部γ^t；代码只更新第0步也不实现所列整轨迹梯度。",
+      "checked_claims": [
+        "softmax score=e_a-π；(.6,.4)选1得(-.6,.6)",
+        "θ=(0,0)、α=.2、回报3得(-.3,.3)",
+        "折扣起点目标的梯度应Σ_t γ^t score_t G_t"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part3 Intro to Policy Optimization",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+          "supports": "无折扣reward-to-go梯度与动作无关baseline的零期望证明"
+        },
+        {
+          "title": "Dive into Deep Learning, §14.7 Policy Gradient",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/policy-gradient.html",
+          "supports": "J为折扣轨迹回报时的likelihood-ratio推导与softmax score"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "两步独立动作的精确反例",
+          "result": "仅第2步有动作相关奖励、R1=0；J=γE[R2]，对第2步参数梯度含γ。原式在t=1使用G1=R2却无γ，放大1/γ。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行82）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: episode 1 probs [0.472, 0.528]\nepisode 100 probs [0.2019, 0.7981]\nepisode 800 probs [0.0785, 0.9215]"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行152）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 0.5 | hint_corrected: 0.7311"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 40,
+          "claim": "$$\\nabla J(\\theta)=\\mathbb E\\left[\\sum_t\\nabla_\\theta\\log\\pi_\\theta(A_t\\mid S_t)\\,G_t\\right].$$",
+          "reason": "G_t已是相对当前时刻的折扣回报，J=E[G0]时还需γ^t；原式只对γ=1或另改采样测度/目标成立。",
+          "suggestion": "写E[Σ_t γ^t∇logπ G_t]并更新推导，或明确无折扣有限episode。"
+        },
+        {
+          "severity": "error",
+          "line": 127,
+          "claim": "        break                       # 教学版只取第一个时间步，控制方差和规模",
+          "reason": "只取第一个时间步不等于对所有时间步梯度的无偏估计，一般会丢后续状态策略参数的更新。",
+          "suggestion": "遍历所有时间步并用γ^t权重；如仅示范第0步必须说明不为完整REINFORCE。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/175-dqn-actor-critic.md",
+      "lesson_id": "rl/dqn-actor-critic",
+      "sha256": "7a1060d3ae11e5cdfc4fc17a5e4358271f3d4c53467271c4c93c3a381736e8c6",
+      "reviewed_at": "2026-12-11T18:34:50.609441+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对DQN回归、回放与目标网络和两组实跑；核心配方正确。但Actor-Critic被绝对定义为两个独立网络，排除了常见共享骨干；一参数玩具终点奖励时序也与本章约定不一致。",
+      "checked_claims": [
+        "DQN冻结θ−仅生成target；样例目标6.4",
+        "TD误差是优势的样本估计，Aπ真正为Qπ-Vπ",
+        "在线/冻结玩具输出逐项与文中一致，AC概率.5744、critic2.3"
+      ],
+      "sources": [
+        {
+          "title": "Dive into Deep Learning, §15.4 Deep Q-Networks",
+          "url": "https://d2l.ai/chapter_deep-reinforcement-learning/dqn.html",
+          "supports": "函数逼近/自举/off-policy、经验回放、目标网络与不保证普遍收敛"
+        },
+        {
+          "title": "OpenAI Spinning Up, Part3 Intro to Policy Optimization",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+          "supports": "无折扣reward-to-go梯度与动作无关baseline的零期望证明"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "核对玩具终点奖励时序",
+          "result": "本章规定进入终点获1、V(terminal)=0；实验在s=2才target=1，s=1→2却即时0，等同额外一步奖励，价值时序已改变。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行111）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 在线目标 w 快照: [-1.3, -8.3, -47.7, -267.9, -1499.5, -8386.8]\n冻结目标 w 快照: [0.5, 0.1, 0.5, 0.2, 0.4, 0.2]"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行156）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 更新前概率 0.5 0.5\n优势 3.0\n更新后概率 0.4256 0.5744\ncritic 新打分 2.3"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行203）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 1.0\n2.0 | hint_corrected: 6.4\n3.4"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 189,
+          "claim": "- 你以为 actor-critic 是一个更大的网络——是两个独立网络：critic 的 TD 误差顺手就是优势估计，actor 只吃这个信号，两边学习率通常分开调。",
+          "reason": "Actor-Critic按功能区分策略和价值估计，不要求两个独立网络；可共享特征网络并用两个头。",
+          "suggestion": "改为两个功能模块，可共享骨干或使用独立参数。"
+        },
+        {
+          "severity": "error",
+          "line": 121,
+          "claim": "            y = 1.0                        # 终点：目标就是奖励本身",
+          "reason": "实验已把2称终点，却在终点做目标为1的更新；与前文“进入终点奖励1、终点后价值0”相冲突。",
+          "suggestion": "让s=1转移2的即时奖励为1、2价值0，或把2改为仍能执行末次动作的非终点并加终止态。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/180-baseline-variance.md",
+      "lesson_id": "rl/baseline-variance",
+      "sha256": "d7b98acd51feb520854129414c6090687dfd41dc05fdb91701e998039ca04eed",
+      "reviewed_at": "2026-12-11T18:34:50.613070+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对状态baseline无偏恒等式和实跑均值/标准差；数值完全一致，但37%是标准差降幅，方差实际降约60.3%；文本另把减常数会改变G自身散布的解释写错。",
+      "checked_claims": [
+        "E_a[score·b(s)]=b(s)∇Σπ=0，b需与动作无关",
+        "等概率Q3/7得V5、优势±2",
+        "原/校正均值2.1891；标准差13.3934/8.4438"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part3 Intro to Policy Optimization",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+          "supports": "无折扣reward-to-go梯度与动作无关baseline的零期望证明"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "平方实跑标准差计算方差降幅",
+          "result": "1-(8.4438/13.3934)^2=0.6026约60.3%；1-8.4438/13.3934≈37.0%是标准差。Var(G-b)=Var(G)；变的是score×(G-b)。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行83）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: mean raw 2.1891 spread 13.3934\nmean centered 2.1891 spread 8.4438"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行140）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 2.75 | hint_corrected: -1.25"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 128,
+          "claim": "两行的均值完全一样（`2.1891`），这正是无偏性：减 baseline 没动梯度的期望。但标准差从 `13.3934` 降到 `8.4438`，约降了 $37\\%$——这就是方差降低。注意差别来自哪里：减掉的是**状态平均水平**，好坏动作的 $G$ 各自偏同一头，减去后好动作的优势仍为正、坏动作为负，方向没丢，波动却收窄了。",
+          "reason": "将约37%的标准差减少叫成“方差降低”，数值量纲混淆。",
+          "suggestion": "分别报告标准差减少37.0%，方差减少60.3%。"
+        },
+        {
+          "severity": "error",
+          "line": 77,
+          "claim": "怎么玩：左边一堆是 $\\text{score}\\times G$，右边一堆是 $\\text{score}\\times(G-b)$，每一条样本是一个点。先看两堆的**均值线**：它们几乎重合——这就是“baseline 不改变期望”的几何证据；再看**宽度**：右边明显更窄。把“噪声 σ”拖大，两堆一起散开，但右边的相对收缩更明显；把 baseline 拖到 0，两堆完全重合（$b=0$ 时校正等于没做）。最要紧的一步：把「参考线 b(s)」拖离真实水平（比如拖到 18），再看**方差降低**那一行——它给的百分比会缩水，甚至变成“升”。因为 $b$ 越偏离 $G$ 的真实中心，$(G-b)$ 的散布反而越大：**baseline 只要是只依赖状态的量就不会引入偏差，但“随便挑一个 b”未必真的降方差**，最好是 $V(s)$ 本身。",
+          "reason": "固定状态下减常数不改变G-b的方差；方差依赖b的是乘score后的梯度估计。",
+          "suggestion": "改为“score×(G-b)的散布”，可补最优b一般是score范数加权均值而非必为V。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/190-ppo-clipping.md",
+      "lesson_id": "rl/ppo-clipping",
+      "sha256": "7d6469812534a1ebab10b5a63a30d0e630547fdf87c092640cbdc8373dead0b3",
+      "reviewed_at": "2026-12-11T18:34:50.614517+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对PPO分段目标与正负优势、例题和实跑；公式正确。裁剪移除继续改善单项的激励，却不能保证单批更新不会偏离旧策略，r定义域也不限于图的.5到1.5。",
+      "checked_claims": [
+        "Lclip=min(rA,clip(r)A)",
+        "A>0只封右侧，A<0只封左侧",
+        "ε不是精确信赖域，PPO官方明确可过远并常用KL早停"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Proximal Policy Optimization",
+          "url": "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+          "supports": "PPO-Clip逐符号目标；明确没有硬约束，策略仍可能偏离并需KL早停"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "构造平顶区域",
+          "result": "A>0、r≥1.2时单项都为1.2A，因此r=1.2和100可给同项目标；共享参数与其他样本仍可使该r漂移。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行83）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: ratio 0.7 clipped 0.8 objective 1.4\nratio 0.9 clipped 0.9 objective 1.8\nratio 1.0 clipped 1.0 objective 2.0\nratio 1.15 clipped 1.15 objective 2.3\nratio 1.4 clipped 1.2 objective -2.8"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行118）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 1.55 | hint_corrected: 1.2"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 60,
+          "claim": "5. 因此单批数据不会驱动策略无限偏离采样分布。",
+          "reason": "由单项平顶推出整批策略不再偏离过强；PPO-Clip没有约束，官方特别说明仍可得到离旧策略太远的新策略。",
+          "suggestion": "改为减弱过大改善的激励，补KL监控/早停等限制。"
+        },
+        {
+          "severity": "error",
+          "line": 77,
+          "claim": "怎么玩：横轴是概率比 $r=\\pi_\\theta/\\pi_{\\text{old}}$，纵轴是目标 $L^{\\text{CLIP}}=\\min(rA,\\ \\text{clip}(r,1-\\epsilon,1+\\epsilon)A)$。两条线并排：虚线是不裁剪的 $rA$，实线是裁剪后的 $L$。**把圆点沿横轴拖**（也可以点“r 往外走 ▶ / r 往里走 ◀ / 推到窗口边界”），读数条里的“斜率 dL/dr”会实时更新：在 $A>0$ 时，$r>1+\\epsilon$ 那一段实线是平的，斜率归零，红色粗线标出的正是这段“再推 r、目标也不变”的区间；而 $r<1-\\epsilon$ 一侧**没有**被裁掉，实线与虚线重合（概率降得太狠仍然会被惩罚）。点上面的分段按钮切到 $A<0$：整张图左右翻转，被红色粗线覆盖的变成 $r<1-\\epsilon$ 一侧。把 ε 拖到 0.05，红段**变长**：窗口收成 [0.95, 1.05]，r 稍一偏离就被摁平；拖到 0.5，窗口撑到 [0.5, 1.5]，正好盖满 r 的整个定义域，**一处红段都不剩**。现场验一下就明白：ε=0.05 时 r=1.1 的斜率已经是 0，而 ε=0.5 时连 r=1.45 的斜率还是 2。限制太松等于没限制，太紧等于训不动。",
+          "reason": "r=πnew/πold一般非负且可远超1.5，图窗[.5,1.5]不是定义域；ε=.5不使所有r都不裁剪。",
+          "suggestion": "将“整个定义域”改为“当前显示窗口”，保留窗外仍有平顶。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/20-agent-environment.md",
+      "lesson_id": "rl/agent-environment",
+      "sha256": "55c5c50fd259136a83a301d14758e0c8b1c923b2e81fe753740a067e1184f445",
+      "reviewed_at": "2026-12-11T18:34:50.577109+00:00",
+      "status": "verified",
+      "summary": "全文核对agent/environment分工、随机转移与奖励、bandit例子以及观察与真实状态边界；20步模拟和动作辨识实跑一致。",
+      "checked_claims": [
+        "智能体选择动作，环境返回奖励与后继状态",
+        "全观测教学设定与部分可观测情形在选读中区分",
+        "左右臂均值.3/.7；随机选择不等于学习"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "对照官方状态/观测与循环定义",
+          "result": "核心分工一致；样例累计奖励11，题目修复输出展示视频A。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行80）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 1 左 1 1\n2 左 0 1\n3 左 1 2\n4 右 0 2\n5 左 1 3\n6 右 0 3\n7 右 1 4\n8 左 0 4\n9 右 1 5\n10 左 0 5\n11 右 1 6\n12 左 0 6\n13 左 1 7\n14 左 1 8\n15 右 1 9\n16 右 1 10\n17 左 0 10\n18 右 0 10\n19 左 0 10\n20 左 1 11\n累计奖励 11"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行128）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 用户点击 | hint_corrected: 展示视频A"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/200-reward-hacking.md",
+      "lesson_id": "rl/reward-hacking",
+      "sha256": "7eaefc2207bdac4bae3a16992bdd8c628d1e5c7adc7ab017d5a8f15f304871c9",
+      "reviewed_at": "2026-12-11T18:34:50.616703+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对代理奖励/效用错位与候选评分实跑；主概念正确，但断言额外shaping项必改变最优策略，遗漏势函数塑形保持策略的不变性条件。",
+      "checked_claims": [
+        "优化R不推出优化真实U",
+        "示例proxy冠军极端.994，效用冠军保守.92",
+        "势函数项F=γΦ(s′)-Φ(s)在合适终端边界下只加起点常数"
+      ],
+      "sources": [
+        {
+          "title": "Google DeepMind, Specification gaming: the flip side of AI ingenuity",
+          "url": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
+          "supports": "代理奖励错位与reward shaping；势函数塑形可保持最优策略"
+        },
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "势函数塑形的折扣望远镜",
+          "result": "Σγ^t[γΦ(s_{t+1})-Φ(s_t)]=-Φ(s0)+尾项；有界Φ且γ<1尾项0，策略排序不变。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行78）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 朴素 proxy 0.897 utility -1.12\n平衡 proxy 0.65 utility 0.83\n保守 proxy 0.35 utility 0.92\n极端 proxy 0.994 utility -2.75\nbest by proxy ('极端', 0.994)\nbest by utility ('保守', 0.9199999999999999)"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行127）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 否 | hint_corrected: 是"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 39,
+          "claim": "奖励 shaping 可以加速学习，但额外项会改变最优策略。奖励 hacking 就是智能体找到代理指标的高分路径，却没有完成真实目标。",
+          "reason": "shaping不必然改变最优策略；势函数塑形在适当前提下保持策略排序，权威原文明确该例外。",
+          "suggestion": "改“任意额外项可能改变最优策略”，补势函数塑形例外。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/210-rlhf-overview.md",
+      "lesson_id": "rl/rlhf-overview",
+      "sha256": "dd8d59af4fbbe40005c2ca6ea84b40c21638f430c1bf98e3e507dd5115602ed5",
+      "reviewed_at": "2026-12-11T18:34:50.618298+00:00",
+      "status": "verified",
+      "summary": "全文对照DPO原论文RLHF预备节，核对Bradley-Terry胜率、KL正则目标及线性偏好梯度；200轮训练和题目方向实跑正确。网页权重轨迹未执行。",
+      "checked_claims": [
+        "P(w胜l)=sigmoid(rw-rl)",
+        "目标Eπ[r]-βKL(π||πref)，β是正则强度",
+        "logistic正标签梯度=(1-p)(xw-xl)；训练准确率最终1"
+      ],
+      "sources": [
+        {
+          "title": "Rafailov et al., Direct Preference Optimization, §§3–4",
+          "url": "https://arxiv.org/html/2305.18290v3",
+          "supports": "Bradley-Terry、RLHF KL目标、奖励-最优策略映射与DPO分类损失"
+        },
+        {
+          "title": "OpenAI Spinning Up, Part3 Intro to Policy Optimization",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+          "supports": "无折扣reward-to-go梯度与动作无关baseline的零期望证明"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "核对偏好模型与目标",
+          "result": "原论文Eqs.1–3和本课同式；例题rw-r_l=1.7>0，胜率>.5。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行83）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: epoch 1 weights [0.2004, 0.018] train accuracy 0.5\nepoch 200 weights [3.8928, -0.5943] train accuracy 1.0"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行133）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 不确定 | hint_corrected: 更可能被偏好"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/220-dpo-preview.md",
+      "lesson_id": "rl/dpo-preview",
+      "sha256": "48eec4a91eef4325bee5266c8f422fe91c4982e27864907d49ad191fdc7e6910",
+      "reviewed_at": "2026-12-11T18:34:50.620013+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对DPO奖励映射、损失和标量梯度，中心公式/例题正确；下一站把GRPO放进只用旧数据的离线约束，和GRPO原算法每轮新采样相冲突。",
+      "checked_claims": [
+        "最优π_r∝πref exp(r/β)，r=βlog(πr/πref)+βlogZ(x)",
+        "L=-log sigmoid(β[ρw-ρl])",
+        "β=.1、边际1损失log(1+e^-.1)=.64439666"
+      ],
+      "sources": [
+        {
+          "title": "Rafailov et al., Direct Preference Optimization, §§3–4",
+          "url": "https://arxiv.org/html/2305.18290v3",
+          "supports": "Bradley-Terry、RLHF KL目标、奖励-最优策略映射与DPO分类损失"
+        },
+        {
+          "title": "Shao et al., DeepSeekMath, §4.1 / Algorithm1",
+          "url": "https://arxiv.org/html/2402.03300v3",
+          "supports": "GRPO每轮从旧策略新采样组回答，以组统计替代critic；KL直接加目标"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "比对GRPO数据来源",
+          "result": "DeepSeekMath §4.1与Algorithm1按当前旧策略采样新组回答，非固定历史数据离线RL。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行78）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: step 1 margin 0.2 loss 0.6832\nstep 100 margin 0.6841 loss 0.6595\nstep 200 margin 1.1611 loss 0.6368"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行116）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 0.0 | hint_corrected: 1.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 149,
+          "claim": "DPO 之外，还有一条更贴近在线训练的路线：把优化目标直接写进采样过程里。下一课看离线 RL 与 GRPO 如何在「不回环境、只看旧数据」的约束下继续改进。",
+          "reason": "GRPO通常保留在线RL采样循环，并非在“不回环境、只看旧数据”固定数据约束下更新。",
+          "suggestion": "把离线RL和GRPO明确分开为两类省成本方向。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/225-offline-rl-grpo.md",
+      "lesson_id": "rl/offline-rl-grpo",
+      "sha256": "34897731721a11d41e6d0444dba3a84cf5d46b67812e34381ab650472b0facba",
+      "reviewed_at": "2026-12-11T18:34:50.621697+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对CQL原文、DeepSeekMath GRPO目标和组统计；代码数字一致，但“优势和零推出平均梯度零”错误，零方差组仍可能有KL更新，且GRPO不是固定旧日志离线算法。",
+      "checked_claims": [
+        "离线RL固定D且无新环境交互；OOD动作bootstrap会引入外推风险",
+        "CQL含压高Q与数据动作相对提升的正则，不能等同逐个扣常数",
+        "GRPO需新采样组、去critic；优势为组内标准化奖励"
+      ],
+      "sources": [
+        {
+          "title": "Kumar et al., Conservative Q-Learning, §§2–4",
+          "url": "https://arxiv.org/html/2006.04779v2",
+          "supports": "静态数据离线RL、OOD动作高估及CQL的Q正则项；包含actor-critic"
+        },
+        {
+          "title": "Shao et al., DeepSeekMath, §4.1 / Algorithm1",
+          "url": "https://arxiv.org/html/2402.03300v3",
+          "supports": "GRPO每轮从旧策略新采样组回答，以组统计替代critic；KL直接加目标"
+        },
+        {
+          "title": "OpenAI Spinning Up, Proximal Policy Optimization",
+          "url": "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+          "supports": "PPO-Clip逐符号目标；明确没有硬约束，策略仍可能偏离并需KL早停"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "反例：零和优势的策略梯度",
+          "result": "两动作各半，A=(1,-1)，对应softmax score分别(.5,-.5)、(-.5,.5)；加权平均=.5(1,-1)≠0。优势均值0时目标在旧策略点的值可0，导数不0。"
+        },
+        {
+          "kind": "calculation",
+          "description": "检查标准化小方差上界",
+          "result": "群体标准差定义下ΣAi²=G，故|Ai|≤√(G-1)，统一缩小奖励不会使Ai无界。全同奖励使策略优势项0，但β>0且πθ≠πref时KL梯度仍可非0。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行165）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 奖励 = [3, 1, 1, -1] ；均值 = 1.0 ；标准差 = 1.4142\n    → 优势 = [1.4142, 0.0, 0.0, -1.4142] ；优势和 = 0.0\n奖励 = [1, 1, 0, 0] ；均值 = 0.5 ；标准差 = 0.5\n    → 优势 = [1.0, 1.0, -1.0, -1.0] ；优势和 = 0.0\n奖励 = [5, 5, 5, 5] ；均值 = 5.0 ；标准差 = 0.0\n    → 组内无分歧，梯度置零，这一步不学"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行190）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 无罚金时选： a2 ；以为能拿 15 ；实际只有 2\n罚金 = 0 ；选择 = a2 ；账面 = 15 ；实际 = 2\n罚金 = 4 ；选择 = a2 ；账面 = 11 ；实际 = 2\n罚金 = 6 ；选择 = a1 ；账面 = 10 ；实际 = 10\n罚金 = 8 ；选择 = a1 ；账面 = 10 ；实际 = 10\n罚金 = 10 ；选择 = a1 ；账面 = 10 ；实际 = 10\n罚金 = 12 ；选择 = a1 ；账面 = 10 ；实际 = 10"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行247）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 2.0\n-2.0\n0.0 | hint_corrected: 1.4142\n-1.4142\n0.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 99,
+          "claim": "2. **组内优势均值为零**：$\\sum_i \\hat A_i = 0$（标准化的必然结果）。所以整组的平均梯度贡献为零，只有**组内相对好坏**在推动策略——这正是\"相对奖励\"这个名字的来历。",
+          "reason": "ΣAi=0只说明优势中心化；梯度ΣAi∇logπ(oi)的score因回答而不同，不能提出求和外。",
+          "suggestion": "删“平均梯度贡献为零”，写清目标值与梯度的区别并用二动作反例。"
+        },
+        {
+          "severity": "error",
+          "line": 30,
+          "claim": "# 离线强化学习与 GRPO：只用旧账本做决策",
+          "reason": "标题将GRPO同固定旧账本绑定，原论文明确每轮由旧策略采样一组新输出。",
+          "suggestion": "把离线RL/CQL与在线GRPO分为独立主题，或标题改成两种训练成本约束。"
+        },
+        {
+          "severity": "error",
+          "line": 98,
+          "claim": "1. **裁剪守住信任域**：$\\rho$ 走出 $[1-\\epsilon, 1+\\epsilon]$ 后收益不再增长 → 和 [PPO 的裁剪思想](./190-ppo-clipping.md)完全是同一个机制；",
+          "reason": "PPO裁剪并不守住硬信任域，r仍可越界；官方明确没有约束。",
+          "suggestion": "改为移除部分越界改善激励，不能保证KL或比率边界。"
+        },
+        {
+          "severity": "error",
+          "line": 101,
+          "claim": "**一个绕不开的坑**：如果一组 $G$ 个回答的奖励**完全相同**（全对或全错），则 $\\text{std}(\\mathbf r) = 0$，$\\hat A_i$ 全是 $0/0$。实际实现的处理是：梯度直接置零，这一步不学。**这说明 GRPO 只在\"组内有分歧\"的题目上才有学习信号**——太简单的题和太难的题都在浪费算力。",
+          "reason": "同分组使奖励优势项为0，但完整目标仍含KL正则；不能把整个梯度都置零作为普遍结论。",
+          "suggestion": "限定为奖励驱动策略项为零，分别说明KL项与实现跳过整组的选择。"
+        },
+        {
+          "severity": "error",
+          "line": 241,
+          "claim": "一个补充细节：真实实现里为了数值稳定，分母常写成 $\\text{std} + \\epsilon$（一个极小的 $\\epsilon$）或直接用有偏/无偏标准差的某一种；当 $\\text{std}$ 极小时优势会被放大成很大的数——所以\"直接加 $\\epsilon$\"的做法要配合阈值裁剪，不能只靠分母兜底。",
+          "reason": "使用同组std的标准化优势有有限G相关界，并不因std小就必然变成任意大；加正ε只减小绝对幅度。",
+          "suggestion": "说明数值精度、G与估计选择；用ΣAi²=G解释尺度不变性。"
+        },
+        {
+          "severity": "error",
+          "line": 124,
+          "claim": "2. **策略贪心选择**：$\\arg\\max$ 选了 $a_2$，以为能拿 15，实际只有 2——**一次就亏了 13 分**；",
+          "reason": "15-2=13是估计高估量；实际选错相对最优a1=10的regret为8。",
+          "suggestion": "把“亏13”改为“高估13，决策机会损失8”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/230-method-map.md",
+      "lesson_id": "rl/method-map",
+      "sha256": "4eaa1e4d3a6180f6cbc590814c5814d1694cfb00b3d65119cc6ce4a22f3f21aa",
+      "reviewed_at": "2026-12-11T18:34:50.623101+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对方法分类和选型代码；表格选择的直觉可用，但把整个价值路线排除于连续动作、把整个策略路线排除于离线日志，超出了成立范围。",
+      "checked_claims": [
+        "已知有限模型可DP；TD/Q可无模型经验更新",
+        "连续动作不能逐项建Q表，但可近似最大化或用actor优化Q",
+        "CQL原论文本身包括离线actor-critic策略优化"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        },
+        {
+          "title": "Kumar et al., Conservative Q-Learning, §§2–4",
+          "url": "https://arxiv.org/html/2006.04779v2",
+          "supports": "静态数据离线RL、OOD动作高估及CQL的Q正则项；包含actor-critic"
+        },
+        {
+          "title": "Dive into Deep Learning, §15.4 Deep Q-Networks",
+          "url": "https://d2l.ai/chapter_deep-reinforcement-learning/dqn.html",
+          "supports": "函数逼近/自举/off-policy、经验回放、目标网络与不保证普遍收敛"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "用已抓取原文检验方法排除",
+          "result": "CQL §2讨论连续Q使用CEM或actor近似max，§4给离线SAC式actor-critic；因此“价值此路不通/策略路线灰掉”均非一般结论。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行81）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 表格迷宫 -> value iteration first\n机械臂 -> actor-critic / policy gradient\n推荐反馈 -> bandit exploration or tabular Q\n助手偏好 -> policy method with function approximation"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行122）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: tabular Q-learning | hint_corrected: policy gradient"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 75,
+          "claim": "怎么玩：左边五个特征开关对应任务的样子，右边三条主线——**值函数路线**（先学 $V/Q$，再取最大）、**策略路线**（直接调 $\\pi(a|s)$）、**模型路线**（在模型里推演）。点亮“连续 / 高维动作”，值函数路线立刻被标成“此路不通”，理由写在卡片上：连续动作没法对 $a$ 取 $\\max$；点亮“只有离线日志”，策略路线也灰掉（on-policy 的梯度要新数据）。点“切换典型组合”能在五个真实场景间跳（表格迷宫 / 机械臂 / 离线日志 / 稀疏奖励 / 连续+模型已知），底部那条推荐会实时跟着改。这一屏要带走的是**判据而不是答案**：先问状态能不能列表、动作能不能枚举、模型知不知道、能不能自己采数据，路线自己就浮出来了。",
+          "reason": "连续动作max可通过优化近似求解；离线数据也可训练带约束策略（如CQL actor-critic）。不能将表格Q/on-policy局限外推到整个路线。",
+          "suggestion": "把排除对象缩窄为“枚举式Q表”和“未经修正的on-policy梯度”，补连续actor-critic与离线策略。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/240-marl.md",
+      "lesson_id": "rl/marl",
+      "sha256": "8a7c6719e36ae78500142507942c1388551ab4444f4af3d226d50b0de81340a1",
+      "reviewed_at": "2026-12-11T18:34:50.624751+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对Markov game、有效转移随对手策略变化、CTDE/VDN/QMIX与原论文；实跑两种种子和冻结对手正确，但VDN更新宣称保持比例错误，所谓IQL示例把对手当前动作混进Q表还与选择下标不一致。",
+      "checked_claims": [
+        "P_i^σ(s′|s,ai)=Σ_a-i σ_-i P联合转移",
+        "VDN Q_tot=ΣQi；QMIX单调性足以让局部贪心组成全局贪心",
+        "IQL无一般收敛保证不等于一定发散；有限步随机片段不证明永不稳定"
+      ],
+      "sources": [
+        {
+          "title": "Rashid et al., QMIX, §§3–4",
+          "url": "https://arxiv.org/html/1803.11485v2",
+          "supports": "IQL非平稳性、VDN为加法效用分解、QMIX单调性与分散贪心一致"
+        },
+        {
+          "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+          "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "复算VDN标量更新",
+          "result": "(Q1,Q2)=(2,6)、δ2、α.25→(2.5,6.5)；旧比1/3=.3333，新比5/13=.3846，不保持比例。等量增量也不是按既有比例分摊。"
+        },
+        {
+          "kind": "counterexample",
+          "description": "检查实验2索引",
+          "result": "选择用Q[who][候选动作][last[who]]，last存自己的上轮动作；更新却用本轮对手动作索引，读写条件不相同，不能解释为标准IQL。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行128）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 种子 1 终局： ('PRSPPSSR', ['S', 'R', 'P'])\n种子 7 终局： ('PPSSRRSP', ['P', 'S', 'R'])"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行176）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: B 固定出布时 A 的排序： ['S', 'P', 'R']\nB 固定出石头时 A 的排序： ['P', 'R', 'S']"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行234）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 0.8\n0.2\n0.1 | hint_corrected: 0.3\n0.2\n0.1"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 101,
+          "claim": "3. 新总分 $Q_{tot}=9$，更接近 $10$；两边的比例 $2.5:6.5$ 保持不变。",
+          "reason": "2:6与2.5:6.5比例不同；和从8到9也非保持原总量的守恒。",
+          "suggestion": "改为两项各加.5，总值向目标靠近；不宣称比例不变。"
+        },
+        {
+          "severity": "error",
+          "line": 103,
+          "claim": "第 3 条既是加法分解的优点（账目守恒、好实现），也是它的短板：**它把团队奖励按既有比例摊派，而不是按\"谁真正带来了增量\"**。如果 $Q_1$ 一开始就偏小，它就会被长期低估，出现\"出力的人和摸鱼的人分得一样多\"的懒散智能体（lazy agent）。更精细的做法是反事实基线：把团队价值减去\"别人不动、只换掉我的动作\"后的平均价值，差额才算我的功劳——这条思路直接通向下面的 [合作博弈与 Shapley 值：功劳该怎么分](../51-game-theory/45-cooperative-shapley.md)。",
+          "reason": "VDN加法分解的标量偏导∂Qtot/∂Qi=1，不按既有Q比例分配；更不能由本例推出长期按比例低估。",
+          "suggestion": "说明共同TD残差经各网络Jacobian反传；局部效用不是可辨识的因果功劳分配。"
+        },
+        {
+          "severity": "error",
+          "line": 157,
+          "claim": "                picks[who] = max(acts, key=lambda a: Q[who][a][last[who]])",
+          "reason": "last[who]存自身上轮动作，更新内层却是对手本轮动作；选择与训练没有同一状态定义。",
+          "suggestion": "若做IQL用Qi(observation,ai)；若做对手条件模型，使用明确可观测历史并前后一致。"
+        },
+        {
+          "severity": "error",
+          "line": 242,
+          "claim": "r, alpha = 1.0, 0.5                 # 匹配成功，A 拿到 +1；学习率 0.5",
+          "reason": "按本课匹配硬币收益矩阵，H对T的A收益是-1，注释“匹配成功+1”相反。",
+          "suggestion": "改r=-1并重算期望输出，或明确该练习换了奖励规则。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/30-episode-trajectory.md",
+      "lesson_id": "rl/episode-trajectory",
+      "sha256": "7ff1c627e5328a552f937f921da418af557f5d3645fee7220f29ac2ac613d0ea",
+      "reviewed_at": "2026-12-11T18:34:50.579134+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对episode、trajectory和截断/终止区别，代码与判题正确；例题把四次转移数成五次。",
+      "checked_claims": [
+        "episode是从开始到终止的完整体验，工程时限可截断",
+        "状态序列0→1→0→1→2有4次转移",
+        "练习5个状态应有4个相邻状态对"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        },
+        {
+          "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+          "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "逐项列例题转移",
+          "result": "(0,1),(1,0),(0,1),(1,2)，共4；得到终点奖励是第4次的结果，不是额外第5次。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行79）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: episode 1 steps 12 done False\n[(0, 0), (0, -1), (1, 0), (0, 0), (1, 0), (0, 0), (0, -1), (0, -1), (0, -1), (0, -1), (0, -1), (0, -1), (0, -1)]\nepisode 2 steps 5 done True\n[(1, 0), (0, 0), (0, -1), (0, -1), (1, 0), (2, 10)]"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行115）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 5 | hint_corrected: 4"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 59,
+          "claim": "5. 这五次转移构成一条轨迹，最后一次到达构成一个 episode 的终点。",
+          "reason": "前文只有四次转移；第4点到达2获奖是此前“再右”的同一步，不能另数一次。",
+          "suggestion": "改为“四次转移”。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/40-markov-property.md",
+      "lesson_id": "rl/markov-property",
+      "sha256": "5ee8ef2dd03d41bf00d9644eaf7595daedce4d78e8af5bd64eaaa1ab5e07154a",
+      "reviewed_at": "2026-12-11T18:34:50.581390+00:00",
+      "status": "needs_verification",
+      "summary": "全文核对Markov条件独立公式和钥匙反例；网页按状态桶混合动作后的熵不能证明Markov性，Python预测函数也未对实际转移评分，因此所称实验结论待重新设计。",
+      "checked_claims": [
+        "给定s_t,a_t后额外历史不改变下一状态分布",
+        "位置漏钥匙会合并不同的门转移规律",
+        "增加真正充分的状态变量可以恢复Markov性"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        },
+        {
+          "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+          "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "检查实验实际比较对象",
+          "result": "Python仅调用next_cell/next_full打印0/1，没有观测下一状态来比较预测；网页文本统计未条件于相同动作，熵下降只能提供表示信息量线索。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行75）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: partial prediction 0\nfull prediction 1"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行113）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: ['浏览历史'] | hint_corrected: ['浏览历史', '最近购买间隔']"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 69,
+          "claim": "盯住**位置 2 这一个桶**，它是整张图里唯一说话的地方：编码 A 把它记成一桶，里头混着 1、3、2 三种去向（熵约 1.4）；编码 B 把它拆成「2 且没钥匙」和「2 且有钥匙」两桶——没钥匙时只能去 1 或 2（走 3 会被门弹回），有钥匙时才去得了 1 或 3。同一段历史，拆开之后每个桶都只剩两种去向（熵约 1.0）。其余位置两种编码本来就分得一样清楚，所以看**平均熵**只有 1.1 对 1.0 的小差距，别被那个平均数字骗了——真正的差别集中在被门卡住的那一格。**同样的历史长度，换个编码就从非 Markov 变回 Markov**。看完记得回到本课的正式定义：Markov 性是对“状态”这个变量的要求，不是对环境的褒奖。",
+          "reason": "降低H(S_next|编码)不等价于检验P(S_next|s,a,h)=P(S_next|s,a)，动作混合本身也会增加熵。",
+          "suggestion": "按相同动作和不同历史分组对照转移，明确熵仅是直观线索。"
+        },
+        {
+          "severity": "warning",
+          "line": 81,
+          "claim": "def next_cell(partial_state): # 只根据位置给出确定性猜测",
+          "reason": "next_cell与next_full没有对接随后实际转移；当前程序不能证明补全状态消除历史依赖。",
+          "suggestion": "生成真实转移并分别比较带/不带phase模型的条件分布。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/50-mdp.md",
+      "lesson_id": "rl/mdp",
+      "sha256": "bae3e12b695fba3f489ab49eb1f91ea55d18fc30bd477ef2f48f470b014e685b",
+      "reviewed_at": "2026-12-11T18:34:50.583952+00:00",
+      "status": "verified",
+      "summary": "全文核对折扣MDP五元组、转移/奖励/策略定义和库存玩具；范围按本章有限离散教学模型理解。示例和五元组练习已实跑。",
+      "checked_claims": [
+        "(S,A,P,R,γ)是常用折扣MDP约定",
+        "π(a|s)是状态条件下动作概率，P是下一状态条件核",
+        "随机库存转移和确定奖励可由状态、补货和后继库存表示"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        },
+        {
+          "title": "Kumar et al., Conservative Q-Learning, §§2–4",
+          "url": "https://arxiv.org/html/2006.04779v2",
+          "supports": "静态数据离线RL、OOD动作高估及CQL的Q正则项；包含actor-critic"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "对照CQL原文§2所用五元组",
+          "result": "原文明确(S,A,T,r,γ)，与本课约定一致；并未把其他元组约定误作矛盾。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行87）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: episode 1\n1 stock 0 reward -3\n2 stock 0 reward -3\n3 stock 0 reward -3\n4 stock 0 reward -3\n5 stock 1 reward -1\nepisode 2\n1 stock 0 reward -3\n2 stock 0 reward -3\n3 stock 0 reward -3\n4 stock 1 reward -1\n5 stock 0 reward -3\nepisode 3\n1 stock 1 reward 0\n2 stock 2 reward -1\n3 stock 0 reward -2\n4 stock 0 reward -3\n5 stock 1 reward -1\n6 stock 2 reward -1\n7 stock 1 reward 0\n8 stock 2 reward -1\n9 stock 1 reward 0\n10 stock 1 reward -1"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行132）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 4 | hint_corrected: 5"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/60-return-discount.md",
+      "lesson_id": "rl/return-discount",
+      "sha256": "e970818c61e5d823f6542ed30d1a5c49e28481326e456d1ee4e6f16b4dfd079e",
+      "reviewed_at": "2026-12-11T18:34:50.585370+00:00",
+      "status": "needs_verification",
+      "summary": "全文核对折扣回报、几何级数上界和两组有限求和；数值正确。无限和只给奖励上界，未限制负尾以确保回报有定义/有限，需补清适用范围。",
+      "checked_claims": [
+        "G_t=Σγ^k R_{t+k+1}，即时奖励指数0",
+        "[4,0,8]、γ=.5给6；[4,2,6]给6.5",
+        "若|R|≤M，则绝对值回报≤M/(1-γ)"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        },
+        {
+          "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+          "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+          "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "检查仅上界是否保证收敛",
+          "result": "若γ=.5且R_k=-4^k，每步奖励≤0但折扣和向-∞；上界公式不提供绝对可积性。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行81）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: gamma 0.2 late 0.4 steady 3.75\ngamma 0.7 late 4.9 steady 9.992\ngamma 0.99 late 9.801 steady 54.628"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行108）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 12 | hint_corrected: 6.5"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 48,
+          "claim": "若奖励上限为 $M$，则几何级数给出上界：",
+          "reason": "仅奖励上界不足以保证无限和为有限实数；标准有限MDP条件通常要求奖励有界。",
+          "suggestion": "写|R|≤M并给|G_t|≤M/(1-γ)，或明确单侧界允许-∞。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/70-state-value.md",
+      "lesson_id": "rl/state-value",
+      "sha256": "7a125091869baacad9fcdaace50bcca634f159c9d8b63a354c57c17c190fd3a3",
+      "reviewed_at": "2026-12-11T18:34:50.586897+00:00",
+      "status": "verified",
+      "summary": "全文核对Vπ定义、终点0与两步确定链例题；Python明确是六步截断估计，未当成无限视野真值；样例和判题已实跑。",
+      "checked_claims": [
+        "Vπ(s)=Eπ[G_t|S_t=s]，依赖策略",
+        "终点后无奖励，V(C)=0；B=1、A=.9",
+        "期望对策略和环境随机性取平均；有限rollout存在截断"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对确定链和代码输出",
+          "result": "链例V=[.9,1,0]；随机六步估计本机为A=.247,B=.604；练习一步2.6。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行76）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: A estimated V = 0.247\nB estimated V = 0.604"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行126）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 1 | hint_corrected: 2.6"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/50-reinforcement-learning/80-action-value.md",
+      "lesson_id": "rl/action-value",
+      "sha256": "1d1ccfc448319c5d5b5004a591219d09e7804466058496ae074b3306de60df0b",
+      "reviewed_at": "2026-12-11T18:34:50.590652+00:00",
+      "status": "needs_verification",
+      "summary": "全文核对Qπ定义、V=策略加权Q及例题；公式和数值正确。网页把π变化时Q柱固定，尚未说明后续策略是否固定，可能混淆单步混合与全策略改变。",
+      "checked_claims": [
+        "Qπ先固定当前动作，之后按π",
+        "Vπ=.25×3+.75×5=4.5",
+        "代码中表数实际作为即时奖励，已明确rollout值不等于初值"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "source",
+          "description": "实跑并对照全期望公式",
+          "result": "rollout Q(low,boost)=14.086；练习V=4.25；一般改变整个π会同时改变Qπ和Vπ。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行77）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: table [[1.0, 0.0], [0.0, 3.0]]\nsampled Q(low, boost) 14.086"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行124）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 2.0 | hint_corrected: 4.25"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "line": 71,
+          "claim": "怎么玩：三个状态 × 两个动作 = 六根柱子，柱高就是 $Q(s,a)=r(s,a)+\\gamma V(s')$。每个状态顶上那条横线是按当前策略算出的 $V(s)=\\sum_a\\pi(a|s)Q(s,a)$，白点落在两根柱顶的连线上——它标出“按 0.75 / 0.25 混合”落在哪。拖“策略 π(右)”这根滑块：柱子一根都不动，横线却会在两根柱子之间滑；拖到 1 时横线贴住右柱；只有右动作本身更值钱的状态才有 $V=\\max_a Q$（读数里的“贪心动作”会标出哪一格不是）。这就是本课那个等式最直白的样子：**Q 是动作的分数，V 是在当前策略下把分数加权平均**。点“换一组 Q”能换三套小例子（含“即时奖励骗人”的陷阱版），看 Q 的排序怎么反转。",
+          "reason": "如滑块改变的是整个未来策略，Qπ也应变化；保持柱高只能解释为后续策略固定、只改变第一步混合。",
+          "suggestion": "明确固定的Q来自某个后续策略π0，滑块只控制首步动作分布，或重新评估Qπ。"
+        }
+      ]
+    },
+    {
+      "file": "docs/50-reinforcement-learning/90-bellman-expectation.md",
+      "lesson_id": "rl/bellman-expectation",
+      "sha256": "b3b8dc047748f8f25311b8fc0185b6522ad935eaeaf03d06b04202a2e550c4d2",
+      "reviewed_at": "2026-12-11T18:34:50.592650+00:00",
+      "status": "verified",
+      "summary": "全文核对固定策略Bellman两式、条件期望推导及确定链同步备份；例题、代码与判题一致。奖励R按给定转移的期望/确定奖励理解。",
+      "checked_claims": [
+        "Vπ按π对动作、按P对后继求期望",
+        "Qπ=E[r+γVπ(s_next)|s,a]",
+        "固定策略评估不负责max改进；终点价值0"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+          "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
+        },
+        {
+          "title": "UC Berkeley CS188, §4.4 Policy Iteration",
+          "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html",
+          "supports": "策略评估、贪心改进及策略稳定时最优"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "核对确定链实跑不动点",
+          "result": "第1轮[0,1,0]，第2轮[.9,1,0]后稳定；练习7.4。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行81）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: sweep 1 [0.0, 1.0, 0.0]\nsweep 2 [0.9, 1.0, 0.0]\nsweep 3 [0.9, 1.0, 0.0]\nsweep 4 [0.9, 1.0, 0.0]\nsweep 5 [0.9, 1.0, 0.0]\nsweep 20 [0.9, 1.0, 0.0]"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行117）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 2 | hint_corrected: 7.4"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "file": "docs/51-game-theory/10-payoff-matrix.md",
+      "lesson_id": "game-theory/payoff-matrix",
+      "sha256": "7d5855806124fecf879b9fc57ce618b5252765465c0340364f89bd6b5f15dc9b",
+      "reviewed_at": "2026-12-11T19:20:19.827084+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对严格占优、囚徒困境及程序；主要读表正确。但将非零和囚徒困境的单边收益图当零和鞍点分析，修改后虽仍有纯Nash却声称只能混合。",
+      "checked_claims": [
+        "严格占优要求对对手每种策略、每个自身替代动作都严格更好",
+        "原囚徒矩阵双方坦白严格占优，收益(1,1)",
+        "改R右上为4后严格占优消失，但仍可能有纯均衡"
+      ],
+      "sources": [
+        {
+          "title": "Open Yale Courses ECON159, Lecture9 Mixed Strategies in Theory and Tennis",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-9",
+          "supports": "期望收益、支撑内纯策略必须是最佳回应、2×2无差异求解"
+        },
+        {
+          "title": "Nashpy official textbook, Zero Sum Games",
+          "url": "https://nashpy.readthedocs.io/en/v0.0.39/text-book/zero-sum-games.html",
+          "supports": "有限零和游戏的混合maximin线性规划与最坏情形准则"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "直接枚举修改后的双矩阵最佳回应",
+          "result": "R=[[3,4],[5,1]]、C=[[3,5],[0,1]]；(抵赖,坦白)为纯Nash：行收益4>1，列收益5>3。零和鞍点不存在不能排除这个非零和游戏纯均衡。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行96）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 行玩家的'坦白'是否严格占优: True\n行选抵赖时, 列玩家的占优选择是 坦白\n行选坦白时, 列玩家的占优选择是 坦白"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行120）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行161）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 高\n高 | hint_corrected: 低\n低"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 92,
+          "claim": "默认这张表就是 §4 的囚徒困境，只不过**只画了甲一个人的账**（第一行 $3$ 与 $0$，第二行 $5$ 与 $1$；乙的账要另开一张表，就是 §4 里的 $C$）。两行的保底是 $0$ 与 $1$，取大得 $1$，落在「甲：坦白」这一行；两列的封顶是 $5$ 与 $1$，取小也得 $1$，落在「乙：坦白」这一列——两个 $1$ 撞在同一格，于是框出那个鞍点：**甲只要咬住这 $1$ 元保底，就再没什么可输的了**，而这一格恰好也是乙的最优响应。现在把右上角那个 $0$ 改成 $4$：保底从 $0$ 跳到 $3$，压过第二行的 $1$，「抵赖」当场翻身成安全牌；而封顶最小值变成 $4$，两条线再也碰不到一起——鞍点消失，占优策略也就没了着落，只能等 [混合策略](./22-mixed-strategy.md) 来救场。一格之差，结构整个翻面。",
+          "reason": "非零和游戏需两方各自最佳回应，单独R的minimax不是双方均衡判断；修改后存在纯Nash(抵赖,坦白)，不必只能混合。",
+          "suggestion": "用双收益最佳回应图；若演示零和鞍点须明确改成另一个零和游戏。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/20-nash-equilibrium.md",
+      "lesson_id": "game-theory/nash-equilibrium",
+      "sha256": "f49cbc20361b384b4eccf074d9f1e32100c59fa3330845c6827425a750e64cc9",
+      "reviewed_at": "2026-12-11T19:20:19.828587+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对纯/混合Nash定义、点球双向无差异与代码；中心解(.25,.5)、值5正确，图像交点两侧高低说反。完全混合求等式的方法也需遵守支撑范围。",
+      "checked_claims": [
+        "无单方偏离获利是Nash条件",
+        "点球行收益8-6q与4+2q；q=.5、p=.25",
+        "有限游戏有混合均衡，但并非都能用全支撑等式得到"
+      ],
+      "sources": [
+        {
+          "title": "Open Yale Courses ECON159, Lecture9 Mixed Strategies in Theory and Tennis",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-9",
+          "supports": "期望收益、支撑内纯策略必须是最佳回应、2×2无差异求解"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "代入交点左右位置",
+          "result": "q=0时蓝8>橙4；q=1时蓝2<橙6，因此左侧蓝在上、右侧橙在上。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行98）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 无差异点 q* = 0.5\n此时射手期望收益 = 5.0"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行141）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 0.5 | hint_corrected: 0.71"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行169）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 5.0 5.0\n-5.0 -5.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 82,
+          "claim": "横轴是门将扑左概率 $q$，蓝线是\"射左\"收益 $8-6q$，橙线是\"射右\"收益 $4+2q$。读图：两线交点就画在 $(q,\\text{收益})=(0.5,\\ 5)$ 处——交点左边橙线在上、右边蓝线在上，唯独交点上两条收益相等——门将的骰子就该按这个比例配重。",
+          "reason": "两侧颜色高低与所列函数相反。",
+          "suggestion": "改成交点左边蓝线在上、右边橙线在上。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/22-mixed-strategy.md",
+      "lesson_id": "game-theory/mixed-strategy",
+      "sha256": "4a848a7197f9f234c9456ba0829ddb530b316abd6537a5c719715d55ca7ee284",
+      "reviewed_at": "2026-12-11T19:20:19.830416+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对概率单纯形、期望、2×2公式与税务例；中心计算正确。均衡个数段错误且缺非退化条件；纯保底算错，均衡附近可利用损失一般是一阶而非二阶。",
+      "checked_claims": [
+        "全混时p*=(h-g)/(e-f+h-g)，q*=(d-b)/(a-b+d-c)",
+        "支撑内等收益且支撑外不超过；不能把所有策略无条件拉平",
+        "税务p8/9、q1/3，双方回代一致；判题q2/3、收益6"
+      ],
+      "sources": [
+        {
+          "title": "Open Yale Courses ECON159, Lecture9 Mixed Strategies in Theory and Tennis",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-9",
+          "supports": "期望收益、支撑内纯策略必须是最佳回应、2×2无差异求解"
+        },
+        {
+          "title": "Nashpy official textbook, Degenerate games",
+          "url": "https://nashpy.readthedocs.io/en/v0.0.39/text-book/degenerate-games.html",
+          "supports": "退化定义及连续一族均衡；奇数个孤立均衡的规律不能无条件使用"
+        },
+        {
+          "title": "Nashpy official textbook, Zero Sum Games",
+          "url": "https://nashpy.readthedocs.io/en/v0.0.39/text-book/zero-sum-games.html",
+          "supports": "有限零和游戏的混合maximin线性规划与最坏情形准则"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "均衡个数与利用代价反例",
+          "result": "囚徒困境仅1纯均衡；协调游戏一般2纯+1混合共3；零收益矩阵每个策略组合都是均衡，可无限。RPS在均匀策略把δ从布移到石头，对手选布得额外δ，损失是一阶。"
+        },
+        {
+          "kind": "calculation",
+          "description": "复核判题矩阵纯保底",
+          "result": "max(min(4,10),min(8,2))=max(4,2)=4，不是2。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行157）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 纳税人诚实概率 p* = 0.8889\n税务局稽查概率 q* = 0.3333\n纳税人两侧期望 = -30.0 -30.0\n税务局两侧期望 = 26.6667 26.6667"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行187）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 纯策略的保底 = -1\n均匀混合 vs 均匀对手 = 0.0\n均匀混合 vs 偏重布的对手 = 0.0\n纯出石头 vs 偏重布的对手 = -0.4"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行231）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: -0.67\n14.0 | hint_corrected: 0.67\n6.0"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 272,
+          "claim": "**二、$2\\times2$ 的均衡个数是奇数。** 由无差异原理推下去，$2\\times2$ 博弈的均衡必然是：两个纯均衡（可能退化）、或一个纯均衡加一个全混均衡、或只有全混均衡——总数总是奇数（Wilson 奇性定理在更一般情形下推广了这一点）。这给了一个实用的排查法：如果你只找到一个均衡，多半还剩一个没找到。",
+          "reason": "非退化有限双矩阵孤立均衡可为奇数；当前列法“两个纯”或“一纯+一混”本身是偶数，且唯一纯均衡完全合法，不能推断还漏一个。",
+          "suggestion": "改成非退化2×2常见1个纯、1个全混或2纯+1混；退化可连续无穷。"
+        },
+        {
+          "severity": "error",
+          "line": 248,
+          "claim": "修好后 $q^\\ast=\\tfrac23\\approx0.67$，行玩家的均衡收益 $=\\tfrac23\\times4+\\tfrac13\\times10=6$——落在纯策略保底 $\\max(\\min(4,10),\\min(8,2))=2$ 与封顶 $\\min(\\max(4,8),\\max(10,2))=8$ 之间，符合 [minimax 定理](./25-zero-sum-minimax.md) 的预期。",
+          "reason": "纯策略maximin算术错误：max(4,2)=4。",
+          "suggestion": "把纯保底2改4。"
+        },
+        {
+          "severity": "error",
+          "line": 261,
+          "claim": "补充一句工程上的提醒：真实对局里人的随机性并不完美（点球射手的实际分布常偏离理论配重），所以理论还负责给出\"偏离的代价有多大\"——这个代价在均衡附近是二阶小的，这也是为什么它虽然脆弱，却仍然有用。",
+          "reason": "最坏回应对混合比例的微小偏离可立即产生O(|δ|)损失，无普遍二阶结论。",
+          "suggestion": "删“二阶小”；如需定量用具体收益矩阵给线性可利用性。"
+        },
+        {
+          "severity": "error",
+          "line": 255,
+          "claim": "**理由**：混合的目的是让对手**无从针对**。对手能被针对的前提，是他的某个纯策略明显更赚；只要他还能分辨出\"该选哪个\"，他就会选那个，你的随机配重就失去意义。所以正确的做法是**把对手的所有纯策略收益拉平**——而这需要解的是对手的收益方程，与我的收益无关。",
+          "reason": "只有对手均衡支撑中的纯策略需拉平，外部只需不高于；当前“所有”与正文正确的支撑定理矛盾。",
+          "suggestion": "改为支撑内最佳回应等收益，并核对支撑外不等式。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/25-zero-sum-minimax.md",
+      "lesson_id": "game-theory/zero-sum-minimax",
+      "sha256": "96c85693e3b1c921e6740a0d2571baca50661a3f8d998c6cd3d898b41c53defe",
+      "reviewed_at": "2026-12-11T19:20:19.832047+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对纯maximin≤minimax、鞍点、混合定理与例题程序；示例数值正确，但声称无鞍点时混合值必严格位于纯边界之间，存在端点反例。",
+      "checked_claims": [
+        "纯弱对偶与鞍点等价成立",
+        "有限混合空间minmax=maxmin",
+        "守门员p=.7、值.62；随机矩阵实跑.6/.722"
+      ],
+      "sources": [
+        {
+          "title": "Nashpy official textbook, Zero Sum Games",
+          "url": "https://nashpy.readthedocs.io/en/v0.0.39/text-book/zero-sum-games.html",
+          "supports": "有限零和游戏的混合maximin线性规划与最坏情形准则"
+        },
+        {
+          "title": "Open Yale Courses ECON159, Lecture9 Mixed Strategies in Theory and Tennis",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-9",
+          "supports": "期望收益、支撑内纯策略必须是最佳回应、2×2无差异求解"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "构造无鞍点但值等下界的3×3反例",
+          "result": "M=[[0,0,1],[1,-1,0],[-1,1,0]]，纯下界0、上界1；行p=(0,.5,.5)对每列收益0，列q=(.5,.5,0)对每行收益0，故混合值0等下界。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行101）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 0.6\n0.722"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行130）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: [0.5, 0.2] 0.5\n[0.9, 0.8] 0.8\n0.7\n0.62"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行149）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: [6, 5]\n6\n[2, 1, 5]\n1 | hint_corrected: [1, 2]\n2\n[4, 3, 6]\n3"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行179）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: [1, 2]\n2\n[4, 3, 6]\n3"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 211,
+          "claim": "**误区二**：你以为没有鞍点就无解。von Neumann 的 minimax 定理保证：允许随机化之后，值一定存在，且严格落在 maximin 与 minimax 之间。守门员那个 0.62 就是活证据。",
+          "reason": "minimax只保证混合值位于纯上下界闭区间；无鞍点不保证严格在内部。",
+          "suggestion": "改为下界≤v≤上界，保留该2×2例子是严格内点而非一般结论。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/30-repeated-games.md",
+      "lesson_id": "game-theory/repeated-games",
+      "sha256": "64a1612c66ad96922dfff225dde4722acae5fe81e97ddcfba9699578356aa987",
+      "reviewed_at": "2026-12-11T19:20:19.833544+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对grim trigger折现条件δ≥.5、有限已知终点条件与TFT实跑；核心门槛正确。练习要求前50轮合作却解答仅前49轮，得分相差2；独立代码块还缺前块定义。",
+      "checked_claims": [
+        "grim trigger比较R/(1-δ)与T+δP/(1-δ)",
+        "(T,R,P,S)=(5,3,1,0)得δ≥.5",
+        "TFT对AllD为99/104，对自身300/300"
+      ],
+      "sources": [
+        {
+          "title": "Open Yale Courses ECON159, Lecture22 Repeated Games",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-22",
+          "supports": "可置信触发惩罚、几何流折现、有限已知终点逆向归纳的条件"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "按题目50轮合作重算",
+          "result": "前50轮合作各150；第51轮突袭0/5；第52–100轮互骗49；合计199/204。代码使用49轮得到197/202。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行76）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: tft vs alld: (99, 104)\ntft vs tft : (300, 300)\nalld vs alld: (100, 100)"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行154）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 6.0\n6\n7.5\n6 | hint_corrected: 6.0\n6.0\n7.5\n6.5"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行179）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: {'exit_code': 1, 'stdout': '', 'stderr': 'Traceback (most recent call last):\\n  File \"/home/ubuntu/Work/math-ladder/_ai-workspace/knowledge-review/49-55/51/30-repeated-games-2-original.py\", line 10, in <module>\\n    print(match(move_tft, move_traitor, 100))   # (197, 202)\\n          ^^^^^\\nNameError: name \\'match\\' is not defined\\n'}"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 184,
+          "claim": "    if turn[\"n\"] <= 49:",
+          "reason": "题面前50轮合作，代码条件<=49在第50轮就背叛，偏一轮。",
+          "suggestion": "条件改<=50，解答及输出改(199,204)，或题面改前49轮。"
+        },
+        {
+          "severity": "error",
+          "line": 189,
+          "claim": "print(match(move_tft, move_traitor, 100))   # (197, 202)",
+          "reason": "独立运行该块NameError:match未定义；依赖上方move_tft/match。",
+          "suggestion": "补最小函数或明确同一执行环境，确保课内浮窗可以独立运行。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/40-auction-mechanism.md",
+      "lesson_id": "game-theory/auction-mechanism",
+      "sha256": "8311aab347c21a695808d80e3bed0eb85aaa1e38d867dec574a9942de0a44dbb",
+      "reviewed_at": "2026-12-11T19:20:19.835060+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对私人估值、准线性二价净效用和弱占优证明、结算代码；核心结论成立。但把弱占优称唯一解、把投标人净利叫总福利，忽略卖家转移收入。GSP近似激励兼容也无所给保证。",
+      "checked_claims": [
+        "二价赢时净利v-m，与自己的赢价无关；b=v弱占优",
+        "v80、m60利润20；虚报100遇m85亏5",
+        "三人假报价乙赢付70亏10；诚实甲赢付60净10"
+      ],
+      "sources": [
+        {
+          "title": "Open Yale Courses ECON159, Lecture24 Auctions and the Winner’s Curse",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-24",
+          "supports": "私人估值二价拍卖诚实报价弱占优、第一价压价和收入等价边界"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "核对总福利是否等投标人净利",
+          "result": "假报乙得价值60、支付70：买家效用-10、卖家70，总60；诚实甲价值70、付60：买家10、卖家60，总70。福利变化10而非-10→10。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行92）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行119）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 赢家 乙, 成交价 70\n赢家净利 -10"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行165）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 乙\n75\n-15 | hint_corrected: 乙\n70\n-10"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 155,
+          "claim": "**误区二**：\"你以为'讲真话占优'说明参与者品德高尚。\" 与道德无关：这是规则把撒谎的每一种路径都堵死后剩下的唯一解。机制设计追求的正是这种**不依赖人性假设**的稳健。",
+          "reason": "弱占优不意味着每个给定对手报价下诚实是唯一最佳回应；例如v80、m60时报61–100均赚20。",
+          "suggestion": "强调不劣且在某些报价严格更好，删除唯一解/必须诚实的过强说法。"
+        },
+        {
+          "severity": "error",
+          "line": 198,
+          "claim": "全员真话时报价即估值：甲 70 最高，成交价为第二高的 60（乙的报价），净利 $70-60=10$；乙丙不出局也不掏钱，各得 0。对比练习 1 里乙撒谎的结局（甲出局、乙亏 10）：同一批人、同样的估值，**规则面前一句真话就把总福利从 -10 搬到了 +10**。这就是激励兼容的经济学含义：不需要监管抓谎，机制自动奖励诚实。",
+          "reason": "-10与10是赢家净利，不是包括卖家在内的总福利；支付是转移。",
+          "suggestion": "改“买家净效用”，若谈社会福利应为60与70。"
+        },
+        {
+          "severity": "error",
+          "line": 206,
+          "claim": "三点动机：(1) 诚实出价让广告主不必花精力研究彼此、只需表达真实价值，长期留在平台；(2) 结算价反映市场对曝光机会的普遍定价，波动更平滑；(3) 全额支付的博弈会诱导复杂的压价博弈与试探循环，平台反而难以预测收入。当然真实系统（广义二价拍卖 GSP）处理多个广告位时只是\"近似激励兼容\"——这是教科书结论进入现实后的第一道裂缝，也是机制设计研究至今活跃的原因。",
+          "reason": "GSP一般不具占优策略真实性，也无普遍“近似激励兼容”误差保证。",
+          "suggestion": "写GSP通常不保证诚实占优；说明特定均衡分析的条件，避免模糊近似保证。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/45-cooperative-shapley.md",
+      "lesson_id": "game-theory/cooperative-shapley",
+      "sha256": "2eed33542496f3f2f211e4f66318780aa90148740670d88d62c6c986e48c0888",
+      "reviewed_at": "2026-12-11T19:20:19.836511+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对两种Shapley公式、三人排列和联盟权重，代码正确给265/6、205/6、130/6。正文舍入和算错、合作红利算错，并错误声称必须枚举n!、否定2^n子集精确算法。",
+      "checked_claims": [
+        "Shapley为均匀随机排列的边际贡献期望",
+        "联盟公式权重|S|!(n-|S|-1)!/n!可代替枚举排列",
+        "A265/6、B205/6、C130/6，未舍入之和100"
+      ],
+      "sources": [
+        {
+          "title": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions, §§2.4–4",
+          "url": "https://arxiv.org/html/1705.07874v2",
+          "supports": "联盟Shapley权重公式、精确子集计算、SHAP解释单次预测而非全局准确率"
+        },
+        {
+          "title": "SHAP official ExactExplainer reference",
+          "url": "https://shap.readthedocs.io/en/latest/generated/shap.ExactExplainer.html",
+          "supports": "枚举masking子集可以精确计算，无需列出n!个排列"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "calculation",
+          "description": "独立核对份额与红利",
+          "result": "44.17+34.17+21.67=100.01；精确分数合计100。单干和60，红利100-60=40。总联盟数2^n，单玩家加权和2^(n-1)项，所有玩家可O(n2^n)运算。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行124）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: A Shapley 值 ≈ 44.17\nB Shapley 值 ≈ 34.17\nC Shapley 值 ≈ 21.67\n总和 100.0"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行157）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行200）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 265\n205\n130 | hint_corrected: 44.17\n34.17\n21.67"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 99,
+          "claim": "**第三步：验算有效性。** $44.17+34.17+21.67=100.00$ ✔——正好是联盟总价值，不差分毫。",
+          "reason": "逐项保留两位小数的和是100.01，不是100.00；精确值才恰100。",
+          "suggestion": "用分数验算有效性，并标舍入误差.01。"
+        },
+        {
+          "severity": "error",
+          "line": 172,
+          "claim": "三组柱子摆在一起：均分让 A 吃亏（A 单干就值 30，却只能拿 33.3）、C 占便宜；按单干分总和只有 60，20 万的合作红利无人认领；只有 Shapley 既分满了 100 万，又让\"合作红利\"按边际贡献落到人头。",
+          "reason": "100-60=40，不是20；均分33.3也大于A单干30，不能据此说单干基线下吃亏。",
+          "suggestion": "红利改40，明确“吃亏”的比较基准。"
+        },
+        {
+          "severity": "error",
+          "line": 192,
+          "claim": "**误区三**：\"你以为算 Shapley 值只要枚举 $2^n$ 个联盟就够了。\" 联盟确实只有 $2^n$ 个，但**排列有 $n!$ 个**；$n=20$ 时 $20!\\approx2.4\\times10^{18}$，天文数字。所以真实应用（如特征归因）大多**采样若干排列做蒙特卡洛近似**，用精度换可行——这正是 SHAP 库的做法。",
+          "reason": "本课刚给出的联盟公式可精确枚举2^n项，无需n!排列；SHAP ExactExplainer正是子集mask枚举。",
+          "suggestion": "区分排列法n!与子集法O(n2^n)，两者都指数但不是同一数量级。"
+        },
+        {
+          "severity": "error",
+          "line": 65,
+          "claim": "| $S\\cup\\lbrace i\\rbrace\\setminus S$ | 边际贡献 | $i$ 加入前 vs 加入后的价值差 |",
+          "reason": "集合差S∪{i}∖S是集合，不是边际价值增量。",
+          "suggestion": "符号改为v(S∪{i})-v(S)。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/50-incomplete-info-belief.md",
+      "lesson_id": "game-theory/incomplete-info-belief",
+      "sha256": "2d9f85dc2809997ff1f7e8f0761837c4e2417d07d015ab8362135cf4a9d58363",
+      "reviewed_at": "2026-12-11T19:20:19.838026+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对贝叶斯二次更新与练习；给定后续信号似然时数值1/3→1/2正确。Harsanyi转换把不完全信息变成不完美信息扩展式，不能说变成完全信息；无成本信号无价值也为过强断言。",
+      "checked_claims": [
+        "两类型Bayes后验为归一化先验×似然",
+        "第二次更新需P(s2|type,已见s1)或条件独立前提",
+        "招聘后验8/9，第二信号赔率20:1给20/21"
+      ],
+      "sources": [
+        {
+          "title": "Open Yale Courses ECON159, Lecture23 Asymmetric Information",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-23",
+          "supports": "可验证信息可无成本传递；差异成本是Spence分离信号的条件而非所有信息的必要条件"
+        },
+        {
+          "title": "Open Yale Courses ECON159, Lecture9 Mixed Strategies in Theory and Tennis",
+          "url": "https://oyc.yale.edu/economics/econ-159/lecture-9",
+          "supports": "期望收益、支撑内纯策略必须是最佳回应、2×2无差异求解"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "核对信息种类与似然重复",
+          "result": "自然抽类型但私人只知自身，收益类型仍非人人知晓；若重复第一次相同似然1/(2/3)，两次后验3/7≈.4286，而非.5；正文数值.5来自第二组不同似然。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行114）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 第一轮后验 = 0.3333\n第二轮后验 = 0.5\n跟注期望 = 10.0\n弃牌期望 = 0\n决策: 跟注"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行164）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 33\n先进备选池 | hint_corrected: 89\n给面试机会"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 199,
+          "claim": "海萨尼 1967 年给出的处理办法干净利落：请出一位虚拟的\"自然\"玩家，在开局先偷偷抽取每个人的类型再发牌。于是**所有博弈都变回了完全信息博弈**——只不过有一部分是\"自然对私人保密\"的。在这个框架下求出的均衡要求策略与信念互洽；当同一局面存在多套互洽的信念时（理论并不禁止），还需要额外的精炼标准来筛选\"讲道理\"的那个——这是今天研究前沿仍在打磨的领域。",
+          "reason": "Harsanyi转换将类型作为自然的不完全可观察行动，得到不完美信息博弈，并未使收益信息人人已知。",
+          "suggestion": "把“完全信息”改为“由自然抽类型的不完美信息扩展式表示”，明确私人类型仍保密。"
+        },
+        {
+          "severity": "error",
+          "line": 201,
+          "claim": "信号经济学的原型来自斯宾塞 1973 年的教育市场模型：能力高的人拿文凭更轻松（成本更低），于是\"愿意为文凭吃苦\"本身成了能分离类型的可靠信号。反过来看本课的纪律就有了价格：**没有成本差的信号一文不值**——话术型要是也能零成本秀出复盘文档，HR 就会把这份文档连同整个信号系统一起扔掉。拍卖场上的每一次抬价也是一枚信号，竞拍者实时做着本课的更新运算；信息的好处与\"赢家诅咒\"的危险都在那条曲线上。",
+          "reason": "成本差是特定Spence分离条件，不是信息有效性的普遍必要条件；可验证披露可以无成本传信息，利益一致cheap talk也可。",
+          "suggestion": "缩窄到不可验证、偏好冲突的所设教育信号模型。"
+        },
+        {
+          "severity": "error",
+          "line": 87,
+          "claim": "4. **决策**：池子里已有 40 个筹码，跟注还需再投 10。若对手是松浪型（诈唬居多），跟下这注净得 30；若是紧凶型亮出真家伙，净亏 10。跟注的期望收益是 $\\pi_2\\times 30 + (1-\\pi_2)\\times(-10)$，弃牌则稳拿 0；",
+          "reason": "池中已有40、再跟10时，若赢相对弃牌应净增现有池40（拿回自己的新增10），不是30。",
+          "suggestion": "若教学净收益指定为30需把现有底池设为30；或改赢40、阈值1/5。"
+        }
+      ]
+    },
+    {
+      "file": "docs/51-game-theory/60-online-learning-regret.md",
+      "lesson_id": "game-theory/online-learning-regret",
+      "sha256": "e9b59630fc63a57de745a3a742d4b21586711bc4b02528dd7a150371cb32a918",
+      "reviewed_at": "2026-12-11T19:20:19.839686+00:00",
+      "status": "needs_correction",
+      "summary": "全文核对外部regret、权重更新、例题与Hedge来源；课文实际确定性跟最大权重，不满足所称加性√T无悔保证。已抓取并阅读Arora等原综述相关节，实造120轮线性遗憾反例。",
+      "checked_claims": [
+        "Hedge/MW需按权重归一化分布采样或计算分布期望损失",
+        "确定性加权多数的错误界通常含最佳专家损失的约2倍",
+        "学习率要随T选平衡才能把lnN/η+ηT转成√T界"
+      ],
+      "sources": [
+        {
+          "title": "Arora, Hazan and Kale, The Multiplicative Weights Update Method, §§1.1–2.1",
+          "url": "https://theoryofcomputing.org/articles/v008a006/v008a006.pdf",
+          "supports": "已HTTP200抓取PDF并pdftotext阅读全文相关节；确定性加权多数与按权重随机的遗憾保证不同"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "counterexample",
+          "description": "限时实跑针对确定性最大权重的固定交替损失序列",
+          "result": "每轮令当前被选专家损失1、另一位0（该算法输出可预测，得到固定交替序列）；T120两专家各60，算法120，regret60。η=√(ln2/120)=.07600149时所称界18.24035764，直接违例。"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行103）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 本机缺少绘图/数值依赖，未运行；不作为课文错误"
+        },
+        {
+          "kind": "code",
+          "description": "全文已读代码块（起始行209）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+          "result": "original: 1\n1\n2.0\n4.0 | hint_corrected: 2\n1\n0.5\n0.25"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "error",
+          "line": 73,
+          "claim": "$$R_T \\;\\le\\; \\frac{\\ln N}{\\eta} \\;+\\; \\eta\\, T$$",
+          "reason": "该Hedge加性界对应按权重采样/分布期望；本课确定性最大权重规则可线性regret，且对1-η更新需明确η范围/常数。",
+          "suggestion": "改为p_i=w_i/Σw并按分布抽样，或给确定性加权多数的乘性错误界。"
+        },
+        {
+          "severity": "error",
+          "line": 128,
+          "claim": "    if wa >= wb:                  # 权重大者说了算；平票跟随 A",
+          "reason": "确定性选最大权重并非Hedge的随机决策，不能用该流程验证后续无悔定理。",
+          "suggestion": "采样归一化权重，或对凸损失使用加权预测；报告期望/高概率界。"
+        },
+        {
+          "severity": "error",
+          "line": 152,
+          "claim": "print(\"理论预算上限 =\", round(2 * (n * 0.69) ** 0.5, 1))    # 近似 2*sqrt(T*lnN)",
+          "reason": "代码η固定.3，却打印平衡后2√(T lnN)界；即使换随机Hedge也不能直接把未采用的最优η界套上。",
+          "suggestion": "使用实际η算lnN/η+ηT，或把η改为匹配T的数值。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/tone-sweep",
+  "file": "docs/73-audio-acoustics/20-tone-sweep.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；平均律、八度、音分及E5例题与练习均核对并实跑。音高知觉严格正比于对数、普遍八度等价及5–10音分听辨阈的心理声学范围尚未充分核验。",
+  "checked_claims": [
+    "十二平均律半音比2^(1/12)",
+    "f=440*2^(k/12)，八度频率比2",
+    "MIDI的绝对编号还需加69；原文k是距A4的半音数"
+  ],
+  "sources": [
+    {
+      "title": "UNSW: Note names, MIDI numbers and frequencies",
+      "url": "https://www.phys.unsw.edu.au/jw/notes.html",
+      "supports": "八度2:1、十二平均律2^(1/12)、A4=440 Hz、半音/音分与MIDI=69+半音数"
+    },
+    {
+      "title": "UNSW: Strings, standing waves and harmonics",
+      "url": "https://www.phys.unsw.edu.au/jw/strings.html",
+      "supports": "理想弦模态nf1、边界条件、实际弦刚度失谐、谐波与平均律音程差异"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑2个Python块及修正练习",
+      "result": "相邻比1.05946，A5=880，E5=659.26；练习659.26"
+    },
+    {
+      "kind": "source",
+      "description": "对照UNSW音名/MIDI公式",
+      "result": "平均律与半音换算一致；只验证音乐间隔刻度，未把所有音高感知一概视为严格对数"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 153,
+      "claim": "两者相差约 4 音分（1 音分 = 半音的百分之一），绝大多数人耳根本分不出。人耳对音高的分辨率大约 5～10 音分，调琴师还要靠「拍音」帮忙，不是靠绝对听感。",
+      "reason": "听辨阈随频率、声级、刺激时长与训练而变；本次未取得足够实验依据支持该人群比例和固定范围。",
+      "suggestion": "补心理声学实验来源与刺激条件，避免固定阈值泛化。"
+    }
+  ]
+}

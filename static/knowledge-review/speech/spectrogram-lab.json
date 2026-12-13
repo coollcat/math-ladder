@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/spectrogram-lab",
+  "file": "docs/74-speech-audio/30-spectrogram-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；STFT分贝显示、59×257尺寸、DFT探针与练习已核对并实跑。两处把谐波条纹越密解释成音高越高，方向恰好反了。",
+  "checked_claims": [
+    "谐波间隔=f0，线性频率纵轴上f0越大条纹越稀",
+    "8000样本/512窗/128移→59列257行",
+    "2000Hz整bin64点正弦DFT幅值N/2=32"
+  ],
+  "sources": [
+    {
+      "title": "UNSW: Formant—what is a formant?",
+      "url": "https://www.phys.unsw.edu.au/jw/formant.html",
+      "supports": "共振峰、声道共振与模型极点的区别；声源乘声道频响及高基频没有对应谱峰的反例，不能无条件等同几种定义"
+    },
+    {
+      "title": "librosa: feature.mfcc (official documentation)",
+      "url": "https://librosa.org/doc/1.0.0/api/generated/librosa.feature.mfcc.html",
+      "supports": "对数功率Mel谱经DCT-II，阶数/归一化/滤波组参数可选；并非所有特征必取固定13维"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑频谱探针与修正练习",
+      "result": "500/2000/3500Hz幅值0/32/0，练习59"
+    },
+    {
+      "kind": "counterexample",
+      "description": "比较f0=100与200Hz的谐波栅格",
+      "result": "间隔100→200Hz，高音谐波更疏；基频变化移动谐波，而F1/F2改变主要改变谐波亮度包络"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 46,
+      "claim": "- **横条纹**：某几个频率上持续有能量——浊音的谐波！条纹的间隔就是基频 $f_0$，条纹越密音调越高；",
+      "reason": "紧邻前句已说间隔=f0，因此条纹越密对应更小f0、更低音高；quiz解释127行重复同一反向结论。",
+      "suggestion": "改为条纹越疏音高越高；分清谐波频率整束移动与共振峰亮度带移动。"
+    }
+  ]
+}

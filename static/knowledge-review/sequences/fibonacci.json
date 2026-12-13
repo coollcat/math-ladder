@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sequences/fibonacci",
+  "file": "docs/08-sequences/30-fibonacci.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:12:05.217195+00:00",
+  "summary": "全文核对递推、循环/递归输出、调用次数量级与比奈公式；数学核心吻合，但鹦鹉螺必为该螺线及植物实例等生物断言未找到可实际抓取的充分原始依据，不能标全课已核实。",
+  "checked_claims": [
+    "F1=F2=1，Fn=Fn−1+Fn−2；F12=144、F20=6765",
+    "F50=12586269025、F80=23416728348467685",
+    "朴素递归调用数2Fn−1，F20共13529次",
+    "比奈式(φ^n−(1−φ)^n)/√5与黄金比极限一致"
+  ],
+  "sources": [
+    {
+      "title": "Wolfram MathWorld, Binet’s Formula",
+      "url": "https://mathworld.wolfram.com/BinetsFormula.html",
+      "supports": "比奈公式、递推与特征根φ、ψ"
+    },
+    {
+      "title": "OpenStax Precalculus 第11章核心概念",
+      "url": "https://openstax.org/books/precalculus/pages/11-key-concepts",
+      "supports": "递推需给足初始项"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "08-checks.json迭代实算并核对原始代码",
+      "result": "F12/20/50/80分别144/6765/12586269025/23416728348467685，调用次数13529"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/08-sequences-code.json",
+      "result": "L71: F(5) = 5\nF(10) = 55\nF(20) = 6765；L85: F(20) = 6765\nF(80) = 23416728348467685；L125: 13530"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 67,
+      "claim": "鹦鹉螺的外壳就是这个形状。",
+      "reason": "方块圆弧拼接的斐波那契螺线、黄金对数螺线与真实贝壳不能凭相似直接等同；本轮相关论文抓取仅返回挑战页，未作为已核实来源。",
+      "suggestion": "补实测壳形研究并区分示意模型与真实形状。"
+    }
+  ]
+}

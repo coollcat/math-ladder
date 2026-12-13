@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/method-map",
+  "file": "docs/71-mechanical-engineering/190-method-map.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.641384+00:00",
+  "summary": "全文已读；诊断和数量表代码实跑；圆孔被错当不收敛奇点，传动实战至少三级/链啮合频率两处算错。",
+  "checked_claims": [
+    "规则模型r>sqrt2隔振",
+    "光滑圆孔Kt约3为有限应力集中，网格加密可收敛",
+    "单级上限4.5时i16用4×4两级足够",
+    "总减速4的齿轮箱后链小轮转360rpm，Z21啮合126Hz"
+  ],
+  "sources": [
+    {
+      "title": "MIT/Roylance: Finite Element Analysis",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/05%3A_General_Stress_Analysis/5.03%3A_Finite_Element_Analysis",
+      "supports": "组装节点内力平衡Ku=f，形函数、刚度积分、圆孔应力Kt=3且网格加密可收敛"
+    },
+    {
+      "title": "CMU: Gears",
+      "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html",
+      "supports": "普通定轴轮系分简单/复合，惰轮消去仅适用于简单串；相交/平行/交错轴均可用齿轮"
+    },
+    {
+      "title": "Cleveland State University: MCE371 Vibrations, Handout9",
+      "url": "https://academic.csuohio.edu/richter-hanz/wp-content/uploads/sites/61/2022/06/mce371_9.pdf",
+      "supports": "已下载346510B PDF并提取：基础激励方程及位移传递率不同于恒力激励幅值放大因子"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "复算实战方案级数与链齿啮合",
+      "result": "4.5²=20.25>16，最少两级；电机1440rpm经总比4减速箱后链小轮360rpm，21*360/60=126Hz，非504Hz。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=fatigue（数裂纹源，查 S-N 与 Goodman） | 运转三个月后断，断口有贝壳纹\nvibration（算 r = f/fn，验 √2 门槛） | 又抖又裂\ntolerance（尺寸链，极值法还是统计法） | 装配时有的装得上有的装不上\nstress-strain（静强度不够，先看名义应力） | 一启动就崩了\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=── 应力（MPa）─────────\nQ235 屈服                     235\n6061 铝屈服                    276\n45 钢调质屈服                    600\n结构钢疲劳极限(≈0.5σb)             200\n── 频率（Hz）─────────\n电机 3000 rpm                50.0\n电机 1500 rpm                25.0\n常见设备 fn 目标                  5.0\n人体敏感区                       8.0\n── 经验系数 ─────────\n  孔边 Kt ≈ 2~3        轴肩 Kt ≈ 1.5~2.5\n  隔振要求 r ≥ 2.5     链速波动 ∝ 1/Z²\n  安全系数 静载 2~3    疲劳 1.5~2（且要算 Goodman）\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块2；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=fatigue\nfatigue\ntolerance\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块3；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=先查强度（λ = 60，λp = 92）\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 110,
+      "claim": "3. 处方：① 加圆角 / 加厚孔边；② 对打印件**按实测强度**而不是 datasheet 校核；③ 若用有限元，先做网格收敛性研究（[有限元](./180-fem.md)），孔边是典型的**奇点陷阱**——网格越密应力越高，永远不收敛。",
+      "reason": "MIT教材圆孔应力理论Kt=3有限且明确加密孔边可收敛；光滑圆孔不是裂尖/尖角应力奇点。",
+      "suggestion": "区分有限应力集中与真正几何/载荷奇点，正常圆孔应做可收敛网格研究。"
+    },
+    {
+      "severity": "error",
+      "line": 244,
+      "claim": "1. **先算总传动比**：$i = 1440/90 = 16$。查 [齿轮](./150-gear-train.md)：单级不超过 4.5，故至少三级（$16^{1/3} = 2.52$）；",
+      "reason": "16<4.5²=20.25，两级每级4已满足给定上限。",
+      "suggestion": "将至少三级改至少两级，并统一后续齿轮箱/链的级数命名。"
+    },
+    {
+      "severity": "error",
+      "line": 249,
+      "claim": "6. **查振动**：电机 $24$ Hz、链传动的啮合频率 $= Z_1 n/60 = 21\\times1440/60 = 504$ Hz。前者要查机架的 $f_n$ 是否撞车（[隔振](./170-vibration.md)），后者是噪声源，靠齿数与润滑改善；",
+      "reason": "链轮位于总减速比4的齿轮箱之后，不能使用电机1440rpm算链啮合频率。",
+      "suggestion": "按链小轮360rpm算126Hz；若布局不同先画动力流。"
+    }
+  ]
+}

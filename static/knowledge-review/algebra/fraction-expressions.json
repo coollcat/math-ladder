@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algebra/fraction-expressions",
+  "file": "docs/04-algebra/42-fraction-expressions.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:54:11.953772+00:00",
+  "summary": "已读全文，核对分式通分/约分、保留原始禁值及全部算例；核心代数正确。但滑块含k=0时仍称x=a为无穷悬崖，忽略可去间断情形。",
+  "checked_claims": [
+    "分母非零是定义前提，约分须保留原始排除点",
+    "1/(x-1)+1/(x+1)=2x/(x²-1)，x≠±1",
+    "(x²+5x+6)/(x+2)=x+3，x≠-2",
+    "k/(x-a)仅在k≠0时有x=a竖直渐近线"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Algebra：Dividing Polynomials",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/5-4-dividing-polynomials",
+      "supports": "分式化简与原非零除式限制"
+    },
+    {
+      "title": "OpenStax College Algebra：Inverse Functions",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/3-7-inverse-functions",
+      "supports": "含分母函数的定义域和渐近线依实际函数而定"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "取滑块允许的k=0；执行4个代码块和修正约分练习。",
+      "result": "0/(x-a)在x≠a时恒0，x→a极限0，未冲向无穷。数值通分1.25/1.25比较True；约分默认7.0/7，修正判题True。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 92,
+      "claim": "再拖 $k$：曲线整体抬高压低，但**悬崖的位置纹丝不动**——分母说了算的地方，分子管不着。",
+      "reason": "k滑块允许0；此时函数是去掉x=a一点的零函数，没有竖直渐近线，分子确实改变该间断类型。",
+      "suggestion": "限定k≠0说明竖直渐近线，另演示k=0仅留空点且不发散。"
+    }
+  ]
+}

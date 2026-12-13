@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "lesson_id": "arithmetic/division",
+  "file": "docs/01-arithmetic/40-division.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:27.028397+00:00",
+  "summary": "已读全文，核对正除数的带余除法定义、余数范围、唯一性证明、分糖及星期循环例题；练习输出符合答案。Python普通除法被称精确仅作入门措辞，浮点精度须沿后章说明理解。",
+  "checked_claims": [
+    "a整数、b正整数时唯一a=bq+r且0≤r<b",
+    "38=6×6+2，24=4×6",
+    "47//5=9、47%5=2",
+    "两个合法余数之差在(-b,b)内，只能是0这个b倍数",
+    "31-10=21为7的倍数，星期相同"
+  ],
+  "sources": [
+    {
+      "title": "Python 官方教程：数值运算",
+      "url": "https://docs.python.org/3/tutorial/introduction.html",
+      "supports": "//、%以及商×除数+余数的关系；/返回浮点数"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行发糖、初始除法和解答块；检查唯一性论证。",
+      "result": "23颗分到[6,6,6,5]总计23；初始47/5输出9.4；解答输出9和2。0≤r_i<b给|r2-r1|<b，唯一性推导无遗漏。"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "rl/rlhf-overview",
+  "file": "docs/50-reinforcement-learning/210-rlhf-overview.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:50.618298+00:00",
+  "summary": "全文对照DPO原论文RLHF预备节，核对Bradley-Terry胜率、KL正则目标及线性偏好梯度；200轮训练和题目方向实跑正确。网页权重轨迹未执行。",
+  "checked_claims": [
+    "P(w胜l)=sigmoid(rw-rl)",
+    "目标Eπ[r]-βKL(π||πref)，β是正则强度",
+    "logistic正标签梯度=(1-p)(xw-xl)；训练准确率最终1"
+  ],
+  "sources": [
+    {
+      "title": "Rafailov et al., Direct Preference Optimization, §§3–4",
+      "url": "https://arxiv.org/html/2305.18290v3",
+      "supports": "Bradley-Terry、RLHF KL目标、奖励-最优策略映射与DPO分类损失"
+    },
+    {
+      "title": "OpenAI Spinning Up, Part3 Intro to Policy Optimization",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+      "supports": "无折扣reward-to-go梯度与动作无关baseline的零期望证明"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对偏好模型与目标",
+      "result": "原论文Eqs.1–3和本课同式；例题rw-r_l=1.7>0，胜率>.5。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行83）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: epoch 1 weights [0.2004, 0.018] train accuracy 0.5\nepoch 200 weights [3.8928, -0.5943] train accuracy 1.0"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行133）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 不确定 | hint_corrected: 更可能被偏好"
+    }
+  ],
+  "issues": []
+}

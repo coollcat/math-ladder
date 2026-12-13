@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "tdg/hausdorff",
+  "file": "docs/58-topology-data-geometry/30-hausdorff.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:41:15.437684+00:00",
+  "summary": "全文已读；Hausdorff/T1、极限唯一证明、度量空间分离及紧致不自动T2核对通过。程序正确说明重合点并不适用分离要求，练习解答True/False实跑一致。",
+  "checked_claims": [
+    "不同两点有不相交开邻域",
+    "Hausdorff保证序列极限至多一个",
+    "半径d/3开球可分离度量空间不同两点"
+  ],
+  "sources": [
+    {
+      "title": "Allen Hatcher（Cornell）：Notes on Introductory Point-Set Topology",
+      "url": "https://pi.math.cornell.edu/~hatcher/Top/TopNotes.pdf",
+      "supports": "原PDF已下载提取阅读：连续与同胚、连通、紧致、Hausdorff及紧连通曲面分类"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行分离区间与完整判题解答",
+      "result": "(0,2)给(-1,1)/(1,3)，重合点区间均不含1；解答True/False"
+    },
+    {
+      "kind": "source",
+      "description": "核对Hatcher Hausdorff定义与紧致子集性质",
+      "result": "T2定义与不同点量词、T1推论一致"
+    }
+  ],
+  "issues": []
+}

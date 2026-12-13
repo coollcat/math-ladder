@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numtheory/mod",
+  "file": "docs/10-numbertheory/10-divisibility-mod.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:33:12.817496+00:00",
+  "summary": "全文核对正模数的带余除法、余数唯一性、整除、负整数取余与钟表；所有6段原始代码运行正常，修正练习2。选读的负代表元按同余类理解，未把其等同规范非负余数。",
+  "checked_claims": [
+    "a=qm+r、m>0时0≤r<m且唯一；整除等价r0",
+    "(a+km)mod m=a mod m；0被所有正整数整除",
+    "Python余数跟除数同号或0，divmod返回整除商与余数",
+    "100mod7=2，109mod12=1，17mod5=2"
+  ],
+  "sources": [
+    {
+      "title": "Thomas W. Judson, The Division Algorithm",
+      "url": "https://math.libretexts.org/Bookshelves/Abstract_and_Geometric_Algebra/Abstract_Algebra:_Theory_and_Applications_(Judson)/02:_The_Integers/2.02:_The_Division_Algorithm",
+      "supports": "带余除法存在唯一性及整除"
+    },
+    {
+      "title": "J. J. P. Veerman（Portland State）, Divisors and Congruences",
+      "url": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/An_Introduction_to_Number_Theory_%28Veerman%29/01%3A_A_Quick_Tour_of_Number_Theory/1.01%3A_Divisors_and_Congruences",
+      "supports": "标准剩余0到m−1与同余类"
+    },
+    {
+      "title": "Python官方语言参考：二元算术运算",
+      "url": "https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations",
+      "supports": "Python //、%、divmod恒等式与符号约定"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "10-checks.json及原始代码",
+      "result": "负余数2与−2，divmod(23,4)=(5,3)，修正练习17%5=2"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/10-numbertheory-code.json",
+      "result": "L92: 2\n1；L108: 5\n3；L115: (5, 3)\n5\n3\n17 = 4 * 4 + 1\n38 = 9 * 4 + 2\n100 = 25 * 4 + 0；L132: 2\n-2；L141: 0 1 2 3 4 5 6 0 1 2 3 4 5 6 0 1 2 3 4 5 6 0 1 2 3 4 5 6 0 1 2 3 4 5 6 0；L176: 3.4"
+    }
+  ],
+  "issues": []
+}

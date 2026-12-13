@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "lesson_id": "game-theory/zero-sum-minimax",
+  "file": "docs/51-game-theory/25-zero-sum-minimax.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:20:19.832047+00:00",
+  "summary": "全文核对纯maximin≤minimax、鞍点、混合定理与例题程序；示例数值正确，但声称无鞍点时混合值必严格位于纯边界之间，存在端点反例。",
+  "checked_claims": [
+    "纯弱对偶与鞍点等价成立",
+    "有限混合空间minmax=maxmin",
+    "守门员p=.7、值.62；随机矩阵实跑.6/.722"
+  ],
+  "sources": [
+    {
+      "title": "Nashpy official textbook, Zero Sum Games",
+      "url": "https://nashpy.readthedocs.io/en/v0.0.39/text-book/zero-sum-games.html",
+      "supports": "有限零和游戏的混合maximin线性规划与最坏情形准则"
+    },
+    {
+      "title": "Open Yale Courses ECON159, Lecture9 Mixed Strategies in Theory and Tennis",
+      "url": "https://oyc.yale.edu/economics/econ-159/lecture-9",
+      "supports": "期望收益、支撑内纯策略必须是最佳回应、2×2无差异求解"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "构造无鞍点但值等下界的3×3反例",
+      "result": "M=[[0,0,1],[1,-1,0],[-1,1,0]]，纯下界0、上界1；行p=(0,.5,.5)对每列收益0，列q=(.5,.5,0)对每行收益0，故混合值0等下界。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行101）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 0.6\n0.722"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行130）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: [0.5, 0.2] 0.5\n[0.9, 0.8] 0.8\n0.7\n0.62"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行149）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: [6, 5]\n6\n[2, 1, 5]\n1 | hint_corrected: [1, 2]\n2\n[4, 3, 6]\n3"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行179）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: [1, 2]\n2\n[4, 3, 6]\n3"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 211,
+      "claim": "**误区二**：你以为没有鞍点就无解。von Neumann 的 minimax 定理保证：允许随机化之后，值一定存在，且严格落在 maximin 与 minimax 之间。守门员那个 0.62 就是活证据。",
+      "reason": "minimax只保证混合值位于纯上下界闭区间；无鞍点不保证严格在内部。",
+      "suggestion": "改为下界≤v≤上界，保留该2×2例子是严格内点而非一般结论。"
+    }
+  ]
+}

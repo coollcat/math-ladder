@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "lesson_id": "combinatorics/generating-functions",
+  "file": "docs/28-combinatorics/55-generating-functions.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T17:51:53.424586+00:00",
+  "summary": "全文已读；OGF定义、卷积、形式级数逆元、爬楼生成函数与部分分式均与教材一致；乘法与初始索引错误程序已实跑。图形及十五项读数程序因matplotlib缺包未完整运行。",
+  "checked_claims": [
+    "G=Σa_kx^k；乘积系数Σa_i b_(n−i)",
+    "g0=g1=1给G=1/(1−x−x²)",
+    "分式A=φ/√5、B=−ψ/√5给右移Fibonacci",
+    "(1+x+x²)(1+x)=1+2x+2x²+x³"
+  ],
+  "sources": [
+    {
+      "title": "Grassl & Levin, Generating Functions",
+      "url": "https://discrete.openmathbooks.org/more/mdm/sec_adv-genfunctions.html",
+      "supports": "形式幂级数卷积、几何级数、递推平移和部分分式"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行卷积和(1+x)^4例子与初始exercise",
+      "result": "输出[1,2,2,1]及[1,4,6,4,1]；初始练习0/1/1/1/3，与描述一致"
+    },
+    {
+      "kind": "calculation",
+      "description": "对(1−x−x²)G系数逐项核对",
+      "result": "常数项1；一次项g1−g0=0；n≥2系数g_n−g_(n−1)−g_(n−2)=0"
+    }
+  ],
+  "issues": []
+}

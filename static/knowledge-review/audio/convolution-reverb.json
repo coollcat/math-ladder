@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/convolution-reverb",
+  "file": "docs/73-audio-acoustics/110-convolution-reverb.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；LTI卷积、RT60含义、Sabine算术和程序已核对；选读把反射路径增长写成指数，并把多项式噪声包络等同指数衰减，两处模型论证不成立。Sabine扩散场与低吸声假设需补。",
+  "checked_claims": [
+    "固定声源与接收点的LTI输出x*h",
+    "RT60能量下降10^-6、声压下降10^-3",
+    "EDC为h²的尾积分；指数衰减时dB曲线为直线",
+    "Sabine例题数值2.0125s/.4025s，修正练习1.6"
+  ],
+  "sources": [
+    {
+      "title": "Julius O. Smith: Physical Audio Signal Processing—Artificial Reverberation",
+      "url": "https://www.dsprelated.com/freebooks/pasp/Artificial_Reverberation.html",
+      "supports": "固定声源接收点的IR卷积、移动则IR改变；早反射与统计晚混响；回声密度随t²增大，晚混响近指数衰减；EDC为IR平方尾积分"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑房间表与修正练习",
+      "result": "卧室.40、录音棚.19、音乐厅1.76、教堂2.01；修正练习1.6"
+    },
+    {
+      "kind": "source",
+      "description": "对照Smith回声密度和晚混响模型",
+      "result": "典型房间回声密度随t²增长；指数衰减噪声是晚混响统计近似"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查所写(1-t/T)^k包络的对数",
+      "result": "dB=k*20log10(1-t/T)，不是t的线性函数，故并非指数衰减"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 180,
+      "claim": "反射到达时刻越来越密（路径数指数增长）",
+      "reason": "典型三维房间累计镜像源数随t³、回声密度随t²增长，所抓教材明确是t²，并非指数。",
+      "suggestion": "改为回声密度约随t²增长，注明几何与统计假设。"
+    },
+    {
+      "severity": "error",
+      "line": 182,
+      "claim": "本课 lab 组件用的正是这个配方（`makeImpulse`：包络 $(1-t/T)^k$ 乘噪声）。",
+      "reason": "(1-t/T)^k是有限支撑幂次包络，不是上一句的指数包络；其EDC分贝斜率非恒定。",
+      "suggestion": "要么改为exp(-αt)并据RT60标定，要么明确lab为幂次近似，不用其证明EDC直线。"
+    }
+  ]
+}

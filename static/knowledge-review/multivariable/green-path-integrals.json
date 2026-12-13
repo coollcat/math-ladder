@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "multivariable/green-path-integrals",
+  "file": "docs/20-multivariable-calc/60-green-path-integrals.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:22:38.885769+00:00",
+  "summary": "已读全文；路径积分参数式、环流Green公式与后文连续偏导及定向限制、旋涡场单位圆2π和通量0均核对正确。全部示例/解答/修复练习实跑一致；定理按文中∂R为正向区域边界理解。",
+  "checked_claims": [
+    "∫_C F·dr=∫[P(r)x′+Q(r)y′]dt",
+    "正向平面边界环流为∫∫(Qx−Py)dA",
+    "F=(−y,x)单位圆环流2π，半径r为2πr²，圆通量0"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 3 — 6.4 Green’s Theorem",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem",
+      "supports": "Green环流公式、正向简单闭边界与连续偏导前提；已实际抓取教材正文"
+    },
+    {
+      "title": "OpenStax Calculus Volume 3 — 6.3 Conservative Vector Fields",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields",
+      "supports": "梯度势函数、线积分基本定理、路径无关、开连通域前提；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "代圆参数并以Green再验",
+      "result": "Pdx+Qdy=sin²t+cos²t=1；curl2乘盘面积π得2π"
+    },
+    {
+      "kind": "code",
+      "description": "运行1000折线与练习改n/方向/保守标签",
+      "result": "主例、完整解答、修复均6.283/counterclockwise/not conservative"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "lesson_id": "logic-sets/functions-bijective",
+  "file": "docs/27-logic-sets/50-functions-injective-surjective.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:33:13.766779+00:00",
+  "summary": "已全文核对单射/满射/双射、双侧逆判据、有限计数、定义域/陪域依赖、后继函数与复合逆序；示例8/0/6及更正分类器function均实跑吻合。",
+  "checked_claims": [
+    "单射每个靶最多一个原像；满射相对指定陪域每个靶至少一个原像；双射每个靶恰好一个原像。",
+    "全局双侧逆存在当且仅当双射；有限n→m单射需n≤m、满射需n≥m。",
+    "三元素到二元素函数8个，单射0个，满射6个；相同二元素双射2个。",
+    "自然数含0约定下n↦n+1单射非满射；合成保持单/满/双射，(g∘f)⁻¹=f⁻¹∘g⁻¹。"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl, Basic Analysis §0.3, Basic set theory",
+      "url": "https://www.jirka.org/ra/html/sec_basicset.html",
+      "supports": "Definition0.3.17单满双射、逆函数以及Definition0.3.18和后续复合性质。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "实际抓取Lebl函数定义与复合性质，并审查课程双侧逆、陪域例和有限计数。",
+      "result": "定义和全部定性结论一致；平方函数在R上非单射，陪域[0,∞)上满射；计数由8个二进制指派穷举验证。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '8\\n0\\n6'；更正练习输出 'function'，逐行匹配 @check"
+    }
+  ],
+  "issues": []
+}

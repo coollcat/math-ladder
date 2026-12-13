@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/kernel-svm-margin",
+  "file": "docs/45-ml-math/75-kernel-svm-margin.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；硬间隔几何、核映射与平方特征示例正确并复算。对偶只写目标却漏全部约束，不能作为等价优化问题；删支持向量必搬边界也过强。",
+  "checked_claims": [
+    "硬间隔可分时min||w||²/2配y_i(w·x_i+b)≥1",
+    "对偶还必须α_i≥0和Σα_i y_i=0，软间隔另α_i≤C",
+    "二维二次多项式核与六维显式映射内积一致"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：Support Vector Machines",
+      "url": "https://scikit-learn.org/stable/modules/svm.html",
+      "supports": "SVM原/对偶目标、非负与平衡约束、核映射"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "取两点x=-2/+2、y=-1/+1。",
+      "result": "若缺α≥0，沿α1=t、α2=-t使w=0、目标0产生不对应可行乘子的点；若只漏Σαy约束则优化不再由自由b消元得到。完整约束由拉格朗日对b平稳性和乘子非负性共同产生。"
+    },
+    {
+      "kind": "code",
+      "description": "移除绘图后运行原圆环特征算例。",
+      "result": "x横阈值错3，z=x²+y²在1.815阈值错0。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 57,
+      "claim": "\\max_{\\alpha}\\ \\sum_i \\alpha_i-\\frac12\\sum_i\\sum_j \\alpha_i\\alpha_j y_i y_j\\,\\langle x_i,x_j\\rangle",
+      "reason": "作为“它的对偶形式”的完整公式缺α_i≥0和Σα_i y_i=0；正文后续没有补足，无法定义正确SVM对偶。",
+      "suggestion": "公式后补硬间隔约束α≥0、yᵀα=0；讲软间隔时另补上界C。"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "lesson_id": "rl/offline-rl-grpo",
+  "file": "docs/50-reinforcement-learning/225-offline-rl-grpo.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:50.621697+00:00",
+  "summary": "全文核对CQL原文、DeepSeekMath GRPO目标和组统计；代码数字一致，但“优势和零推出平均梯度零”错误，零方差组仍可能有KL更新，且GRPO不是固定旧日志离线算法。",
+  "checked_claims": [
+    "离线RL固定D且无新环境交互；OOD动作bootstrap会引入外推风险",
+    "CQL含压高Q与数据动作相对提升的正则，不能等同逐个扣常数",
+    "GRPO需新采样组、去critic；优势为组内标准化奖励"
+  ],
+  "sources": [
+    {
+      "title": "Kumar et al., Conservative Q-Learning, §§2–4",
+      "url": "https://arxiv.org/html/2006.04779v2",
+      "supports": "静态数据离线RL、OOD动作高估及CQL的Q正则项；包含actor-critic"
+    },
+    {
+      "title": "Shao et al., DeepSeekMath, §4.1 / Algorithm1",
+      "url": "https://arxiv.org/html/2402.03300v3",
+      "supports": "GRPO每轮从旧策略新采样组回答，以组统计替代critic；KL直接加目标"
+    },
+    {
+      "title": "OpenAI Spinning Up, Proximal Policy Optimization",
+      "url": "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+      "supports": "PPO-Clip逐符号目标；明确没有硬约束，策略仍可能偏离并需KL早停"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "反例：零和优势的策略梯度",
+      "result": "两动作各半，A=(1,-1)，对应softmax score分别(.5,-.5)、(-.5,.5)；加权平均=.5(1,-1)≠0。优势均值0时目标在旧策略点的值可0，导数不0。"
+    },
+    {
+      "kind": "calculation",
+      "description": "检查标准化小方差上界",
+      "result": "群体标准差定义下ΣAi²=G，故|Ai|≤√(G-1)，统一缩小奖励不会使Ai无界。全同奖励使策略优势项0，但β>0且πθ≠πref时KL梯度仍可非0。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行165）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 奖励 = [3, 1, 1, -1] ；均值 = 1.0 ；标准差 = 1.4142\n    → 优势 = [1.4142, 0.0, 0.0, -1.4142] ；优势和 = 0.0\n奖励 = [1, 1, 0, 0] ；均值 = 0.5 ；标准差 = 0.5\n    → 优势 = [1.0, 1.0, -1.0, -1.0] ；优势和 = 0.0\n奖励 = [5, 5, 5, 5] ；均值 = 5.0 ；标准差 = 0.0\n    → 组内无分歧，梯度置零，这一步不学"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行190）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 无罚金时选： a2 ；以为能拿 15 ；实际只有 2\n罚金 = 0 ；选择 = a2 ；账面 = 15 ；实际 = 2\n罚金 = 4 ；选择 = a2 ；账面 = 11 ；实际 = 2\n罚金 = 6 ；选择 = a1 ；账面 = 10 ；实际 = 10\n罚金 = 8 ；选择 = a1 ；账面 = 10 ；实际 = 10\n罚金 = 10 ；选择 = a1 ；账面 = 10 ；实际 = 10\n罚金 = 12 ；选择 = a1 ；账面 = 10 ；实际 = 10"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行247）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 2.0\n-2.0\n0.0 | hint_corrected: 1.4142\n-1.4142\n0.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 99,
+      "claim": "2. **组内优势均值为零**：$\\sum_i \\hat A_i = 0$（标准化的必然结果）。所以整组的平均梯度贡献为零，只有**组内相对好坏**在推动策略——这正是\"相对奖励\"这个名字的来历。",
+      "reason": "ΣAi=0只说明优势中心化；梯度ΣAi∇logπ(oi)的score因回答而不同，不能提出求和外。",
+      "suggestion": "删“平均梯度贡献为零”，写清目标值与梯度的区别并用二动作反例。"
+    },
+    {
+      "severity": "error",
+      "line": 30,
+      "claim": "# 离线强化学习与 GRPO：只用旧账本做决策",
+      "reason": "标题将GRPO同固定旧账本绑定，原论文明确每轮由旧策略采样一组新输出。",
+      "suggestion": "把离线RL/CQL与在线GRPO分为独立主题，或标题改成两种训练成本约束。"
+    },
+    {
+      "severity": "error",
+      "line": 98,
+      "claim": "1. **裁剪守住信任域**：$\\rho$ 走出 $[1-\\epsilon, 1+\\epsilon]$ 后收益不再增长 → 和 [PPO 的裁剪思想](./190-ppo-clipping.md)完全是同一个机制；",
+      "reason": "PPO裁剪并不守住硬信任域，r仍可越界；官方明确没有约束。",
+      "suggestion": "改为移除部分越界改善激励，不能保证KL或比率边界。"
+    },
+    {
+      "severity": "error",
+      "line": 101,
+      "claim": "**一个绕不开的坑**：如果一组 $G$ 个回答的奖励**完全相同**（全对或全错），则 $\\text{std}(\\mathbf r) = 0$，$\\hat A_i$ 全是 $0/0$。实际实现的处理是：梯度直接置零，这一步不学。**这说明 GRPO 只在\"组内有分歧\"的题目上才有学习信号**——太简单的题和太难的题都在浪费算力。",
+      "reason": "同分组使奖励优势项为0，但完整目标仍含KL正则；不能把整个梯度都置零作为普遍结论。",
+      "suggestion": "限定为奖励驱动策略项为零，分别说明KL项与实现跳过整组的选择。"
+    },
+    {
+      "severity": "error",
+      "line": 241,
+      "claim": "一个补充细节：真实实现里为了数值稳定，分母常写成 $\\text{std} + \\epsilon$（一个极小的 $\\epsilon$）或直接用有偏/无偏标准差的某一种；当 $\\text{std}$ 极小时优势会被放大成很大的数——所以\"直接加 $\\epsilon$\"的做法要配合阈值裁剪，不能只靠分母兜底。",
+      "reason": "使用同组std的标准化优势有有限G相关界，并不因std小就必然变成任意大；加正ε只减小绝对幅度。",
+      "suggestion": "说明数值精度、G与估计选择；用ΣAi²=G解释尺度不变性。"
+    },
+    {
+      "severity": "error",
+      "line": 124,
+      "claim": "2. **策略贪心选择**：$\\arg\\max$ 选了 $a_2$，以为能拿 15，实际只有 2——**一次就亏了 13 分**；",
+      "reason": "15-2=13是估计高估量；实际选错相对最优a1=10的regret为8。",
+      "suggestion": "把“亏13”改为“高估13，决策机会损失8”。"
+    }
+  ]
+}

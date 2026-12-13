@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sequences/shift-sum",
+  "file": "docs/08-sequences/45-shift-sum.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:12:05.224046+00:00",
+  "summary": "全文核对错位方向、末项尾巴、一般通式、r=1例外、分组与奇偶求和；公式手推和代表性负公比/小公比数值均吻合，修正练习−210。",
+  "checked_claims": [
+    "Σ k2^(k−1)=(n−1)2^n+1；n20为19922945",
+    "Σk/2^k=2−(n+2)/2^n",
+    "Σ(k+2^k)=n(n+1)/2+2^(n+1)−2",
+    "交错一次和偶数−n/2、奇数(n+1)/2；一般(pk+q)r^(k−1)通式r≠1"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 2e 第11章公式",
+      "url": "https://openstax.org/books/precalculus-2e/pages/11-key-equations",
+      "supports": "有限等比和与等差和，为错位推导的代数依据"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "08-checks.json核对通式和修正练习",
+      "result": "四组含r=−.5、.5、2、3的通式与直接和误差0；修正平方和−210；20天总和19922945"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/08-sequences-code.json",
+      "result": "L141: S  : [1, 4, 12, 32, 80, 192]\n2S : [2, 8, 24, 64, 160, 384]\n对齐相减: [1, 2, 4, 8, 16, 32]\n末项尾巴: -384\n硬加             : 321\n公式 (N-1)*2^N+1 : 321；L170: 摆动型 部分和: [1, -1, 2, -2, 3, -3, 4, -4, 5, -5]\n偶数项 公式 -N/2   = -5\n分组求和 硬加 : 2101\n分组求和 公式 : 55 + 2046 = 2101；L211: 2870"
+    }
+  ],
+  "issues": []
+}

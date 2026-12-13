@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "series/taylor-remainder",
+  "file": "docs/15-series-taylor/35-taylor-remainder.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:56:21.758931+00:00",
+  "summary": "已读全文；拉格朗日余项及sin三项1/7!上界、重复柯西中值推导和练习输出正确；把cos也说成偶次系数为0错误，exp实验漏写导数上界乘子。",
+  "checked_claims": [
+    "R_n=f⁽ⁿ⁺¹⁾(ξ)(x−a)^(n+1)/(n+1)!",
+    "sin的P_(2m−1)=P_(2m)，故误差≤|x|^(2m+1)/(2m+1)!",
+    "exp的上界必须包含M≥sup exp(ξ)"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 2 — 6.3 Taylor and Maclaurin Series",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+      "supports": "定理6.7含M的余项界；sin缺偶次项、cos缺奇次项的表格"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑余项比较与修复练习",
+      "result": "六组True；练习输出0.000196/0.000198/covered"
+    },
+    {
+      "kind": "counterexample",
+      "description": "e³的三次泰勒多项式与首漏项，实跑boundary15.py",
+      "result": "真误差7.085536923…，下一项3⁴/4!=3.375不能单独罩住；乘M=21后上界70.875可罩住"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 48,
+      "claim": "$\\sin$（以及 $\\cos$）有个福利：偶次项系数全为 0",
+      "reason": "cos的偶次项1、−x²/2、x⁴/24都非零；cos缺的是奇次项。",
+      "suggestion": "分开写sin缺偶次项、cos缺奇次项，并分别说明采用的泰勒阶数。"
+    },
+    {
+      "severity": "error",
+      "line": 79,
+      "claim": "读出误差后心算一下\"下一项量级\" $\\dfrac{3^{n+1}}{(n+1)!}$",
+      "reason": "对exp正项尾和，首个漏项通常小于尾和，不能据此声称真误差被该项罩住。括号给了M却未在上界式中乘上。",
+      "suggestion": "明确比较21·3^(n+1)/(n+1)!，不要把首漏项本身称为误差上界。"
+    }
+  ]
+}

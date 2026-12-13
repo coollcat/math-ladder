@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lesson_id": "quantum-information/tensor-product-dimension",
+  "file": "docs/59-quantum-information/80-tensor-product-dimension.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:22:38.317406+00:00",
+  "summary": "全文已读；按一般纯态的显式状态向量存储语境核对张量顺序、2^n维与16字节复数内存账，乘积例及全部代码/完整解答正确。关于可分离等叙述按纯态语境理解；特定结构态可压缩，课文明确限定写全振幅的直接模拟。",
+  "checked_claims": [
+    "(a,b)⊗(c,d)=(ac,ad,bc,bd)",
+    "n比特纯态显式向量含2^n复振幅",
+    "n20为16MiB，n26为1GiB，n40为16TiB",
+    "一般门矩阵有4^n元素，测量结果不等于读全振幅"
+  ],
+  "sources": [
+    {
+      "title": "Mark M. Wilde：From Classical to Quantum Shannon Theory",
+      "url": "https://www.markwilde.com/qit-notes.pdf",
+      "supports": "已下载原教材并提取阅读：测量、密度算子、dephasing、CHSH、熵、POVM可访问信息和HSW容量正则化"
+    },
+    {
+      "title": "IBM Quantum课程镜像：Quantum teleportation",
+      "url": "https://qiskit.qotlabs.org/learning/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation",
+      "supports": "三比特协议、四种1/4分支、经典结果不含输入态信息及消耗纠缠"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行内存账本及完整练习解答",
+      "result": "n20维1048576、16.0MiB；n10振幅1024、矩阵元素1048576"
+    },
+    {
+      "kind": "calculation",
+      "description": "精确字节换算",
+      "result": "2^40×16/2^40=16TiB；|+>⊗|0>=(1,0,1,0)/√2，00/10各.5"
+    }
+  ],
+  "issues": []
+}

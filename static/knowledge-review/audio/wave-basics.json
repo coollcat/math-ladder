@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/wave-basics",
+  "file": "docs/73-audio-acoustics/10-wave-basics.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；纵波、声速、波长和练习数值已核对并实跑。交互的传播速度旋钮与固定频率/波长关系、温度对远距离传播的叙述仍需核验。",
+  "checked_claims": [
+    "空气声波是沿传播方向的压强小扰动",
+    "v=fλ，20℃声速约343m/s，440Hz波长0.7795m",
+    "理想气体v=sqrt(γRT/M)，跨静止介质界面频率保持不变"
+  ],
+  "sources": [
+    {
+      "title": "UNSW Physclips: The wave equation for sound",
+      "url": "https://www.animations.physics.unsw.edu.au/jw/sound-wave-equation.htm",
+      "supports": "纵波、线性小扰动、理想气体声速及20℃空气343 m/s；频率/波数比为传播速度"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑2个Python块及修正练习",
+      "result": "两块exit0；T=2.273ms，λ20=17.1500m、λ440=0.7795m、λ20000=0.0171m；练习0.78"
+    },
+    {
+      "kind": "source",
+      "description": "对照UNSW声波方程与声速推导",
+      "result": "纵波及20℃343m/s一致；没有抓取到足够依据支持温暖傍晚传播更远的笼统说法"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 101,
+      "claim": "- 拖**传播速度**：只改变花样跑多快，**不改变波长**——跑得快慢与花样多密是两回事。",
+      "reason": "若保持标示频率不变，则v=fλ要求波长随声速变化；尚未检查该lab是否把旋钮仅用于动画时间缩放。",
+      "suggestion": "明确旋钮仅控制动画速度，或同步更新频率/波长，另核验温度梯度与折射的边界。"
+    }
+  ]
+}

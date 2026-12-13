@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computer-systems/tcp-congestion",
+  "file": "docs/70-computer-systems/130-tcp-congestion.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:22.520074+00:00",
+  "summary": "全文已读；简化Reno的1→2→4→8→16→17→18与3.11Mbps核对；只靠丢包的排他说法与RFC中的ECN冲突，阈值表遗漏FlightSize与最小2SMSS。",
+  "checked_claims": [
+    "吞吐按窗口MSS数×1460×8/RTT换算",
+    "RFC5681除丢包外明确允许ECN",
+    "超时后LW=1SMSS；ssthresh<=max(FlightSize/2,2SMSS)"
+  ],
+  "sources": [
+    {
+      "title": "RFC 5681: TCP Congestion Control",
+      "url": "https://www.rfc-editor.org/rfc/rfc5681.html",
+      "supports": "cwnd/rwnd限制未确认数据；ECN也可作为拥塞信号；阈值max(FlightSize/2,2SMSS)"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐条对照RFC5681§3与§3.1",
+      "result": "RFC显式指出ECN也可作拥塞信号，公式(4)使用FlightSize且下限2SMSS；正文通用表没有这些条件。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=RTT  1  cwnd=   2  ssthresh=  16    0.39 Mbps \nRTT  2  cwnd=   4  ssthresh=  16    0.78 Mbps \nRTT  3  cwnd=   8  ssthresh=  16    1.56 Mbps \nRTT  4  cwnd=  16  ssthresh=  16    3.11 Mbps \nRTT  5  cwnd=  17  ssthresh=  16    3.31 Mbps \nRTT  6  cwnd=  18  ssthresh=  16    3.50 Mbps \nRTT  7  cwnd=  19  ssthresh=  16    3.70 Mbps \nRTT  8  cwnd=  20  ssthresh=  16    3.89 Mbps \nRTT  9  cwnd=  21  ssthresh=  16    4.09 Mbps \nRTT 10  cwnd=  22  ssthresh=  16    4.28 Mbps \nRTT 11  cwnd=  23  ssthresh=  16    4.48 Mbps \nRTT 12  cwnd=  24  ssthresh=  16    4.67 Mbps \nRTT 13  cwnd=  25  ssthresh=  16    4.87 Mbps \nRTT 14  cwnd=  26  ssthresh=  16    5.06 Mbps \nRTT 15  cwnd=  27  ssthresh=  16    5.26 Mbps \nRTT 16  cwnd=  28  ssthresh=  16    5.45 Mbps \nRTT 17  cwnd=  29  ssthresh=  16    5.65 Mbps \nRTT 18  cwnd=   1  ssthresh=  15    0.19 Mbps ← 超时\nRTT 19  cwnd=   2  ssthresh=  15    0.39 Mbps \nRTT 20  cwnd=   4  ssthresh=  15    0.78 Mbps \nRTT 21  cwnd=   8  ssthresh=  15    1.56 Mbps \nRTT 22  cwnd=  15  ssthresh=  15    2.92 Mbps \nRTT 23  cwnd=  16  ssthresh=  15    3.11 Mbps \nRTT 24  cwnd=  17  ssthresh=  15    3.31 Mbps \n\n最后：3.31 Mbps；峰值：5.65 Mbps\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的exercise块1，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=128\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 45,
+      "claim": "只能靠\"丢包\"间接推断",
+      "reason": "RFC5681§3明确ECN也可用作拥塞信号，排他断言错误。",
+      "suggestion": "限定本课展示不使用ECN的经典丢包驱动Reno模型，并承认ECN。"
+    },
+    {
+      "severity": "error",
+      "line": 67,
+      "claim": "| 超时重传 | RTO 到期 | $\\text{ssthresh} \\leftarrow \\text{cwnd}/2,\\ \\text{cwnd} \\leftarrow 1$ | 乘性减到 1 |",
+      "reason": "RFC阈值使用FlightSize并保留至少2SMSS。cwnd=2时直接减半给阈值1，与标准边界不符。",
+      "suggestion": "明确窗口单位并使用max(FlightSize/2,2)，或标明仅为充分满窗且较大窗口的教学近似。"
+    }
+  ]
+}

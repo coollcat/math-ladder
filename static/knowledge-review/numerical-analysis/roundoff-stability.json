@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numerical-analysis/roundoff-stability",
+  "file": "docs/44-numerical-analysis/20-roundoff-stability.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
+  "summary": "已读全文；相消示例和稳定求根算法实跑一致，误差增长例数值已复算。概念练习把完全精确的零差判成极度危险，混淆零结果与丢失非零信息；稳定性直觉也与条件数混同。",
+  "checked_claims": [
+    "小根应表为≈1e-9而非精确真根；稳定重写对本例有效",
+    "良态问题可配不稳定算法，稳定性不能定义成问题输入扰动小就输出扰动小",
+    "sqrt(10^20)-10^10在此二进制表示下为精确零"
+  ],
+  "sources": [
+    {
+      "title": "Driscoll & Braun, Fundamentals of Numerical Computation, Stability",
+      "url": "https://fncbook.com/stability/",
+      "supports": "算法不稳定与问题条件数不同，二次求根相消与韦达替代"
+    },
+    {
+      "title": "Oracle Numerical Computation Guide, IEEE Arithmetic",
+      "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html",
+      "supports": "binary64正常/次正规、渐进下溢及相对误差限制"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实际计算练习c与两档朴素求和。",
+      "result": "sqrt(1e20)-1e10=0.0，数学值也为0；n=10^4/10^5朴素误差为1.5882e-10/1.8848e-8。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第99行；单块限7秒），滑块按默认值。",
+      "result": "True\nFalse\nTrue"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 173,
+      "claim": "(c) 极度危险——$\\sqrt{10^{20}}=10^{10}$，两数全同，结果恒为 0",
+      "reason": "此题真值本身恰好为0，10^20与10^10及平方根在本例可精确表示；不能把正确相减得到0当数值失败。",
+      "suggestion": "改用sqrt(10^20+1)-10^10等非零真值被舍没的例子，或明确有输入扰动时的敏感性。"
+    },
+    {
+      "severity": "error",
+      "line": 44,
+      "claim": "一个**稳定算法**承诺：输入数据的微小扰动只引起输出的微小扰动",
+      "reason": "这是良态性而非算法稳定性；后文虽然区分了两者，此处定义仍会使病态问题不可能有稳定算法。",
+      "suggestion": "用“算法额外误差不显著超过条件数可解释的误差，或对应邻近输入的精确解”替代。"
+    }
+  ]
+}

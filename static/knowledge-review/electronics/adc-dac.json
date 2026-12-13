@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/adc-dac",
+  "file": "docs/68-electronics/170-adc-dac.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.049784Z",
+  "summary": "全文已读；LSB、均匀量化噪声、满幅正弦SNR推导、采样与抖动边界、Python及判题已核；ENOB普遍用SNR代替SINAD会漏失真，82dB不能唯一推断运放噪声主导。",
+  "checked_claims": [
+    "理想无过载最近邻量化误差≤∆/2；均匀不相关假设下rms=∆/√12。",
+    "12位3.3V得LSB.805664mV与rms.232575mV，满幅正弦理想SNR约74dB。",
+    "ADI MT-003用SINAD而非排除谐波的SNR定义动态ENOB；输入幅度非满幅还需校正。",
+    "2000点量化实跑N4/8/12/16约26.22/50.03/73.99/98.30dB，与正文偏差说明一致。"
+  ],
+  "sources": [
+    {
+      "title": "Analog Devices MT-001: SNR = 6.02N + 1.76 dB",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
+      "supports": "已获取并读MT-001：±.5LSB、q/√12、满幅SNR、相关量化误差与过采样条件。"
+    },
+    {
+      "title": "Analog Devices MT-003: SINAD, ENOB, SNR, THD, THD+N and SFDR",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf",
+      "supports": "已获取并读MT-003第5~6页：ENOB=(SINAD-1.76)/6.02，SNR排除谐波。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "同样SNR82dB但THD60dBc的ADC。",
+      "result": "SINAD=59.9727dB，标准ENOB9.6699位；直接用SNR给13.3289位，明显高估。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "固定总噪声对应82dB，但额外噪声全部来自基准，运放噪声可忽略。",
+      "result": "将运放噪声减半几乎不改善SNR，不能仅从82dB推得87.7dB。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第127行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=N= 4  Δ=1.250e-01  RMS=3.455e-02  SNR= 26.22 dB  (理论 25.84)\nN= 8  Δ=7.812e-03  RMS=2.227e-03  SNR= 50.03 dB  (理论 49.92)\nN=12  Δ=4.883e-04  RMS=1.413e-04  SNR= 73.99 dB  (理论 74.00)\nN=16  Δ=3.052e-05  RMS=8.597e-06  SNR= 98.30 dB  (理论 98.08)"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第176行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=0.806"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 74,
+      "claim": "$$\\text{ENOB} = \\frac{\\text{SNR}_{measured} - 1.76}{6.02}$$",
+      "reason": "标准动态ENOB应由SINAD（包含失真）换算；SNR排除谐波，只有失真可忽略或将SNR另定义含失真才可代替。",
+      "suggestion": "改用SINAD并解释SNR区别；后续62dB/82dB例题同步明确测试定义。"
+    },
+    {
+      "severity": "error",
+      "line": 197,
+      "claim": "   理想 16 位 SNR 应为 98.1 dB，实测 82 dB，差 16.1 dB——说明运放噪声占主导：",
+      "reason": "实测总性能低于理想只能说明额外噪声/失真较大，不能据此断言全部来自运放；题设“其他不变”不等于“其他没有”。",
+      "suggestion": "题目补充只有量化与运放两个不相关噪声源且无失真，或将87.7dB标为该附加模型下的结果。"
+    },
+    {
+      "severity": "warning",
+      "line": 137,
+      "claim": "        q = round(v / step) * step     # 量化：四舍五入到最近的台阶",
+      "reason": "量化代码包含两端-1和+1，产生2^N+1个可能电平，未实现有限N位码的饱和；影响满幅端点模型。",
+      "suggestion": "选定midrise/midtread有限码约定并处理端点，或明确这是无饱和的量化噪声近似。"
+    }
+  ]
+}

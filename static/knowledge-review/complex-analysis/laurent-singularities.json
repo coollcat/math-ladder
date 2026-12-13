@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex-analysis/laurent-singularities",
+  "file": "docs/24-complex-analysis/70-laurent-singularities.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:54.683692+00:00",
+  "summary": "全文审读，Laurent展开、三类孤立奇点、两处极点阶数和Picard选读均对照原文；练习分类与数值示例已实跑。数值截断仅作图像直觉，不作为奇点类型证明。",
+  "checked_claims": [
+    "去心圆盘解析函数有唯一Laurent展开，负幂部分决定可去/极点/本性分类",
+    "sin(z)/z 在0可去，exp(1/z)在0本性",
+    "1/[z(z-1)²]在0一阶极点，在1二阶极点",
+    "本性奇点满足Casorati稠密像与Picard最多一个例外值"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.04 Complex Analysis §9.5、§10.1–10.3",
+      "url": "https://math.mit.edu/~dunkel/Teach/18.04_2019S/notes/1804_Main.pdf",
+      "supports": "Laurent系数、孤立奇点分类、阶数和Picard"
+    },
+    {
+      "title": "Jiří Lebl：Results from one Complex Variable",
+      "url": "https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/07%3A_Appendix/7.02%3A_B-_Results_from_one_Complex_Variable",
+      "supports": "Laurent、Casorati–Weierstrass和Picard的精确前提"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照去心圆盘Laurent分类及Picard原文",
+      "result": "三类分类及例题正确；系数积分按前后文单绕正向围道理解"
+    },
+    {
+      "kind": "code",
+      "description": "执行两段示例及调整分类顺序的练习",
+      "result": "sin截断趋近1，z·f(0.01)=1.020304；分类输出removable、pole、essential完全匹配"
+    }
+  ],
+  "issues": []
+}

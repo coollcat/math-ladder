@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "fourier/spectrum",
+  "file": "docs/16-fourier/60-spectrum.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:42.242333+00:00",
+  "summary": "已读全文；幅度模、DFT归一化和Parseval例题正确；只凭三根幅度谱柱不能唯一恢复零相位正弦配方，逐点比对断言缺相位信息。",
+  "checked_claims": [
+    "|F|=sqrt(Re²+Im²)，完整恢复需相位",
+    "1/N归一化DFT满足∑|x|²=N∑|X|²",
+    "整桶纯音非DC/Nyquist时正负峰各A/2"
+  ],
+  "sources": [
+    {
+      "title": "SciPy User Guide — Discrete Fourier Transforms",
+      "url": "https://docs.scipy.org/doc/scipy/tutorial/fft.html",
+      "supports": "DFT定义、1/N归一化、正交矩阵、实信号共轭对称及Nyquist桶；已抓取官方全文"
+    },
+    {
+      "title": "MIT 18.330 Chapter 6 Fourier analysis",
+      "url": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/dd43d0af438b8b2aa288022b0064c550_MIT18_330S12_Chapter6.pdf",
+      "supports": "已下载PDF并pdftotext成功，读取§6.1正逆变换与平移、§6.2采样和DFT及Parseval；逆变换另要求频谱可积"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "练习a3改0.9，另运行去绘图数值部分",
+      "result": "修复0.45；三音投影结果见checks-16-math-only.json"
+    },
+    {
+      "kind": "calculation",
+      "description": "直接求Parseval例题时域能量",
+      "result": "64个样本的能量16.96，与64×0.265一致"
+    },
+    {
+      "kind": "counterexample",
+      "description": "同频sin(ωt)和cos(ωt)",
+      "result": "两者幅度谱相同但相位相差π/2，时域逐点不同"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 56,
+      "claim": "反向验证：把配方重新合成波形，与原录音逐点比对，严丝合缝。",
+      "reason": "例题只给频率和幅度，未给相位；许多不同相位的信号符合相同三根柱，不能推出逐点一致。",
+      "suggestion": "明确假设各分量是已知零相位正弦，或补三根柱的复数/相位数据后再还原。"
+    }
+  ]
+}

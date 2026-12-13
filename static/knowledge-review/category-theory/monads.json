@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "category-theory/monads",
+  "file": "docs/67-category-theory/70-monads.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:45:32.213055+00:00",
+  "summary": "已全文读取；T/η/μ及bind三律、列表实例与练习正确；Kleisli图旁的“g(f(x))直达”缺少bind，签名不合法。",
+  "checked_claims": [
+    "Monad T:C→C配η:Id⇒T、μ:T²⇒T满足单位和结合律。",
+    "bind(m,f)=μ∘T(f)(m)；Kleisli复合g⋆f(x)=bind(f(x),g)。",
+    "列表unit singleton、bind concatMap，顺序与重复应保留。"
+  ],
+  "sources": [
+    {
+      "title": "Emily Riehl, Category Theory in Context",
+      "url": "https://emilyriehl.github.io/files/context-v1.pdf",
+      "supports": "已下载1471006字节PDF并pdftotext；实际读取定义1.1.1、1.3.1、1.4.1、定理2.2.4、定义3.1.2/3.1.5/3.1.6及5.1.1，核对范畴/函子/自然变换、Yoneda、极限余极限和Monad。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑例题与练习，另穷举有限列表三律",
+      "result": "例题True/True、[N3,N13]/True；练习[1,5]/[1,5]/True；27种长度3列表均满足所选分支函数结合律。"
+    },
+    {
+      "kind": "calculation",
+      "description": "检查图旁箭头类型",
+      "result": "f(x):T(B)，g要求B；g(f(x))通常不可复合；正确x↦bind(f(x),g)。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 71,
+      "claim": "        │            ↖ bind(m, λx.g(f(x))) 一次到位 ↙ │",
+      "reason": "图中g(f(x))把T(B)传给需要B的g；和第75/77行正式Kleisli结合律冲突，正是本课要避免的类型混接。",
+      "suggestion": "图内改bind(m, x↦bind(f(x),g))，或注明Kleisli复合符号。"
+    }
+  ]
+}

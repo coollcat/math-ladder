@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "coding-theory/method-map",
+  "file": "docs/35-coding-theory/80-method-map.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T17:50:08.792067+00:00",
+  "summary": "已读全文并核对码率/距离、演示打分和练习条件；图中Polar/Turbo固定强度排名及工程选型缺少具体信道/码长/译码性能依据，尚不足以验证。",
+  "checked_claims": [
+    "R=k/n与最小距离的不同用途",
+    "给定人工权重时Python排序与ldpc练习输出一致",
+    "交织分散突发错误、RS按符号纠错的方向有来源支持"
+  ],
+  "sources": [
+    {
+      "title": "CMU Coding Theory — Notes 1: Introduction, linear codes",
+      "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf",
+      "supports": "已下载PDF并pdftotext读取；§2–3支持码率、汉明度量、线性码、满行秩校验矩阵及Hamming界。"
+    },
+    {
+      "title": "CMU Coding Theory — Notes 6: Reed-Solomon, BCH, Reed-Muller, and concatenated codes",
+      "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes6.pdf",
+      "supports": "已下载PDF并读取§1；RS求值码定义、n个互异取值点、d=n-k+1；满长求值码对应根α至α^(n-k)而非包含1的根集合。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文阅读后对照所列已抓取/下载原文，核对定义、适用前提和测验答案。",
+      "result": "代数参数和玩具排序可复算，但“可靠性优先Polar冠军”等排名未给可校准性能数据；丢一位也未区分比特翻转与删除，需确认场景。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序实跑已读python/py/exercise代码块；starter仅供解答上下文，不把故意错误报为课程错误；15秒/块。",
+      "result": "L87 python: scores = {'parity': 0.79, 'hamming': 1.31, 'conv': 1.9, 'ldpc': 2.55}\nbest   = ldpc；L135 exercise: choice=parity\nreason=lowest-complexity；L160 python: choice=ldpc\nreason=high-reliability-and-good-rate"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 83,
+      "claim": "冠军落到 Polar，Turbo 紧随其后",
+      "reason": "没有指定信道、码长、码率和译码器，无法从容量性质推出这项固定性能排名。",
+      "suggestion": "明确标注评分完全为教学自定，并补排名适用配置或改成可编辑示意属性。"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "stochastic-analysis/ito-integral-intuition",
+  "file": "docs/66-stochastic-analysis/40-ito-integral-intuition.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:22.747869+00:00",
+  "summary": "已全文读取并复核主代理线索；修复下标后原完整练习确实输出三条检查，抽解不符是假阳性。核心定义仍遗漏平方可积与采样正则性，按一般可料过程表述错误。",
+  "checked_claims": [
+    "简单过程左端已知系数与随后布朗增量独立，平方可积时均值0且Itô等距。",
+    "∫B dB=(BT²−T)/2；粗路径账本左−.75、中.5、右1.75、差2.5。",
+    "一般L²可料过程通过简单过程逼近，不保证任意分割直接点采样收敛。"
+  ],
+  "sources": [
+    {
+      "title": "Steven Lalley / University of Chicago, The Itô Integral",
+      "url": "https://galton.uchicago.edu/~lalley/Courses/385/ItoIntegral.pdf",
+      "supports": "已下载并阅读§1.1–1.2、Itô等距、Itô公式及OU解；L²积分通过简单过程在E∫|F|²dt范数中闭包定义，连续被积过程才可直接左端采样。"
+    },
+    {
+      "title": "MIT 6.265/15.070J Lecture 8: Quadratic variation",
+      "url": "https://ocw.mit.edu/courses/15-070j-advanced-stochastic-processes-fall-2013/ead1ddea0e6f0454a87c0d88e2553fee_MIT15_070JF13_Lec8.pdf",
+      "supports": "已下载PDF并提取阅读：全变差定义、几乎必然无处可微、任意确定分割L²二次变差及加速网格的几乎必然结论。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "原exercise仅把ito_left的states[i+1]改states[i]并保留三个print",
+      "result": "实际stdout为−0.75、0.5、2.5，完整匹配全部@check；参考答案只展示首函数补丁不构成教材错误。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "有界确定可料反例F(t)=1_Q(t)",
+      "result": "E∫F²dt=0，Itô积分为0；有理均匀网格左端全在Q，点采样和却恒B_T，均方不收敛到0。"
+    },
+    {
+      "kind": "code",
+      "description": "实跑账本与Monte Carlo",
+      "result": "左−.75、中.5、右1.75、差2.5，1000路径均值.0092。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 50,
+      "claim": "**Itō 积分**定义为网眼意义下的均方极限：",
+      "reason": "仅可料不能保证所写直接点采样的均方极限，甚至有界F=有理时间指示函数也是反例；L²存在性还需E∫F²dt<∞。",
+      "suggestion": "限定连续且平方可积被积过程再用该左端和；一般情况按L²简单过程逼近定义，并列出可积前提。"
+    },
+    {
+      "severity": "error",
+      "line": 69,
+      "claim": "3. 两账差额 $=2.5$，恰好等于这条样本路径的**实现二次变差** $\\sum(\\Delta B)^2=2.5$——多出来的正是偷看未来的\"二次变差分红\"。（注意区分两个量：实现二次变差是从这条路径实算出来的随机量 $\\sum(\\Delta B)^2$；理论二次变差 $[B]_T=T$ 是它对所有路径的期望，本例 $T=2$。二者一般不相等。）",
+      "reason": "[B]T=T是二次变差的几乎必然极限值，不是“对所有路径的期望”这种定义；有限网格实现QV的期望虽T，但与理论极限应区分。",
+      "suggestion": "写理论二次变差是分割加密后的极限，有限实现QV均值为T但一般不等于T。"
+    }
+  ]
+}

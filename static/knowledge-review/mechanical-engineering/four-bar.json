@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/four-bar",
+  "file": "docs/71-mechanical-engineering/130-four-bar.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.634411+00:00",
+  "summary": "全文已读；两圆交点、默认Grashof、76°/43°与56.5°都实跑；Freudenstein末式与前一式符号相反，摇杆极位错称曲柄与机架共线。",
+  "checked_claims": [
+    "闭环ae^iθ2+be^iθ3=d+ce^iθ4",
+    "给定参数C=(1.076,-1.367)，θ4=-141.6°",
+    "Grashof成立后类型还依赖固定哪根杆",
+    "摇杆极位对应输入曲柄与连杆共线"
+  ],
+  "sources": [
+    {
+      "title": "CMU: Planar Linkages",
+      "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt5.html",
+      "supports": "Grashof及机架反演决定类型；死点取决于驱动方向，摇杆极位在曲柄与连杆共线"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "代θ2=90°及本课两圆求得θ4核验连续两条Freudenstein表达式",
+      "result": "284行式左值=-.6212927103等于cos(θ2-θ4)；288行式左值3.7667472558，右值-.6212927103，不相等。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=Grashof: 成立（余量 1.00）\nθ₂ = 90°: C = (1.076, -1.367), θ₄ = -141.6°, μ = 76.0°\n最小传动角 μmin = 43.0°（出现在 θ₂ = 0°）\n输出杆摆角 = 56.5°\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=最小传动角 μmin = 0.6°\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 288,
+      "claim": "$$R_1\\cos\\theta_2 - R_2\\cos\\theta_4 + R_3 = \\cos(\\theta_2 - \\theta_4),\\quad R_1 = \\frac{d}{c},\\ R_2 = \\frac{d}{a},\\ R_3 = \\frac{a^2 - b^2 + c^2 + d^2}{2ac}$$",
+      "reason": "与280/284行代数不一致，cosθ2和cosθ4的系数符号均翻反，常数未翻。",
+      "suggestion": "写为R2cosθ4-R1cosθ2+R3=cos(θ2-θ4)，保持R定义不变。"
+    },
+    {
+      "severity": "error",
+      "line": 260,
+      "claim": "2. **摆角由 $c$ 控制**：曲柄与机架共线时，输出杆处于两个极限位置，此时 $|BD|$ 分别等于 $|d-a|=1.6$ 与 $d+a=3.2$。由 $\\mu = \\arccos\\frac{b^2+c^2-|BD|^2}{2bc}$ 可反解两个 $\\theta_4$，摆角随 $c$ 减小而增大；",
+      "reason": "输出摇杆极位在输入曲柄与连杆共线，而曲柄与机架共线是传动角极值位置；两者不等价。",
+      "suggestion": "用ω4=0或共线a/b条件求输出角极位，再计算摆角。"
+    }
+  ]
+}

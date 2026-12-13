@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/source-filter",
+  "file": "docs/74-speech-audio/10-source-filter.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；源-滤波频域乘积、谐波最近点例题与Python/练习核对。把男女同元音F1/F2说成几乎相同，遗漏声道长度；变假声后保持共振峰也须明确声道形状固定。",
+  "checked_claims": [
+    "语音频谱=源谱×声道传递函数（短时近似）",
+    "固定F1/F2时最近谐波序号由round(F/f0)给出",
+    "共振峰不等于声带基频，且同元音不同说话人的峰位不必相同"
+  ],
+  "sources": [
+    {
+      "title": "UNSW: Formant—what is a formant?",
+      "url": "https://www.phys.unsw.edu.au/jw/formant.html",
+      "supports": "共振峰、声道共振与模型极点的区别；声源乘声道频响及高基频没有对应谱峰的反例，不能无条件等同几种定义"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑三声源Python与练习修正",
+      "result": "男6/9，女3/5，童2/4；110Hz对730Hz最近第7根"
+    },
+    {
+      "kind": "source",
+      "description": "核对UNSW共振峰定义和高基频边界",
+      "result": "声道共振与源谱峰不是总相同；仅固定滤波器才保证共振参数不随源变化"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 117,
+      "claim": "你以为 $f_0$ 变了元音就保不住——其实 $f_0$ 是**源**的属性，元音是**滤波器**的属性，两者独立。男声 120 Hz 和女声 300 Hz 发的 /i/，基频差 2.5 倍，$F_1/F_2$ 却几乎相同。音乐里歌手把一个元音从低音区唱到高音区，你仍能听清唱的是哪个字。",
+      "reason": "同一元音不保证不同说话人声道几何相同；本课71行已说女/童峰位整体偏高，这里把性别基频变化当作只换声源，无固定声道前提。",
+      "suggestion": "改为同一声道几何保持不变的模型实验；实际说话人须做声道长度归一化。"
+    }
+  ]
+}

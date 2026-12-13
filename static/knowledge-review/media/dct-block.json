@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/dct-block",
+  "file": "docs/75-image-video/70-dct-block.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；DCT-II正交归一、Parseval、斜坡98.6%与练习99.0均核对。所写16点镜像序列关于半样本对称，普通DFT虚部不会全部抵消，需相位旋转才得到实DCT。",
+  "checked_claims": [
+    "8点正交DCT α0=sqrt1/8,αu=.5",
+    "变换可逆且平方能量守恒；集中是数据统计性质",
+    "半样本偶延拓DFT与DCT-II差一个频率相关相位因子"
+  ],
+  "sources": [
+    {
+      "title": "SciPy: fft.dct",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.dct.html",
+      "supports": "DCT-II的cos(πk(2n+1)/(2N))定义及正交归一、可逆性；DCT-I才是直接实偶DFT，不能混淆半样本对称"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑DCT斜坡与修正能量练习",
+      "result": "C0=441.2，奇次51.5/5.4/1.6/.4；DC98.6%；练习99.0"
+    },
+    {
+      "kind": "counterexample",
+      "description": "对x=[1,2,4]及镜像[1,2,4,4,2,1]做普通DFT",
+      "result": "k1=-4.5-2.5980762i，虚部非0，说明镜像不是关于数组原点的偶对称"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 185,
+      "claim": "DCT-II 的等价看法是：先把信号镜像成 16 点——$x[0],\\dots,x[7],x[7],\\dots,x[0]$——再做 16 点 DFT。镜像保证首尾衔接处零跳变，偶对称还让虚部全部抵消，剩下的 8 个独立实系数就是 DCT。边界平滑 → 谱尾收得快 → 能量更挤。",
+      "reason": "序列[x0..x7,x7..x0]是关于半采样点对称，普通DFT带exp(iπk/(2N))相位；不能说虚部全部抵消。",
+      "suggestion": "补相位旋转关系，或明确采用半样本移位DFT；不要和DCT-I原点偶对称混淆。"
+    }
+  ]
+}

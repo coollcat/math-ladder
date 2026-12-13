@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/spectrum-live",
+  "file": "docs/73-audio-acoustics/50-spectrum-live.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；傅里叶谐波、方/锯齿/三角幅度衰减和全部Python与练习已核对；把基频成分称为必加主料遗漏缺失基频，是不成立的一般定义。",
+  "checked_claims": [
+    "理想方波只含奇次1/k、锯齿含全部1/k、三角奇次1/k²",
+    "220Hz方波前三线220/660/1100Hz",
+    "周期与频谱是否含基频成分并不等同；音色还含瞬态和噪声（课文已提示）"
+  ],
+  "sources": [
+    {
+      "title": "UNSW: Strings, standing waves and harmonics",
+      "url": "https://www.phys.unsw.edu.au/jw/strings.html",
+      "supports": "理想弦模态nf1、边界条件、实际弦刚度失谐、谐波与平均律音程差异"
+    },
+    {
+      "title": "Wolfram MathWorld: Fourier Series—Triangle Wave",
+      "url": "https://mathworld.wolfram.com/FourierSeriesTriangleWave.html",
+      "supports": "三角波正弦级数奇次系数为8(-1)^((n-1)/2)/(π²n²)，相位交替不可由全正系数直接代替"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑2个Python块及修正练习",
+      "result": "采样0,1.020,1.103,1.020,0,-1.020,-1.103,-1.020；前三谱线和1980.0"
+    },
+    {
+      "kind": "counterexample",
+      "description": "构造sin(2ωt)+sin(3ωt)",
+      "result": "周期为2π/ω，基频f=ω/(2π)，但频谱只有2f和3f，f处幅度0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 41,
+      "claim": "- **基频 $f$**：决定音高的那条正弦，必加的主料；",
+      "reason": "由2f和3f叠加的周期信号仍以f为基频，却没有f的谱线；基频成分不是必需。",
+      "suggestion": "区分基频（周期倒数）与基音谱线，补缺失基频反例，允许A1=0。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algebra/combine-expand",
+  "file": "docs/04-algebra/20-combine-expand.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:54:11.939403+00:00",
+  "summary": "已读全文，核对项/系数/同类项、分配律与负号展开、全部算例、反证及练习；数值实跑与代数恒等推导一致。",
+  "checked_claims": [
+    "ax+bx=(a+b)x；-(x-y)=-x+y",
+    "5x+2y-3x+y=2x+3y；-2(3x-4)=-6x+8",
+    "(2x+3)+(5x-1)=7x+2",
+    "x+x²不能恒等写成某固定kx²，x=1和2所需k矛盾"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Algebra Key Concepts",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+      "supports": "合并同类项和表达式展开的基础规则"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑4个代码块并核算判题目标。",
+      "result": "10000个整数抽查全成立；默认x=-2时两式均-12；练习初始6，分开系数与常数后7/2；另一练习三组比较True。"
+    }
+  ],
+  "issues": []
+}

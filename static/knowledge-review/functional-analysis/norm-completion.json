@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "functional-analysis/norm-completion",
+  "file": "docs/26-functional-analysis/20-norm-completion.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:13.724825+00:00",
+  "summary": "范数公理、Cauchy/完备定义、完备化构造和数值例核对一致；p范数公式缺少p≥1前提，允许0<p<1会违反三角不等式。",
+  "checked_claims": [
+    "范数三公理及由范数定义Cauchy列/完备性。",
+    "有限维1、2、∞范数读数为19、13、12，有限维范数等价。",
+    "以距离趋零的Cauchy列取等价类构造完备化。"
+  ],
+  "sources": [
+    {
+      "title": "Richard Melrose, Functional Analysis, MIT 18.102 (Spring 2020)",
+      "url": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+      "supports": "第1章§2式(1.17)明确1≤p<∞，§6 Theorem1.1及Cauchy列商空间给出完备化。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对MIT第1章§2、§6定义。",
+      "result": "MIT的p范数带1≤p<∞；课程式38没有这一限制。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "取p=1/2，u=(1,0)、v=(0,1)。",
+      "result": "实算||u+v||_(1/2)=4，而||u||+||v||=2，三角不等式不成立。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 'L1= 1.7000000000000002\\nL2= 0.0\\nLinf= 0'；更正练习输出 'Linf=0.9'，逐行匹配 @check；原示例3输出 'Linf=0.9'"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 38,
+      "claim": "$$\\lVert x\\rVert_p=\\left(\\sum_{i=1}^n |x_i|^p\\right)^{1/p},\\qquad \\lVert x\\rVert_\\infty=\\max_i |x_i|.$$",
+      "reason": "未限定p的范围；0<p<1的该公式一般只是拟范数，不能归入刚定义的范数。",
+      "suggestion": "在公式前明确1≤p<∞，另列p=∞。"
+    }
+  ]
+}

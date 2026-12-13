@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "lesson_id": "prob/median-quantiles",
+  "file": "docs/09-probability/35-median-quantiles.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:38.297892+00:00",
+  "summary": "全文核对奇偶中位数、明确声明的半边四分位、IQR及跳绳离群点；参考箱线图解释错误：50000应单独打离群点，上须端点仍为9000。本机绘图本体未运行。",
+  "checked_claims": [
+    "中位数奇数取中位、偶数平均两中位；空数组需另处理",
+    "跳绳中位131、Q1=123.5、Q3=136.5、IQR13、上界156",
+    "默认箱须到1.5IQR内最远实测点，越界另打点",
+    "中位数最小化绝对偏差；偶数时整个两中位间区间皆为最小解"
+  ],
+  "sources": [
+    {
+      "title": "Python官方 statistics 文档",
+      "url": "https://docs.python.org/3/library/statistics.html",
+      "supports": "median定义与quantiles存在多种口径"
+    },
+    {
+      "title": "Matplotlib官方 pyplot.boxplot 文档",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.boxplot.html",
+      "supports": "默认whis=1.5，离群值不拉长须端点"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "09-checks.json按默认线性百分位及1.5IQR计算",
+      "result": "加老板前Q3=8000、上界11000、须端9000；之后Q3=8750、上界12500、须端仍9000，50000为离群点"
+    },
+    {
+      "kind": "calculation",
+      "description": "修正中位练习",
+      "result": "输出7000与7500.0；原始探测仪131.0/132/131.0"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/09-probability-code.json",
+      "result": "L72: 131.0\n132\n131.0；L135: 7000\n8000；L95: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n    import matplotlib.pyplot as plt   # 绘图模块，约定别名 plt\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'\n"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 111,
+      "claim": "只是上须被撑长了一截。",
+      "reason": "50000超出默认上界12500，被单独绘为离群点；两组上须端点均9000，须段反而随Q3上移缩短。",
+      "suggestion": "改为箱体略变，50000作为须外离群点出现，上须端点仍9000。"
+    }
+  ]
+}

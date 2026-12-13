@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "functional-analysis/three-big-theorems",
+  "file": "docs/26-functional-analysis/58-three-big-theorems.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:13.739420+00:00",
+  "summary": "Hahn–Banach、开映射/闭图像及一致有界原理的正式主结论和c00反例已核对；概览漏单射条件，证明中的一致界也漏依赖开球半径。",
+  "checked_claims": [
+    "Hahn–Banach的保范延拓只需赋范空间；对偶分离点。",
+    "Banach之间满射有界线性算子开；双射时有界逆。",
+    "一致有界原理要求定义空间Banach、各算子连续及逐点有界。",
+    "c00上T_n(x)=n x_n逐点有界但算子范数n无统一界。"
+  ],
+  "sources": [
+    {
+      "title": "Richard Melrose, Functional Analysis, MIT 18.102 (Spring 2020)",
+      "url": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+      "supports": "第1章Theorem1.3、一致界式(1.94)=2p/δ；Theorem1.4/Corollary1.2要求双射才有逆；Theorem1.5/1.6分别为闭图像与Hahn–Banach。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "实际读取MIT第1章§9–12并对照所有前提。",
+      "result": "正文正式开映射推论正确，但概览句漏双射；一致界是2m/r，取决于球半径r。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "取T:R²→R，T(x,y)=x。",
+      "result": "T是Banach空间间满射有界线性算子，但T(0,0)=T(0,1)=0，无逆算子；满射不足以支持概览结论。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '1.0\\n0.0\\n3.0'；更正练习输出 '0.75\\n0.0\\n9.0'，逐行匹配 @check"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 38,
+      "claim": "| 开映射 / 闭图像 | 满射有界算子的逆自动有界 | \"求逆不炸\" |",
+      "reason": "满射未必单射，通常连逆算子都不存在；正文第51行虽补充双射，但概览仍独立给出错误命题。",
+      "suggestion": "改成Banach空间之间的双射有界线性算子，其逆自动有界。"
+    },
+    {
+      "severity": "warning",
+      "line": 173,
+      "claim": "对每个 $m$，令 $E_m=\\lbrace x:\\sup_n\\lVert T_n x\\rVert\\le m\\rbrace$。逐点有界说 $\\bigcup_m E_m=X$；由连续性每个 $E_m$ 是闭集。若所有 $E_m$ 都是瘦子，空间就被可数个瘦子铺满——与 Baire 纲结论矛盾。所以某个 $E_{m_0}$ 包有一个开球，再用线性齐次性把\"球上的界\"平移、缩放成\"全空间的界\"：$\\lVert T_n\\rVert$ 被一个只依赖 $m_0$ 的常数统一罩住。完备性不是装饰——它是唯一能把\"逐点\"逼成\"一致\"的杠杆。",
+      "reason": "由E_m含B(x₀,r)得到||T_n||≤2m/r，界不仅依赖m，还依赖该球半径r；线性族缩放可任意改变所需半径。",
+      "suggestion": "写出2m₀/r或表述为依赖m₀与开球半径的统一常数。"
+    }
+  ]
+}

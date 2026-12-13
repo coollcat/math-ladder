@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "differential-geometry/param-curve-arc-length",
+  "file": "docs/57-differential-geometry/10-param-curve-arc-length.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:29:43.918287+00:00",
+  "summary": "全文已读；核对弧长、速度、单位圆与抛物线，修正练习实跑1.479。重参数化显示公式对反向参数漏积分限方向；绘图块因本机缺matplotlib未直接运行，非课程错误。",
+  "checked_claims": [
+    "速度为位置逐分量导数；弧长积分速率",
+    "单位圆周长2π；抛物线弧长约1.478943",
+    "重参数化需要区间与方向匹配"
+  ],
+  "sources": [
+    {
+      "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+      "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+      "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "修正小弦累加练习并实跑（57-code.json）",
+      "result": "输出1.479"
+    },
+    {
+      "kind": "counterexample",
+      "description": "令r(t)=(t,0)，t(u)=1-u，u从0到1",
+      "result": "左侧速率积分=1；原式右侧从t0=1到t1=0积分1得-1，公式不等"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 219,
+      "claim": "\\int_{t_0}^{t_1} \\left\\| \\vec r\\,'(t) \\right\\| dt",
+      "reason": "文中允许单调递减参数并宣称绝对值处理反向，但t0=t(u0)、t1=t(u1)时右端为负长度。",
+      "suggestion": "限定t递增，或右端按min/max端点积分并说明反向区间换限。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "functional-analysis/banach-spaces",
+  "file": "docs/26-functional-analysis/30-banach-spaces.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:33:13.730045+00:00",
+  "summary": "已全文核对Banach定义、压缩映射条件、例中区间自映射/0.2导数界、Cauchy尾估计与唯一性证明；迭代和更正练习实跑吻合。",
+  "checked_claims": [
+    "Banach空间是完备赋范空间；压缩常数0≤k<1。",
+    "T(x)=0.5+0.2(x−x²)在[0.5,1]内取值[0.5,0.55]，|T′|≤0.2。",
+    "迭代相邻差的几何估计使全体尾项成为Cauchy列；完备性与压缩性分别保证存在和唯一。"
+  ],
+  "sources": [
+    {
+      "title": "Richard Melrose, Functional Analysis, MIT 18.102 (Spring 2020)",
+      "url": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+      "supports": "第1章Definition1.4：完备赋范空间即Banach；§7说明C([a,b])的L1范数不完备。"
+    },
+    {
+      "title": "Jiří Lebl, Basic Analysis §7.6, Banach fixed point theorem",
+      "url": "https://www.jirka.org/ra/html/sec_metpicard.html",
+      "supports": "Theorem7.6.2及其证明：非空完备度量空间上的压缩自映射有唯一不动点，附几何级数Cauchy估计。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "实际抓取Lebl定理及完整证明，与本课选读逐步对比。",
+      "result": "区间闭、非空且完备，自映射和统一压缩常数均满足；存在/唯一性逻辑一致。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '1 0.5 0.5\\n2 0.55 0.050000000000000044\\n3 0.5495 0.000500000000000056\\n4 0.54950995 9.950000000036319e-06\\n5 0.5495097529701995 1.970298004749793e-07\\n6 0.549509756872166 3.9019664166417556e-09'；更正练习输出 'ratio=0.25'，逐行匹配 @check；原示例3输出 'ratio=0.25'"
+    }
+  ],
+  "issues": []
+}

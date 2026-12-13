@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "lesson_id": "functional-analysis/lax-milgram",
+  "file": "docs/26-functional-analysis/85-lax-milgram.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:33:13.749096+00:00",
+  "summary": "已全文核对有界强制双线性型、连续泛函和Hilbert前提，存在唯一性及闭值域证明成立；能量最小化按误区三的明确限定仅用于对称情形，例题矩阵满足。",
+  "checked_claims": [
+    "实Hilbert空间上连续且强制的双线性型，对每个有界线性泛函有唯一弱解；不要求对称。",
+    "对称时可将弱解等价写成能量1/2 a(u,u)−ℓ(u)唯一极小点。",
+    "矩阵diag(2,5)给M=5、α=2，解(0.5,−0.6)，能量−1.15。",
+    "强制性给算子下界、闭值域，值域正交补为0从而满射。"
+  ],
+  "sources": [
+    {
+      "title": "John K. Hunter, Notes on Partial Differential Equations, UC Davis",
+      "url": "https://www.math.ucdavis.edu/~hunter/pdes/pde_notes.pdf",
+      "supports": "第4章§4.7 Theorem4.20列出有界/强制条件并明确不需要对称；其Dirichlet变分讨论说明能量方法用于对称算子。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐项核对Hunter Theorem4.20与课程条件，并审查Riesz算子证明。",
+      "result": "前提及结论一致；第99行已明确能量极小化所需对称性，实际例A为对称正定，未把非对称推广误当能量结论。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '[0.5, -0.6]\\nenergy= -1.15'；更正练习输出 'u=2.0'，逐行匹配 @check；原示例3输出 'u=2.0'"
+    }
+  ],
+  "issues": []
+}

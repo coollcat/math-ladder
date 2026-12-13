@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "trig/beats",
+  "file": "docs/07-trigonometry/50-beats.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:07:37.213748+00:00",
+  "summary": "全文核对等幅叠加公式、绝对值包络、频率差和443/437Hz例题；开场把调准后的拍消失写成完全安静，与同相同频增强矛盾；绘图未完成运行。",
+  "checked_claims": [
+    "等幅正弦和差化积正确，包络2A|cos(πΔf t)|",
+    "拍频|f1−f2|；等幅反相抵消，不等幅低谷不为零",
+    "440与443Hz拍频3Hz、首个包络零点1/6秒"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics 1 §17.6 Beats",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-6-beats",
+      "supports": "拍频、包络和调音过程"
+    },
+    {
+      "title": "OpenStax Precalculus 第7章公式",
+      "url": "https://openstax.org/books/precalculus/pages/7-key-equations",
+      "supports": "化和为积公式"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "07-checks.json实跑",
+      "result": "修正练习3；t=1/6秒包络约1.22e−16（数值零）"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/07-trigonometry-code.json",
+      "result": "L129: 883；L76: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n    import matplotlib.pyplot as plt  # 画图库\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'\n"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 15,
+      "claim": "完全安静，调音完成。",
+      "reason": "调准意味着拍频趋零、响度起伏消失；同频同相仍持续发声，不能推出完全安静。正文后面也说明相等频率时合成稳定波。",
+      "suggestion": "改成拍音起伏完全消失、音高调准。"
+    }
+  ]
+}

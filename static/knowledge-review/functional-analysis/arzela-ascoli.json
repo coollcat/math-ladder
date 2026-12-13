@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "functional-analysis/arzela-ascoli",
+  "file": "docs/26-functional-analysis/87-arzela-ascoli.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:33:13.750813+00:00",
+  "summary": "紧度量域上的一致有界/等度连续、Arzelà–Ascoli、两个标准函数族、x^n反例及数值输出核对；sin(nx)无一致收敛子列的现有理由错误，Stone–Weierstrass还应明确实值版本。",
+  "checked_claims": [
+    "紧度量空间上的C(K)族相对紧当且仅当一致有界且等度连续。",
+    "sin(nx)/n有统一Lipschitz常数1且sup范数1/n→0。",
+    "sin(nx)不等度连续；x^n在[0,1]的逐点极限不连续，sup误差1。",
+    "Stone–Weierstrass含常数/分离点的表述适用于实值代数，复值版另需共轭封闭。"
+  ],
+  "sources": [
+    {
+      "title": "John K. Hunter, Notes on Partial Differential Equations, UC Davis",
+      "url": "https://www.math.ucdavis.edu/~hunter/pdes/pde_notes.pdf",
+      "supports": "§1.5 Theorem1.14给Arzelà–Ascoli一致有界/等度连续条件。"
+    },
+    {
+      "title": "Jiří Lebl, Basic Analysis §11.7, Stone–Weierstrass theorem",
+      "url": "https://www.jirka.org/ra/html/sec_stoneweier.html",
+      "supports": "§11.7 Theorem11.7.12为实值版本，Theorem11.7.16为复值版本且显式要求self-adjoint；附非自伴多项式反例。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照Hunter紧性定理和Lebl实/复Stone–Weierstrass版本，并检查对角线证明。",
+      "result": "核心紧性条件及对角线法成立；仅靠振幅不变不能证明各项sup距离有正下界。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检验“振幅始终1所以无一致收敛子列”的推理。",
+      "result": "常值序列f_n(x)=sin(x)同样振幅1，却整列一致收敛。原sin(nx)结论可改以正交性证明：m≠n时L²差平方2π，故sup差≥1。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '1 1.0 0.157 0.157\\n5 0.2 0.152 0.759\\n10 0.1 0.137 1.366'；更正练习输出 'sup_norm=0.2\\nlip=1.0'，逐行匹配 @check"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 86,
+      "claim": "3. **没有一致收敛子列**：任何子列的 sup 距离都下不去，因为振幅始终是 $1$；",
+      "reason": "振幅恒定只排除一致趋于零，不能排除趋向其他函数；它不证明任意两项的sup距离下不去。",
+      "suggestion": "使用正交性：∫|sin(nx)−sin(mx)|²=2π，从而sup距离≥1；或证明每个子族仍不等度连续并调用必要性。"
+    },
+    {
+      "severity": "warning",
+      "line": 69,
+      "claim": "**姊妹结论（Stone–Weierstrass）**：若子代数 $A\\subset C(K)$ 含有常数函数、且能分离 $K$ 上的点（任给 $x\\ne y$，存在 $f\\in A$ 使 $f(x)\\ne f(y)$），则 $A$ 在整个 $C(K)$ 中稠密。它回答的是\"能不能用简单函数逼近一切连续函数\"，与 Arzelà–Ascoli 的\"能不能抽出收敛子列\"是一对分工：一个管逼近的**密度**，一个管收敛子的**存在**。",
+      "reason": "C(K)未声明实/复；仅含常数并分离点的复代数未必稠密。",
+      "suggestion": "明确C(K,R)与实子代数；若保留复值空间则补共轭封闭。"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ai-math/autoformalization-corpus",
+  "file": "docs/56-ai-for-math/90-autoformalization-corpus.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:10:05.096919+00:00",
+  "summary": "全文已读；核对量词、否定作用域、内核不保证语义忠实，实跑依赖闭包和修正判题。子群判别漏逆元，否定等价译文被字符串检查误拒。",
+  "checked_claims": [
+    "n>1存在素因子需要全称自然数与存在素数的量词",
+    "¬∀r P(r)在经典逻辑等价∃r ¬P(r)",
+    "非空乘法封闭无限子集未必为子群"
+  ],
+  "sources": [
+    {
+      "title": "Lean 官方：Validating a Lean Proof",
+      "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+      "supports": "内核验证与陈述含义的区别、sorryAx 与公理依赖"
+    },
+    {
+      "title": "J. S. Milne：Group Theory §1.3 Subgroups",
+      "url": "https://math.libretexts.org/Workbench/Group_Theory_4e_(Milne)/01%3A_Basic_Definitions_and_Results/1.03%3A_Subgroups",
+      "supports": "非空子集须对乘法和逆元封闭；无限情形只有乘法封闭不足"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行依赖闭包与修正练习",
+      "result": "归纳原理闭包6；丙/乙/甲输出3/3"
+    },
+    {
+      "kind": "counterexample",
+      "description": "取(Z,+)的非负整数子集",
+      "result": "非空且加法封闭，1的逆元-1不在子集中，所以不是子群"
+    },
+    {
+      "kind": "source",
+      "description": "Milne子群判别与原练习对比",
+      "result": "Milne要求S1运算封闭及S2逆元封闭，且明确N⊂Z为无限反例"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 207,
+      "claim": "忠实版本是\"对一切非空子集 H，若 H 对运算封闭，则 H 构成子群\"",
+      "reason": "无限群中非空与运算封闭不够，还须逆元封闭；N在Z加法群里就是反例。",
+      "suggestion": "加入对逆元封闭，或写非空且对ab^{-1}封闭；若只用运算封闭须加有限性前提。"
+    },
+    {
+      "severity": "error",
+      "line": 165,
+      "claim": "if OPTIONS[i][ans_map[i]] == CANON[i]:",
+      "reason": "第3条甲¬∀与丙∃¬在经典逻辑都正确，逐字比较却把丙标为失真；不能据此宣称机器已识别语义失真。",
+      "suggestion": "接受逻辑等价候选，并明确本程序仅做模板匹配，不是语义核验。"
+    }
+  ]
+}

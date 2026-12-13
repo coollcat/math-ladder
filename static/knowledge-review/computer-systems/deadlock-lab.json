@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computer-systems/deadlock-lab",
+  "file": "docs/70-computer-systems/40-deadlock-lab.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:09:22.508159+00:00",
+  "summary": "全文已读；Coffman条件、单实例资源图判据、银行家算法定义、安全序列与测验均与大学讲义一致，主示例实际复现。未运行交互渲染器。",
+  "checked_claims": [
+    "四条件为必要条件，破任一条件可预防",
+    "单实例图有环等价死锁，多实例仅必要",
+    "Need=Max-Allocation，Work完成后加Allocation",
+    "给定状态安全序列P1→P3→P4→P0→P2"
+  ],
+  "sources": [
+    {
+      "title": "UIC Operating Systems: Deadlocks",
+      "url": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html",
+      "supports": "Coffman必要条件、单实例资源图环判据、Need=Max-Allocation与安全性算法"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐项对照UIC讲义§7.2/7.4/7.5.3",
+      "result": "条件、边方向、分量比较及Work更新与本课一致；按序申请反证要求严格升序，正文已写明。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=Need:\n  P0 [7, 4, 3]\n  P1 [1, 2, 2]\n  P2 [6, 0, 0]\n  P3 [0, 1, 1]\n  P4 [4, 3, 1]\n安全 → P1 → P3 → P4 → P0 → P2\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的exercise块1，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=不安全\n; stderr="
+    }
+  ],
+  "issues": []
+}

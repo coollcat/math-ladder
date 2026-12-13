@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/dc-dc-converter",
+  "file": "docs/68-electronics/165-dc-dc-converter.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.048947Z",
+  "summary": "全文已读；Buck/Boost伏秒平衡、占空比、电感纹波、例题及提示修复练习已核；Buck边界/纹波式被作为两种拓扑通式，且轻载结论缺少开环定占空比条件。绘图原段缺matplotlib，数值部分另实跑。",
+  "checked_claims": [
+    "理想CCM Buck Vout=DVin、Boost Vout=Vin/(1-D)，分别由正负电感伏秒平衡推出。",
+    "Buck12到5V/500kHz/10µH得D.4167、∆IL.58333A、Icrit.29167A、理想容性纹波3.103mV。",
+    "Boost平均电感电流为Iout/(1-D)，输出边界电流为(1-D)∆IL/2。",
+    "低ESR Buck容性纹波∆IL/(8fsC)，Boost主项近似IoutD/(fsC)，不能共用。"
+  ],
+  "sources": [
+    {
+      "title": "Texas Instruments SLVA477: Basic Calculation of a Buck Converter’s Power Stage",
+      "url": "https://www.ti.com/lit/pdf/slva477",
+      "supports": "成功获取并读SLVA477输出电容式12/13与CCM限定。"
+    },
+    {
+      "title": "Texas Instruments SLVA372: Basic Calculation of a Boost Converter’s Power Stage",
+      "url": "https://www.ti.com/lit/pdf/slva372",
+      "supports": "成功获取并读SLVA372式4、式12/13，支持Boost电流比和输出电容公式。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "令Boost D=.5、∆IL=1A。",
+      "result": "真实输出CCM边界.25A，课内通式给.5A；Iout1A/fs100kHz/C100µF时Boost纹波约50mV，Buck式给12.5mV。"
+    },
+    {
+      "kind": "code",
+      "description": "缺matplotlib后只剥离绘图import与绘图调用，单独实跑原数值段。",
+      "result": "占空比 D = 0.4167\n纹波峰峰 = 0.583 A\n谷值 / 峰值 = 1.708 / 2.292\n临界电流 = 0.292 A\n输出纹波 = 3.1 mV"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第126行围栏（original，每段7秒限时）。",
+      "result": "exit=1; stdout=; stderr=Traceback (most recent call last):\n  File \"/home/ubuntu/Work/math-ladder/_ai-workspace/knowledge-review/63-69/68-165-dc-dc-converter-0-original.py\", line 2, in <module>\n    import matplotlib.pyplot as plt  # 画图库\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第197行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=1.25"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 75,
+      "claim": "$$I_{crit}=\\frac{\\Delta I_L}{2},\\qquad \\Delta V_{out}\\approx\\frac{\\Delta I_L}{8\\,f_{sw}\\,C}$$",
+      "reason": "紧接Buck与Boost给出通用“CCM/DCM边界与输出纹波”，但这两式仅在所用理想Buck模型成立；Boost有(1-D)因子且电容电流不同。",
+      "suggestion": "明确标注Buck专用；补Boost Iout,crit=(1-D)∆IL/2和∆V≈IoutD/(fsC)，列ESR附加项。"
+    },
+    {
+      "severity": "error",
+      "line": 175,
+      "claim": "? 负载减轻后，若平均电流低于临界电流（本课约 0.29 A），变换器进入 DCM：电流每周期会降到零并停留，此时 Vout 与 D 的关系不再是线性 Vout = D·Vin，输出电压会随负载继续下降而往上飘，变成\"轻载电压偏高\"的经典现象。",
+      "reason": "DCM本身不推出受控稳压模块输出会升高；反馈控制可调整D继续稳压，结论只对固定占空比的开环例子成立。",
+      "suggestion": "写明固定Vin、fs、L及D且未闭环调节；区分受控稳压器。"
+    },
+    {
+      "severity": "warning",
+      "line": 126,
+      "claim": "```python title=\"Buck 的电感电流波形：一个周期先升后降\"",
+      "reason": "原始绘图段本机因无matplotlib失败，数值段独立运行一致；不把环境缺包算作课文错误。",
+      "suggestion": "在Pyodide实际页面核完整绘图。"
+    }
+  ]
+}

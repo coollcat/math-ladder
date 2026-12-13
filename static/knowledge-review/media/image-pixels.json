@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/image-pixels",
+  "file": "docs/75-image-video/10-image-pixels.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；8位灰度离散二元函数、坐标/行列约定、像素编码非绝对亮度、两道例题与测验已核对，Python和修正练习均符合。以本课8位灰度模型为范围，未声称覆盖所有相机ADC或彩色编码。",
+  "checked_claims": [
+    "8位灰度0..255共256值，W×H个像素",
+    "数学f(x,y)与代码img[y][x]对应，原点左上",
+    "4×4斜坡f2,1=96，均值96；5×5线性图均值24"
+  ],
+  "sources": [
+    {
+      "title": "scikit-image: A crash course on NumPy for images",
+      "url": "https://scikit-image.org/docs/stable/user_guide/numpy_images.html",
+      "supports": "图像作为数组、灰度可为uint8的0..255、按row/col索引且左上为原点，彩色多一通道维；视频为时间轴图像序列"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑Python及修正练习",
+      "result": "行列4/4，img[1][2]=96，均值96.0，修正双层循环练习96.0"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立核算5×5线性例题",
+      "result": "f3,2=32；总和600/25=24，与解析平均一致"
+    }
+  ],
+  "issues": []
+}

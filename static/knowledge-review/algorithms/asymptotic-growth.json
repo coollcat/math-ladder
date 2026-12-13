@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/asymptotic-growth",
+  "file": "docs/30-algorithms/10-asymptotic-growth.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:11.583056+00:00",
+  "summary": "全文已读；O/Ω/Θ量词、主项、查找数值及运行时间换算均核对。选读的多项式系数上界允许负系数却直接累加，反例使上界为0；绘图库缺包不算错误。",
+  "checked_claims": [
+    "对足够大n存在固定c的上界；Θ双边",
+    "n=4的78/840及n=2^20约18分钟/2秒",
+    "二分最坏logn，线性最坏n"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Analysis of Algorithms",
+      "url": "https://algs4.cs.princeton.edu/14analysis/",
+      "supports": "增长率、成本模型、最坏/期望/均摊的区别"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行比较次数例题与负系数反例",
+      "result": "线性333330、二分18；f=n²−n在n=2为2，正文右侧(1−1)n²为0，断言2≤0不成立"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 242,
+      "claim": "$$f(n) \\le (a_k + a_{k-1} + \\dots + a_0)\\, n^k$$",
+      "reason": "仅前提a_k>0不足以允许逐项放大，负系数会反向；f=n²−n给出反例。",
+      "suggestion": "用Σ|a_i|作为上界常数，或事先限定所有系数非负。"
+    }
+  ]
+}

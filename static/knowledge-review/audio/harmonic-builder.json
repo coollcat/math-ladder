@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/harmonic-builder",
+  "file": "docs/73-audio-acoustics/80-harmonic-builder.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；加法叠加方波例题及Python与练习正确。三角波配方在零相位正弦模型中缺少奇次交替符号，练习算的是另一波形，后文补相位不能修复前面定义。",
+  "checked_claims": [
+    "方波奇次1/n，在T/4前4项0.7238095",
+    "三角波奇次系数需(-1)^((n-1)/2)/n²及8/π²",
+    "全正奇次1/n²在T/4的和是卡塔兰级数，不是对应三角波峰值"
+  ],
+  "sources": [
+    {
+      "title": "Wolfram MathWorld: Fourier Series—Triangle Wave",
+      "url": "https://mathworld.wolfram.com/FourierSeriesTriangleWave.html",
+      "supports": "三角波正弦级数奇次系数为8(-1)^((n-1)/2)/(π²n²)，相位交替不可由全正系数直接代替"
+    },
+    {
+      "title": "UNSW: Strings, standing waves and harmonics",
+      "url": "https://www.phys.unsw.edu.au/jw/strings.html",
+      "supports": "理想弦模态nf1、边界条件、实际弦刚度失谐、谐波与平均律音程差异"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑方波Python与修正练习",
+      "result": "八点输出0,.7,.724,.7,0,-.7,-.724,-.7，练习.724"
+    },
+    {
+      "kind": "calculation",
+      "description": "比较全正与交替相位三角级数",
+      "result": "全正前4项T/4=.9084807；标准三角前4项归一化T/4=.9495978，极限1"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 42,
+      "claim": "- 奇数级放 $1/n^2$ → **三角波**，柔和近似正弦；",
+      "reason": "当前正式公式所有正弦零相位且an非负；三角波必须奇次系数交替符号，只有幅度衰减不足以确定三角波。练习2据此错称三角波。",
+      "suggestion": "公式补φn，三角预设φ3、φ7等为π；或使用带符号系数，重写练习2。"
+    }
+  ]
+}

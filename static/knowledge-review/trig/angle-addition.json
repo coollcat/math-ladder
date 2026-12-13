@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "trig/angle-addition",
+  "file": "docs/07-trigonometry/40-angle-addition.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:07:37.207884+00:00",
+  "summary": "全文核对四条和差角公式、75度和15度精确值、旋转投影思路与测验；40000次原始数值实验及修正后的100组练习均实跑吻合。数值实验仅作为核对，依据来自恒等式教材。",
+  "checked_claims": [
+    "sin/cos的和差角四式及符号",
+    "sin75°=(√6+√2)/4，sin15°=(√6−√2)/4",
+    "余角恒等式由cos差角公式推出"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 第7章公式",
+      "url": "https://openstax.org/books/precalculus/pages/7-key-equations",
+      "supports": "四条和差角、余角恒等式"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "原始40000组实验与07-checks.json修正练习",
+      "result": "原实验40000/40000且sin75°=0.9659；修正练习100/100"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/07-trigonometry-code.json",
+      "result": "L77: 40000 / 40000\n0.9659；L120: 10"
+    }
+  ],
+  "issues": []
+}

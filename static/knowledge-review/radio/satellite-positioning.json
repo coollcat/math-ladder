@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "radio/satellite-positioning",
+  "file": "docs/63-radio-wireless/100-gnss-positioning.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:33.710266+00:00",
+  "summary": "已全文读取；伪距线性化、最小二乘、对称三星HDOP/VDOP及代码正确，但例题的仰角结论与自身VDOP数字相反，钟差单位和矩阵定义也未统一。",
+  "checked_claims": [
+    "钟差以米计b=cδt时A末列为1，若以秒计末列应c。",
+    "同方差独立噪声下协方差σρ²(AᵀA)⁻¹，PDOP²=HDOP²+VDOP²。",
+    "对称三星HDOP=1/(√2cos e)，VDOP=√(3/2)/(1−sin e)。"
+  ],
+  "sources": [
+    {
+      "title": "ESA Navipedia, Positioning Error",
+      "url": "https://gssc.esa.int/navipedia/index.php/Positioning_Error",
+      "supports": "已抓取正文；白噪声假设下协方差σ²(GᵀG)⁻¹及HDOP/VDOP/PDOP定义。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑Monte Carlo、伪距解与PDOP代码",
+      "result": "HDOP1.0、抽验0.999；解[2.0,3.0,5.0]；PDOP2.5。"
+    },
+    {
+      "kind": "calculation",
+      "description": "闭式复算仰角20/45/60度HDOP与VDOP",
+      "result": "HDOP .75249/1/1.41421；VDOP1.86137/4.18154/9.14162，仰角升高时两者都变差。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 83,
+      "claim": "5. 结论：**卫星挤向天顶，水平被放大；卫星压向地平，竖直被放大**——\"摊开\"的真义是仰角、方位都不扎堆，这也是接收机选星算法\"最大体积\"原则的出处。",
+      "reason": "本例保留一颗天顶星、另两颗仰角降低时竖直几何改善，VDOP在20°为1.86、60°为9.14；“压向地平竖直被放大”与当前例题相反。",
+      "suggestion": "限定本对称三星阵：两侧星升高导致与天顶星趋同、水平竖直均恶化；一般选星讨论另给三维模型。"
+    },
+    {
+      "severity": "error",
+      "line": 101,
+      "claim": "怎么玩：横轴是（对称两侧卫星的）仰角，纵轴是水平精度因子。$45^\\circ$ 处 HDOP = 1 是黄金位置；拧到 $85^\\circ$（卫星全挤在头顶），HDOP 冲上 8——同样的 1 米测距噪声，水平误差放大八倍。曲线两头高中间低的\"谷\"，就是选星算法要找的甜点区。",
+      "reason": "所绘1/cos e在5到85度严格上升，不存在“两头高中间低”的谷。",
+      "suggestion": "改为该HDOP曲线随仰角单调上升；综合误差若要谷形需另建其他因素。"
+    },
+    {
+      "severity": "error",
+      "line": 70,
+      "claim": "| $A$ | 无量纲 | 视线方向矩阵，每行末位恒为 1（钟差列） |",
+      "reason": "前文线性式未知量是秒级δt且系数c，表中却称A无量纲且末列1；必须先重参数化b=cδt才能同时成立。",
+      "suggestion": "定义未知向量为(Δx,Δy,Δz,Δb)，Δb以米计；或保持秒单位并把A末列写c。"
+    }
+  ]
+}

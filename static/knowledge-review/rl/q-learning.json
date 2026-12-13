@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "rl/q-learning",
+  "file": "docs/50-reinforcement-learning/140-q-learning.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:50.602172+00:00",
+  "summary": "全文核对Q-learning离策略目标、下一状态max和收敛边界；代码终点Q始终0，正确屏蔽终止后价值。提示修法和学习出的右行策略实跑一致。",
+  "checked_claims": [
+    "Q+=α[r+γmax Q(s′,·)-Q]",
+    "行为策略与贪心目标策略可不同",
+    "有限表格、充分探索与合适步长才有收敛保证"
+  ],
+  "sources": [
+    {
+      "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
+      "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
+      "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
+    },
+    {
+      "title": "Dive into Deep Learning, §15.4 Deep Q-Networks",
+      "url": "https://d2l.ai/chapter_deep-reinforcement-learning/dqn.html",
+      "supports": "函数逼近/自举/off-policy、经验回放、目标网络与不保证普遍收敛"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "核对单步更新与终点边界",
+      "result": "1+.9×6=6.4，2+.1(6.4-2)=2.44；代码终点行[0,0]未更新。"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行75）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: Q table:\n[0.8374, 0.9025]\n[0.8545, 0.95]\n[0.8701, 1.0]\n[0.0, 0.0]\ngreedy actions ['R', 'R', 'R']"
+    },
+    {
+      "kind": "code",
+      "description": "全文已读代码块（起始行131）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
+      "result": "original: 2.0 | hint_corrected: 2.44"
+    }
+  ],
+  "issues": []
+}

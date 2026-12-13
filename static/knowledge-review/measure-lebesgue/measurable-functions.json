@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "measure-lebesgue/measurable-functions",
+  "file": "docs/25-measure-lebesgue/30-measurable-functions.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:49.114675+00:00",
+  "summary": "全文审读，可测性、简单函数和单调简单逼近构造正确；求和可测性的非严格不等式分解在等号边界失败，且有限定义域切片长度缺封顶。",
+  "checked_claims": [
+    "实函数可测等价于每个阈值子水平集可测，可测函数的和、积、逐点极限仍可测",
+    "非负可测函数可用有限值简单函数单调逼近",
+    "在[-2,2]上{x²≤t}长度为0（t<0）、2√t（0≤t≤4）、4（t≥4）",
+    "用有理中间数证明和可测须用严格不等式或再作可数交处理≤"
+  ],
+  "sources": [
+    {
+      "title": "John K. Hunter：Measure Theory §§3.2–3.4",
+      "url": "https://math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf",
+      "supports": "和函数可测的严格有理数分解、逐点极限、简单逼近"
+    },
+    {
+      "title": "Princeton MAT425 Theorems2.19–2.27",
+      "url": "https://web.math.princeton.edu/~js129/PDFs/teaching/MAT425_spring_2025/MAT425_Lecture_Notes.pdf",
+      "supports": "可测代数运算及简单函数逼近"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "取可测常数f=√2,g=-√2,t=0核查191行集合等式",
+      "result": "左侧为全集；右侧要求√2≤q≤√2且q有理，不存在，故右侧为空集"
+    },
+    {
+      "kind": "calculation",
+      "description": "将阈值t=9代入有限定义域切片",
+      "result": "定义域总长4，正文通式2√9=6越界；正确长度需min(4,2√t)"
+    },
+    {
+      "kind": "code",
+      "description": "实跑向下取格和修复切片练习",
+      "result": "0.35→0.25、0.72→0.5、0.96→0.75；练习2.0、4.0匹配。滑块绘图因无matplotlib未运行"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 189,
+      "claim": "$f(x)+g(x)\\le t$ 当且仅当存在有理数 $q$ 使 $f(x)\\le q$ 且 $g(x)\\le t-q$",
+      "reason": "等号f+g=t时可能只有q=f(x)一个候选，而f(x)可无理。f=√2,g=-√2,t=0便使该等价式失败，191行集合恒等式也失败。",
+      "suggestion": "先证{f+g<t}=∪_{q∈Q}({f<q}∩{g<t-q})；再用{f+g≤t}=∩_m{f+g<t+1/m}。"
+    },
+    {
+      "severity": "error",
+      "line": 70,
+      "claim": "切片长度为 $2\\sqrt{t}$",
+      "reason": "此例定义域为[-2,2]；公式只适用于0≤t≤4。上一步却写t≥0，t>4时切片不能继续长过定义域。",
+      "suggestion": "补0≤t≤4范围，t≥4时长度固定为4；后文“随t连续增长”同样注明范围。"
+    }
+  ]
+}

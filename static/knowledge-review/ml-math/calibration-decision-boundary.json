@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/calibration-decision-boundary",
+  "file": "docs/45-ml-math/65-calibration-decision-boundary.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；阈值logit换算、可靠性/Brier与过度自信五档例数值正确。Platt参数拟合被说成线性回归，实际是Bernoulli逻辑回归最大似然。",
+  "checked_claims": [
+    "τ边界logit(τ)，τ.8给ln4、τ.9给ln9",
+    "Brier同时反映可靠性与区分度，不能单独当校准指标",
+    "五档右端实测105/130、预测σ3、差-0.1448818"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：Probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "supports": "可靠性图坐标、Brier分解和Platt最大似然逻辑模型"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐项对照官方Platt sigmoid校准模型。",
+      "result": "A/B以独立校准数据的Bernoulli最大似然拟合；不是第20课平方损失线性回归。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 211,
+      "claim": "拟合两参数是线性回归的老活（第 20 课）",
+      "reason": "线性logit预测子不代表用最小二乘线性回归拟合；Platt拟合要最小化二元交叉熵。",
+      "suggestion": "改为第30课逻辑回归，以模型分数为单特征并使用独立校准集。"
+    }
+  ]
+}

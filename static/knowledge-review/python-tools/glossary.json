@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python-tools/glossary",
+  "file": "docs/00-python-tools/50-glossary.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:34:27.017694+00:00",
+  "summary": "已读全文，复核算术、函数及 Taylor 术语的关键边界；Taylor 条目把光滑性当作级数逼近保证，不成立。其余涉及概率、声学与微积分的所有术语未逐项完成权威原文核对。",
+  "checked_claims": [
+    "组合不计选出元素的排列顺序",
+    "交换律、分配律与函数唯一输出的基本口径",
+    "光滑函数不必等于自身的 Taylor 级数"
+  ],
+  "sources": [
+    {
+      "title": "Stanford CCRMA：Points of Infinite Flatness",
+      "url": "https://ccrma.stanford.edu/~jos/examples/Points_Infinite_Flatness.html",
+      "supports": "e^(-1/x²)在0处补0后所有阶导数为0，所有Maclaurin截断均为零，不能逼近其非零值"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "对照已抓取的 Stanford 教材中无限平坦函数反例。",
+      "result": "f(0)=0，x≠0时f(x)=e^(-1/x²)；它光滑，0点的任意阶Taylor多项式均为0，但非零x处f(x)>0，次数增加不改善误差。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 133,
+      "claim": "用多项式在某一点附近模仿光滑函数，次数越高模仿得越像",
+      "reason": "光滑并不保证Taylor级数收敛到原函数；Stanford教材给出无限平坦反例，任意阶截断仍是零。",
+      "suggestion": "区分有限阶Taylor近似、余项估计与解析函数的Taylor展开；把次数越高越像改为在余项趋零等条件下成立。"
+    },
+    {
+      "severity": "warning",
+      "line": 100,
+      "claim": "表示变换把面积/体积放大了几倍",
+      "reason": "有向面积/体积的比例为行列式，普通面积/体积比例为其绝对值；当前一句话未交代负号。",
+      "suggestion": "补充绝对值为缩放倍数，符号表示定向变化。"
+    }
+  ]
+}

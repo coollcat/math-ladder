@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "automata/cfl-closure",
+  "file": "docs/31-automata/72-cfl-closure.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:51:45.901314+00:00",
+  "summary": "全文已读；并/连接/星/反转构造、交反例及由德摩根推出补不封闭正确；程序全部实跑。其“a^nb^nc^n,n≥0”成员函数却排除空串，边界不符。",
+  "checked_claims": [
+    "L1=anbncm、L2=ambncn均CFL，交anbncn非CFL",
+    "并/连接/星用新起点且旧变量需改名互异",
+    "CFL∩正则仍CFL，由PDA×DFA且只需一个栈"
+  ],
+  "sources": [
+    {
+      "title": "ODU CS390, Properties of Context-Free Languages",
+      "url": "https://cs.odu.edu/~zeil/cs390/latest/Public/cfreeLang/",
+      "supports": "CFL泵引理、去ε规则保留L去空串、CNF、CYK三次时间、封闭性"
+    },
+    {
+      "title": "ODU CS390, Pushdown Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+      "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行文法生成、交成员与故障并集",
+      "result": "样本两支生成有效串；abc/aabbcc/aaabbbccc True，其他False；故障并集未纳L2与提示一致"
+    },
+    {
+      "kind": "counterexample",
+      "description": "代入check_abc_triple(空串)",
+      "result": "na=nb=nc=0但na>0导致False；正式语言n≥0包含空串"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 131,
+      "claim": "return s == expected and na == nb == nc and na > 0",
+      "reason": "正式反例语言第54行n≥0，空串应在交集中；成员函数额外na>0改成n≥1。",
+      "suggestion": "删除na>0或把程序与理论统一改成非空子语言并说明区别。"
+    }
+  ]
+}

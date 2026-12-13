@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "real-analysis/mean-value-lhopital",
+  "file": "docs/19-real-analysis/35-mean-value-lhopital.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-12T02:45:45.659482+00:00",
+  "summary": "已重读当前全文并检查git diff：仅新增先修series/taylor-remainder，该课余项内容与本课边界选读关联；罗尔/拉格朗日和示例输出保持。柯西比值定理仍缺非零分母条件，常值g反例仍成立，错误引文已移至当前第56行。",
+  "checked_claims": [
+    "罗尔需闭区间连续、开区间可导、端值相等",
+    "拉格朗日f′(c)=[f(b)−f(a)]/(b−a)",
+    "柯西安全形式为[f(b)−f(a)]g′(c)=[g(b)−g(a)]f′(c)，比值需分母非零"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 1 §4.4 The Mean Value Theorem",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem",
+      "supports": "已抓取罗尔/中值定理的连续和可导前提、辅助函数证明"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1 §4.8 L’Hôpital’s Rule",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+      "supports": "已抓取0/0与∞/∞情形、邻域可导前提以及导数比极限条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "f(x)=x,g(x)=0在[0,1]",
+      "result": "两函数均连续可导，g(b)−g(a)=g′(c)=0，课文声称存在的比值等式两边都未定义"
+    },
+    {
+      "kind": "code",
+      "description": "运行差商表和三次中值点练习修复",
+      "result": "2.214/2.0201/2.002；修复9.0/1.73205"
+    },
+    {
+      "kind": "source",
+      "description": "恢复后重读当前全文、检查git diff并复核新前置课程内容",
+      "result": "仅新增series/taylor-remainder；该先修已在本轮全文审阅，本课第180行回顾泰勒余项确实使用它。先修早于当前课，正文未变；现有柯西定理前提缺失仍未修复。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 56,
+      "claim": "**柯西中值定理**：换用两个函数 $f,g$，以 $g$ 为横轴重新丈量这段路，则存在 $c$",
+      "reason": "一般柯西中值定理给交叉乘积式；课文的导数比/增量比需额外g′不为0等条件，否则g常值时等式无定义。",
+      "suggestion": "补f,g闭区间连续开区间可导、g′处处非零的充分条件；或先给无除法形式再说明可除时的比值版本。"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/pipeline-hazard",
+  "file": "docs/69-digital-systems/150-pipeline-hazard.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.366620+00:00",
+  "summary": "已全文读取；k+N−1、CPI和教学停顿账单算术正确；独立指令调度示例实际上依赖后续结果，且跳过生产者不会产生RAW死锁。",
+  "checked_claims": [
+    "无冒险定序流水填排k−1拍，N条共N+k−1拍。",
+    "经典EX输入转发设计中load数据MEM末出、紧随消费者EX初需，需一bubble；具体stall依微结构。",
+    "调度必须保RAW/WAR/WAW与控制/内存可观察行为；结构冒险需端口设计不能由五级自动消除。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.004 / Chris Terman, Pipelining the Beta",
+      "url": "https://computationstructures.org/lectures/pbeta/pbeta.html",
+      "supports": "已抓取完整正文：单周期内组合阶段、流水吞吐、RAW、转发及load-use、保持程序行为的调度、精确异常；Beta具体时延不同，不直接照抄其周期数。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑账单与练习",
+      "result": "19/14/12拍、CPI2.71/2/1.71；exercise7。此代码固定extra，未把它当完整调度正确性的证明。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查推荐挪入load-use空隙指令的来源",
+      "result": "add $5,$2,$3读取$2/$3，分别由第2/3条依赖load的add产生；挪到lw后会读取旧值，违反程序语义。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 197,
+      "claim": "**指令调度**（instruction scheduling）：编译器在生成机器码时，把相互独立的指令塞进两条相关指令中间，用有效工作填满本该是气泡的拍子。实验 1 里\"拖指令行\"就是在人肉干这件事——把 `add $5, $2, $3`（不读 `$1`、不写 `$4`）挪到 load-use 间隙里，那 1 拍就不再是白等。调度的约束只有一条：**不能改变程序的可观察行为**（每条指令看到的寄存器值必须与原顺序一致）。",
+      "reason": "被称无关的add5读$2/$3，两者由紧随load的两条add产生，不能移到lw与add2之间。",
+      "suggestion": "换成不依赖load及其后继生产者、且不受分支/存储依赖限制的真独立指令，给出前后寄存器等价。"
+    },
+    {
+      "severity": "error",
+      "line": 123,
+      "claim": "顺带一提：上面的程序是我们特意排过的。组件自带的默认程序里，最后一条 `add` 依赖被 `beq` 跳过的那条指令写入的寄存器——把 $k$ 拖回 4 让分支成立、又待在「无转发」模式时，流水线会当场卡死在原地（一条解不开的 RAW 死锁，一直卡到画布尽头）。想亲眼见识死锁长什么样，把 program 换回默认即可。",
+      "reason": "被分支跳过的写寄存器指令不应留在在途scoreboard中，目标读该寄存器应读跳转前旧值，不会硬件RAW死锁；卡住是模拟器缺陷。",
+      "suggestion": "明确标为组件实现缺陷待修，不当作合法流水死锁概念教学。"
+    },
+    {
+      "severity": "error",
+      "line": 73,
+      "claim": "| 结构冒险 | 两条指令同一拍要用同一段硬件 | 五级流水按\"每段每拍一条\"天然规避 |",
+      "reason": "IF与MEM即便分五级仍可能同时争用单端口统一内存。",
+      "suggestion": "补独立I/D存储或双端口等硬件条件后才说此模型无结构冒险。"
+    }
+  ]
+}

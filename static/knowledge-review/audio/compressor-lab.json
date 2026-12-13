@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/compressor-lab",
+  "file": "docs/73-audio-acoustics/130-compressor-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；静态压缩曲线、阈值/比率、例题、程序和练习均实算正确，但有限20:1被定义为输出永不越阈值，直接违反本课公式和测验。",
+  "checked_claims": [
+    "阈上y=T+(x-T)/R，阈下增益衰减0",
+    "T=-20,R=3,x=-8输出-16，GR8dB",
+    "有限比率仍有正斜率，理想硬限幅需无限比及瞬态控制"
+  ],
+  "sources": [
+    {
+      "title": "MDN: DynamicsCompressorNode",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode",
+      "supports": "压缩比是输入若干dB换输出1dB；attack和release控制增益变化，压缩不等于无限比硬限幅"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑静态表及修正练习",
+      "result": "阈上-14/-8/-2输出-18/-16/-14，GR4/8/12；练习-16.0"
+    },
+    {
+      "kind": "counterexample",
+      "description": "把R20,T=-20,x=0代入本课公式",
+      "result": "输出-19dBFS，比阈值高1dB；有限attack还允许瞬态越过"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 62,
+      "claim": "**限幅器（limiter）**：$R \\ge 20:1$ 的极端压缩——曲线在阈值处近乎掰成直角，输出**永不**越过天花板。",
+      "reason": "20:1仍有1/20斜率；x=0,T=-20得y=-19>T。有限attack也不能保证峰值绝不超顶，测验同样写错。",
+      "suggestion": "区分高比率压缩器与理想∞:1/带look-ahead的峰值限幅器，改测验条件。"
+    }
+  ]
+}

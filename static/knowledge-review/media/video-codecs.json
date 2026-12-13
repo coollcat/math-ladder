@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/video-codecs",
+  "file": "docs/75-image-video/145-video-codecs.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；J=D+λR例题、半像素核直流和、Gaussian示例及Python/练习核对。把HEVC/CABAC、H264六抽头与AV1混作统一标准，且将高斯公式直接设为所有图像编码器的理论下界，未给适用信源。AV1具体实现仍需进一步规范核验。",
+  "checked_claims": [
+    "模式A/B在λ10选A、λ2选B",
+    "6抽头核权重和32/32=1保DC",
+    "高斯RD公式不是同方差任意图像源普适下界",
+    "文中208行本身指出AV1多符号算术编码，与统一CABAC断言不一致"
+  ],
+  "sources": [
+    {
+      "title": "Bernd Girod, Stanford EE368b: Rate Distortion Theory",
+      "url": "https://web.stanford.edu/class/ee368b/Handouts/04-RateDistortionTheory.pdf",
+      "supports": "实际下载126303字节PDF并提取、读取讲义第9–11页；R(D)定义与J=D+λR；同方差非高斯信源R(D)在高斯曲线以下，不能把高斯式当所有图像编码器普适下界"
+    },
+    {
+      "title": "Bernd Girod, Stanford EE398A: Interframe Coding",
+      "url": "https://web.stanford.edu/class/ee398a/handouts/lectures/11-InterframeCoding.pdf",
+      "supports": "实际下载1077961字节PDF并提取、阅读第13页模式代价与运动补偿部分；每块最小化D+λR，总码率不只残差，差分只能检测变化区域"
+    },
+    {
+      "title": "Alliance for Open Media: AV1 specification and reference code index",
+      "url": "https://aomedia.org/specifications/av1/",
+      "supports": "已实际抓权威索引并跟进官方spec-release页面，确认编解码规范/参考实现入口；未把索引作为具体AV1工具细节的已核实依据"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑2个Python块及修正模式练习",
+      "result": "方差50:D1/2/5/10/25→2.82/2.32/1.66/1.16/.5；搜索表如文；修正练习A"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算模式与插值核",
+      "result": "λ10:J20/26；λ2:J13.6/10；核和1；严格[-r,r]1/4格r16应129²=16641，文中17424是扩展网格近似"
+    },
+    {
+      "kind": "source",
+      "description": "用Stanford理论核查可视化的普适下界断言",
+      "result": "同方差非高斯R(D)≤GaussianR(D)，该示意无法证明所有实际图像编码器位于其上"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 72,
+      "claim": "**与 H.264 的分工对照**：块划分从\"固定 16×16 + 可变的子划分\"进化到完全四叉树；帧内方向从 9 种涨到 35+；去块滤波后**新增** SAO（样点自适应偏移）做二次修正；熵编码从上下文自适应变长编码（CAVLC）统一到 CABAC，HEVC 起 CABAC 成为唯一选择。",
+      "reason": "“HEVC起CABAC唯一选择”若覆盖标题的AV1，与208行多符号算术编码直接冲突；H.264/HEVC/AV1需区分具体工具。",
+      "suggestion": "限定CABAC用于HEVC等，AV1逐项对照其正式规范；把H264六抽头插值标为特定示例。"
+    },
+    {
+      "severity": "error",
+      "line": 110,
+      "claim": "横轴是允许的失真 $D$，纵轴是所需码率 $R$，滑杆 $s$ 是信源方差。**蓝线是理论下界**（高斯信源的 $R(D)=\\tfrac12\\log_2(\\sigma^2/D)$），**橙线是\"多花 1 bit/像素\"的工程编码器**。做两件事：把 $s$ 从 10 拧到 100，两条曲线**整体上移**——画面越复杂（方差越大），同样的失真就要更多比特；盯住两条线的间距，它几乎不随 $s$ 变。**这就是代际增益的用武之地：新标准的一切努力，都是把橙线往下按、逼近蓝线。**",
+      "reason": "只有指定无记忆高斯源和MSE，蓝线才是它自身的R(D)；不能用仅有图像方差就当任意图像源共同理论下界。",
+      "suggestion": "把图标题与说明限定为高斯源教学例子，实际视频需相同源、失真和测试条件比较。"
+    }
+  ]
+}

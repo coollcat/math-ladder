@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "integrals/techniques",
+  "file": "docs/14-integrals/30-techniques.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T17:42:24.404345+00:00",
+  "summary": "已读全文；原函数族、幂积分（n≠−1）、换元微分与两种sin·cos原函数的常数差一致；Python与修复练习均实跑符合正文。",
+  "checked_claims": [
+    "∫xⁿdx=x^(n+1)/(n+1)+C（n≠−1且在函数有定义区间）",
+    "∫2x(x²+1)⁵dx=(x²+1)⁶/6+C",
+    "sin²x/2和−cos²x/2相差1/2"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 2 — 1.5 Substitution",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/1-5-substitution",
+      "supports": "换元定理1.7/1.8及链式法则逆用"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "对文中两个换元原函数求导回验",
+      "result": "[(x²+1)⁶/6]′=2x(x²+1)⁵；(sin²x/2)′=sinx cosx"
+    },
+    {
+      "kind": "code",
+      "description": "运行数值积分和补常数项原函数的练习",
+      "result": "数值及解析均10.5；修复G=x³+x后输出2.0"
+    }
+  ],
+  "issues": []
+}

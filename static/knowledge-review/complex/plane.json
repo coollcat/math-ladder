@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex/plane",
+  "file": "docs/12-complex/20-plane.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:07:12.634882+00:00",
+  "summary": "全文核对复平面、共轭、模、加法及三条共轭性质，代码与练习吻合；z乘共轭被称总为正实数，遗漏z0的非负边界。",
+  "checked_claims": [
+    "z=a+bi对应(a,b)，共轭a−bi，模√(a²+b²)",
+    "复数加法逐分量；|z|=|共轭z|",
+    "共轭保持和与积，z共轭z=|z|²≥0",
+    "3+4i模5、共轭3−4i，加1−2i得4+2i"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech ILA附录：Complex Numbers",
+      "url": "https://textbooks.math.gatech.edu/ila/complex-numbers.html",
+      "supports": "复数共轭、模及非负实数z共轭z"
+    },
+    {
+      "title": "Harvey Mudd College：Complex Numbers教程",
+      "url": "https://math.hmc.edu/calculus/hmc-mathematics-calculus-online-tutorials/precalculus/complex-numbers/",
+      "supports": "复数平面与算术"
+    },
+    {
+      "title": "Python官方cmath文档：复数与主值分支",
+      "url": "https://docs.python.org/3/library/cmath.html",
+      "supports": "abs复数求模及实虚部"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "12-checks.json取z0",
+      "result": "0*共轭0=0，不是正数；非零z时才严格正"
+    },
+    {
+      "kind": "code",
+      "description": "原始例题与修正练习",
+      "result": "5.0、5.0、(3−4j)、(4+2j)，修正模长5.0"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/12-complex-code.json",
+      "result": "L70: 5.0\n5.0\n(3-4j)\n(4+2j)；L115: 7.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 130,
+      "claim": "剩下一个正实数",
+      "reason": "本课未限定z非零；z0时结果0，应称非负实数。",
+      "suggestion": "改为非负实数，且z≠0时为正。"
+    }
+  ]
+}

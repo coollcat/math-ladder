@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/rc-step",
+  "file": "docs/68-electronics/70-rc-step.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.029942Z",
+  "summary": "全文已读；阶跃方程、1~5τ百分比、90%时间、后向欧拉输出、复位例题和测验已核；“任何单储能元件电路”的恒源线性通解缺少关键条件。",
+  "checked_claims": [
+    "恒定阶跃与线性RC下RC dv/dt+v=Vs，零初值充电Vs(1-e^-t/τ)。",
+    "τ=1s时90%需2.302585s，1τ电压3.1606V；后向欧拉dt=.05时完成62.3/85.8/94.6/99.2%。",
+    "三要素指数终值解要求换路后线性、时不变、激励恒定且存在有限稳定终值。",
+    "恒流源给孤立电容充电是单储能反例：v=v0+It/C，无有限x(∞)。"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics 2 §10.5 RC Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+      "supports": "RC指数充放电及时间常数的恒定源与串联电阻条件。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "C=1F接I=1A理想恒流源，只有一个储能元件。",
+      "result": "v(1s)=1V、v(10s)=10V，终值发散；无法套用文中的有限x(∞)三要素式。非线性单储能电路同样不必为一阶线性常系数。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第136行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=1τ (1.00 s): v = 3.116 V = 62.3%\n2τ (2.00 s): v = 4.290 V = 85.8%\n3τ (3.00 s): v = 4.732 V = 94.6%\n5τ (5.00 s): v = 4.962 V = 99.2%\n解析对照: 1τ = 3.161 V, 3τ = 4.751 V"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第185行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=2.303"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 219,
+      "claim": "任何只含一个储能元件（一个 C 或一个 L）的电路，都可以化归为",
+      "reason": "仅“一个储能元件”不能保证可化成所列常系数恒定右端方程；非线性元件、变动源、纯积分器或不稳定有源网络都构成反例。",
+      "suggestion": "限定为换路后线性时不变、独立激励恒定且有有限稳定终值的一阶电路。"
+    },
+    {
+      "severity": "warning",
+      "line": 33,
+      "claim": "按下按键，单片机会读到好几次\"按下\"。不是按键在抖（虽然它确实在抖），而是——即使你用完美的开关给它一个干净的阶跃，RC 电路也要花一段时间才能把电压送到位。",
+      "reason": "干净阶跃经理想RC为单调响应，单一固定阈值只被跨越一次；RC延迟本身不能解释多次按下。",
+      "suggestion": "将多触发归因于触点抖动/噪声，并说明RC或施密特触发器抑制效果。"
+    }
+  ]
+}

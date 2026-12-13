@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "radio/diversity-equalizer-ofdm",
+  "file": "docs/63-radio-wireless/90-diversity-equalizer-ofdm.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:33.702022+00:00",
+  "summary": "已全文读取；独立分集p^L、ZF噪声放大和OFDM/CP核心直觉成立；练习给出的20条不能满足正文远小于相干带宽的设计要求。",
+  "checked_claims": [
+    "独立L路同时深衰落概率p^L，不是所有分集合并的精确中断公式。",
+    "ZF y/H同时放大信号噪声，零点无法恢复。",
+    "OFDM需子载波窄于相干带宽且CP覆盖有效最大超额时延。"
+  ],
+  "sources": [
+    {
+      "title": "Tse & Viswanath, Fundamentals of Wireless Communication, Chapter 2",
+      "url": "https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter2.pdf",
+      "supports": "已下载原PDF并pdftotext，核对自由空间衰减、多径叠加、时延/多普勒扩展、Clarke相关函数及阴影模型。"
+    },
+    {
+      "title": "Tse & Viswanath, Fundamentals of Wireless Communication, Chapter 7, §7.1.1",
+      "url": "https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter7.pdf",
+      "supports": "已下载原PDF并pdftotext；SVD发端使用V、收端U共轭转置；容量同时取决于奇异值与功率分配，rank仅限制流数。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑Rayleigh采样与p^L代码",
+      "result": "单路22.1%，二路4.89%，四路0.24%，20000次单路22.3%。"
+    },
+    {
+      "kind": "calculation",
+      "description": "按正文Δf≪Bc核验80MHz分载波练习",
+      "result": "N20时Δf4MHz=Bc，不能据此保证平坦；256时312.5kHz约Bc/12.8。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 206,
+      "claim": "$80/4 = 20$ 条起。实际取 256：一是凑 2 的幂让 FFT 高效（第 61 章 FFT 课的正餐），二是留保护间隔与导频子载波，三是 CP 再扣一块——理论下限只是入场券，工程还要付 FFT 效率与开销的账。",
+      "reason": "只取N=20使Δf=Bc，违背正文Δf≪Bc；有限相关性阈值不保证整条子载波平坦，不能说“20条起”即可。",
+      "suggestion": "说明必须显著多于20，给定允许频响起伏/相关门限后才有最小N；256提供了带宽余量。"
+    }
+  ]
+}

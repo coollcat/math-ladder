@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/method-map",
+  "file": "docs/74-speech-audio/150-method-map.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；需求路由、时间与码率数量级、练习顺序核对并实跑。方法地图再次把端到端之后直接喂波形列为误区，与wav2vec2原论文相反；功耗和时延预算没有普适常数。",
+  "checked_claims": [
+    "分帧32ms/帧移10ms/120Hz周期8.333ms",
+    "CD1411.2kbps，16kHz16bit单声道256kbps",
+    "VAD可减少后级工作，但实际节电依活动占比与硬件常驻开销"
+  ],
+  "sources": [
+    {
+      "title": "Baevski et al.2020: wav2vec2.0 original paper §2",
+      "url": "https://arxiv.org/html/2006.11477v3",
+      "supports": "已抓取原论文正文：多层卷积直接接受raw audio/raw waveform，再送Transformer，微调CTC；构成所有ASR必用Mel的反例"
+    },
+    {
+      "title": "librosa: feature.mfcc (official documentation)",
+      "url": "https://librosa.org/doc/1.0.0/api/generated/librosa.feature.mfcc.html",
+      "supports": "对数功率Mel谱经DCT-II，阶数/归一化/滤波组参数可选；并非所有特征必取固定13维"
+    },
+    {
+      "title": "IETF RFC6716: Definition of the Opus Audio Codec",
+      "url": "https://www.rfc-editor.org/rfc/rfc6716.html",
+      "supports": "LP/SILK与MDCT/CELT编码、帧时长与帧打包、NLSF量化稳定化；实际编解码器并非都存反射系数，码率带宽策略依编码器"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑路由和数量级两段及修正练习",
+      "result": "路由vad/codec/asr/mfcc；数值32/10/8.3/800ms、1411.2/320/128/256kbps；修正顺序vad/vad/codec"
+    },
+    {
+      "kind": "source",
+      "description": "对照wav2vec2原论文前端",
+      "result": "raw waveform→学习卷积→Transformer已存在，否定共用固定Mel的普遍断言"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 205,
+      "claim": "你以为 MFCC 已经退役——三代 ASR 共享同一套前端（分帧、加窗、梅尔），端到端「端到」的是特征之后的部分。**对信号的理解没有过时，只是换了雇主。**",
+      "reason": "所有三代都必须固定分帧/加窗/Mel的说法被直接使用原始波形的wav2vec2.0等系统反驳；不能把有效路线写成误区。",
+      "suggestion": "列明手工固定特征与学习前端两条路线，产品参数预算仅作假设例子。"
+    }
+  ]
+}

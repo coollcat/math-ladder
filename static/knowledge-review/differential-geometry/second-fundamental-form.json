@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "lesson_id": "differential-geometry/second-fundamental-form",
+  "file": "docs/57-differential-geometry/42-second-fundamental-form.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:29:43.923388+00:00",
+  "summary": "全文已读；对照大学讲义核对I/II、法曲率、主曲率广义特征值、K/H和法向换号，球/柱/抛物面/鞍面例一致；全部Python及按提示修正exercise已实跑。未手测可视化，不代表交互验收。",
+  "checked_claims": [
+    "L=ruu·n,M=ruv·n,N=rvv·n",
+    "kn=II(X,X)/I(X,X)，Euler公式在正交单位主方向基下成立",
+    "K=(LN-M²)/(EG-F²)，H=(EN-2FM+GL)/(2(EG-F²))",
+    "反转n使II、主曲率与H换号，K不变"
+  ],
+  "sources": [
+    {
+      "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+      "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
+      "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行球鞍面程序及修正exercise（57-code.json）",
+      "result": "鞍面K=-4,H=0；球R=2得K=.25；修正exercise-1.0/3.0"
+    },
+    {
+      "kind": "calculation",
+      "description": "代入抛物面主曲率2与.5",
+      "result": "kn45=1.25，kn30=1.625，kn120=.875，两正交方向和2.5"
+    }
+  ],
+  "issues": []
+}

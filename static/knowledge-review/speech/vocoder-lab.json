@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/vocoder-lab",
+  "file": "docs/74-speech-audio/90-vocoder-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；参数分析合成式、73bit/帧与7300bit/s账本及练习已核对；把帧长变倍直接等同码率减半遗漏帧移联动条件，测验把帧长与码率关系当一般规律。",
+  "checked_claims": [
+    "每帧比特12*5+7+1+5=73",
+    "R=1000/shift_ms*bits；PCM16k16bit单声道256kbps",
+    "帧长与帧移可独立设置，R仅在参数更新频率改变时随之变化"
+  ],
+  "sources": [
+    {
+      "title": "IETF RFC6716: Definition of the Opus Audio Codec",
+      "url": "https://www.rfc-editor.org/rfc/rfc6716.html",
+      "supports": "LP/SILK与MDCT/CELT编码、帧时长与帧打包、NLSF量化稳定化；实际编解码器并非都存反射系数，码率带宽策略依编码器"
+    },
+    {
+      "title": "librosa: lpc (official documentation, Marple1980 reference)",
+      "url": "https://librosa.org/doc/1.0.0/api/generated/librosa.lpc.html",
+      "supports": "LPC估计线性滤波器分母；Burg/Yule-Walker方法与系数符号约定，病态输入须处理"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑码率账本与修正练习",
+      "result": "100 73 7300 35.1；把shift改20才3650 70.1"
+    },
+    {
+      "kind": "counterexample",
+      "description": "仅frame_ms20→40而shift_ms固定10",
+      "result": "R仍100*73=7300bit/s，不会减半"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 127,
+      "claim": "把帧长从 20 ms 拉到 40 ms，码率立刻减半。这个便宜的主要代价是什么？",
+      "reason": "码率公式只依赖帧移；固定10ms帧移时帧长20→40ms只增加重叠，码率不变。",
+      "suggestion": "测验明确“同时保持50%重叠，使帧移也翻倍”；lab若固定比率则写清。"
+    }
+  ]
+}

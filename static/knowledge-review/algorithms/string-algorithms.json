@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "algorithms/string-algorithms",
+  "file": "docs/30-algorithms/70-string-algorithms.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:34:11.600727+00:00",
+  "summary": "全文已读；前缀函数、KMP均摊、ababac手算轨迹、Trie示例和故障练习已核对并实跑。非空模式代码正确；空模式未处理且AC自动机完整复杂度的实现前提尚未从直接原论文核实，保留待核。",
+  "checked_claims": [
+    "pi(ababac)=[0,0,1,2,3,0]；abababac命中2",
+    "KMP匹配指针增减总量O(n+m)，可报告重叠命中",
+    "Trie词尾支持car与cart同时存在；前缀输出按实际遍历顺序"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Substring Search",
+      "url": "https://algs4.cs.princeton.edu/53substring/",
+      "supports": "KMP与独立字母表线性O(n+m)实现、真前后缀border定义"
+    },
+    {
+      "title": "Sedgewick & Wayne, Tries",
+      "url": "https://algs4.cs.princeton.edu/52trie/",
+      "supports": "Trie共享前缀、词尾与前缀枚举；范围和空间边界"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行KMP/Trie、故障前缀练习及边界",
+      "result": "主例与文字全同；aaaaa找aaa得[0,1,2]；kmp_search(a,空串)IndexError，课中未规定空模式约定"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 154,
+      "claim": "def kmp_search(text, pattern):",
+      "reason": "空模式边界未定义，实际函数访问pattern[0]会IndexError；是否将空模式排除为教学前提需要明确。",
+      "suggestion": "注明pattern必须非空，或按约定处理空串（如返回全部n+1边界位置）。"
+    }
+  ]
+}

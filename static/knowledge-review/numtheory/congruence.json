@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lesson_id": "numtheory/congruence",
+  "file": "docs/10-numbertheory/40-congruence-apps.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:33:12.826081+00:00",
+  "summary": "全文核对同余三种等价说法、加减乘、约分互质条件、星期、凯撒、哈希碰撞与中国剩余定理；7段原始代码运行吻合，修正星期输出0。CRT示意表按互质步长遍历剩余解释。",
+  "checked_claims": [
+    "a≡b(modm)⇔m|(a−b)⇔规范余数相等，m>0",
+    "同余兼容加减乘，约去系数需与模数互质",
+    "4≡16(mod12)但2与8不同余是约分反例",
+    "互质m,n时每对余数在0≤x<mn有唯一解"
+  ],
+  "sources": [
+    {
+      "title": "J. J. P. Veerman（Portland State）, Divisors and Congruences",
+      "url": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/An_Introduction_to_Number_Theory_%28Veerman%29/01%3A_A_Quick_Tour_of_Number_Theory/1.01%3A_Divisors_and_Congruences",
+      "supports": "整除、同余定义与规范剩余"
+    },
+    {
+      "title": "Barrus与Clark, Chinese Remainder Theorem",
+      "url": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Elementary_Number_Theory_(Barrus_and_Clark)/01%3A_Chapters/1.23%3A_Chinese_Remainder_Theorem",
+      "supports": "互质CRT及唯一性范围、孙子算经背景"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "原始代码及10-checks.json修正",
+      "result": "hi→kl，attack→dwwdfn；alice与erin同桶6；7/5条件唯一17，3/4条件唯一11；星期修正0"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/10-numbertheory-code.json",
+      "result": "L94: +1 天 → 编号 4\n+7 天 → 编号 3\n+30 天 → 编号 5\n+100 天 → 编号 5；L109: kl；L140: alice → 6 号抽屉\nbob → 3 号抽屉\ncarol → 1 号抽屉\ndave → 0 号抽屉\nerin → 6 号抽屉；L160: 17\n3\n2；L199: 49；L212: 0"
+    }
+  ],
+  "issues": []
+}

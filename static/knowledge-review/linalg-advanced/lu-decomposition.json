@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/lu-decomposition",
+  "file": "docs/21-linear-algebra-advanced/25-lu-decomposition.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "Doolittle例题、解Ax=b和复杂度主项正确；Crout对照例不为下三角，消元矩阵与L方向也需改。",
+  "checked_claims": [
+    "Doolittle L单位下三角、U上三角",
+    "PA=LU记录行置换",
+    "例题LU=A且b=[4,10,24]给x=[1,1,1]"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.06SC Factorization into A = LU",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/factorization-into-a-lu/",
+      "supports": "消元、置换矩阵与LU分解的关系"
+    },
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §1.2 Row Reduction",
+      "url": "https://textbooks.math.gatech.edu/ila/row-reduction.html",
+      "supports": "三种初等行变换保持方程组解集；RREF要求主元为1且其列其余项为0；唯一解与增广列条件"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "Doolittle L单位下三角、U上三角; PA=LU记录行置换; 例题LU=A且b=[4,10,24]给x=[1,1,1]"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L106: L =\n[[1. 0. 0.]\n [2. 1. 0.]\n [4. 3. 1.]]\nU =\n[[2. 1. 1.]\n [0. 1. 1.]\n [0. 0. 2.]]\nLU =\n[[2. 1. 1.]\n [4. 3. 3.]\n [8. 7. 9.]]\nA =\n[[2. 1. 1.]\n [4. 3. 3.]\n [8. 7. 9.]]\n误差: 0.00e+00；L140: 解 x = [1. 1. 1.]\n验证 Ax = [ 4. 10. 24.]"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立实算Crout对照例",
+      "result": "给定L非下三角，LU=[[4,2.0010000000000003],[2,3.0010000000000003]]；正确Crout L=[[4,0],[2,2]]、U=[[1,0.5],[0,1]]精确还原A。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 34,
+      "claim": "把它们乘起来，得到一个下三角矩阵 $L$。",
+      "reason": "无换行时消元矩阵乘积E满足EA=U，故A=E⁻¹U，L是该乘积的逆。",
+      "suggestion": "明确L记录逆消元，或正消元乘子存入单位下三角。"
+    },
+    {
+      "severity": "error",
+      "line": 273,
+      "claim": "Crout 约定（$U$ 对角全 $1$）则给出 $L = \\begin{pmatrix} 4 & -0.667 \\\\ 2 & 1.667 \\end{pmatrix}$、$U = \\begin{pmatrix} 1 & 0.667 \\\\ 0 & 1 \\end{pmatrix}$。",
+      "reason": "给出的L右上角非零，不是下三角；乘积约为[[4,2.001],[2,3.001]]，虽接近A仍不构成Crout分解。",
+      "suggestion": "对A=[[4,2],[2,3]]应写L=[[4,0],[2,2]]、U=[[1,0.5],[0,1]]。"
+    }
+  ]
+}

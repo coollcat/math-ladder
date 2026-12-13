@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "automata/method-map",
+  "file": "docs/31-automata/90-method-map.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:51:45.901602+00:00",
+  "summary": "全文已读；有限记忆/单栈选择、anbncn非CFL、有限长度语言正则及示例程序核对。表中扩展到可判定/可枚举的严格层级及任意顺序三字符等数非CFL尚需下一章直接资料补齐；17计数态也须另计拒绝陷阱。",
+  "checked_claims": [
+    "固定最大长度语言有限，故正则",
+    "单种括号任意嵌套可用无界单栈/计数器",
+    "{w:#a=#b=#c}若CFL，则交a*b*c*得anbncn，矛盾"
+  ],
+  "sources": [
+    {
+      "title": "ODU CS390, Finite State Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/fsa/",
+      "supports": "有限状态、五元组、全定义转移与终态识别"
+    },
+    {
+      "title": "ODU CS390, Pushdown Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+      "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+    },
+    {
+      "title": "ODU CS390, Properties of Context-Free Languages",
+      "url": "https://cs.odu.edu/~zeil/cs390/latest/Public/cfreeLang/",
+      "supports": "CFL泵引理、去ε规则保留L去空串、CNF、CYK三次时间、封闭性"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行方法标签",
+      "result": "even-a dfa、brackets pda、three-counts stronger model；故障unknown/dfa/dfa"
+    },
+    {
+      "kind": "calculation",
+      "description": "检查长度≤16的DFA状态预算",
+      "result": "长度0..16为17个计数态，另需长度>16的非接受吸收态以满足全δ；不是17态完整DFA"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 64,
+      "claim": "可以用 17 个计数状态加字符类别转移",
+      "reason": "还应补一个超长/非法输入拒绝吸收态；当前未明确这17个只计有效长度状态。",
+      "suggestion": "补写“17个长度态，再加一个拒绝态”，同时注明非空用户名需要拒绝长度0。"
+    }
+  ]
+}

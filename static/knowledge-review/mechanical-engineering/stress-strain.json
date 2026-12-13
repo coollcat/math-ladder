@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/stress-strain",
+  "file": "docs/71-mechanical-engineering/40-stress-strain.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.621949+00:00",
+  "summary": "全文已读；平均应力、应变、胡克定律及数值例题和M10计算核对；把EA叫杆件轴向刚度漏掉长度，与力/位移量纲不符。材料绝对强度及安全系数经验范围未查特定规范。",
+  "checked_claims": [
+    "σ=F/A，ε=ΔL/L，线弹性ΔL=FL/EA",
+    "主例66.67MPa、333.3微应变、0.5mm、150kN屈服载荷",
+    "杆件轴向弹簧刚度k=EA/L"
+  ],
+  "sources": [
+    {
+      "title": "MIT/Roylance: Introduction to Elastic Response",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/01%3A_Tensile_Response_of_Materials/1.01%3A_Introduction_to_Elastic_Response",
+      "supports": "σ=P/A，ε=δ/L，σ=Eε，杆件弹簧刚度AE/L，强度与刚度不同"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照Roylance刚度定义与单位",
+      "result": "k=P/δ=AE/L，单位N/m；EA单位N，是拉伸刚性/截面刚性，不能与杆件刚度混同。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值'F=40.0\\n'，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=σ = 66.67 MPa, ε = 333.3 µε, ΔL = 0.500 mm\n屈服载荷 Fy = σy × A = 150.0 kN（当前载荷的 3.8 倍）\nA =   600 mm² → σ =  66.67 MPa 安全\nA =   300 mm² → σ = 133.33 MPa 安全\nA =   150 mm² → σ = 266.67 MPa 屈服\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=0.0\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 70,
+      "claim": "最后这个形式特别实用：伸长量与载荷、长度成正比，与 $EA$ 成反比——$EA$ 叫**轴向刚度**，它把\"材料\"（$E$）和\"尺寸\"（$A$）打包成一个数。",
+      "reason": "EA的量纲是N而刚度F/δ为N/m，教材明确k=AE/L。",
+      "suggestion": "将EA命名拉伸刚性或截面轴向刚性，杆件轴向刚度写EA/L。"
+    }
+  ]
+}

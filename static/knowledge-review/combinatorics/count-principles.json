@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "combinatorics/count-principles",
+  "file": "docs/28-combinatorics/10-count-principles.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:51:53.418950+00:00",
+  "summary": "全文已读；核对加法、分阶段乘法、补集及密码/车牌计数。密码程序实跑一致；“乘法要求后续选项集合不变”错误；图形因本机缺matplotlib未实跑。",
+  "checked_claims": [
+    "互斥完备分类相加；每个前缀后续选择数恒定即可相乘",
+    "密码合法数26^6+26^7+26^8−78",
+    "车牌26²×9×10²=608400"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Contemporary Mathematics §7.1",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/7-1-the-multiplication-rule-for-counting",
+      "supports": "乘法原理的计数及按阶段乘法"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行原始密码Python与初始练习",
+      "result": "密码合法数217167790450，末行True；初始练习输出12/12，与故意留错一致"
+    },
+    {
+      "kind": "counterexample",
+      "description": "不放回两张牌计数及违规比例",
+      "result": "虽然第二张的具体集合依赖第一张，仍恰有52×51=2652；26/26^4×100=0.0056895767%（约0.0057%，正文正确）"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 184,
+      "claim": "乘法原理要求后一阶段的选项集合不因前一阶段的选择而变化。",
+      "reason": "必要条件说错；52×51本身正是后续集合依赖前一步、但可用乘法原理的反例。第60行亦把独立性写成必要条件。",
+      "suggestion": "改成对每一合法前缀，第i阶段都有相同数量s_i种延伸；集合内容可以变化。"
+    }
+  ]
+}

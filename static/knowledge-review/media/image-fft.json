@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/image-fft",
+  "file": "docs/75-image-video/60-image-fft.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；2DDFT定义、分离运算量、条纹方向和Python/练习已核对。例题行DFT漏掉非零DC，推导把固定x沿y的列错叫行，和本章坐标约定冲突。",
+  "checked_claims": [
+    "2DDFT可先行再列，复杂度FFT为O(N²logN)",
+    "8点[1,0,...]在u0/u4各4，2D在(0,0)/(4,0)各32",
+    "水平平均相邻列将Nyquist竖纹消掉"
+  ],
+  "sources": [
+    {
+      "title": "scikit-image: A crash course on NumPy for images",
+      "url": "https://scikit-image.org/docs/stable/user_guide/numpy_images.html",
+      "supports": "图像作为数组、灰度可为uint8的0..255、按row/col索引且左上为原点，彩色多一通道维；视频为时间轴图像序列"
+    },
+    {
+      "title": "SciPy: fft.dct",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.dct.html",
+      "supports": "DCT-II的cos(πk(2n+1)/(2N))定义及正交归一、可逆性；DCT-I才是直接实偶DFT，不能混淆半样本对称"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑2DDFT代码",
+      "result": "|F4,0|32，|F0,4|0；低通后|F4,0|0"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立求一行DC",
+      "result": "sum([1,0,1,0,1,0,1,0])=4，故其余u全0断言错；固定x沿y求和是列变换"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 73,
+      "claim": "2. **行变换**：每行都是 $[1,0,1,0,1,0,1,0]$，$G[y][4] = \\sum_x f[x](-1)^x = 4$，其余 $u$ 全为 0；",
+      "reason": "u=0同样有4的非零DC；后续75行自己又加入DC，与本步矛盾。",
+      "suggestion": "写u0和u4为4，其他u为0；Nyquist正负共用一个bin，避免说额外对称两点。"
+    },
+    {
+      "severity": "error",
+      "line": 206,
+      "claim": "$$F[u][v] = \\sum_{x=0}^{N-1} e^{-2\\pi i \\frac{ux}{N}} \\underbrace{\\sum_{y=0}^{N-1} f[x][y] \\, e^{-2\\pi i \\frac{vy}{N}}}_{\\text{对第 } x \\text{ 行做 DFT 的第 } v \\text{ 项}}$$",
+      "reason": "本课x=列、y=行，固定x沿y求和是对第x列变换，不是第x行；下一段继续反称。",
+      "suggestion": "统一f[y][x]代码与f(x,y)数学约定，改内层为列、外层为行，或交换求和以匹配先行文字。"
+    }
+  ]
+}

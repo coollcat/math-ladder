@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ai-math/search-guided-proving",
+  "file": "docs/56-ai-for-math/30-search-guided-proving.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:10:05.088898+00:00",
+  "summary": "全文已读；核对AlphaGeometry官方流程与25/30成绩、UCB项和24点，原始及修正练习已运行。无限搜索完备性表述缺前提。",
+  "checked_claims": [
+    "深100且分支1000的候选路径数量1000^100=10^300",
+    "UCB的N为父访问数、n为子访问数",
+    "8/(3-8/3)=24，浮点搜索得到同式"
+  ],
+  "sources": [
+    {
+      "title": "Google DeepMind：AlphaGeometry",
+      "url": "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
+      "supports": "25/30 基准、辅助构造与符号演绎交替流程"
+    },
+    {
+      "title": "MCTS research community：Basic Algorithm",
+      "url": "https://mcts.ai/about/index.html",
+      "supports": "选择、扩展、模拟、回传；UCT 为 MCTS+UCB，探索按子节点访问次数区分"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑24点程序和target=10修正版",
+      "result": "找到(8/(3-(8/3)))，5840节点；修正版输出10.0/True"
+    },
+    {
+      "kind": "calculation",
+      "description": "计算两条UCB",
+      "result": "0.6+sqrt(ln100/9)=1.31532；0+sqrt(ln100)=2.14597"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 43,
+      "claim": "**穷举**：每个岔口都试到底——保证找到但会累死",
+      "reason": "证明搜索树可无限；深度优先沿无限枝试到底不完备，且没有证明时当然不保证找到。",
+      "suggestion": "限定有限树且证明存在，或使用公平的广度优先/迭代加深搜索并说明仅半判定。"
+    },
+    {
+      "severity": "error",
+      "line": 29,
+      "claim": "仅一条路径的数量级就是 $10^{300}$",
+      "reason": "10^300是长度100的候选路径数，一条路径只有100步。",
+      "suggestion": "改成候选路径总数。"
+    }
+  ]
+}

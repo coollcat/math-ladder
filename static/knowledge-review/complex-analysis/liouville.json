@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex-analysis/liouville",
+  "file": "docs/24-complex-analysis/72-liouville.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:15:54.684668+00:00",
+  "summary": "全文审读，Liouville、代数基本定理反证、广义增长估计和测验核心已核实，练习实跑匹配；绘图环境缺 matplotlib，且图中a_n标记与导数阶乘系数混用仍待核对。",
+  "checked_claims": [
+    "有界整函数为常数，Cauchy导数估计n!M/R^n与系数估计M/R^n不同",
+    "非零点多项式的倒数是有界整函数，从而反证代数基本定理",
+    "仅实轴有界不足，sin(z)在虚轴增长；增长O(|z|^k)限制多项式次数"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.04 Complex Analysis §6.5.2–6.5.3",
+      "url": "https://math.mit.edu/~dunkel/Teach/18.04_2019S/notes/1804_Main.pdf",
+      "supports": "Cauchy导数估计、Liouville与代数基本定理"
+    },
+    {
+      "title": "Jiří Lebl：Results from one Complex Variable",
+      "url": "https://math.libretexts.org/Bookshelves/Analysis/Tasty_Bits_of_Several_Complex_Variables_(Lebl)/07%3A_Appendix/7.02%3A_B-_Results_from_one_Complex_Variable",
+      "supports": "系数c_k的上界为M/r^k"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "区分泰勒系数与导数的两个Cauchy估计",
+      "result": "正文35行系数公式正确；绘图112–117行额外乘n!，更像导数上界而标题/纵轴仍写a_n"
+    },
+    {
+      "kind": "code",
+      "description": "实跑随机采样、圆周倒数界及修复练习",
+      "result": "圆周R=2,4,8,16上界0.333333、0.066667、0.015873、0.003922；修复练习True、True、False匹配；绘图段因ModuleNotFoundError:matplotlib未运行"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立算n=2,M=10,R=5时两个上界",
+      "result": "系数估计0.4，导数估计0.8，确认图上混用了两个不同量"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 112,
+      "claim": "bound = M * math.factorial(n) / Rs**n",
+      "reason": "这里计算的是n阶导数的标准上界，图的纵轴和标题却写泰勒系数a_n；它虽是一个更松的系数上界，却不等于正文刚推导的M/R^n。绘图又未能在本机执行，待复核呈现。",
+      "suggestion": "若图讲系数，去掉factorial(n)；若图讲导数，把标题和纵轴改为|f^(n)(0)|并和正文区分。"
+    }
+  ]
+}

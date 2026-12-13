@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "trig/wave-anatomy",
+  "file": "docs/07-trigonometry/30-wave-anatomy.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:07:37.205312+00:00",
+  "summary": "全文核对正弦变换和例题，发现通式未限制参数符号且相位滑块整圈复位说法对B=1.25等不成立；绘图因缺matplotlib尚未实跑完成。",
+  "checked_claims": [
+    "非退化波振幅|A|、周期2π/|B|；B=0为常函数",
+    "A sin(B(x−φ))的平移量φ与角相位Bφ需要区分",
+    "例题A=.5 B=2 周期π、平移π/4；练习修正输出3"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Precalculus 第6章核心概念",
+      "url": "https://openstax.org/books/precalculus/pages/6-key-concepts",
+      "supports": "一般正弦函数振幅|A|、周期2π/|B|和相移C/B"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "07-checks.json：代B=−2及B=1.25反例",
+      "result": "原周期式得−π；B=1.25,x=0,φ从0到2π时函数值由0变−1"
+    },
+    {
+      "kind": "calculation",
+      "description": "修正周期练习",
+      "result": "round(2π/2)=3"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/07-trigonometry-code.json",
+      "result": "L140: 6；L92: Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n    import matplotlib.pyplot as plt  # 画图库\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'\n"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 32,
+      "claim": "y = A \\cdot \\sin\\big(B(x - \\varphi)\\big), \\qquad \\text{周期 } T = \\frac{2\\pi}{B}",
+      "reason": "全文未限定B>0，又在练习允许A<0；一般周期应为2π/|B|且A、B非零，振幅为|A|。",
+      "suggestion": "加A>0、B>0约定；或统一写振幅|A|、T=2π/|B|并列退化情况。"
+    },
+    {
+      "severity": "error",
+      "line": 114,
+      "claim": "把 phi 拧到 6.28 观察波形几乎转回原地——因为一整圈正好是 τ。",
+      "reason": "本课phi是横向平移量，复位要求B*phi为2π整数倍；允许的B=1.25时phi≈2π并不复位。",
+      "suggestion": "改为phi增加本波的周期2π/B时复位，或仅在整数B下演示。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/jpeg-quant",
+  "file": "docs/75-image-video/80-jpeg-quant.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；系数量化/重建、均匀误差q²/12条件、PSNR和Python/练习正确。质量因子缩放是IJG推荐规则而非JPEG标准，给出的基表右下角121也与AnnexK示例99不符。",
+  "checked_claims": [
+    "量化round(C/Q)、重建乘Q，量化有损",
+    "均匀格内误差模型MSE=q²/12，q16→34.8dB",
+    "IJG示例亮度表Q00=16、Q77=99；质量标度是库的推荐曲线"
+  ],
+  "sources": [
+    {
+      "title": "libjpeg-turbo original source: jcparam.c",
+      "url": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/main/src/jcparam.c",
+      "supports": "实际抓源码：质量缩放是optional default/recommended curve，不是JPEG规范强制；Annex K亮度示例表Q00=16,Q77=99；默认YCbCr色度2×2降采样"
+    },
+    {
+      "title": "SciPy: fft.dct",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.dct.html",
+      "supports": "DCT-II的cos(πk(2n+1)/(2N))定义及正交归一、可逆性；DCT-I才是直接实偶DFT，不能混淆半样本对称"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑PSNR步长表和修正练习",
+      "result": "q4/8/16/32/64→46.9/40.9/34.8/28.8/22.8dB；练习34.8"
+    },
+    {
+      "kind": "source",
+      "description": "逐项对照libjpeg-turbo jcparam",
+      "result": "注释optional default-setting/recommended curve；末行72,92,95,98,112,100,103,99"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 63,
+      "claim": "**质量因子**（JPEG 标准的缩放规则）：",
+      "reason": "库源码明确称推荐曲线和optional默认设置；JPEG码流带量化表，不强制0–100质量数与该缩放。",
+      "suggestion": "命名为IJG/libjpeg常见质量映射，区分编码器UI与码流规范。"
+    },
+    {
+      "severity": "error",
+      "line": 147,
+      "claim": "**练习 2**：量化矩阵左上角 $Q[0][0]$ 几乎总是 16（基表），而 $Q[7][7]$ 是 121。回答：(a) 直流系数为什么必须精确保留？(b) 一个 8×8 块经量化后只剩直流非零，它重建出来是什么样？(c) 整幅图都这样会看到什么？",
+      "reason": "AnnexK常见亮度示例表右下Q[7][7]=99，121在另一个位置；不存在所有表必须同值的要求。",
+      "suggestion": "改成该示例表的实际值，注明量化表可自定义。"
+    }
+  ]
+}

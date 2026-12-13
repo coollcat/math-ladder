@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/degree-handshake",
+  "file": "docs/29-graph-theory/20-degree-handshake.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:33.519751+00:00",
+  "summary": "全文已读；在本章简单无向图约定下度和、奇度点偶数与必要非充分检验正确；Python实跑，初始练习故意的odd_count=1会翻转结果。",
+  "checked_claims": [
+    "Σd(v)=2m，奇度顶点数为偶数",
+    "AB/BC/CD/DA/BD的度2,3,2,3；[3,3,3]不可实现"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+      "supports": "简单图、度、握手、路径/通路、连通与树定义"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行度数程序及初始练习",
+      "result": "度和10=2×5；初始good/bad逆序，odd_count应从0计"
+    }
+  ],
+  "issues": []
+}

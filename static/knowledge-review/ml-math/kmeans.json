@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/kmeans",
+  "file": "docs/45-ml-math/67-kmeans.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；SSE、Lloyd两步非增与给定6点分组/中心/SSE实跑一致。手算首轮E其实等距，文中误称更近，但归簇2仍可作为tie规则；kmeans++纯随机最坏O(K)界和小方差GMM极限仍待原论文核查。",
+  "checked_claims": [
+    "SSE目标固定分配时由均值极小，固定中心时由最近中心极小",
+    "最终两中心(1.25,1.25)、(6.125,4.125)，SSE24.625",
+    "并列时需一致tie规则，空簇需专门处置"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：K-means",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
+      "supports": "SSE目标、Lloyd更新及初始化/局部收敛"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "复算E(5,5.5)到初始中心(1,1)/(9,1)。",
+      "result": "两边平方距离均16+20.25=36.25，E并非严格更近第二中心；选择第二中心合法，故不把最终SSE误报为错。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第110行；单块限7秒），滑块按默认值。",
+      "result": "第 2 轮收敛\n簇 1: 中心=(6.12, 4.12), 成员=['(5, 5)', '(5.5, 5)', '(5, 5.5)', '(9, 1)']\n簇 2: 中心=(1.25, 1.25), 成员=['(1, 1)', '(1.5, 1.5)']\nSSE = 24.63"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 81,
+      "claim": "$D,E$ 离 $\\mu_2$ 更近",
+      "reason": "D更近，但E因x=5也等距；本例明确C tie规则但未说明E同样并列。更广泛初始化近似界本次尚未抓原论文验证。",
+      "suggestion": "把C,E统一注明等距归第二中心；补kmeans++定理来源/条件。"
+    }
+  ]
+}

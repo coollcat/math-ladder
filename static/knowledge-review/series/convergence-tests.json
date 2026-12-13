@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "series/convergence-tests",
+  "file": "docs/15-series-taylor/15-convergence-tests.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:56:21.754437+00:00",
+  "summary": "已读全文；p判别、伸缩上界、阶乘比值和练习数值正确；比较判别表的前提与发散行矛盾，比值定理未写正项限制又未取绝对值。",
+  "checked_claims": [
+    "p>1收敛、p≤1发散",
+    "比较法收敛需a≤b而发散需a≥b≥0",
+    "一般比值法使用|a_(n+1)/a_n|；L=1无结论"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 2 — 5.4 Comparison Tests",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests",
+      "supports": "定理5.11分别列出两种不等式方向"
+    },
+    {
+      "title": "OpenStax Calculus Volume 2 — 5.6 Ratio and Root Tests",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests",
+      "supports": "定理5.16明确取绝对值，极限小于1为绝对收敛"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑探针及练习补2ⁿ分母",
+      "result": "p=1.5前1000项2.549；修复练习0.6931"
+    },
+    {
+      "kind": "counterexample",
+      "description": "级数a_n=(−2)^n代入文中不带绝对值的比值式",
+      "result": "L=−2<1却通项不趋零并发散；必须补正项条件或绝对值"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 36,
+      "claim": "**比较判别法**：设 $0 \\le a_n \\le b_n$（对足够大的 n 成立即可）：",
+      "reason": "表格发散行改称a_n每项更大，与统一前提a_n≤b_n矛盾。",
+      "suggestion": "分别写收敛时0≤a_n≤b_n；发散时0≤b_n≤a_n。"
+    },
+    {
+      "severity": "error",
+      "line": 45,
+      "claim": "**比值判别法**：算相邻项之比的极限 $L = \\lim\\limits_{n\\to\\infty} \\dfrac{a_{n+1}}{a_n}$：",
+      "reason": "未声明只处理正项级数；对于有负项的级数，L<1并不能推出收敛。",
+      "suggestion": "明确设a_n>0，或使用一般形式L=lim|a_(n+1)/a_n|，结论改为绝对收敛。"
+    }
+  ]
+}

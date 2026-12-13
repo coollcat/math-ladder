@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "lesson_id": "stochastic-processes/brownian-motion",
+  "file": "docs/37-stochastic-processes/60-brownian-motion.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:02:45.961575+00:00",
+  "summary": "已读全文，核对布朗运动增量、公理、方差时间缩放、正态区间和练习；把±c√t作为路径包络及“越界被吸回”误导为确定界/均值回复。",
+  "checked_claims": [
+    "B0=0、独立N(0,t-s)增量及连续路径",
+    "Var B_t=t，SD√t，B4在±4概率约.9545",
+    "固定t的±√t仅68.27%概率带，非全路径包络",
+    "布朗运动无向0回复漂移"
+  ],
+  "sources": [
+    {
+      "title": "Aditya Mahajan (McGill) — Brownian motion",
+      "url": "https://adityam.github.io/probability-and-random-signals/brownian-motion.html",
+      "supports": "已抓取：布朗运动起点、独立正态增量、连续性、Var=t及Cov=min(s,t)、无普通导数。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "McGill给独立平稳增量且无漂移；P(|B_t|≤c√t)=P(|Z|≤c)<1。有限σ带不能保证整个路径夹住，也不存在越界后的吸引力。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L100 python: ModuleNotFoundError: No module named 'matplotlib'；L138 exercise: 0.25\n9\n16；L157 python: 0.5\n3.0\n4.0"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+      "result": "{\"exercise\": [0.5, 3.0, 4.0], \"P_fixed_time_within_1sd\": 0.6826894921370859, \"seed7_fraction_inside_sqrt_envelope\": [0.985, 0.7725, 0.9825, 0.8525, 0.6275]}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 83,
+      "claim": "真实花粉的轨迹就被夹在这样的 $\\pm c\\sqrt{t}$ 喇叭口里。",
+      "reason": "√t是边际标准差/典型尺度，固定c的带不约束整条路径；标准布朗运动会越界且不受回复力吸回。",
+      "suggestion": "写成“固定时刻的概率带/典型尺度”，给c=1约68%、c=2约95%，删除包络和吸回措辞。"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "lesson_id": "stochastic-processes/renewal-process",
+  "file": "docs/37-stochastic-processes/66-renewal-process.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:02:45.968077+00:00",
+  "summary": "已读全文，核对更新计数/方程、长期速率、二阶常数、年龄/报酬与实跑输出；误区三错误否定等价的报酬率写法，直觉也允许了负间隔正态。",
+  "checked_claims": [
+    "IID非负且正有限均值间隔，N(t)=max{n:S_n≤t}",
+    "m(t)/t→1/µ，非算术有限二阶矩时常数为σ²/(2µ²)-1/2",
+    "长时随机观察年龄E[T²]/(2E[T])",
+    "IID循环报酬可与本循环时长相关，率E[R]/E[T]"
+  ],
+  "sources": [
+    {
+      "title": "Robert Gallager (MIT) — Discrete Stochastic Processes, Chapter 4: Renewal Processes",
+      "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/931ffa0940899c27f34b71ad64fd2bb0_MIT6_262S11_chap04.pdf",
+      "supports": "已下载并读取§4.4/4.6：更新报酬率E[cycle reward]/E[cycle length]、年龄/余寿命及更新函数常数修正。"
+    },
+    {
+      "title": "Aditya Mahajan (McGill) — Poisson processes",
+      "url": "https://adityam.github.io/probability-and-random-signals/poisson-processes.html",
+      "supports": "已抓取：Poisson(λt)、独立平稳增量、IID指数间隔、Bernoulli稀事件极限及更新/检查悖论。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "Gallager§4.4允许循环内reward是T的函数，长期率仍是每循环平均报酬×每时间循环数；两种写法完全代数等价。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L135 python: 1.979\n2.1628\n1.0914；L182 exercise: 2.5\n1.25；L200 py: 0.4\n1.7"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+      "result": "{\"example_rate\": 0.5, \"second_order_offset\": -0.4583333333333333, \"age\": 1.0833333333333333, \"exercise\": [0.4, 1.7], \"reward_identity\": \"E[R]*(1/E[T]) = E[R]/E[T], whether R,T independent or correlated\", \"counterexample_R_equals_T\": [1, 4], \"E_R_times_rate\": 1.0}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 174,
+      "claim": "不能拆成\"平均报酬 × 平均速率\"",
+      "reason": "若更新速率指上一节1/E[T]，则E[R]×1/E[T]恰等于所称正确E[R]/E[T]，与R,T相关与否无关。不能将它和E[R/T]或E[1/T]混为一谈。",
+      "suggestion": "改成“长期率=每循环平均报酬×长期更新速率=E[R]/E[T]；通常不等于E[R/T]，也不是E[R]E[1/T]”。"
+    },
+    {
+      "severity": "error",
+      "line": 44,
+      "claim": "均匀、正态、Gamma、三点分布都行",
+      "reason": "普通非退化正态有负值，不能当非负更新间隔，违背正式定义。",
+      "suggestion": "改为“非负分布，如正区间均匀、Gamma、正值离散分布”；正态需截断。"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/determinant-geometry",
+  "file": "docs/21-linear-algebra-advanced/30-determinant-geometry.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "核对ad−bc、面积绝对值、定向、可逆性与例题/修正练习；二维解释与权威教材一致。",
+  "checked_claims": [
+    "|det A|为面积倍率",
+    "det=0等价于列相关及不可逆",
+    "det([2,1;1,2])=3"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §4.3 Determinants and Volumes",
+      "url": "https://textbooks.math.gatech.edu/ila/determinants-volumes.html",
+      "supports": "行列式绝对值为面积/体积缩放因子；二维ad-bc；符号表定向"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "|det A|为面积倍率; det=0等价于列相关及不可逆; det([2,1;1,2])=3"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L99: 4\n0；L134: det=3\ninvertible"
+    }
+  ],
+  "issues": []
+}

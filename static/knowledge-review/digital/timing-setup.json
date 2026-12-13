@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "digital/timing-setup",
+  "file": "docs/69-digital-systems/100-timing-setup.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:19:00.362154+00:00",
+  "summary": "已全文读取；建立/保持的含T与不含T区别、正skew权衡正确；例题MHz/ns换算错十倍，且hold误用最大传播延迟代替最小污染延迟。",
+  "checked_claims": [
+    "setup需tcq,max+tpd,max+tsu≤T（零skew）；hold需tcq,min+tcd,min≥th。",
+    "正capture skew放宽setup、收紧hold。",
+    "1ns+3ns+2ns给Tmin6ns/fmax166.667MHz。"
+  ],
+  "sources": [
+    {
+      "title": "MIT 6.004, Sequential Logic",
+      "url": "https://computationstructures.org/videos/sequential/lecture.pdf",
+      "supports": "已下载并提取全文，实际读slide16–18：透明锁存器、主从边沿触发器、tPD最大/tCD最小、setup与hold分别用max/min。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑fmax和保持代码/练习",
+      "result": "166.7MHz；按其单延迟模型hold2.5/0/−.4ns；exercise200.0。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "最大/最小延迟反例",
+      "result": "tcqmax1/tpdmax3/tsu2/T10时setup裕4；tcqmin.1/tcdmin.1/th1时hold裕−.8。用最大4ns会错误报告hold裕3。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 73,
+      "claim": "**例**：路径参数 $t_{CQ}=1$ ns、$t_{PD}=3$ ns、$t_{SU}=2$ ns、$t_{H}=1$ ns。求 $f_{max}$ 与 10 MHz（$T=10$ ns）下的两个裕量。",
+      "reason": "10MHz周期为100ns，不是10ns；后续4ns建立裕量按100MHz算。",
+      "suggestion": "把10MHz改100MHz或用100ns重算建立裕量94ns。"
+    },
+    {
+      "severity": "error",
+      "line": 45,
+      "claim": "$$\\text{建立：} \\quad t_{CQ} + t_{PD} + t_{SU} \\le T \\qquad\\qquad \\text{保持：} \\quad t_{CQ} + t_{PD} \\ge t_{H}$$",
+      "reason": "setup检查最慢到达、hold检查最早到达，不能共用仅定义为传播耗时的同一组tCQ/tPD；使用最大传播延迟检hold可漏违例。",
+      "suggestion": "分别标tcq,max/tpd,max与tcq,min/tcd,min，所有裕量与例题指定对应corner。"
+    }
+  ]
+}

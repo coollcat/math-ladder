@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ml-math/loss",
+  "file": "docs/45-ml-math/10-loss-function.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-12T02:44:41.769388+00:00",
+  "summary": "已读全文；MSE/MAE、最优常数均值/中位数及练习目标实算一致。例题却称266.7比260更低，数值比较文字方向错误。",
+  "checked_claims": [
+    "MSE均值最优，MAE中位数最优且偶数样本可有区间",
+    "200/260/340的均值800/3，原260预测MSE10000/3、MAE140/3",
+    "误差[20,-10,20]的MAE50/3、MSE300"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn官方用户指南：Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics",
+      "supports": "均值/中位数对应损失，P/R/F1公式与零分母边界"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "核对例题均值与常数风险。",
+      "result": "800/3≈266.6667>260；改为均值后MSE降为3288.8889，降低的是风险而非报价。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第93行；单块限7秒），滑块按默认值。",
+      "result": "平方损失最优报价: 266.7 谷底: 3288.9\n均值对照: 266.6666666666667\n绝对损失在 260 处: 46.666666666666664 在 267 处: 49.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 67,
+      "claim": "比 260 更低一点点",
+      "reason": "266.7大于260，原句比较方向错误；若想说MSE更低须写清比较对象。",
+      "suggestion": "改为“报价比260略高，但平方风险略低”。"
+    }
+  ]
+}

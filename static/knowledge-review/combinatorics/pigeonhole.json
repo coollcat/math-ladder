@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "combinatorics/pigeonhole",
+  "file": "docs/28-combinatorics/40-pigeonhole.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T17:51:53.421227+00:00",
+  "summary": "全文已读；核对ceil(N/k)反证、余数笼、袜子最坏情形与无限版；1024余数组合实跑无反例。R(3,3)练习答案的证明关系推反。",
+  "checked_claims": [
+    "N个对象入k>0个盒至少一盒ceil(N/k)",
+    "5个整数按模4分类必有同余对",
+    "2色袜取3只保同色、10白袜情况下取12只保两黑"
+  ],
+  "sources": [
+    {
+      "title": "Oscar Levin, Discrete Mathematics 4e §2.5 Coloring",
+      "url": "https://discrete.openmathbooks.org/dmoi4/sec_coloring.html",
+      "supports": "二色完全图中的单色三角形与Ramsey问题"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行4^5余数组合穷举",
+      "result": "violations=0；初始袜子练习2/10是故意错误"
+    },
+    {
+      "kind": "counterexample",
+      "description": "把甲与A/B/C均相识、A与B不相识代回答案",
+      "result": "甲认识A也认识B，因此甲AB并非三人互不相识；答案的“否则”分支不成立"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 132,
+      "claim": "否则某两人互不相识，连同甲构成三人互不相识组。",
+      "reason": "已假设A/B/C都认识甲，故甲不可能与这两人组成互不相识三人组。",
+      "suggestion": "若A/B/C中存在认识的一对，就与甲组成互识三角形；若没有任何认识的一对，则A/B/C互不相识；另一种笼对称。"
+    }
+  ]
+}

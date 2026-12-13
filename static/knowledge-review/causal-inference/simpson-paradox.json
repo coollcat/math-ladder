@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "causal-inference/simpson-paradox",
+  "file": "docs/42-causal-inference/10-simpson-paradox.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:09:25.700777+00:00",
+  "summary": "已读全文并复算六格成功率、加权平均与练习目标；肾结石表与已抓取学术文献一致。历史段的尤尔年份与伯克利个案解释尚未回到原论文核实，故不标完整核实。",
+  "checked_claims": [
+    "两组成功率的权重分别是组内条件分布，权重不同可使合并方向逆转",
+    "肾结石六格为93.1%、86.7%、73.0%、68.8%、78.0%、82.6%",
+    "迷你表目标90、50、85、40、58、81；应按处理前混杂结构而非一概按第三变量分层"
+  ],
+  "sources": [
+    {
+      "title": "Bonovas & Piovani (2023), Simpson’s Paradox in Clinical Research, Table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960320/",
+      "supports": "成功数、总数、2cm分层与混杂机制"
+    },
+    {
+      "title": "Pearl (2010), An Introduction to Causal Inference",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836213/",
+      "supports": "因果结构决定协变量调整是否有效"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "直接复算两组轻重症及合并率，并核对表格加法。",
+      "result": "29/50=0.58；89/110=0.8090909；所有六个整数练习目标一致。"
+    },
+    {
+      "kind": "code",
+      "description": "受限运行原文 Python 示例第1块（原文第110行；单块限7秒），滑块按默认值。",
+      "result": "小石头  微创 86.7% vs 开刀 93.1%\n大石头  微创 68.8% vs 开刀 73.0%\n合计    微创 82.6% vs 开刀 78.0%\n82.6"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 216,
+      "claim": "尤尔（Yule, 1900）与辛普森（Simpson, 1951）先后从代数上刻画了这种现象",
+      "reason": "已抓取2023文献引用的是Yule 1903；尚未抓取Yule原论文和伯克利1975论文，历史段不能据此判定全部正确。",
+      "suggestion": "核对Yule具体作品及年份、伯克利研究结论的范围，区分总体歧视与院系内录取差异。"
+    }
+  ]
+}

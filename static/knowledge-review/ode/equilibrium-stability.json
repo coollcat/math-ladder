@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ode/equilibrium-stability",
+  "file": "docs/22-ode-dynamics/30-equilibrium-stability.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
+  "summary": "自治平衡、导数符号稳定性、logistic相线与y²半稳定反例已对照教材；主例和修正练习[0,2]/unstable/stable一致。",
+  "checked_claims": [
+    "f(y*)=0",
+    "f′(y*)<0在光滑邻域给吸引，>0排斥",
+    "f′=0需另看符号，y²零点半稳"
+  ],
+  "sources": [
+    {
+      "title": "Jiří Lebl, Notes on Diffy Qs §1.6 Autonomous equations",
+      "url": "https://jirka.org/diffyqs/html/auteq_section.html",
+      "supports": "自治平衡、相线符号、logistic正初值吸引和半稳定"
+    },
+    {
+      "title": "Jiří Lebl, Notes on Diffy Qs §8.2 Stability and classification",
+      "url": "https://jirka.org/diffyqs/html/nlinstability_section.html",
+      "supports": "线性化节点/鞍点/螺旋、稳定与渐近稳定、纯虚根对非线性系统不能定性"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
+      "result": "f(y*)=0；f′(y*)<0在光滑邻域给吸引，>0排斥；f′=0需另看符号，y²零点半稳"
+    },
+    {
+      "kind": "code",
+      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
+      "result": "L98 example: [0, 2]\nunstable\nstable；L117 corrected_exercise: [0, 2]\nunstable\nstable；L139 example: [0, 2]\nunstable\nstable"
+    }
+  ],
+  "issues": []
+}

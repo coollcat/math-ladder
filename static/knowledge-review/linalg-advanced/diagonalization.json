@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/diagonalization",
+  "file": "docs/21-linear-algebra-advanced/100-diagonalization.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "相似、可对角化充要条件、特征列顺序与矩阵幂公式经教材核对；给定P,D及P⁻¹计算一致。",
+  "checked_claims": [
+    "D=P⁻¹AP",
+    "n个独立特征向量为充要条件",
+    "P列顺序与D特征值对应、A^k=PD^kP⁻¹"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §5.4 Diagonalization",
+      "url": "https://textbooks.math.gatech.edu/ila/diagonalization.html",
+      "supports": "可对角化等价于n个独立特征向量；A^k=PD^kP⁻¹；代数/几何重数"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "D=P⁻¹AP; n个独立特征向量为充要条件; P列顺序与D特征值对应、A^k=PD^kP⁻¹"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L97: [5, 5]\n[5, 5]\ndiagonalizable"
+    }
+  ],
+  "issues": []
+}

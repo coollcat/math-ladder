@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/rlc-ring",
+  "file": "docs/68-electronics/80-rlc-ring.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.031072Z",
+  "summary": "全文已读；串联RLC方程、ωn/ζ/Rc、35.1%过冲、解析解与练习输出均核对；5%过冲选43Ω会超标，临界响应与欠阻尼首次达终值的快慢也混淆。",
+  "checked_claims": [
+    "ωn=1/√LC，ζ=(R/2)√(C/L)，Rc=2√(L/C)，Q=1/(2ζ)。",
+    "L=1mH,C=1µF,R=20Ω得fn=5032.92Hz，ζ=.31623，过冲35.09198%，峰值6.7546V。",
+    "零初值二阶阶跃过冲公式适用于0≤ζ<1；通用初始条件不保证单调/无过冲。",
+    "5%上限需ζ≥约.6901、R≥约43.65Ω；43Ω不满足。"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics 2 §14.6 RLC Series Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits",
+      "supports": "RLC二阶方程、欠阻尼根与衰减频率。"
+    },
+    {
+      "title": "Analog Devices MT-224: The Butterworth Response",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-224.pdf",
+      "supports": "二阶Butterworth Q=.7071，及其与高阶各节Q的区别。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "对建议标准电阻43Ω和47Ω分别代入本课过冲公式。",
+      "result": "43Ω：ζ=.6798897，OS=5.432798%；47Ω：ζ=.7431353，OS=3.053164%。"
+    },
+    {
+      "kind": "counterexample",
+      "description": "固定ωn比较零初值阶跃首次达到终值。",
+      "result": "欠阻尼在有限t首次穿过终值；临界响应1-(1+ωnt)e^-ωnt在任何有限t都小于1，只能按容差比较建立时间。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第136行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=R_c = 63.2 Ω    f_n = 5033 Hz\nR(Ω)    ζ        峰值(V)   过冲%\n   5   0.079     8.897    77.9%\n  20   0.316     6.755    35.1%\n  40   0.632     5.385     7.7%\n  63   0.996     5.000     0.0%\n 100   1.581     5.000     0.0%\n 200   3.162     5.000     0.0%\n 400   6.325     5.000     0.0%"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第185行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=63.2"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 204,
+      "claim": "3. 电阻：$R = \\zeta \\cdot R_c = 0.69 \\times 63.2 = 43.6$ Ω（取标准值 43 Ω 或 47 Ω）；",
+      "reason": "题设要求过冲≤5%，将R向下取43Ω得到5.43%，超过指标。",
+      "suggestion": "推荐47Ω或不低于43.65Ω，另计元件容差。"
+    },
+    {
+      "severity": "error",
+      "line": 129,
+      "claim": "- **R = 63 Ω**（$R_c$ 附近）：最快到位，一次不过冲——注意它比 R = 20 Ω 时**更早**到达终值，尽管\"更黏\"；",
+      "reason": "临界阻尼并不比R=20Ω欠阻尼更早“到达终值”；后者有限时间穿过终值，临界响应只渐近趋近。",
+      "suggestion": "改用明确的±1%或±2%建立时间比较，并区分首次穿越与最终进入容差。"
+    },
+    {
+      "severity": "warning",
+      "line": 156,
+      "claim": "七行输出把三种世界排成一列：$\\zeta < 0.7$ 时过冲已经超过 4.6%，$\\zeta = 1$ 时过冲归零。**工程上常取 $\\zeta \\approx 0.7$（$Q \\approx 0.707$）**：过冲只有 4.3%，调节时间又接近最优——这就是第 140 课 Butterworth 滤波器的同一个数字。",
+      "reason": "ζ=.7过冲4.60%，4.32%对应ζ=1/√2≈.7071；Q=1/(2ζ)在.7时为.7143而非.707。",
+      "suggestion": "将.7明确为近似，精确数值用ζ=Q=1/√2。"
+    }
+  ]
+}

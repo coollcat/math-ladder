@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/spanning-mst",
+  "file": "docs/29-graph-theory/50-spanning-mst.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:15:33.524533+00:00",
+  "summary": "全文已读；Kruskal与割性质、总价7和故障顺序总价8实跑。演示声称换起点两算法就分道扬镳，遗漏唯一MST条件。",
+  "checked_claims": [
+    "MST保所有顶点使边权和最小",
+    "按1,2,3,4,5边权处理得AB/BC/CD和7",
+    "同权可能多MST，不同边权保证唯一"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Algorithms 4e §4.3 Minimum Spanning Trees",
+      "url": "https://algs4.cs.princeton.edu/43mst/",
+      "supports": "生成树、MST割性质、Kruskal/Prim、唯一性"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行Kruskal主例及未排序练习",
+      "result": "主例选1/2/4总7；未排序故障选3/1/4总8"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查所有边权不同的默认图",
+      "result": "MST唯一，换Prim起点依然选AB/BC/CD，无法因换起点而不同"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 60,
+      "claim": "换一组权重或换个起点，两种贪心选的边就会分道扬镳",
+      "reason": "当前边权全不同，MST唯一；换起点并不改变边集；换成仍互异的权重也不会使同一图的两算法结果不同。",
+      "suggestion": "改成存在多个MST时，换起点或同权处理顺序可能选不同边；最优值相同。"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "audio/db-meter",
+  "file": "docs/73-audio-acoustics/30-db-meter.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
+  "summary": "全文已读；dB换算、例题和RMS程序实跑一致，但正式定义把声压级所需RMS声压写成峰值Δp，会产生3.01dB系统差；听觉本质为对数的表述也与大学资料不符。",
+  "checked_claims": [
+    "Lp=20log10(p_rms/20µPa)",
+    "声强平方关系适用于指定传播阻抗的行波",
+    "峰值0.5正弦的RMS=0.3536，20log10(RMS)=-9.03dB（参考口径须注明）"
+  ],
+  "sources": [
+    {
+      "title": "UNSW Physclips: dB—What is a decibel?",
+      "url": "https://www.animations.physics.unsw.edu.au/jw/dB.htm",
+      "supports": "20log声压比、10log功率比、空气20µPa基准、RMS声压；phon的1kHz锚点和40phon以上10phon约响度倍增；听觉并非本质上对数"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑RMS示例及修正练习",
+      "result": "RMS0.3536、-9.03dB；练习-6.0"
+    },
+    {
+      "kind": "calculation",
+      "description": "比较同一正弦峰值与有效值口径",
+      "result": "20log10(sqrt(2))=3.0102999566dB"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 66,
+      "claim": "| $p$ | 声压 | Pa | 压强偏离大气压的幅度（第 10 课的 $\\Delta p$） |",
+      "reason": "第10课Δp明确定义为峰值，标准SPL使用有效声压p_rms；直接代峰值比正确读数高3.01dB。",
+      "suggestion": "定义p为声压均方根；正弦时p_rms=Δp/sqrt(2)，例题声压亦注明RMS。"
+    },
+    {
+      "severity": "error",
+      "line": 48,
+      "claim": "**分贝不是数学家强加的记法，而是耳朵本来就活在对数世界里**。",
+      "reason": "UNSW明确说明听觉不是本质上的对数响应，响度通常以幂律近似；dB是便于处理大比值的物理刻度。",
+      "suggestion": "改成对数刻度方便表示巨大动态范围，并另列特定条件下的响度幂律近似。"
+    }
+  ]
+}

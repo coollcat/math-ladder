@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "tdg/fundamental-group",
+  "file": "docs/58-topology-data-geometry/50-fundamental-group.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:41:15.446737+00:00",
+  "summary": "全文已读；基点固定同伦、回路连接、换基点共轭与平面/穿孔平面/环面群均查教材核对。示例与全部绕数解答实跑一致，且数值只对所列足够稠密非过原点多边形使用。",
+  "checked_claims": [
+    "π1由固定基点回路同伦类构成",
+    "π1(R²)=0，π1(R²\\{0})=Z，π1(T²)=Z²",
+    "基点改变给同构但选择路径可差内共轭"
+  ],
+  "sources": [
+    {
+      "title": "Allen Hatcher（Cornell）：Algebraic Topology §§1.1,1.3,2.1,2A",
+      "url": "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+      "supports": "原PDF已下载并阅读对应段：基本群、覆盖前提、同调边界与Euler、曲面同调和交换化"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行角差规范与完整绕数解答",
+      "result": "示例1；顺时针/零/逆时针两圈标签全与@check一致"
+    },
+    {
+      "kind": "source",
+      "description": "对照Hatcher基本群构造及换基点",
+      "result": "定义、群例与共轭限制一致"
+    }
+  ],
+  "issues": []
+}

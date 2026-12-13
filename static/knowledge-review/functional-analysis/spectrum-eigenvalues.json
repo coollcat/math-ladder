@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "functional-analysis/spectrum-eigenvalues",
+  "file": "docs/26-functional-analysis/70-spectrum-eigenvalues.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:33:13.742237+00:00",
+  "summary": "已全文读完并核对矩阵谱、预解/谱区别、连续谱边界和幂迭代本例；抽象空间X的标量域/完备性未声明，无穷维谱非空的证明说明也不足，暂不对该一般范围标绿。",
+  "checked_claims": [
+    "矩阵A−λI不可逆当且仅当λ是特征值；例矩阵特征值1和3。",
+    "复Hilbert/复Banach环境中预解要求双侧有界逆，谱不等同点谱。",
+    "给定起点(1,0)的本例幂迭代方向趋向(1,1)，增益趋向3。"
+  ],
+  "sources": [
+    {
+      "title": "Richard Melrose, Functional Analysis, MIT 18.102 (Spring 2020)",
+      "url": "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf",
+      "supports": "第3章§17在复Hilbert空间上定义预解/谱，证明谱非空时明确调用Liouville定理；式(3.135)区别点谱。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "实际核对MIT第3章§17的空间条件与谱非空说明。",
+      "result": "教材的论证在复Hilbert空间并使用Liouville；课程X未声明标量域，且仅以预解开性/局部可逆结构说明非空，不能据此完成所宣称一般范围的验证。"
+    },
+    {
+      "kind": "code",
+      "description": "在 CPython 3 下逐块限时8秒实跑数学示例及练习更正；滑块p按1/2/4注入，绘图例仅执行数值部分；浏览器交互未实测。",
+      "result": "原示例1输出 '1 [1.0, 0.5] 2.0\\n2 [1.0, 0.8] 2.5\\n3 [1.0, 0.9285714285714287] 2.8'；更正练习输出 'lambda=3.0'，逐行匹配 @check；原示例3输出 'lambda=3.0'"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 34,
+      "claim": "有界算子 $T:X\\to X$ 的**预解集**是使 $T-\\lambda I$ 有有界逆的复数集合；其补集叫**谱** $\\sigma(T)$。若存在非零向量满足：",
+      "reason": "前课大量使用实空间，此处λ取任意复数，需说明X是复空间或已复化。通常谱理论还固定非零复Banach空间；现有条件不足以确认后文一般谱性质的适用范围。",
+      "suggestion": "明确设X为非零复Banach空间，或明确本课只讨论复Hilbert空间。"
+    },
+    {
+      "severity": "warning",
+      "line": 140,
+      "claim": "复系数多项式 $\\det(A-\\lambda I)$ 至少有一个复根，所以有限维复矩阵必有特征值。无穷维没有行列式可用，谱的存在性要靠预解集的开性和 Banach 代数中可逆元邻域的结构来证明。",
+      "reason": "预解集开放及可逆元邻域的局部结构本身不能推出补集非空；标准证明还需复解析/Liouville或等价工具。",
+      "suggestion": "补充使用复解析和Liouville的证明线索，并注明完整证明超出本课范围。"
+    }
+  ]
+}

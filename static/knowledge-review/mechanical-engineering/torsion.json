@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/torsion",
+  "file": "docs/71-mechanical-engineering/90-torsion.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.630452+00:00",
+  "summary": "全文已读；圆轴公式、1.385°与49.3mm及空心例均核对；结论把重量面积平方比例错写成惯量四次比例，材料应力与强度概念亦需区分。",
+  "checked_claims": [
+    "τmax=Tc/J、φ=TL/GJ仅圆轴线弹性小变形",
+    "Jsolid=πd⁴/32，Jhollow=π(do⁴-di⁴)/32",
+    "同外径di/do=.5时省25%质量且损6.25%刚度",
+    "应力不含材料参数不表示许用强度不受材料影响"
+  ],
+  "sources": [
+    {
+      "title": "MIT/Roylance: Shear and Torsion",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/02%3A_Simple_Tensile_and_Shear_Structures/2.03%3A_Shear_and_Torsion",
+      "supports": "圆截面弹性扭转τ=Tr/J、φ=TL/GJ，J极惯性矩、空心轴面积/惯量与材料前提"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "比对质量和刚度保留系数",
+      "result": "质量保留1-(di/do)²=.75，刚度保留1-(di/do)^4=.9375；两者不同。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值'd=40\\n'，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=滑块轴径 d = 40 mm\n d(mm)   τmax(MPa)  强度   φ/L(°/m)  刚度\n    30       75.5   OK      3.648   超\n    35       47.5   OK      1.969   超\n    40       31.8   OK      1.154   超\n    45       22.4   OK      0.721   超\n    50       16.3   OK      0.473   OK\n    55       12.2   OK      0.323   OK\n\n刚度要求的最小直径 d = 49.3 mm → 取标准值 50 mm\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=1.257\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 95,
+      "claim": "结论：**扭转设计里，重量可以按 $(d_o^4 - d_i^4)/d_o^4$ 打折，而刚度几乎不受影响**——这就是汽车传动轴、自行车中轴、飞机操纵杆全都是空心管的道理。",
+      "reason": "同密度同长度质量按截面积do²-di²变化，不按极惯性矩do⁴-di⁴。",
+      "suggestion": "将重量系数改为(do²-di²)/do²；四次比例只用于刚度。"
+    },
+    {
+      "severity": "error",
+      "line": 125,
+      "claim": "- 切换**材料**：钢 → 铝（$G$ 从 79 掉到 26 GPa），$\\tau_{\\max}$ 不变（$J$ 没变），但 $\\phi$ 涨到 3 倍。**换材料只改刚度，不改扭转强度**，因为 $\\tau = Tr/J$ 里压根没有 $G$。",
+      "reason": "换材料给定载荷下应力相同，但材料许用剪应力/屈服强度会改变，不能称不改扭转强度。",
+      "suggestion": "改为“几何和扭矩不变时弹性应力分布不变；强度裕度须随材料重新校核”。"
+    }
+  ]
+}

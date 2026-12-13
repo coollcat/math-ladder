@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "category-theory/limits-colimits",
+  "file": "docs/67-category-theory/60-limits-colimits.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:45:32.210942+00:00",
+  "summary": "已全文读取；拉回定义与4对计数正确；一般定义把极限和余极限放入同一个锥范畴，遗漏余锥，属于核心方向错误。",
+  "checked_claims": [
+    "锥ΔW⇒D，极限为Cone(D)终对象；余锥D⇒ΔW，余极限为Cocone(D)初对象。",
+    "Set拉回={(x,y)|f(x)=g(y)}，计数Σz |f⁻¹z| |g⁻¹z|。",
+    "图形单点图的极限为原对象，离散双点图给二元积。"
+  ],
+  "sources": [
+    {
+      "title": "Emily Riehl, Category Theory in Context",
+      "url": "https://emilyriehl.github.io/files/context-v1.pdf",
+      "supports": "已下载1471006字节PDF并pdftotext；实际读取定义1.1.1、1.3.1、1.4.1、定理2.2.4、定义3.1.2/3.1.5/3.1.6及5.1.1，核对范畴/函子/自然变换、Yoneda、极限余极限和Monad。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑微型拉回与练习",
+      "result": "4/True，练习4/4/True，匹配@check。"
+    },
+    {
+      "kind": "source",
+      "description": "对照Riehl定义3.1.2与3.1.6",
+      "result": "原文明确over-cones与under-cones为不同范畴；colimit是under-cone范畴初对象。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 63,
+      "claim": "一般定义只需换掉图案：任意图形 $J$ 配函子 $D:J\\to\\mathcal C$，全体锥形经自然性方式串联成新范畴，其终对象叫 $\\lim D$、初对象叫 $\\mathrm{colim}\\,D$（后者也写作余极限）。积、余积正是离散双点图案的特例——本课设备与上一课完全兼容。",
+      "reason": "全体指向图形的锥所成范畴，其初对象通常不是colim；余极限应在反向的余锥范畴取初对象。",
+      "suggestion": "分别定义Cone(D)和Cocone(D)，极限终于前者、余极限初于后者；图形J须为范畴且说明小性范围。"
+    }
+  ]
+}

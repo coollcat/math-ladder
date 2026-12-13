@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "automata/context-free-grammar",
+  "file": "docs/31-automata/75-context-free-grammar.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:51:45.901390+00:00",
+  "summary": "全文已读；CFG四元组、单变量左部、多步语言定义、括号文法与anbn文法、PDA等价均核对；Python示意包层被明确声明非正式解析器，未误报注释括号为文法符号。",
+  "checked_claims": [
+    "A→α左侧一个变量，α可含变量终结符或ε",
+    "S→(S)|SS|ε生成平衡括号；S→aSb|ε生成anbn",
+    "一步替换与多步⇒*区别；某个派生可拆为多步"
+  ],
+  "sources": [
+    {
+      "title": "ODU CS390, Context-Free Grammars and Languages",
+      "url": "https://cs.odu.edu/~zeil/cs390/f24/Public/cfg/",
+      "supports": "CFG规则、一步/多步推导、解析树、歧义与固有歧义"
+    },
+    {
+      "title": "ODU CS390, Pushdown Automata",
+      "url": "https://cs.odu.edu/~zeil/cs390/s25/Public/pushdown/",
+      "supports": "栈顶替换、两种接受约定、PDA/CFG等价和非确定回文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行包层和括号成员",
+      "result": "n0 S,n1 a(S)b,n2 a(a(S)b)b是带注释的包层示意；空串/(())/(()判True/True/False"
+    },
+    {
+      "kind": "calculation",
+      "description": "核aabb派生",
+      "result": "S⇒aSb⇒aaSbb⇒aabb；正文第83行把内层S⇒ab用作简写，严格应展开两步或用⇒*"
+    }
+  ],
+  "issues": []
+}

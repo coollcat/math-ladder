@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "real-analysis/epsilon-delta-continuity",
+  "file": "docs/19-real-analysis/30-epsilon-delta-continuity.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:41:24.170582+00:00",
+  "summary": "已读全文；epsilon先给、delta后选的极限定义、去心邻域、可去间断和连续判据正确，全部代码及解答实跑一致。练习初值delta=0.25本来也有效，改0.5只是选择题目指定的另一有效半径。",
+  "checked_claims": [
+    "lim要求任意epsilon存在delta并约束0<|x−a|<delta的全体点",
+    "(x²−4)/(x−2)=x+2在x≠2成立，lim=4",
+    "delta≤epsilon均可行；连续另需点值等于极限"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus Volume 1 §4.8 L’Hôpital’s Rule",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+      "supports": "已抓取0/0与∞/∞情形、邻域可导前提以及导数比极限条件"
+    },
+    {
+      "title": "Jiří Lebl — Basic Analysis §3.4 Uniform continuity",
+      "url": "https://jirka.org/ra/html/sec_unifcont.html",
+      "supports": "一致连续定义、Lipschitz仅是充分条件、sqrt(x)一致连续却非Lipschitz反例；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "代数消去x−2并核对误差",
+      "result": "|f−4|=|x−2|，delta=epsilon满足严格epsilon界；eps0.5下delta0.25也满足"
+    },
+    {
+      "kind": "code",
+      "description": "运行示例、练习初值与目标值",
+      "result": "示例0.499/valid；初值0.25/valid；目标0.5/valid"
+    }
+  ],
+  "issues": []
+}

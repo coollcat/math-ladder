@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computer-systems/ir-optimize",
+  "file": "docs/70-computer-systems/80-ir-optimize.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:22.513720+00:00",
+  "summary": "全文已读；9→8条IR及活跃集合示例复现；一般优化规则遗漏副作用/异常/浮点约束，示例CSE失效处理还遗漏结果承载变量被重定义的情形。",
+  "checked_claims": [
+    "TAC将复杂算式拆为至多三地址指令",
+    "当前示例常量折叠与CSE后DCE保留8条",
+    "可用表达式复用还须保证保存结果的变量未被覆盖",
+    "x*0=0不适用于NaN/Inf浮点语义"
+  ],
+  "sources": [
+    {
+      "title": "LLVM Language Reference Manual",
+      "url": "https://llvm.org/docs/LangRef.html",
+      "supports": "LLVM使用SSA中间表示；本轮仅抓取阅读IR概述，浮点规则另以反例核算"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "构造结果变量被覆盖的CSE反例",
+      "result": "t1=a+b; t1=10; t2=a+b中，a,b未变但seen[(+,a,b)]仍指向t1，原算法会将t2错改成10。浮点inf*0和nan*0均为nan。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=指令数：9 → 9 → 9 → 8\n   t1 = 8 =     ← 常量折叠\n   t2 = a + b \n   t3 = t2 =     ← CSE 复用\n   t4 = t1 * x \n   t5 = t2 * 2 \n   t6 = t5 =     ← CSE 复用\n   y = t4 + t3 \n   z = t5 + t6 \n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑当前正文的exercise块1，每块3秒限制；exercise为待修的原始代码",
+      "result": "exit=0; stdout=50\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 50,
+      "claim": "| 死代码删除 | 反向做**活跃变量分析**：出口活跃集 $L_{\\text{out}}$ 已知，则 $L_{\\text{in}} = (L_{\\text{out}} \\setminus \\lbrace x\\rbrace) \\cup \\lbrace y, z\\rbrace$ | 目标变量不在 $L_{\\text{out}}$ 中的指令整条删掉 |",
+      "reason": "仅值未使用不足以安全删除有副作用或可观察异常的操作，如输出、volatile写、调用和可能陷阱；正文未限定纯非陷阱计算。",
+      "suggestion": "在定义/判据处明确仅处理纯、无副作用且可安全丢弃的计算。"
+    },
+    {
+      "severity": "error",
+      "line": 105,
+      "claim": "if k[1] == dst or k[2] == dst:     # 操作数被重定义 → 旧结果作废",
+      "reason": "还必须淘汰seen[k]==dst的记录，否则保存旧表达式值的目标变量被重定义后会复用错误值。",
+      "suggestion": "一并检查结果承载变量是否仍有效，或将IR限定为SSA并禁止重定义。"
+    },
+    {
+      "severity": "error",
+      "line": 139,
+      "claim": "C 里 `int` 溢出、数组越界、`*p++ = *q++` 的求值顺序都是未定义的",
+      "reason": "不同有效非重叠对象上的*p++=*q++本身是定义良好的复制；不能把该表达式普遍列为UB。",
+      "suggestion": "用*p++=*p++等明确的未排序同对象修改反例，说明别名与边界条件。"
+    }
+  ]
+}

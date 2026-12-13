@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "lesson_id": "graph-theory/topological-dag",
+  "file": "docs/29-graph-theory/70-topological-dag.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:15:33.528441+00:00",
+  "summary": "全文已读；拓扑定义、有限DAG零入度证明、Kahn及输出长度检环（入度记录须正确）一致。程序顺序已实跑；手改入度只是模拟错误账本。",
+  "checked_claims": [
+    "DAG当且仅当存在拓扑序",
+    "例仅两个拓扑序ABCDE/ACBDE",
+    "Kahn删除零入度点及出边；无剩余零入度且输出不足n表示有环"
+  ],
+  "sources": [
+    {
+      "title": "Sedgewick & Wayne, Algorithms 4e §4.2 Directed Graphs",
+      "url": "https://algs4.cs.princeton.edu/42digraph/",
+      "supports": "DAG拓扑序等价、Kahn、强连通与Kosaraju；二次遍历可用BFS"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "运行Kahn例题与故障Graph入度练习",
+      "result": "主例ABCDE；Graph初始3只输出Math/Python，正确入度2释放Graph"
+    }
+  ],
+  "issues": []
+}

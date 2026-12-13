@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/kcl-kvl",
+  "file": "docs/68-electronics/30-kcl-kvl.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.017934Z",
+  "summary": "全文已读；KCL/KVL、节点矩阵、8 V例题、功率守恒和练习均复算；地节点符号、MNA说明及“SPICE不用KVL”的论证错误。",
+  "checked_claims": [
+    "集总节点支路电流代数和为0，节点电压差写支路电压自动满足KVL。",
+    "12 V/100Ω/200Ω/300Ω例题得到v2=8 V，三电阻均40 mA，电源80 mA、总功率0.96 W。",
+    "改进节点分析增加电压源电流未知量及电压约束方程。",
+    "地节点流出电流为电源+80 mA、R2=-40 mA、R3=-40 mA。"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics 2 §10.3 Kirchhoff’s Rules",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
+      "supports": "节点电流守恒及回路电位变化和为0。"
+    },
+    {
+      "title": "Swarthmore College: Modified Nodal Analysis",
+      "url": "https://lpsa.swarthmore.edu/Systems/Electrical/mna/MNA2.html",
+      "supports": "MNA的电压源电流附加未知量、对应电压方程、矩阵结构。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "calculation",
+      "description": "复算地节点及核对kcl-kvl组件branches(0)。",
+      "result": "+80-40-40=0 mA；组件代码对电源支路取-iSrc，电源项为正。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第112行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=v1 = 12.000 V   v2 = 8.000 V\niR1 = 40.0 mA   iR2 = 40.0 mA   iR3 = 40.0 mA\n节点 2 的 KCL 残差: 0.00e+00 mA（非零就是算错了）"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第166行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=8.0"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 108,
+      "claim": "- 点\"地\"节点——它的三条支路电流全为负（都在流入），求和仍为零。**参考点也要满足 KCL**，这正是\"回路闭合\"的代数表达。",
+      "reason": "三条非零支路电流不可能全负且代数和为0；电源支路在地节点流出80mA，两电阻支路各流入40mA。",
+      "suggestion": "改写为一正两负，并列出+80-40-40=0。"
+    },
+    {
+      "severity": "error",
+      "line": 137,
+      "claim": "输出 `v2 = 8.000 V`，三个电流全是 40.0 mA——与手算、与实验台完全一致。注意第一行那个\"钳位方程\" $v_1 = 12$：当节点上挂了理想电压源时，最省事的做法就是直接把它写成一个方程，这在 SPICE 里叫 **MNA（改进节点分析法）**，多出的那一行记录的是**流过电压源的电流**——实验台读数里的\"V1（电源）\"支路电流就是这么来的。",
+      "reason": "这里的2×2代码仅把已知节点电压代入，并没有新增电压源电流未知量；MNA新增行是电压约束，新增未知量/列才是电源电流。",
+      "suggestion": "区分当前消元示例与完整MNA，在完整矩阵中标明附加电流列和电压约束行。"
+    },
+    {
+      "severity": "error",
+      "line": 204,
+      "claim": "有趣的是，**KCL 比 KVL 更\"抗造\"**：即使在高频、存在寄生电容的电路里，只要把电容当成一条支路，KCL 依然精确成立；而 KVL 从一开始就要求\"回路不包围变化磁通\"。这也是为什么 SPICE 只用节点法（KCL）而完全不用网孔法（KVL）——不是图省事，是物理上更稳。",
+      "reason": "节点法利用电压差已隐含KVL；MNA还显式加入电压源约束，并非“完全不用KVL”，也不会因此规避集总电路的适用前提。",
+      "suggestion": "改为MNA适合自动化与器件盖章，KVL通过节点电压和元件电压关系体现。"
+    },
+    {
+      "severity": "warning",
+      "line": 134,
+      "claim": "print(f\"节点 2 的 KCL 残差: {iR1 - iR2:.2e} mA（非零就是算错了）\")",
+      "reason": "iR1-iR2的数值单位为A，打印标为mA但未乘1000；“非零就是算错”也忽略正常舍入误差。",
+      "suggestion": "残差乘1000或改单位为A，按容差判断。"
+    }
+  ]
+}

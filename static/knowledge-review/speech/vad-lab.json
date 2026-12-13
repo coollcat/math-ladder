@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "lesson_id": "speech/vad-lab",
+  "file": "docs/74-speech-audio/70-vad-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:28:35.843368+00:00",
+  "summary": "全文已读；能量、ZCR例题与Python输出实跑一致，发现ZCR上限错成0.5，静音分支与判决表不符，迟滞进入/退出阈值方向颠倒。",
+  "checked_claims": [
+    "E=10log10(mean s²)，Z=变号数/N",
+    "长度N交替正负样本Z可达(N-1)/N，近1",
+    "防抖应进入阈值高、退出阈值低，或明确状态依赖规则"
+  ],
+  "sources": [
+    {
+      "title": "librosa: feature.mfcc (official documentation)",
+      "url": "https://librosa.org/doc/1.0.0/api/generated/librosa.feature.mfcc.html",
+      "supports": "对数功率Mel谱经DCT-II，阶数/归一化/滤波组参数可选；并非所有特征必取固定13维"
+    },
+    {
+      "title": "DSPRelated: Wiener Filter",
+      "url": "https://www.dsprelated.com/glossary/wiener-filter",
+      "supports": "不相关信号噪声的二阶统计假设下H=Sxx/(Sxx+Snn)，最小均方误差；复谱线性相加不代表幅度相加"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑三帧与修正能量练习",
+      "result": "-13.5/.015；-24.9/.4975；-51/.005；练习-13.5"
+    },
+    {
+      "kind": "counterexample",
+      "description": "400个±1交替样本核验ZCR",
+      "result": "399次变号/400=.9975，超过0.5"
+    },
+    {
+      "kind": "counterexample",
+      "description": "底噪上15dB恒定输入检验所述迟滞",
+      "result": "inactive用+10进入active；active用+20退出；若每帧切换，反而发生振荡"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 65,
+      "claim": "（相邻两样点符号相反记一次过零；$Z$ 的取值范围 0 到 0.5。）",
+      "reason": "所给定义每相邻对最多记1次，N-1对故上限(N-1)/N；0.5只是某类白噪声的期望附近。",
+      "suggestion": "改上限近1，补交替符号反例。"
+    },
+    {
+      "severity": "error",
+      "line": 187,
+      "claim": "**迟滞**（hysteresis）：进入语音用一条宽松阈值（能量 > 底噪 + 10 dB），退出语音用一条严格阈值（能量 > 底噪 + 20 dB）。于是\"边缘上的模糊帧\"不容易造成反复横跳——这套双阈值防抖与控制系统里的施密特触发器是同一个思想。",
+      "reason": "进入用低阈值、保持/退出用更高阈值，输入位于两阈值中间会来回翻转，不能形成正常迟滞。",
+      "suggestion": "使用高阈值进入，低阈值退出，再配合hangover/最小段长。"
+    },
+    {
+      "severity": "error",
+      "line": 125,
+      "claim": "    if e < -30 and z < 0.25:",
+      "reason": "判决表是E<-30直接静音，但代码还要求z<.25；低能量高ZCR的底噪会错判清音。",
+      "suggestion": "令首分支仅检查e<-30，增加低能量白噪声反例。"
+    }
+  ]
+}

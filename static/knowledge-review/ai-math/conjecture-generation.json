@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "lesson_id": "ai-math/conjecture-generation",
+  "file": "docs/56-ai-for-math/40-conjecture-generation-machine.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:10:05.089090+00:00",
+  "summary": "全文已读；核对Ramanujan Machine原论文摘要、NIST连分数定义并实跑所有示例与修正判题。广义连分数无条件快收敛的定义错误。",
+  "checked_claims": [
+    "数值匹配产生候选而不提供证明",
+    "q≤10的e最佳例为19/7，π例355/113",
+    "普通简单连分数误差界不能无条件推广到任意广义连分数"
+  ],
+  "sources": [
+    {
+      "title": "Raayoni 等：Generating conjectures on fundamental constants with the Ramanujan Machine",
+      "url": "https://www.nature.com/articles/s41586-021-03229-4",
+      "supports": "数值匹配不提供证明，连分数有多项式与指数等不同收敛速率"
+    },
+    {
+      "title": "NIST DLMF §1.12 Continued Fractions",
+      "url": "https://dlmf.nist.gov/1.12",
+      "supports": "广义连分数、渐近分式以及带前提的收敛判据"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑扫描器和修正练习",
+      "result": "e:19/7、误差0.004；π:355/113、误差2.7e-7；修正exercise19/7与0.004"
+    },
+    {
+      "kind": "source",
+      "description": "比较原论文Extended Data Fig.1和NIST收敛条件",
+      "result": "论文明确区分多项式与指数收敛；NIST需条件才保证广义连分数收敛"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 55,
+      "claim": "连分数 | 形如 $a_0 + \\frac{b_1}{a_1 + \\frac{b_2}{a_2+\\cdots}}$ 的嵌套表达，收敛极快",
+      "reason": "所定义的是广义连分数；任意系数并不保证收敛，更不保证极快。论文自己区分快慢收敛族。",
+      "suggestion": "删去无条件速率断言；明确简单连分数或给特定广义连分数的收敛前提。"
+    },
+    {
+      "severity": "error",
+      "line": 51,
+      "claim": "其中 $\\varepsilon$ 是远小于机器精度的门槛。",
+      "reason": "若仍用该机器精度计算，不能可靠判断比舍入误差小得多的误差。",
+      "suggestion": "说明提高工作精度，并使累计数值/截断误差显著小于ε。"
+    }
+  ]
+}

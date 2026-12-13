@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "lesson_id": "linalg-advanced/eigenvalues",
+  "file": "docs/21-linear-algebra-advanced/40-eigenvalues.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
+  "summary": "非零特征向量定义、特征方程、两组特征对、实旋转边界与测验相符；开头的直觉由后文复特征值边界限定。",
+  "checked_claims": [
+    "Av=λv且v非零",
+    "det(A−λI)=0",
+    "[4,1;2,3]特征值5、2与向量(1,1)、(-1,2)"
+  ],
+  "sources": [
+    {
+      "title": "Georgia Tech, Interactive Linear Algebra §5.1 Eigenvalues and Eigenvectors",
+      "url": "https://textbooks.math.gatech.edu/ila/eigenvectors.html",
+      "supports": "非零特征向量、特征空间、零特征值与不可逆的等价关系"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
+      "result": "Av=λv且v非零; det(A−λI)=0; [4,1;2,3]特征值5、2与向量(1,1)、(-1,2)"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
+      "result": "L105: [5, 5]\n[5, 5]；L142: [5, 5]\n[5, 5]"
+    }
+  ],
+  "issues": []
+}

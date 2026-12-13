@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "lesson_id": "complex-analysis/residue-theorem",
+  "file": "docs/24-complex-analysis/80-residue-theorem.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:15:54.687684+00:00",
+  "summary": "全文审读，留数系数、定理前提、一阶极点公式及例题/判题均正确；数值示例关于围道半径的注释错误，会误导极点位置判断。",
+  "checked_claims": [
+    "留数为Laurent的a_-1，正向简单围道积分为2πi乘内部留数和",
+    "g/h在分母简单零点处留数g(z0)/h′(z0)",
+    "3/(z-1)+5/(z+2)要同时围住两个极点需R>2，R=1或2不可穿过极点"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.04 Complex Analysis §10.4–10.5",
+      "url": "https://math.mit.edu/~dunkel/Teach/18.04_2019S/notes/1804_Main.pdf",
+      "supports": "留数计算、简单零点公式、围道不能经过奇点及只计内部极点"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行两段示例和修复符号练习",
+      "result": "总留数数值8.0+0.001i，1/(z²+1)在i留数0.0-0.5i；练习8.0、50.265完全匹配"
+    },
+    {
+      "kind": "counterexample",
+      "description": "检查注释对R<1与1<R<2的判断",
+      "result": "R=0.5时z=1在圆外而非路径上；R=1.5只含z=1、不含z=-2，留数和应为3而非8"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 93,
+      "claim": "R = 3                    # 围道半径必须大于 1，否则 z=1 会落在路径上",
+      "reason": "只有R=1时z=1落在路径；R<1时它在圆外。本示例要得到总留数8，还必须围住z=-2，即R>2。",
+      "suggestion": "改为为包住z=1与z=-2并避开极点，取R>2；R=1或R=2时不能用此积分代码直接穿过极点。"
+    }
+  ]
+}

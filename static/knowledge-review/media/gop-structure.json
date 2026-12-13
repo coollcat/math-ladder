@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "lesson_id": "media/gop-structure",
+  "file": "docs/75-image-video/130-gop-structure.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
+  "summary": "全文已读；自包含I帧与预测依赖的教学模型、七帧重排和练习正确；12帧Python却含跨GOP的B及没有未来锚点的末尾B，与明确声明的封闭模型冲突。",
+  "checked_claims": [
+    "教学IBBPBBP解码0,3,1,2,6,4,5",
+    "示意帧大小是给定假设而非规范常数",
+    "封闭GOP不允许B借下一组I，末尾无后锚B不能仅兜底放行"
+  ],
+  "sources": [
+    {
+      "title": "Bernd Girod, Stanford EE398A: Interframe Coding",
+      "url": "https://web.stanford.edu/class/ee398a/handouts/lectures/11-InterframeCoding.pdf",
+      "supports": "实际下载1077961字节PDF并提取、阅读第13页模式代价与运动补偿部分；每块最小化D+λR，总码率不只残差，差分只能检测变化区域"
+    },
+    {
+      "title": "Alliance for Open Media: AV1 specification and reference code index",
+      "url": "https://aomedia.org/specifications/av1/",
+      "supports": "已实际抓权威索引并跟进官方spec-release页面，确认编解码规范/参考实现入口；未把索引作为具体AV1工具细节的已核实依据"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑12帧程序并检查参考依赖",
+      "result": "输出3.90/12=32.5%；顺序0,3,1,2,6,4,5,9,7,8,10,11，其中B4/5借I6跨组，B10/11没有后锚"
+    },
+    {
+      "kind": "calculation",
+      "description": "复算正文12帧封闭例与修正练习",
+      "result": "正文I6B5P成本1+5*.35+6*.15=3.65；七帧练习0 3 1 2 6 4 5"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 99,
+      "claim": "types = [\"I\",\"B\",\"B\",\"P\",\"B\",\"B\", \"I\",\"B\",\"B\",\"P\",\"B\",\"B\"]   # 显示顺序：GOP=6，两个锚点之间夹 2 个 B",
+      "reason": "该types的每6帧末尾2B跨组/缺参考，而56及62–63行明说末尾应降P并禁止跨组；不是同一个封闭GOP模型。",
+      "suggestion": "按前述规则生成types并校验所有参考先解；去掉对未满足依赖B的兜底放行。"
+    }
+  ]
+}

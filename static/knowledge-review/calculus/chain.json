@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "lesson_id": "calculus/chain",
+  "file": "docs/13-derivatives/35-chain-rule.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T19:25:59.706464+00:00",
+  "summary": "全文核对内外层可导前提、链式各点取值、多层倍率与增量解释；多项式例题、实验和修正54.0吻合。Δu可能0的证明技术缺口已在原文明确标界，不误当完整严格证明。",
+  "checked_claims": [
+    "(f∘g)′=f′(g(x))*g′(x)，两层在对应位置可导",
+    "(x²+1)^10导20x(x²+1)^9",
+    "(2x+1)^3导6(2x+1)^2，x1给54",
+    "有限中心差分有截断误差，不等同真正导数"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Calculus 1 第3章核心概念",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-concepts",
+      "supports": "链式法则及复合幂规则"
+    },
+    {
+      "title": "OpenStax Calculus 1 第3章核心公式",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-equations",
+      "supports": "两层与高层复合导数公式"
+    },
+    {
+      "title": "OpenStax Calculus 1 第4章核心概念",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-key-concepts",
+      "supports": "线性近似和微分"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "原始两段数值实验与13-checks.json",
+      "result": "小h给54.0，h.01给54.0008与公式54；修正判题54.0"
+    },
+    {
+      "kind": "code",
+      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/13-derivatives-code.json",
+      "result": "L80: x=1.0: 数值 54.0 / 链式法则 54.0；L97: x=1, h=0.01: 数值 54.0008 vs 链式 54\n拆开对账：外层 27 × 内层 2 = 54；L145: 27.0"
+    }
+  ],
+  "issues": []
+}

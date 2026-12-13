@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "lesson_id": "real-analysis/fourier-strict-convergence",
+  "file": "docs/19-real-analysis/60-fourier-strict-convergence.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:41:24.178729+00:00",
+  "summary": "已读全文并读MIT原讲义；方波奇次部分和、跳点平均、峰值与非一致收敛判定正确，数值扫描及完整练习解答实跑吻合。",
+  "checked_claims": [
+    "分段光滑周期函数跳点傅里叶和为两侧均值",
+    "S_M(π)=0，峰位靠近跳点但过冲不趋零",
+    "连续部分和不能在含跳点全周期一致逼近跳跃函数"
+  ],
+  "sources": [
+    {
+      "title": "MIT 18.03 Gibbs’ Phenomenon — Jeremy Orloff",
+      "url": "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_gibbs_phenom.pdf",
+      "supports": "已下载PDF并读峰位和9%过冲推导，奇次谐波方波在跳点取两侧平均"
+    },
+    {
+      "title": "Jiří Lebl — Basic Analysis §6.2 Interchange of limits",
+      "url": "https://jirka.org/ra/html/sec_liminter.html",
+      "supports": "一致极限保连续，换求导通常另需导数列一致收敛；已实际抓取教材正文"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "核对MIT峰值和约9%跳幅过冲推导",
+      "result": "方波主公式与非一致误差的解释一致"
+    },
+    {
+      "kind": "code",
+      "description": "运行主示例和完整练习解答",
+      "result": "两者均输出0.0/1.18/9.0"
+    }
+  ],
+  "issues": []
+}

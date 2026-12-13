@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "lesson_id": "arithmetic/factors-multiples",
+  "file": "docs/01-arithmetic/45-factors-multiples.md",
+  "status": "verified",
+  "reviewed_at": "2026-12-11T18:34:27.030532+00:00",
+  "summary": "已读全文，在明确正整数范围内核对因数/倍数/整除、公因数和最小公倍数、配对扫描终止理由；例题与全部数值答案一致。网页滑块实际范围未手测。",
+  "checked_claims": [
+    "b整除a意为a=bq",
+    "正整数的因数有限且成对，正倍数无限",
+    "36的9个因数和91；24有8个因数",
+    "12与18最大公因数6、最小公倍数36",
+    "30与45公因数[1,3,5,15]；4和6的公倍数为12倍数"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Prealgebra：Key Concepts 第2章",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/2-key-concepts",
+      "supports": "因数配对扫描、整除、因数与最小公倍数概念"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行因数、公因数收集器与练习初始及解答代码。",
+      "result": "36因数列表[1,2,3,4,6,9,12,18,36]，个数9、总和91；12/18公因数[1,2,3,6]；练习初始7/12、修正8/24；30/45公因数[1,3,5,15]。"
+    }
+  ],
+  "issues": []
+}

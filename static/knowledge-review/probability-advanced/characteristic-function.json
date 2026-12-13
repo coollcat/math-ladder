@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "probability-advanced/characteristic-function",
+  "file": "docs/36-probability-advanced/66-characteristic-function.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:30:29.788756+00:00",
+  "summary": "已读全文，核对特征函数存在性、唯一性、独立乘积与正态分部积分；取矩公式缺绝对矩有限条件，CLT收官需Lévy连续性定理。",
+  "checked_claims": [
+    "φ=E exp(itX)总存在、φ(0)=1、|φ|≤1",
+    "独立和特征函数相乘、相同φ等价同分布",
+    "E|X|^n<∞时可换导取矩",
+    "φ_n逐点趋正态φ要由Lévy连续性推出分布收敛"
+  ],
+  "sources": [
+    {
+      "title": "Scott Sheffield — MIT 18.175 Lecture 10: Characteristic functions and central limit theorem",
+      "url": "https://math.mit.edu/~sheffield/2016175/Lecture10.pdf",
+      "supports": "已下载并读取：矩母、特征函数、矩存在时导数、Lévy连续性定理与非退化有限方差IID CLT。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "MIT讲义明确“If X has mth moment”和Lévy continuity theorem；Cauchy的φ=e^{-|t|}在0不可导，反驳无前提取矩。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L95 python: -0.0459\n-0.0172\n0.0491；L114 python: 0.6072\n0.1311；L159 exercise: 0.3679\n0.0498"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-36.json。",
+      "result": "{\"exercise\": [0.6065, 0.0111], \"cauchy_phi_derivative_at0\": \"exp(-abs(t)) has one-sided derivatives -1 and +1\"}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 54,
+      "claim": "$\\varphi^{(n)}(0)=i^nE[X^n]$",
+      "reason": "本课宣称对任意重尾分布，取矩行却没有加E|X|^n<∞；Cauchy特征函数存在但原点一阶导和均值均不存在。",
+      "suggestion": "给取矩公式及求导性质加“相应n阶绝对矩有限时”。"
+    },
+    {
+      "severity": "error",
+      "line": 210,
+      "claim": "无条件唯一性出面收案",
+      "reason": "唯一性只处理两个特征函数完全相等，不能单凭它从逐点收敛推出分布收敛；需要Lévy连续性定理，极限在0连续。",
+      "suggestion": "明确引用Lévy连续性定理，正态φ在0连续，再由唯一性识别极限。"
+    }
+  ]
+}

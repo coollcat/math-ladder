@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "lesson_id": "stochastic-processes/absorbing-chains",
+  "file": "docs/37-stochastic-processes/40-absorbing-chains.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T19:02:45.945578+00:00",
+  "summary": "已读全文，核对首步分析、赌徒破产、Q基本矩阵/NR、偏置公式及模拟；把出现吸收态一概说成平稳分布不唯一错误。",
+  "checked_claims": [
+    "公平赌徒h_i=i/N、t_i=i(N-i)",
+    "N=(I-Q)^-1需Q确为暂过且ρ(Q)<1",
+    "p=.45,i2,N5成功约.28588",
+    "单个吸收类可有唯一平稳分布"
+  ],
+  "sources": [
+    {
+      "title": "Aditya Mahajan (McGill) — Markov chains",
+      "url": "https://adityam.github.io/probability-and-random-signals/markov-chains.html",
+      "supports": "已抓取：行随机矩阵、p_n=p_0P^n、C-K、平稳分布、吸收基本矩阵、分布收敛与时间平均的区别。"
+    },
+    {
+      "title": "Hao Wu (MIT) — 18.445 Lecture 16: Optional stopping theorem",
+      "url": "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/ddeda684b0dd6a1422418c7eca3ce843_MIT18_445S15_lecture16.pdf",
+      "supports": "已下载并读取：鞅需适应且可积，上/下鞅不等号，有界停时E[X_T]=E[X_0]和赌徒破产公式。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "逐课全文阅读，并对照所列已实际抓取/下载的原文核对核心定义、前提和边界。",
+      "result": "McGill§11.4–11.5：多闭类才导致多平稳分布。P=[[0,1],[0,1]]有吸收态但唯一π=(0,1)。"
+    },
+    {
+      "kind": "code",
+      "description": "本机Python按课内顺序执行python/py/exercise块，注入明示滑块默认值，限时15秒/块；故意错误starter不算课程错误，缺包仅为环境限制。",
+      "result": "L96 python: 3000 名赌徒中获胜 1178 人，胜率 ≈ 0.3927\n理论胜率 i/N = 0.4\n平均局数 ≈ 6.0，理论 i×(N−i) = 6；L125 python: ModuleNotFoundError: No module named 'matplotlib'；L171 exercise: 0.4\n3"
+    },
+    {
+      "kind": "calculation",
+      "description": "独立复算例题/按提示修正后的练习目标及边界反例，结果保存在专属calc-37.json。",
+      "result": "{\"fair_example\": [0.4, 6], \"exercise\": [0.6, 6], \"p045_win\": 0.2858767475147545, \"single_absorber_counterexample_P\": [[0, 1], [0, 1]], \"unique_stationary\": [0, 1]}"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 33,
+      "claim": "平稳分布不再唯一",
+      "reason": "仅有吸收态不足以推多解；若所有状态最终进入同一个吸收态，平稳分布唯一。第159行无穷混合同样仅多吸收态时成立。",
+      "suggestion": "限定“有两个及以上可分离闭类/吸收态时，平稳分布不唯一”；说明吸收链要求每个非吸收态可达吸收集。"
+    }
+  ]
+}

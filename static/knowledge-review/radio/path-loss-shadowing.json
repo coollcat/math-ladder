@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "lesson_id": "radio/path-loss-shadowing",
+  "file": "docs/63-radio-wireless/70-path-loss-shadowing.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:09:33.693957+00:00",
+  "summary": "已全文读取；对数距离模型、正态余量、100/55.3m例题一致；将独立高斯散点当作具有空间相关性的慢阴影轨迹，实验说明与程序不符。",
+  "checked_claims": [
+    "PL=PL0+10nlog10(d/d0)+Xσ，dB中Xσ建模为正态。",
+    "90%/99%边缘覆盖z约1.28/2.33，扣zσ余量。",
+    "默认四舍五入余量10dB给100m；练习115/40/n3给316m。"
+  ],
+  "sources": [
+    {
+      "title": "Tse & Viswanath, Fundamentals of Wireless Communication, Chapter 2",
+      "url": "https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter2.pdf",
+      "supports": "已下载原PDF并pdftotext，核对自由空间衰减、多径叠加、时延/多普勒扩展、Clarke相关函数及阴影模型。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "实跑覆盖半径示例与99%练习",
+      "result": "输出100.0m、55.3m；n2.5时630.96m，是默认100m的6.31倍。"
+    },
+    {
+      "kind": "source",
+      "description": "审查随机过程建模",
+      "result": "第130行每点独立random.gauss，未定义相关长度，不能演示几百米持续的空间相关阴影。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 143,
+      "claim": "怎么玩：橙线是模型的\"平均脸\"，蓝点是被阴影揉皱的实测。有的点比模型差十几 dB——那是开进了楼影；偏离的方向在几百米内持续不回头，这正是\"慢\"衰落的性格：**它跟位置绑定，不像多径那样挪半步就翻篇**。",
+      "reason": "代码逐点独立抽样，没有几百米相关性的模型；文字把随机偶然连续误差当作程序保证的慢包络。",
+      "suggestion": "为阴影引入空间相关过程或明确此图仅演示单点边际分布，不演示相关长度。"
+    },
+    {
+      "severity": "error",
+      "line": 209,
+      "claim": "- 模型要求 $d > d_0$（1 米以内是天线近场，谁的话都不算数）；室内、街道峡谷要换分段或专用模型（如 COST-231 系列），一个 n 走天下只在小范围内成立。",
+      "reason": "1m内是否近场由天线尺寸和λ决定，不由固定1m划分；远场条件不是统一的一米阈值。",
+      "suggestion": "只说参考距离需选在适合模型的远场区，引用2D²/λ等口径相关条件。"
+    }
+  ]
+}

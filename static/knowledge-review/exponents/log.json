@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "exponents/log",
+  "file": "docs/03-exponents/40-log.md",
+  "status": "needs_verification",
+  "reviewed_at": "2026-12-11T18:34:27.050456+00:00",
+  "summary": "已读全文，核对对数的底/真数条件、反函数恒等式、换底、乘积法则及细胞离散答案30轮10小时；实跑一致。选读把FFT的快速归因于对数压低乘法次数，算法性表述未得到原始算法证据支持，故待核验。",
+  "checked_claims": [
+    "log_bN=x等价b^x=N，b>0且b≠1、N>0",
+    "log2 32=5，log3 81=4，log5(1/25)=-2",
+    "log_b(MN)=log_bM+log_bN（正真数）",
+    "10亿连续阈值约29.897轮，整轮分裂第一次超过为30轮10小时"
+  ],
+  "sources": [
+    {
+      "title": "OpenStax College Algebra：Exponential and Logarithmic Key Concepts",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/6-key-concepts",
+      "supports": "对数与指数互逆、换底、对数法则与增长模型"
+    },
+    {
+      "title": "Python官方math文档",
+      "url": "https://docs.python.org/3/library/math.html",
+      "supports": "math.log参数顺序、默认底e及log2/log10"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "code",
+      "description": "执行本课7个代码块和改正参数顺序后的判题。",
+      "result": "log输出3.3219280948873626/10.0/29.897352853986263；连续模型9.965784284662087小时；整数循环30轮、10.0小时；修正练习int(log(8,2))=3。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "line": 225,
+      "claim": "底层同样是对数在压低乘法次数。",
+      "reason": "FFT复杂度中的log来自递归分治层数，并非使用对数恒等式将乘法改为加法；本轮尚未抓取对应原论文或算法教材段落。",
+      "suggestion": "改为分治将DFT计算量降到NlogN量级，并以算法来源完成核验。"
+    }
+  ]
+}

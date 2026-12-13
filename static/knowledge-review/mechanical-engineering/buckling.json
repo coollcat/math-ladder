@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "mechanical-engineering/buckling",
+  "file": "docs/71-mechanical-engineering/80-buckling.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:40:04.629564+00:00",
+  "summary": "全文已读；Euler公式、K系数、弱轴/长细比与20.6/82.4kN已复核；“平着立着承载差几倍”遗漏自由压杆始终沿弱轴屈曲，旋转截面并不改变最小主惯性矩。",
+  "checked_claims": [
+    "Pcr=π²EI/(KL)²，圆杆r=d/4",
+    "d30mm,L2m,E210GPa给20.6kN和29.1MPa",
+    "均匀直杆y=0解在所有P存在，仅稳定性变化",
+    "无侧向方向限制时使用min(I1,I2)"
+  ],
+  "sources": [
+    {
+      "title": "Virginia Tech/Johnson: Buckling of Columns and Plates",
+      "url": "https://eng.libretexts.org/Under_Construction/Aerospace_Structures_(Johnson)/11%3A_Buckling_of_columns_and_plates",
+      "supports": "理想直杆的直线平衡解一直存在，临界值改变稳定性，弹性/非弹性屈曲与后屈曲须区分"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "counterexample",
+      "description": "旋转无侧向支撑的矩形柱90°",
+      "result": "旋转仅交换Ixx和Iyy，min不变，最易屈曲方向随截面旋转，故Pcr不变；若限制某弯曲平面才可比较强弱轴不同值。"
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑python块0；仅注入课程标注滑块默认值'L=2\\n'，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=滑块跨度 L = 2 m\n截面积 A = 706.9 mm²   回转半径 r = 7.50 mm\n屈服载荷 = 176.7 kN   转折长细比 λp = 91.1\n\n L(m)   λ      Pcr(kN)   σcr(MPa)  判定\n  0.5    66.7    329.64     466.3  欧拉失效（先屈服）\n  1.0   133.3     82.41     116.6  欧拉区\n  1.5   200.0     36.63      51.8  欧拉区\n  2.0   266.7     20.60      29.1  欧拉区\n  3.0   400.0      9.16      13.0  欧拉区\n  4.0   533.3      5.15       7.3  欧拉区\n; stderr="
+    },
+    {
+      "kind": "code",
+      "description": "逐字实跑exercise块1；仅注入课程标注滑块默认值''，每块5秒；练习原始代码尚待修正",
+      "result": "exit=0; stdout=5.2\n; stderr="
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 177,
+      "claim": "你以为抗屈曲和抗拉一样看面积——其实 $P_{cr}$ 里出现的是**惯性矩 $I$，而且是两个方向中较小的那个**。同样截面积，圆管远比实心圆强（材料挪到外圈，$I$ 大涨）；矩形截面平着放和立着放，临界载荷能差好几倍。**设计压杆时必须先问：它最可能朝哪个方向弯？** 然后确保那个方向的 $I$ 够大。",
+      "reason": "自由三维压杆沿最弱主轴屈曲；截面平放立放只是主轴互换，不改变最小I。",
+      "suggestion": "限定屈曲被约束在指定平面或两方向有效长度不同，再谈旋转截面对承载的影响。"
+    },
+    {
+      "severity": "error",
+      "line": 39,
+      "claim": "这不是强度不够，是**直的那个平衡状态消失了**。为什么\"消失\"会有一个精确的临界值？答案藏在一个特征值问题里。",
+      "reason": "直的平衡解并未消失，Johnson教材及本课47行均明确其仍存在但变不稳定。",
+      "suggestion": "改成“直线平衡失去稳定性”。"
+    }
+  ]
+}

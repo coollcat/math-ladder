@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "lesson_id": "electronics/opamp-lab",
+  "file": "docs/68-electronics/130-opamp-lab.md",
+  "status": "needs_correction",
+  "reviewed_at": "2026-12-11T18:41:42.041247Z",
+  "summary": "全文已读；反相/同相/跟随增益与有限开环增益、练习、Python输出均核；LM358双电源摆幅被错误写成对称±3.5V，噪声增益与信号增益的带宽条件也需区别。",
+  "checked_claims": [
+    "理想负反馈且线性未饱和下虚短虚断；反相-Rf/Rin、同相1+Rf/Rg。",
+    "有限A反相精确增益-A(1-βf)/(1+Aβf)，A=1e5时-46.977451与46.977µV输入差。",
+    "TI LM358输出到负电源与正电源的余量明显不对称，且依负载而变。",
+    "单极点运放闭环带宽近似GBW/噪声增益；反相47倍时噪声增益48。"
+  ],
+  "sources": [
+    {
+      "title": "Texas Instruments LM358 product specifications",
+      "url": "https://www.ti.com/product/LM358",
+      "supports": "LM358官方产品页明确负轨约5mV余量、正轨约2V余量；GBW与版本相关。"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "source",
+      "description": "对照TI LM358产品参数与文中±5V例题。",
+      "result": "官方输出两轨余量不对称；V−=-5V时下限可接近-5V，并非统一-3.5V。+4.7V的正侧仍不可保证。"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第135行围栏（original，每段7秒限时）。",
+      "result": "exit=0; stdout=反馈系数 β = 0.020833\n精确闭环增益 = -46.977451\n理想近似 -R2/R1 = -47.000000\n相对误差 = 0.047977%\n输出 -4.6977 V 时，两输入端差 46.977 µV"
+    },
+    {
+      "kind": "code",
+      "description": "CPython 3.14.4 实跑第184行围栏（hint_corrected，每段7秒限时）。",
+      "result": "exit=0; stdout=-47"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "line": 99,
+      "claim": "5. **校验电源轨**：LM358 在 ±5 V 下最大输出约 ±3.5 V——**-4.7 V 达不到，会削顶！** 要么提高电源到 ±9 V，要么把增益降到 30；",
+      "reason": "LM358不是相对两条电源轨都差1.5V；官方负轨余量可很小，±5V下不能概括为±3.5V，-4.7V是否可达需按负载判断。",
+      "suggestion": "给非对称VOH/VOL及负载条件，指出正向+4.7V通常超正轨摆幅，负向按手册核验。"
+    },
+    {
+      "severity": "error",
+      "line": 173,
+      "claim": "你以为 5 V 供电就能输出 0~5 V——**普通运放做不到**。LM358 的输出上限约 $V_{CC}-1.5$ V，下限约 0 V（能拉到地但拉不到负电源）。要输出完整的电源摆幅需要 **轨到轨（rail-to-rail）** 运放，价格也贵一截。设计前一定查数据手册的 \"Output Voltage Swing\"。",
+      "reason": "“能拉到地但拉不到负电源”混淆单电源地就是负电源；LM358的低端摆幅正是能接近V−。",
+      "suggestion": "改为可接近负电源轨，具体余量随灌电流变化。"
+    },
+    {
+      "severity": "warning",
+      "line": 142,
+      "claim": "# 增益分子是 β 而不是 1 —— 这是与同相组态 A/(1+Aβ) 的唯一差别。",
+      "reason": "注释声称分子是β，紧邻正确代码分子却是1-β，且反相带宽应看噪声增益48而不是信号增益47。",
+      "suggestion": "统一为1-β，带宽段明确噪声增益。"
+    }
+  ]
+}
