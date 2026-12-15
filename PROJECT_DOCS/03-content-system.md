@@ -56,7 +56,7 @@ introduces_import: []
 
 `mechanical-audit.cjs` 再比对源码 h2 与产物 h2、缺页，并把 Python 围栏整体 compile 一遍。
 
-`npm run check:knowledge-review` 另行校验知识核验记录与当前课文 hash 是否同步；记录协议与状态含义见 `scripts/knowledge-audit/README.md`。
+`npm run check:knowledge-review` 另行校验知识核验记录与当前课文 hash 是否同步；记录协议见 `scripts/knowledge-audit/README.md`。
 
 ## 常见坑
 

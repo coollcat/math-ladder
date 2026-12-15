@@ -66,7 +66,7 @@ gh run watch -R coollcat/math-ladder
 curl -s -o /dev/null -w '%{http_code}\n' https://math.deeplab.icu/
 ```
 
-再抽查：首页 title、任一章 `/docs/…/`、`/search-index.json`、知识核验标记（一课 `verified` 与一课 `needs_correction`）、3 个随机 `/assets/*.js` 与磁盘字节数一致；移动端（≤996px）打开汉堡菜单 →「章节目录」应出现章内二级导航。
+再抽查：首页 title、任一章 `/docs/…/`、`/search-index.json`、一个有问题的课页的知识核验卡（展开后问题引文与依据正常）、3 个随机 `/assets/*.js` 与磁盘字节数一致；移动端（≤996px）打开汉堡菜单 →「章节目录」应出现章内二级导航。
 
 ## 回滚与已知脆弱点
 

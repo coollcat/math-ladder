@@ -59,7 +59,7 @@ npm run build                  # validate → gen:knowledge-review → check:syn
 - `scripts/gen-chapters-data.mjs`：build 内部自动跑，每次重写 `static/graph-chapters/`（78 份章级 JSON）。入库但会变动，提交时属正常。
 - `scripts/gen-graph.mjs`：产出 `src/components/ml-home/full-graph-data.js`、`lesson-count.js`、`static/prereqs/*.json`（1031 份）。**不在 build 链里**，生成物已入库。这些文件里混有人工补的 `kind/why/recall`，直接重跑会丢字段；要跑先 `git diff` 核对。
 - `static/prereqs/` 是逐课先修索引，页面按需 fetch，不要改成整表下发。
-- `scripts/knowledge-audit/generate.mjs`：由 `scripts/knowledge-audit/reviews/*.json` 生成 `static/knowledge-review/`（逐课 JSON + `summary.json`）。build 前自动重跑；`npm run check:knowledge-review` 只读校验。生成物勿手改。
+- `scripts/knowledge-audit/generate.mjs`：由 `scripts/knowledge-audit/reviews/*.json` 生成 `static/knowledge-review/`（有问题的课各一份 JSON + `summary.json`）。build 前自动重跑；`npm run check:knowledge-review` 只读校验。生成物勿手改。
 
 ## 内容组织
 
@@ -68,7 +68,7 @@ npm run build                  # validate → gen:knowledge-review → check:syn
 - 第 18 章起的课程额外要求 `volume`、`layer`、`track`；`difficulty` 若存在必须是 1–5 的整数。
 - 章目录的 `index.md` 提供 `title` / `short` / `volume`，首页、知识树、图谱都依赖它。
 - 行内交互语法（`viz`、`quiz`、`exercise`、`lab`）由 `src/pyrunner/enhancer.js` 在浏览器端解析，`validate.mjs` 负责结构校验。
-- 知识核验标记由 `KnowledgeReview` 组件按 `lesson_id` 读取 `static/knowledge-review/`；源记录在 `scripts/knowledge-audit/reviews/`，协议与状态含义见 `scripts/knowledge-audit/README.md`。
+- 知识核验卡由 `KnowledgeReview` 组件按 `lesson_id` 读取 `static/knowledge-review/`，只在有具体问题时显示；源记录在 `scripts/knowledge-audit/reviews/`，记录协议见 `scripts/knowledge-audit/README.md`。
 
 ## 发布
 

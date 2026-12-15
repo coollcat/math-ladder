@@ -46,7 +46,7 @@ enhancer.js 扫描 + MutationObserver
 | `src/auth/index.js` | 登录态与 `POST /api/login`；不打包任何账号库 |
 | `src/sync/index.js` | 云同步客户端，与服务端 `mergeBundles` 保持同一合并语义 |
 | `src/components/ml-home/` | 首页数据：`full-graph-data.js`、`lesson-count.js` 为生成物 |
-| `src/components/doc-widgets/KnowledgeReview.js` | 按 `lesson_id` 读取 `static/knowledge-review/<章>/<课>.json`，展示核验状态、依据与问题；默认折叠 |
+| `src/components/doc-widgets/KnowledgeReview.js` | 按 `lesson_id` 读取 `static/knowledge-review/<章>/<课>.json`，只在有具体问题时显示问题、依据与建议；默认折叠 |
 
 ## 数据与生成物
 
@@ -56,7 +56,7 @@ enhancer.js 扫描 + MutationObserver
 | `src/components/ml-home/lesson-count.js` | `gen-graph.mjs` | 是 | 否 |
 | `static/prereqs/*.json`（1031 份） | `gen-graph.mjs` | 是 | 否 |
 | `static/graph-chapters/*.json`（78 份） | `gen-chapters-data.mjs` | 是 | 是（每次构建重写） |
-| `static/knowledge-review/*.json`（1031 课 + `summary.json`） | `scripts/knowledge-audit/generate.mjs` | 随构建生成 | 是（build 前重写） |
+| `static/knowledge-review/*.json`（有问题的课 + `summary.json`） | `scripts/knowledge-audit/generate.mjs` | 随构建生成 | 是（build 前重写） |
 | `docs/**/999-references.md` | `gen-references.mjs` | 是 | 否 |
 
 `gen-graph` 的输出里含人工补充的 `kind/why/recall`，直接重跑会覆盖成裸先修表；改动章节元数据后必须核对 diff 再提交。
