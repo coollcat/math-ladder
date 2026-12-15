@@ -33,7 +33,7 @@ exits:
 
 $$\lVert v\rVert=0\Leftrightarrow v=0,\quad \lVert kv\rVert=|k|\lVert v\rVert,\quad \lVert u+v\rVert\le\lVert u\rVert+\lVert v\rVert.$$
 
-常用 $p$ 范数定义为：
+常用 $p$ 范数（$1\le p<\infty$）与最大范数定义为：
 
 $$\lVert x\rVert_p=\left(\sum_{i=1}^n |x_i|^p\right)^{1/p},\qquad \lVert x\rVert_\infty=\max_i |x_i|.$$
 

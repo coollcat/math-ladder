@@ -42,9 +42,9 @@ TCP 面对两个完全不同的问题：
 | 问题 | 症状 | 靠什么感知 | 处方 |
 | --- | --- | --- | --- |
 | **丢包** | 某个包没到 | 超时 / 重复 ACK | **重传**（可靠传输） |
-| **拥塞** | 路由器队列排满，开始丢包 | 只能靠"丢包"间接推断 | **减速**（拥塞控制） |
+| **拥塞** | 路由器队列排满，开始丢包 | 通常靠"丢包"间接推断；支持 ECN 时路由器会显式打标记 | **减速**（拥塞控制） |
 
-难点在于：TCP **看不见网络内部**。它不知道链路有多宽、队列有多长，只能靠"我发出去的东西有没有按时回来"来猜。
+难点在于：TCP **看不见网络内部**。它不知道链路有多宽、队列有多长，通常只能靠"我发出去的东西有没有按时回来"来猜（ECN 是少有的显式信号：路由器在包上打标记，而不是只能丢包）。
 
 于是它用一套"试探—扩张—退让"的策略：**每个 RTT 把发送量加一点点（加性增），一旦发现丢包就把发送量砍一半（乘性减）。**
 
@@ -64,8 +64,10 @@ $$\text{吞吐} \approx \frac{\text{cwnd} \times \text{MSS}}{\text{RTT}}$$
 | --- | --- | --- | --- |
 | 慢启动 | $\text{cwnd} < \text{ssthresh}$ | $\text{cwnd} \leftarrow \text{cwnd} \times 2$ | 指数 |
 | 拥塞避免 | $\text{cwnd} \ge \text{ssthresh}$ | $\text{cwnd} \leftarrow \text{cwnd} + 1$ | 线性 |
-| 超时重传 | RTO 到期 | $\text{ssthresh} \leftarrow \text{cwnd}/2,\ \text{cwnd} \leftarrow 1$ | 乘性减到 1 |
-| 快重传/快恢复 | 收到 3 个重复 ACK | $\text{ssthresh} \leftarrow \text{cwnd}/2,\ \text{cwnd} \leftarrow \text{ssthresh} + 3$ | 乘性减到半 |
+| 超时重传 | RTO 到期 | $\text{ssthresh} \leftarrow \max(\text{cwnd}/2,\ 2),\ \text{cwnd} \leftarrow 1$ | 乘性减到 1 |
+| 快重传/快恢复 | 收到 3 个重复 ACK | $\text{ssthresh} \leftarrow \max(\text{cwnd}/2,\ 2),\ \text{cwnd} \leftarrow \text{ssthresh} + 3$ | 乘性减到半 |
+
+表中把在途未确认数据量近似为 cwnd（发送窗口已满时二者相等）。
 
 | 符号 | 含义 | 典型值 |
 | --- | --- | --- |

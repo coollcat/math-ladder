@@ -113,7 +113,7 @@ print("strong=" + str(strong))
 <details>
 <summary>点开查看逐步解答</summary>
 
-$\sin nt$ 与常数 1 的整周期积分为 0，所以 `weak` 应直接赋值为 0.0。强账本要单独看振幅：把 `amplitude` 改为 1 后，它仍不小于 0.01，所以 `strong` 保持 `False`。
+$\sin nt$ 与常数 1 的整周期积分为 0，所以 `weak` 应直接赋值为 0.0。强账本要单独看范数：主例中 $\lVert\sin nt\rVert_2=\sqrt{\pi}$ 不趋近零（本练习用 sup 振幅作直观尺子）；把 `amplitude` 改为 1 后，它仍不小于 0.01，所以 `strong` 保持 `False`。
 
 ```python
 weak = 0.0
@@ -140,7 +140,7 @@ print("strong=" + str(strong))
 <details>
 <summary>选读 · 为什么 PDE 喜欢弱收敛</summary>
 
-能量估计常给出解序列的有界性。无穷维有界序列未必有强收敛子列；在自反 Banach 空间（例如 Hilbert 空间）中，有界序列必有弱收敛子列（Eberlein–Šmulian 定理）。把方程写成对所有测试函数成立的弱形式后，只需弱收敛即可通过极限；再靠正则性或唯一性升级为强收敛。
+能量估计常给出解序列的有界性。无穷维有界序列未必有强收敛子列；在自反 Banach 空间（例如 Hilbert 空间）中，有界序列必有弱收敛子列（Eberlein–Šmulian 定理）。把方程写成对所有测试函数成立的弱形式后，有界线性配对可以随弱收敛通过极限；含非线性项时还需额外的紧性或结构性估计。要升级为强收敛，必须另证范数收敛，或借助紧嵌入等具体工具，而不能只靠弱极限唯一。
 </details>
 
 ## 10. 下一站

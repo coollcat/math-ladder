@@ -174,7 +174,7 @@ print("随机取整平均割值:", round(total / TRIALS, 3))
 
 **误区二**："范数约束只是不等式约束的一种写法，KKT 照用就行。" 单看 $1^{\mathsf T}x\le5$ 确实如此，但 $\|Ax-b\|_2\le t$ 不能拆成 $n$ 个独立的二次不等式 $(a_i^{\mathsf T}x-b_i)^2\le t^2$ 来用：那样交出的是 $n$ 个区间夹成的**方盒**，把各坐标之间的耦合丢光了，可行域被放大成一整块外接盒。二范数本身是凸函数（$\|Ax-b\|_2^2$ 的 Hessian 为 $2A^{\mathsf T}A\succeq0$），$\|Ax-b\|_2\le t$ 本来就是一个凸集。正确的做法是引入辅助变量保留整条范数，写成一整条锥约束 $\|Ax-b\|_2\le t$——锥框架存在的意义正是既保住凸性、又保住耦合。
 
-**误区三**："Fenchel 对偶只对可微函数有用。" 共轭的定义 $\sup$ 不要求可微，恰好相反：它最擅长的就是不可微的指示函数与范数，$\delta_K$ 的共轭直接给出对偶锥。上一课拉格朗日对偶是它在"可微 + 等式约束"下的特例。
+**误区三**："Fenchel 对偶只对可微函数有用。" 共轭的定义 $\sup$ 不要求可微，恰好相反：它最擅长的就是不可微的指示函数与范数，$\delta_K$ 的共轭直接给出极锥（对偶锥的相反数）。上一课拉格朗日对偶是它在"可微 + 等式约束"下的特例。
 
 :::
 
@@ -220,9 +220,11 @@ print(round(total, 2))
 
 定义集合 $K$ 的指示函数 $\delta_K(x)=0$（$x\in K$）、$+\infty$（$x\notin K$）。它的共轭是
 
-$$\delta_K^*(y)=\sup_{x\in K}y^{\mathsf T}x=\begin{cases}0,&y\in K^*\\+\infty,&y\notin K^*\end{cases}=\delta_{K^*}(y)$$
+$$\delta_K^*(y)=\sup_{x\in K}y^{\mathsf T}x=\begin{cases}0,&y\in K^\circ\\+\infty,&y\notin K^\circ\end{cases}=\delta_{K^\circ}(y)$$
 
-把锥规划写成 $f(x)=\delta_K(x)$、$g(z)=0$（$z=Ax-b$ 的部分），代入 Fenchel 对偶即得**锥对偶**：对偶变量自动落在 $K^*$ 里，弱对偶无需任何条件。再取 $K=\mathbb R_+^n$，$K^*=\mathbb R_+^n$，对偶就退化成 LP 对偶定理。
+其中极锥 $K^\circ=\lbrace y:\ y^{\mathsf T}x\le0,\ \forall x\in K\rbrace=-K^*$：按本课 $K^*$ 的非负内积约定，支持函数只在 $K^*$ 的相反数上有限。
+
+把锥规划 $\min c^{\mathsf T}x$（$Ax=b$，$x\in K$）写成 $f(x)=c^{\mathsf T}x+\delta_K(x)$、$g(z)=\delta_{\lbrace b\rbrace}(z)$，代入 Fenchel 对偶：$f^*(u)=\delta_{K^\circ}(u-c)$、$g^*(y)=b^{\mathsf T}y$，于是对偶是 $\max_y -b^{\mathsf T}y$（$A^{\mathsf T}y+c\in K^*$），换个符号即 $\max_y b^{\mathsf T}y$（$c-A^{\mathsf T}y\in K^*$）——这就是**锥对偶**，锥乘子自动落在 $K^*$ 里，弱对偶无需任何条件。再取 $K=\mathbb R_+^n$，$K^*=\mathbb R_+^n$，对偶就退化成 LP 对偶定理。
 
 这套写法是 1960 年代 Rockafellar 与 Moreau 建立凸分析的副产品，它把"拉格朗日对偶""LP 对偶""锥对偶"三层看起来不同的东西收进同一条公式。工程求解器（MOSEK、SDPA、SCS 等）内部都是按这个结构统一实现的：**输入一个锥、一个线性目标，剩下的交给算法**。
 </details>

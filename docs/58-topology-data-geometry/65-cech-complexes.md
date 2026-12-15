@@ -113,7 +113,7 @@ triangles = [
     ([[-1, 0], [1, 0], [0, 0]], 0.5)
 ]
 for points, radius in triangles:  # for points, radius in triangles 拆开元组：一组点 + 一个半径
-    area2 = abs((points[1][0]-points[0][0])*(points[2][1]-points[0][1]) -  # 叉积的绝对值 = 平行四边形面积的两倍；用它顺带判断三点是否共线
+    area2 = abs((points[1][0]-points[0][0])*(points[2][1]-points[0][1]) -  # 叉积的绝对值 = 三角形面积的两倍；用它顺带判断三点是否共线
                 (points[1][1]-points[0][1])*(points[2][0]-points[0][0]))
     if area2 > 1e-9:  # 1e-9 是判零容差：浮点比较不能直接写 area2 > 0
         a = ((points[1][0]-points[2][0])**2 + (points[1][1]-points[2][1])**2) ** 0.5  # 三边长度按勾股定理算，后面要判断锐角还是钝角

@@ -237,9 +237,9 @@ print(cost_b)
 <details>
 <summary>选读 · 主项吞噬的低阶项</summary>
 
-设 $f(n) = a_k n^k + a_{k-1} n^{k-1} + \dots + a_0$（$a_k > 0$）。对 $n \ge 1$ 有 $n^{k-1} \le n^k$ 等一系列不等式，于是
+设 $f(n) = a_k n^k + a_{k-1} n^{k-1} + \dots + a_0$（$a_k > 0$）。对 $n \ge 1$ 与每个 $0 \le i \le k$ 都有 $n^{i} \le n^k$，因此 $a_i n^{i} \le |a_i|\, n^k$（系数为负时左边更小，不等式仍成立），逐项相加得
 
-$$f(n) \le (a_k + a_{k-1} + \dots + a_0)\, n^k$$
+$$f(n) \le (|a_k| + |a_{k-1}| + \dots + |a_0|)\, n^k$$
 
 右边是一个常数乘 $n^k$，恰好是大 O 定义的形状——所以多项式函数的量级由最高次数决定。对含 $\log$ 的项同理可证 $n \log n \le n^2$（当 $n \ge 2$），这就是"阶"的排序表：$1 < \log n < n < n\log n < n^2 < 2^n$。
 

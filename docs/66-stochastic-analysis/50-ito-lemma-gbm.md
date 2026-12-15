@@ -142,7 +142,7 @@ ends = [s0 * np.exp((mu - 0.5 * sig * sig) * T + sig * (T ** 0.5) * random.gauss
 print("终端样本均值 =", round(sum(ends) / M, 2), "   理论 =", round(s0 * np.exp(mu * T), 2))
 ```
 
-三条毛糙轨迹大多数时候贴着红色虚线下方打转、偶有冲到黑线上方的幸运儿——这正是"均值被右尾拉高、中位数才是普通人"的画面化。最后一行打印的两个数字每次都会咬得很近，你可以换几个种子验一验。
+三条毛糙轨迹大多数时候贴着红色点线下方打转、偶有冲到黑线上方的幸运儿——这正是"均值被右尾拉高、中位数才是普通人"的画面化。最后一行打印的两个数字每次都会咬得很近，你可以换几个种子验一验。
 
 ## 6. 常见误区
 
@@ -223,7 +223,7 @@ Itō 引理相对古典链式法则多出来的那一项，其来源是什么？
 
 $$f(X_T)-f(X_0)=\sum_k f'(X_{t_k})\,\Delta X_k+\frac12\sum_k f''(X_{t_k})\,(\Delta X_k)^2+R,$$
 
-其中余项受三次幂控制：$|R|\le C\sum(|\Delta X|^3)\to0$——因为三个因子里每一份都至少是 $\sqrt{\Delta t}$ 级别的尖刻，凑满三次方就压过了求和次数。主打的两项命运不同：
+其中余项交给 $f''$ 的连续模：$|R|\le \omega(|\Delta X|)\sum(\Delta X)^2\to0$（$\omega(\delta)=\sup_{|x-y|\le\delta}|f''(x)-f''(y)|$，$C^2$ 在紧集上一致连续保证 $\omega(\delta)\to0$）——二次变差有界把 $\sum(\Delta X)^2$ 按住，连续模再把系数压到零，无需额外的三阶导数。主打的两项命运不同：
 
 - **一阶级**：$\sum f'\,b\,\Delta t\to\int f'b\,dt$ 照古典剧本；$\sum f'\sigma\,\Delta B_k\to\int f'\sigma\,dB$ 靠上一课的 Itō 收敛。
 - **二阶级**：$(\Delta X)^2=b^2\Delta t^2+2b\sigma\,\Delta t\,\Delta B+\sigma^2(\Delta B)^2$，前两项是更高阶的小量只剩骨干，故第二总和 $\to\frac12\int f''\sigma^2\,dt$ ——非它莫属地多出一层。

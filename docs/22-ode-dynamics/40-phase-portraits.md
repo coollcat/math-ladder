@@ -216,7 +216,7 @@ disc=9-8=1
 <details>
 <summary>选读 · 在平衡点附近装上放大镜</summary>
 
-对非线性系统 $\vec x'=F(\vec x)$，在平衡点 $\vec p$ 处计算 Jacobian $J_F(\vec p)$。若它有实部非零的特征值，附近轨迹常与线性系统 $\vec y'=J_F(\vec p)\vec y$ 类似。因此先求平衡点，再算 Jacobian 特征值，是判断局部稳定性的标准路线。
+对非线性系统 $\vec x'=F(\vec x)$，在平衡点 $\vec p$ 处计算 Jacobian $J_F(\vec p)$。若它所有特征值的实部都非零（这样的平衡点叫双曲平衡点），附近轨迹的定性行为就与线性系统 $\vec y'=J_F(\vec p)\vec y$ 一致；有零实部特征值时，则要靠非线性项另作分析。因此先求平衡点，再算 Jacobian 特征值，是判断局部稳定性的标准路线。
 
 看一个阻尼单摆：令 $\theta$ 是偏离最低点的角度、$\omega$ 是角速度，则
 

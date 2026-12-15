@@ -101,7 +101,7 @@ import math
 import matplotlib.pyplot as plt
 
 rows = []
-phis = [math.pi * k / 24 for k in range(25)]     # 极角从 0(北) 到 π/2(赤道)
+phis = [math.pi * k / 48 for k in range(25)]     # 极角从 0(北) 到 π/2(赤道)
 for phi in phis:
     row = []
     for j in range(48):

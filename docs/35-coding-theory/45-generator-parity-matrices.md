@@ -48,7 +48,7 @@ $$Hc^T=\vec 0\pmod 2.$$
 
 $$C=\lbrace mG:m\in\mathbb F_2^k\rbrace.$$
 
-它的校验矩阵 $H$ 是 $(n-k)\times n$ 矩阵，满足：
+它的校验矩阵 $H$ 是 $(n-k)\times n$ 的行满秩矩阵（$\operatorname{rank}H=n-k$），满足：
 
 $$GH^T=0.$$
 

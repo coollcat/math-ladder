@@ -28,7 +28,7 @@ exits:
 ---
 
 :::note[与别章的分工]
-本课是**变分法**（Euler-Lagrange 方程，求的是最优函数）；它和 [约束优化的拉格朗日乘数法](../43-optimization/40-lagrange-multipliers.md)、[分析力学的拉格朗日方程](../65-robotics-motion/70-generalized-lagrangian.md) 是三个不同的工具，只是共用 Euler-Lagrange 这个名字。
+本课是**变分法**（Euler-Lagrange 方程，求的是最优函数），也是 [分析力学的拉格朗日方程](../65-robotics-motion/70-generalized-lagrangian.md) 的总框架：后者不过是把同一方程用在作用量泛函上。[约束优化的拉格朗日乘数法](../43-optimization/40-lagrange-multipliers.md) 也冠着拉格朗日的名字，但它处理的是带约束的极值，公式与对象都不相同。
 :::
 
 # 变分法选讲：Euler-Lagrange 与最速降线
@@ -72,7 +72,7 @@ $$J[y]=\int_{x_0}^{x_1}F\big(x,\ y(x),\ y'(x)\big)\ dx$$
 
 $$\frac{d}{dx}\Big(\frac{\partial F}{\partial y'}\Big)-\frac{\partial F}{\partial y}=0$$
 
-使用方法三步：认出这台赛题的 $F$ → 算出 $\tfrac{\partial F}{\partial y}$ 与 $\tfrac{\partial F}{\partial y'}$ 两个偏导 → 代入方程解出一条微分方程。至于这条方程为什么成立，完整推导锁在本课第 8 节的选读里，眼下把它当作"驻点条件"这句话的函数版复刻即可放心使用。
+使用方法三步：认出这台赛题的 $F$ → 算出 $\tfrac{\partial F}{\partial y}$ 与 $\tfrac{\partial F}{\partial y'}$ 两个偏导 → 代入方程解出一条微分方程。至于这条方程为什么成立，完整推导锁在本课第 9 节的选读里，眼下把它当作"驻点条件"这句话的函数版复刻即可放心使用。
 
 ## 4. 分步例题
 

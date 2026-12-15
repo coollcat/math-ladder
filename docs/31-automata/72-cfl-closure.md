@@ -128,7 +128,8 @@ def check_abc_triple(s):
     nc = s.count("c")
     # 还要检查顺序：先全是 a，再全是 b，再全是 c
     expected = "a" * na + "b" * nb + "c" * nc
-    return s == expected and na == nb == nc and na > 0
+    # n ≥ 0：空串（n = 0）也属于 a^n b^n c^n，因此不额外要求 na > 0
+    return s == expected and na == nb == nc
 
 # L1 ∩ L2 的成员应该是 a^n b^n c^n
 test_strings = ["abc", "aabbcc", "aaabbbccc", "aabb", "aabbc", "ab"]

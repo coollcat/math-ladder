@@ -89,7 +89,7 @@ def gram_schmidt(V):
     for k in range(n):                 # 逐个处理第 k 列
         u = V[:, k].copy()       # 取第 k 列：逗号前的冒号表示"所有行"，copy() 避免改动原矩阵
         for j in range(k):             # 只和"已经掰正"的前 k 个方向打交道
-            proj = np.dot(Q[:, j], u)  # 投影系数：两个向量的点积（这里 Q 的列已是单位向量）
+            proj = np.dot(Q[:, j], V[:, k])  # 投影系数：原始第 k 列与 q_j 的点积（Q 的列已是单位向量）
             u = u - proj * Q[:, j]     # 减去在已有方向上的投影，剩下的就与之垂直
         Q[:, k] = u / np.linalg.norm(u)  # 归一化：除以自身长度，把整列缩成单位向量
     return Q
@@ -163,7 +163,7 @@ H = np.array([[1/(i+j+1) for j in range(n)] for i in range(n)])   # 嵌套列表
 Q_cgs = cgs(H)     # 经典版
 Q_mgs = mgs(H)     # 修正版
 print(f"经典 GS 正交性误差: {np.max(np.abs(Q_cgs.T @ Q_cgs - np.eye(n))):.2e}")   # .T 是转置，@ 是矩阵乘法；QᵀQ 与单位阵 np.eye(n) 差多少
-print(f"修正 GS 正交性误差: {np.max(np.abs(Q_mgs.T @ Q_mgs - np.eye(n))):.2e}")   # ::.2e 是科学计数法、保留 2 位小数
+print(f"修正 GS 正交性误差: {np.max(np.abs(Q_mgs.T @ Q_mgs - np.eye(n))):.2e}")   # :.2e 是科学计数法、保留 2 位小数
 ```
 
 修正 Gram-Schmidt 的正交性误差通常比经典版小好几个数量级。
@@ -205,7 +205,7 @@ QR 分解中 R 为什么是上三角矩阵？
 # @title: Gram-Schmidt 练习
 # @check: e1 = [0.7071 0.     0.7071]
 # @check: e2 = [ 0.4082  0.8165 -0.4082]
-# @check: e1·e2 = 0.00e+00
+# @check: e1·e2 = 0.00
 # @hint: u2 = a2 - (a2·u1 / ||u1||²)·u1 —— 分母是 ||u1||² 还是 ||u1||？
 import numpy as np   # 数组与线性代数都在这个库里
 
@@ -221,7 +221,7 @@ e2 = u2 / np.linalg.norm(u2)             # ← 归一化
 
 print(f"e1 = {np.round(e1, 4)}")         # np.round(数组, 4)：逐元素保留 4 位小数
 print(f"e2 = {np.round(e2, 4)}")
-print(f"e1·e2 = {np.dot(e1, e2):.2e}")   # 正交性验收：两个单位向量应当内积为 0
+print(f"e1·e2 = {np.dot(e1, e2):.2f}")   # 正交性验收：两个单位向量内积应为 0（.2f 抹掉末位舍入噪声）
 ```
 
 **练习 2**：为什么 QR 分解中 $R$ 是上三角矩阵？
@@ -247,7 +247,7 @@ Gram-Schmidt 的中间产物 $\mathbf{u}_k$ 只保证两两垂直，长度还不
 分母 $\langle\mathbf{u}_j,\mathbf{u}_j\rangle=\|\mathbf{u}_j\|^2$ 是必须的。只有当 $\mathbf{u}_j$ 已经是单位向量时，它才等于 1 可以省掉；把两种情形混着用，是手算最常见的错源。
 
 **误区三**：以为经典 GS 与修正 GS 只是写法不同、结果一样。
-精确算术下确实等价，浮点算术下不是：经典版拿**原始**的 $\mathbf{e}_j$ 去减，误差会累积；修正版一构造出 $\mathbf{e}_k$ 就立刻拿去更新所有后续列，正交性误差能小好几个数量级（本课实验 3 的 Hilbert 矩阵就是活证据）。反过来，也不能因为"修正版更稳"就以为它对秩亏矩阵也万无一失——列线性相关时 $\|\mathbf{u}_k\|\approx0$，两种写法都会崩，需要换 Householder 或带列主元的办法。
+精确算术下确实等价，浮点算术下不是：经典版用**原始**的 $\mathbf{a}_k$ 算出全部投影系数再统一相减，误差会累积；修正版每减掉一个方向就用更新后的残差算下一个系数，正交性误差能小好几个数量级（本课实验 3 的 Hilbert 矩阵就是活证据）。反过来，也不能因为"修正版更稳"就以为它对秩亏矩阵也万无一失——列线性相关时 $\|\mathbf{u}_k\|\approx0$，两种写法都会崩，需要换 Householder 或带列主元的办法。
 
 :::
 
@@ -256,7 +256,7 @@ Gram-Schmidt 的中间产物 $\mathbf{u}_k$ 只保证两两垂直，长度还不
 <details>
 <summary>选读 · 数值稳定性的根源</summary>
 
-经典 Gram-Schmidt 在计算 $\mathbf{u}_k$ 时，用的是**原始** $\mathbf{e}_1, \ldots, \mathbf{e}_{k-1}$。由于浮点误差，这些 $\mathbf{e}_j$ 不完全正交，导致 $\mathbf{u}_k$ 残留的"垂直分量"不纯。
+经典 Gram-Schmidt 在计算 $\mathbf{u}_k$ 时，所有投影系数都用**原始** $\mathbf{a}_k$ 和已算好的 $\mathbf{e}_1, \ldots, \mathbf{e}_{k-1}$ 一次算完，再统一相减。由于浮点误差，这些 $\mathbf{e}_j$ 不完全正交，导致 $\mathbf{u}_k$ 残留的"垂直分量"不纯。
 
 修正 Gram-Schmidt 的关键区别：在构造 $\mathbf{e}_k$ 后，立刻用它去**更新**所有后续向量 $\mathbf{a}_{k+1}, \ldots, \mathbf{a}_n$。这样每个后续向量在进入下一步之前，已经去除了 $\mathbf{e}_k$ 方向上的分量。
 

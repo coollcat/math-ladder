@@ -164,18 +164,18 @@ print(f"\n二叉搜索树：树高约 {math.ceil(math.log(n) / math.log(2))} →
 
 ## 6. 练习
 
-**练习 1**：这段算树高上界的代码给出 4，可最坏情况其实是 5。修到输出 `5`：
+**练习 1**：这段算树高上界的代码给出 3，可最坏情况其实是 4。修到输出 `4`：
 
 ```exercise
 # @title: 练习：树高上界的底数用错了
-# @check: 5
+# @check: 4
 # @hint: 上界必须按「最坏填充率」算，也就是每个节点只有最少分支数 ⌈m/2⌉ 个孩子。代码用了最多的分支数 m，算出来偏乐观
-import math                      # 用其中的 ceil（向上取整）与 log（对数）
+import math                      # 用其中的 floor（向下取整）与 log（对数）
 
 n = 1000000                      # 一百万个键
 m = 128                          # 阶数：每节点最多 m-1 个键、最多 m 个孩子
 branch = m                       # ← 问题在这：上界该用 ceil(m/2)，即 (m + 1) // 2
-h = 1 + math.ceil(math.log((n + 1) / 2) / math.log(branch))
+h = 1 + math.floor(math.log((n + 1) / 2) / math.log(branch))
 print(h)
 ```
 

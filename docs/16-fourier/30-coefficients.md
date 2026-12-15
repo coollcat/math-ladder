@@ -35,9 +35,13 @@ introduces_import: []
 
 $$a_n = \frac{2}{T}\int_0^T f(x)\cos\Big(\frac{2\pi n}{T}x\Big)\,dx \qquad b_n = \frac{2}{T}\int_0^T f(x)\sin\Big(\frac{2\pi n}{T}x\Big)\,dx$$
 
-采样 $N$ 个点时的数值版（$x_k=\frac{2\pi k}{N}$）：
+采样 $N$ 个点时的数值版（先设周期 $T=2\pi$，$x_k=\frac{2\pi k}{N}$）：
 
 $$b_n \approx \frac{2}{N}\sum_{k=0}^{N-1} f(x_k)\sin(n x_k)$$
+
+若周期 $T\neq 2\pi$，就改在 $t_k=\frac{Tk}{N}$ 处采样，并用该周期的基函数：
+
+$$b_n \approx \frac{2}{N}\sum_{k=0}^{N-1} f(t_k)\sin\Big(\frac{2\pi n k}{N}\Big)$$
 
 | 符号 | 名字 | 含义 |
 | --- | --- | --- |

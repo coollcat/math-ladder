@@ -156,7 +156,7 @@ for name, f in [("与 AND", And), ("或 OR", Or), ("异或 XOR", Xor)]:
 ```exercise
 # @title: 练习：报警逻辑的优先级
 # @check: 3
-# @hint: and 的优先级高于 or。F 应该是 A and (B or not C)——先算括号里的"或"
+# @hint: and 的优先级高于 or。F 应该是 A and (B or C)——先算括号里的"或"
 count = 0
 for i in range(8):
     A = (i >> 2) & 1          # A 区有人

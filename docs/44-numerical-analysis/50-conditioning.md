@@ -92,9 +92,9 @@ $$\frac{\lVert \delta x\rVert}{\lVert x\rVert}\;\le\;\kappa(A)\cdot\frac{\lVert 
 2. 求逆：$\det A=\varepsilon$，$A^{-1}=\dfrac{1}{\varepsilon}\begin{pmatrix} 1+\varepsilon & -1 \\ -1 & 1 \end{pmatrix}$；
 3. 逆的行范数：两行分别是 $(2+\varepsilon)/\varepsilon$ 与 $2/\varepsilon$，取大者 $\lVert A^{-1}\rVert_\infty=(2+\varepsilon)/\varepsilon$；
 4. 相乘得条件数 $\kappa=\dfrac{(2+\varepsilon)^2}{\varepsilon}\approx\dfrac{4}{\varepsilon}$：$\varepsilon=10^{-10}$ 时 $\kappa\approx4\times10^{10}$；
-5. 验证预言：右端第二分量偏移 $\delta=2^{-6}=0.015625$，相对输入误差 $\lVert\delta b\rVert_\infty/\lVert b\rVert_\infty\approx0.015625/2.02\approx0.78\%$；解的第二分量 $y$ 从 $1$ 跳到 $1+\delta/\varepsilon\approx1.5625\times10^{8}$，以真解 $\lVert x\rVert_\infty=1$ 归一，解的相对误差约 $1.56\times10^{8}$。两者之比约 $2\times10^{10}$，是 $\kappa\approx4\times10^{10}$ 的一半（若改用扰动后解的范数 $\lVert x+\delta x\rVert_\infty$ 归一，这个比值只有约 $128$）。方向一致：**$\kappa$ 是上界，实际放大再大也翻不过它**。
+5. 验证预言：右端第二分量偏移 $\delta=2^{-6}=0.015625$，相对输入误差 $\lVert\delta b\rVert_\infty/\lVert b\rVert_\infty\approx0.015625/2\approx0.78\%$；解的第二分量 $y$ 从 $1$ 跳到 $1+\delta/\varepsilon\approx1.5625\times10^{8}$，以真解 $\lVert x\rVert_\infty=1$ 归一，解的相对误差约 $1.56\times10^{8}$。两者之比约 $2\times10^{10}$，是 $\kappa\approx4\times10^{10}$ 的一半（若改用扰动后解的范数 $\lVert x+\delta x\rVert_\infty$ 归一，这个比值只有约 $128$）。方向一致：**$\kappa$ 是上界，实际放大再大也翻不过它**。
 
-顺带留意第 2 步：逆矩阵的分母是 $\det A=\varepsilon$——行列式趋于零（奇异）的过程中条件数必然爆炸，这两个概念是同一枚硬币的两面。
+顺带留意第 2 步：逆矩阵的分母是 $\det A=\varepsilon$。对这一族矩阵，$\varepsilon\to0$ 时行列式趋于零，条件数也按 $1/\varepsilon$ 同步爆炸，两者在这里是同一枚硬币的两面（行列式大小本身不能判病态：$A=tI$ 时 $\det A=t^{2}\to0$ 而 $\kappa=1$，详见下文误区二）。
 
 ## 5. 动手实验
 

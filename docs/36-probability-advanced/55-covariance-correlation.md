@@ -50,7 +50,7 @@ $$\mathrm{Cov}(X,Y)=E[(X-\mu_X)(Y-\mu_Y)]$$
 
 ## 3. 正式定义
 
-设 $X,Y$ 的期望与方差都存在。
+设 $X,Y$ 的期望与方差都存在且有限。定义相关系数时还要求两个方差都严格为正（$\sigma_X>0,\ \sigma_Y>0$）：常数变量的方差为零，此时 $\rho$ 的分母为零，不定义相关系数。
 
 $$\mathrm{Cov}(X,Y)=E[(X-\mu_X)(Y-\mu_Y)]=E[XY]-\mu_X\,\mu_Y$$
 
@@ -59,7 +59,7 @@ $$\mathrm{Cov}(X,Y)=E[(X-\mu_X)(Y-\mu_Y)]=E[XY]-\mu_X\,\mu_Y$$
 | 名称 | 定义 | 备注 |
 | --- | --- | --- |
 | 协方差 | 上式 | 单位是两者单位的乘积 |
-| 相关系数 | $\rho=\dfrac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y}$ | 无量纲，恒有 $-1\le\rho\le1$ |
+| 相关系数 | $\rho=\dfrac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y}$ | 无量纲，$\sigma_X\sigma_Y>0$ 时恒有 $-1\le\rho\le1$ |
 
 三条常用性质：
 

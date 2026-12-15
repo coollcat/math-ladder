@@ -83,7 +83,7 @@ exits:
 
 1. 第一问：**预算**（文件大小）+ **时域**；第二问：内容是匀速运镜，帧率 30、1080p；
 2. 逐层查：GOP 是否太短（I 帧太密）？预测是否没开 B 帧？量化是否太保守（q 太小）？
-3. 处方：按[帧间预测](./120-inter-predict.md)确认预测链健康，再用[率失真](./140-rate-distortion.md)把工作点沿曲线右移——**同样的画质，通常能省一半**；最后查 GOP 长度（[GOP](./130-gop-structure.md)）。
+3. 处方：按[帧间预测](./120-inter-predict.md)确认预测链健康，再用[率失真](./140-rate-distortion.md)换一条更优的编码曲线，把工作点向左移（同画质、更低码率）——能省多少要实测对比；最后查 GOP 长度（[GOP](./130-gop-structure.md)）。
 
 **题 B**：监控视频夜间画面糊成马赛克，白天正常。
 
@@ -146,13 +146,13 @@ def triage(file_too_big, colors_off, playback_jumps, blocky):
     if blocky:
         return "jpeg-quant（查量化步长与码率预算）"
     if file_too_big:
-        return "rate-distortion（把工作点沿 R-D 曲线右移）"
+        return "rate-distortion（换更优曲线，把工作点向左移）"
     return "image-pixels（回到底层：先弄清像素怎么存）"
 
 cases = [
     ("拖动进度条就糊一阵", False, False, True, False),
     ("整片肤色发青", False, True, False, False),
-    ("暗部一大块块的马赛克", False, False, True, False),
+    ("暗部一大块块的马赛克", False, False, False, True),
     ("画质没毛病，就是文件大", True, False, False, False),
     ("说不上来哪里不对", False, False, False, False),
 ]

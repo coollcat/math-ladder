@@ -150,7 +150,7 @@ def poly_mod(recv, gen):
 remainder = [received[0], received[1]]      # ← 请改成调用 poly_mod(received, generator)
 is_clean = False                                # ← 请按"余数是否全零"给 is_clean 定值
 
-# 再来一个被污染的例子：把最低位翻掉，余数就不再为零
+# 再来一个被污染的例子：把最高次项 x^4 的系数翻掉，余数就不再为零
 received_bad  = [1, 1, 0, 1, 0]
 remainder_bad = poly_mod(received_bad, generator)
 bad_is_clean = remainder_bad == [0, 0]   # 名字如实：余数全零才「干净」
@@ -177,7 +177,7 @@ bad_is_clean=False
 
 关键点：**「前两位异或」不是多项式除法**。$[1,1]$ 与 $[1,1]$ 逐位异或确实得 $[0,0]$，恰好与上面正确的余数撞了个巧，但那只是两个等长向量对消，并不说明整段能被 $g$ 整除。真正的整除要拿**整个生成多项式**去消**当前最高次项**，再一位一位往下挪；次数不等的例子（比如上面那个 5 位码字）立刻就能看出差别。
 
-再看 `received_bad`：最低位从 1 翻成 0，长除剩下的尾巴是 $[0,1]$，非零，`bad_is_clean=False` 正确地判了「不是合法码字」。
+再看 `received_bad`：最高次项 $x^4$ 的系数从 1 翻成 0，长除剩下的尾巴是 $[0,1]$，非零，`bad_is_clean=False` 正确地判了「不是合法码字」。
 </details>
 
 ## 8. 快问快答

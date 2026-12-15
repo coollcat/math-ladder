@@ -104,11 +104,12 @@ def project(R, cols):                     # π：垂直切，并去重
         if row not in out:                # 关系是集合，重复行只留一次
             out.append(row)
     return {"cols": cols, "rows": out}
-def join(R, T, key):                      # ⋈：只留键值相等的配对
+def join(R, T, key):                      # ⋈：只留键值相等的配对，公共列只留一份
     i = R["cols"].index(key)
     j = T["cols"].index(key)
-    rows = [r + t for r in R["rows"] for t in T["rows"] if r[i] == t[j]]
-    return {"cols": R["cols"] + T["cols"], "rows": rows}
+    cols = R["cols"] + T["cols"][:j] + T["cols"][j+1:]     # 切片 [:j] / [j+1:]：跳过右表的公共列
+    rows = [r + t[:j] + t[j+1:] for r in R["rows"] for t in T["rows"] if r[i] == t[j]]
+    return {"cols": cols, "rows": rows}
 def show(R):
     print(" | ".join(R["cols"]))
     for r in R["rows"]:
@@ -130,7 +131,7 @@ SQL 里写 SELECT dept FROM S 得到 4 行，而关系代数的 π_dept(S) 只�
 :::warning[常见误区]
 **误区一**："`SELECT` 就是关系代数里的投影。" 你以为两者等价——**默认不等价**：投影是集合运算（自动去重），`SELECT` 默认保留重复行。要等价得写 `SELECT DISTINCT`。反过来，SQL 的 `SELECT *` 连投影都算不上（一列都没切）。
 **误区二**："连接条件写在 `WHERE` 里还是 `ON` 里，只是风格差别。" 你以为只是写法不同——对**内连接**，优化器通常会把它们归一成同一个执行计划，结果确实相同；但对**外连接**，`ON` 是"配对条件"、`WHERE` 是"配对后再筛"，两者语义完全不同：把左连接的过滤条件误写进 `WHERE`，会把本该保留的 NULL 行一起筛掉，**左连接悄悄退化成了内连接**。
-**误区三**："`WHERE score > 85` 与 `WHERE NOT (score <= 85)` 一定互补。" 你以为逻辑上互补——**一旦列里可能出现 NULL，就不成立了**。SQL 用三值逻辑：`NULL > 85` 是 **UNKNOWN**，`NOT UNKNOWN` 仍是 **UNKNOWN**，而 `WHERE` 只保留 TRUE 的行。于是 `score IS NULL` 的那一行**两条查询都不会返回**。这是 SQL 里最经典的静默丢数据事故。
+**误区三**："`WHERE score > 85` 与 `WHERE score <= 85` 一定互补。" 你以为两者非此即彼——**一旦列里可能出现 NULL，就不成立了**。SQL 用三值逻辑：`NULL > 85` 是 **UNKNOWN**，`NULL <= 85` 也是 **UNKNOWN**（`NOT UNKNOWN` 仍是 UNKNOWN），而 `WHERE` 只保留 TRUE 的行。于是 `score IS NULL` 的那一行**两条查询都不会返回**。这是 SQL 里最经典的静默丢数据事故。
 :::
 ## 6. 练习
 **练习 1**：这段代码号称在做自然连接，却输出 20。修到输出 `4`：
@@ -151,8 +152,8 @@ print(len(rows))
 <summary>点开查看逐步解答</summary>
 1. 表达式：$\pi_{\text{name}}\bigl(S \bowtie \sigma_{\text{score} > 85}(E)\bigr)$；
 2. 优化器会**把选择下推**：先算 $\sigma_{\text{score}>85}(E)$，5 行里筛出 3 行（92、90、88）；
-3. 再做连接：$4 \times 3 = 12$ 个配对中筛出 sid 相等的 → 3 行；
-4. 若不做下推，先连接得 4 行再筛 → 也是 3 行，**结果一样，但中间结果大得多**（本例差别不大，百万行表上就是几秒与几分钟的差距）；
+3. 再做连接：$4 \times 3 = 12$ 个配对中筛出 sid 相等的 → 2 行（sid=5 的高分记录在 S 里没有对应学生）；
+4. 若不做下推，先连接得 4 行再筛 → 也是 2 行，**结果一样，但中间结果大得多**（本例差别不大，百万行表上就是几秒与几分钟的差距）；
 5. 这就是**查询优化器的核心工作**：在保持等价的前提下，把 $\sigma$ 尽量往下推、把 $\pi$ 尽量往下推，让每一步的中间结果尽可能小。**关系代数的等价变换律（选择可下推、投影可下推、连接可交换可结合）就是它的变换工具箱。**
 </details>
 

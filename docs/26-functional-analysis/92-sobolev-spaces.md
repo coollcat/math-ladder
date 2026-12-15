@@ -127,7 +127,7 @@ b = 1.0
 h = (b - a) / n            # 梯形法的切片宽度
 
 def phi(x):
-    # 测试函数：(1-x^2)^2 乘 (0.3+x)；在 -1 与 1 两端取 0，边界项清零
+    # 测试函数：(1-x^2)^2 乘 (0.3+x)，属于 H₀¹（端点取零、零延拓后 C¹）；由 C_c∞ 稠密性可作弱导数检验
     t = 1 - x * x
     return t * t * (0.3 + x)
 
@@ -178,7 +178,7 @@ print(abs(left + right) < 0.001)
 # @check: 0.667
 # @check: 2.0
 # @check: 2.667
-# @hint: H¹ 范数 = 函数的 L² 账 + 弱导数的 L² 账；L² 账本要"先平方再积分"——初始代码量成了 L¹ 账。
+# @hint: H¹ 范数的平方 = 函数 L² 范数的平方 + 弱导数 L² 范数的平方；L² 账本要"先平方再积分"——初始代码量成了 L¹ 账。
 n = 20000
 dx = 2.0 / n                # 中点法切片宽度
 total_f = 0.0               # 函数那本账：∫ f² dx
@@ -231,7 +231,7 @@ $$-\int_{-1}^1\lvert x\rvert\varphi'dx=-\int_0^1x\varphi'dx+\int_{-1}^0x\varphi'
 
 两段合计：$\int_0^1\varphi\,dx-\int_{-1}^0\varphi\,dx=\int_{-1}^1\operatorname{sgn}(x)\varphi(x)\,dx$——弱导数就是 $\operatorname{sgn}$，账本严丝合缝。
 
-**唯一性**：若 $g,h$ 都是 $f$ 的弱导数，则 $\int(g-h)\varphi\,dx=0$ 对一切测试函数成立。让 $\varphi$ 逼近 $\operatorname{sgn}(g-h)$（测试函数在 $L^2$ 中稠密），得 $\int\lvert g-h\rvert^2=0$，即 $g=h$（$L^2$ 意义下）。弱导数有唯一定语，$H^1$ 范数才立得住。
+**唯一性**：若 $g,h$ 都是 $f$ 的弱导数，则 $\int(g-h)\varphi\,dx=0$ 对一切测试函数成立。让测试函数 $\varphi_k$ 在 $L^2$ 中逼近 $g-h$（稠密性），再由 Cauchy–Schwarz 把配对极限传过去：$\int\lvert g-h\rvert^2=\lim_k\int(g-h)\varphi_k\,dx=0$，即 $g=h$（$L^2$ 意义下）。弱导数有唯一定语，$H^1$ 范数才立得住。
 
 **为什么它是 PDE 的日常语言**：85 课的能量碗取 $H=H^1$ 时，碗底 $u$ 满足的正是方程的弱形式；100 课的傅里叶模态在 $H^1$ 里自带范数账本。"弱解和分布是现代 PDE 的日常语言"，而 Sobolev 空间就是这门语言的标准语法书——Lax-Milgram、分布、傅里叶三条线在这里收拢成同一个家。
 

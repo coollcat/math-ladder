@@ -50,9 +50,9 @@ introduces_import: []
 | --- | --- | --- |
 | 加减 | 先通分成同分母，分子相加减 | $\frac{a}{b}\pm\frac{c}{d}=\frac{ad\pm cb}{bd}$ |
 | 乘 | 分子乘分子，分母乘分母 | $\frac{a}{b}\times\frac{c}{d}=\frac{ac}{bd}$ |
-| 除 | 除以一个分数 = 乘它的**倒数** | $\frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\times\frac{d}{c}$ |
+| 除 | 除以一个分数 = 乘它的**倒数** | $\frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\times\frac{d}{c}$（$c\neq 0$） |
 
-**倒数**：乘积为 1 的两个数互为倒数，$\frac{c}{d}$ 的倒数是 $\frac{d}{c}$。为什么"颠倒相乘"合法：因为 $(x\div y)\times(y\div x)=1$，除以 $\frac{c}{d}$ 与乘 $\frac{d}{c}$ 是同一个动作的两面。
+**倒数**：乘积为 1 的两个数互为倒数；$\frac{c}{d}$ 的倒数只在 $c\neq 0$ 时是 $\frac{d}{c}$（$0$ 没有倒数，也不能作除数）。为什么"颠倒相乘"合法：因为对非零的 $x,y$ 有 $(x\div y)\times(y\div x)=1$，除以 $\frac{c}{d}$ 与乘 $\frac{d}{c}$ 是同一个动作的两面。
 
 符号法则自动继承《负数的乘除》：负分数照常运算，先管数字后补符号即可。
 

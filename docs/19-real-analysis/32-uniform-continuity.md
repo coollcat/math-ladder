@@ -108,7 +108,7 @@ $$\forall \epsilon>0,\ \exists \delta>0,\ \forall x,y\in D:\ \left|x-y\right|<\d
 }
 ```
 
-蓝线（$x^2$）越走越陡——割线斜率 $x+y$ 无上限；橙线（$\left|x\right|$）坡度恒为 1——这就是例 1 的 $L=1$。坡度有没有上限，决定了通用 $\delta$ 存不存在。
+蓝线（$x^2$）越走越陡——割线斜率 $x+y$ 无上限；橙线（$\left|x\right|$）坡度恒为 1——这就是例 1 的 $L=1$。坡度有上限能保证通用 $\delta$；但坡度无上限并不妨碍一致连续——$\sqrt{x}$ 在 $[0,\infty)$ 上割线斜率无界，取 $\delta=\epsilon^2$ 却通用。
 
 ### 实验 3：Python 扫描割线斜率
 

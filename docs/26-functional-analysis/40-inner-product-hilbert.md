@@ -135,7 +135,7 @@ Hilbert 空间比 Banach 空间额外拥有哪样结构？
 <details>
 <summary>选读 · Cauchy-Schwarz 的几何版</summary>
 
-对任意实数 $t$，$0\le\lVert u-tv\rVert^2=\lVert u\rVert^2-2t\langle u,v\rangle+t^2\lVert v\rVert^2$。取 $t=\langle u,v\rangle/\lVert v\rVert^2$，得到 $\langle u,v\rangle^2\le\lVert u\rVert^2\lVert v\rVert^2$。等号成立时 $u$ 恰好落在 $v$ 的方向线上。
+对任意实数 $t$，$0\le\lVert u-tv\rVert^2=\lVert u\rVert^2-2t\langle u,v\rangle+t^2\lVert v\rVert^2$。当 $v=0$ 时 $\langle u,v\rangle=\lVert v\rVert=0$，不等式显然成立；当 $v\neq0$ 时取 $t=\langle u,v\rangle/\lVert v\rVert^2$，得到 $\langle u,v\rangle^2\le\lVert u\rVert^2\lVert v\rVert^2$。等号成立当且仅当 $u$、$v$ 线性相关（$v\neq0$ 时即 $u$ 落在 $v$ 的方向线上）。
 </details>
 
 ## 10. 下一站

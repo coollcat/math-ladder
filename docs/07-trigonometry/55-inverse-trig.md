@@ -32,16 +32,16 @@ $$\sin\theta = 0.5 \quad \Rightarrow \quad \theta = \text{？}$$
 
 ## 3. 正式定义
 
-$$\arcsin: [-1, 1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right] \qquad \arccos: [-1, 1] \to [0, \pi] \qquad \operatorname{atan2}(y, x) \to (-\pi, \pi]$$
+$$\arcsin: [-1, 1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right] \qquad \arccos: [-1, 1] \to [0, \pi] \qquad \operatorname{atan2}(y, x) \to [-\pi, \pi]$$
 
 | 函数 | 回答的问题 | 官方街道（值域） | 小脾气 |
 | --- | --- | --- | --- |
 | $\arcsin(x)$ | 谁的正弦是 $x$ | $-90°$ 到 $90°$ | 输入必须在 $[-1,1]$，越界即报错 |
 | $\arccos(x)$ | 谁的余弦是 $x$ | $0°$ 到 $180°$ | 同样的输入边界 |
 | $\arctan(x)$ | 斜率是 $x$ 的直线多陡 | $-90°$ 到 $90°$ | 分不清方向相反的两条射线 |
-| $\operatorname{atan2}(y,x)$ | 指向 $(x,y)$ 的方位角 | $(-180°, 180°]$ | 吃**两个**参数，认得全部四个象限 |
+| $\operatorname{atan2}(y,x)$ | 指向 $(x,y)$ 的方位角 | $[-180°, 180°]$（$-180°$ 仅来自负零） | 吃**两个**参数，认得全部四个象限 |
 
-数学库一律返回**弧度**，打印前要用 `math.degrees` 翻译成度（[弧度制](./20-radian.md)的老合同）。还有一个热身组合拳：对同一个输入恒有 $\arcsin(x) + \arccos(x) = \frac{\pi}{2}$——两条官方街道恰好互补。
+数学库一律返回**弧度**，打印前要用 `math.degrees` 翻译成度（[弧度制](./20-radian.md)的老合同）。注意 $\operatorname{atan2}$ 的 $\pm 180°$ 端点：几何上常用半开区间 $(-180°, 180°]$，而 Python 的 `math.atan2` 实际值域是 $[-180°, 180°]$，$-180°$ 只在 $y$ 为负零、$x<0$ 时出现；原点没有确定方位，Python 对 `atan2(0, 0)` 返回 0。还有一个热身组合拳：对同一个输入恒有 $\arcsin(x) + \arccos(x) = \frac{\pi}{2}$——两条官方街道恰好互补。
 
 ## 4. 分步例题
 
@@ -193,11 +193,11 @@ print(round(angle_b))
 <details>
 <summary>选读 · 互余三角形的一句话证明</summary>
 
-任取 $x \in [-1, 1]$。画一个直角三角形：斜边为 1，某直角边长为 $x$。设角 A 对着这条边、角 B 是第三个角，于是
+任取 $x \in [-1, 1]$，令 $\theta = \arcsin(x)$。按官方街道的约定，$\theta \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$，于是 $\frac{\pi}{2} - \theta \in [0, \pi]$——正好落在 arccos 的官方街道内。又因为
 
-$$\sin A = x \quad\Rightarrow\quad A = \arcsin(x)$$
+$$\cos\left(\frac{\pi}{2} - \theta\right) = \sin\theta = x$$
 
-同一条边换个身份是角 B 的邻边：$\cos B = x$，且 B 落在 $[0°,90°]$ 内——恰好在 arccos 的官方街道上，故 $B = \arccos(x)$。而直角三角形的内角和给出 $A + B = 90° = \frac{\pi}{2}$，代入即证。实验 2 里那行永远不变的 90，就是这个几何事实的数值回声。
+按主值的唯一性，这个角就是 $\arccos(x)$，即 $\arccos(x) = \frac{\pi}{2} - \theta$。两式相加得 $\arcsin(x) + \arccos(x) = \frac{\pi}{2}$。这个推导对 $x=-1$、$x=0$、$x=1$ 等端点同样成立，不需要画三角形；实验 2 里那行永远不变的 90，就是这个事实的数值回声。
 </details>
 
 ## 9. 下一站

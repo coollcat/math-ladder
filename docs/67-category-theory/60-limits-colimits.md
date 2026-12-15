@@ -60,7 +60,7 @@ $$\text{存在唯一 } \phi:W\to \mathrm{PB}\ \text{ 使 }\ p\circ\phi=l,\ q\cir
             X ──f──→ Z
 ```
 
-一般定义只需换掉图案：任意图形 $J$ 配函子 $D:J\to\mathcal C$，全体锥形经自然性方式串联成新范畴，其终对象叫 $\lim D$、初对象叫 $\mathrm{colim}\,D$（后者也写作余极限）。积、余积正是离散双点图案的特例——本课设备与上一课完全兼容。
+一般定义只需换掉图案：任意小范畴 $J$ 配函子 $D:J\to\mathcal C$，全体锥形（自然变换 $\Delta W\Rightarrow D$）按自然性串联成范畴 $\mathrm{Cone}(D)$，其终对象叫 $\lim D$；把图案箭头全部调头则得到余锥形（$D\Rightarrow\Delta W$）的范畴 $\mathrm{Cocone}(D)$，其初对象叫 $\mathrm{colim}\,D$（后者也写作余极限）。积、余积正是离散双点图案的特例——本课设备与上一课完全兼容。
 
 ## 4. 分步例题
 

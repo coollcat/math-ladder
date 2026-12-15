@@ -72,8 +72,8 @@ $$s\xrightarrow{3}a,\quad a\xrightarrow{2}t,\quad s\xrightarrow{2}b,\quad b\xrig
 1. **初始**：全部流量记 0；
 2. **第一条增广路** $s\to a\to t$：各段剩余容量为 $3,2$，取最小得推送量 2；更新后 $s\to a$ 余 1、$a\to t$ 满；
 3. **第二条** $s\to b\to t$：剩余 $2,3$，推 2；此后 $s\to b$ 满、$b\to t$ 余 1；
-4. **第三条** $s\to a\to b\to t$：剩余 $1,1,1$，推 1；现在 $a\to t$、$s\to b$、$a\to b$ 全满；
-5. **停机判断**：从 $s$ 出发沿还有余量的边走，只能到 $a$（借道已满的边不算），再也够不着 $t$ ——增广路找没了；
+4. **第三条** $s\to a\to b\to t$：剩余 $1,1,1$，推 1；现在 $s\to a$、$a\to t$、$s\to b$、$a\to b$ 全满；
+5. **停机判断**：从 $s$ 出发沿还有余量的边走，一条都走不出去（$s\to a$、$s\to b$ 都已顶满），可达集合只有 $\lbrace s\rbrace$，再也够不着 $t$ ——增广路找没了；
 6. **验收对偶**：让 $S=\lbrace s\rbrace$，跨出去的边恰好是 $s\to a$ 和 $s\to b$，割容量 $3+2=5=\lvert f\rvert$。两个界互相咬合，值 5 就是全局最优。
 
 注意第 6 步为什么会咬合：任何流都必须穿过每一刀，所以 $|f|\le$ 任一割容量；而算法停在"找不到增广路"时，被 $S$ 圈住的那刀容量恰好被流占满——上下界贴面，谁也动不了。
@@ -136,7 +136,7 @@ for (u, v) in caps:
     residual[(u, v)] = caps[(u, v)]
     residual[(v, u)] = 0           # 反向边初始余量为 0，推过水之后才有“退水”额度
 total_flow = 0
-for round_no in range(10):        # 有界循环：最多 10 轮，整数容量下一定够用
+for _ in range(1000):              # 每轮至少推 1 单位流量，整数容量下必然提前结束；上限只防呆
     path = find_path(residual)
     if path is None:
         break                     # break：提前跳出循环

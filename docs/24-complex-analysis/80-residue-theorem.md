@@ -90,7 +90,7 @@ $$\oint_{|z|=3}\frac{3}{z-1}\,dz+\oint_{|z|=3}\frac{5}{z+2}\,dz.$$
 import math                     # 标准库 math：cos / sin / pi
 
 N = 20000
-R = 3                    # 围道半径必须大于 1，否则 z=1 会落在路径上
+R = 3                    # 围道半径必须大于 2，才能同时围住 z=1 与 z=-2 且不穿过极点
 total = 0 + 0j
 for k in range(N):
     t1 = 2 * math.pi * k / N

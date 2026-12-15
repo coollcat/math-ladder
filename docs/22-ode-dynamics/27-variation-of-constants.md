@@ -263,7 +263,7 @@ $$y_p(t) = \int_0^t G(t, s) g(s)\, ds$$
 
 Green 函数的物理意义：$G(t, s)$ 是在时刻 $s$ 施加一个脉冲（$\delta$ 函数），到时刻 $t$ 的响应。整个特解就是把所有时刻的脉冲响应叠加起来。
 
-这和卷积定理完全一致：Laplace 变换下，$\mathcal{L}\lbrace f * g\rbrace = F(s)G(s)$。Green 函数就是时域里的传递函数。
+当方程常系数（时不变）且初值为零时，$G$ 只依赖时间差：$G(t,s) = g_0(t-s)$，特解就是卷积 $y_p = g_0 * g$。这时 Laplace 变换下 $\mathcal{L}\lbrace f * g\rbrace = F(s)G(s)$，Green 函数就是时域里的传递函数（脉冲响应）。但变系数方程的 $G(t,s)$ 有两个独立变量，一般不是卷积，也就不能直接写成 Laplace 域的乘积。
 
 </details>
 

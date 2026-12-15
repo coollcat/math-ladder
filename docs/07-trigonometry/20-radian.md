@@ -189,7 +189,7 @@ $$\frac{25}{60} \times 2\pi = \frac{5\pi}{6} \approx 2.618 \text{ rad}$$
 <details>
 <summary>选读 · "π 是错的"？一场真实的数学论战</summary>
 
-2010 年前后，数学家 Bob Palais 与 Michael Hartl 发起了著名的 "Tau Manifesto"：圆的自然属性跟着**半径**走（周长 $C = 2\pi r$），可常数却按直径定义成 $\pi = C/d$，于是"一整圈"永远得写成别扭的 $2\pi$。
+2001 年，数学家 Bob Palais 发表《π Is Wrong!》一文率先发难；2010 年，物理学家 Michael Hartl 在此基础上发表了著名的 "Tau Manifesto"：圆的自然属性跟着**半径**走（周长 $C = 2\pi r$），可常数却按直径定义成 $\pi = C/d$，于是"一整圈"永远得写成别扭的 $2\pi$。
 
 他们的主张：把一整圈命名为 $\tau = 2\pi$。从此一圈 $\tau$、半圈 $\tau/2$、四分之一圈 $\tau/4$——数字与直观完全对齐；而 $\pi$ 记法里四分之一圈偏偏是"$\pi/2$"，处处差着因子 2。Python 把 `math.tau` 收入标准库，正是这场运动的余波。
 

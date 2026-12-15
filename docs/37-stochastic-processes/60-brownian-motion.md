@@ -36,12 +36,12 @@ exits:
 
 **核心直觉：把抛硬币游戏无限切细。**
 
-回顾第 09 章的老朋友—— drunkard walking：每一步等概率向左或向右挪一格。现在把规则改苛刻一点：
+回顾 [样本路径](./55-sample-paths.md) 一课的老朋友—— drunkard walking（±1 随机游走）：每一步等概率向左或向右挪一格。现在把规则改苛刻一点：
 
 - 每 $\Delta t$ 秒挪动一小格，步长是 $\pm\sqrt{\Delta t}$；
 - 让 $\Delta t$ 一路压缩到 $0$（步子越来越碎、越来越小）。
 
-极限出来的那条曲线就是布朗运动 $B_t$。别忘了第 03 章的老结论：**独立误差相加时，方差相加**（而不是标准差相加）。$t$ 秒里大约走了 $t/\Delta t$ 步，总方差是
+极限出来的那条曲线就是布朗运动 $B_t$。别忘了第 09 章的老结论：**独立误差相加时，方差相加**（而不是标准差相加）。$t$ 秒里大约走了 $t/\Delta t$ 步，总方差是
 
 $$\frac{t}{\Delta t}\cdot(\sqrt{\Delta t})^{2}=t .$$
 
@@ -80,12 +80,12 @@ $$\frac{t}{\Delta t}\cdot(\sqrt{\Delta t})^{2}=t .$$
 
 ## 5. 动手实验
 
-下面的滑动参数 $c$ 是"波动率"：不同的噪声强度让包围带张开的速度不同。真实花粉的轨迹就被夹在这样的 $\pm c\sqrt{t}$ 喇叭口里。
+下面的滑动参数 $c$ 是"波动率"：不同的噪声强度让 $\pm c\sqrt{t}$ 这条典型尺度曲线张开的速度不同。它不是夹住整条轨迹的围栏：在固定时刻 $t$，$|B_t|\le c\sqrt{t}$ 的概率是 $P(|Z|\le c)$（$c=1$ 约 $68\%$，$c=2$ 约 $95\%$），而布朗运动没有把越界路径拉回 $0$ 的回复力。
 
 ```viz
 {
   "type": "plot",
-  "title": "位移幅度的平方根包络 |B_t| ≈ c·√t",
+  "title": "固定时刻的典型尺度 |B_t| ≈ c·√t",
   "expr": "c*x^0.5",
   "xmin": 0,
   "xmax": 16,
@@ -112,14 +112,14 @@ for path_id in range(5):
         xs.append((k + 1) / 100)
         ys.append(pos)
     plt.plot(xs, ys, linewidth=0.8)
-plt.plot(xs, [(x ** 0.5) for x in xs], color="red", linestyle="--")     # 上包络 √t
-plt.plot(xs, [-(x ** 0.5) for x in xs], color="red", linestyle="--")    # 下包络 −√t
+plt.plot(xs, [(x ** 0.5) for x in xs], color="red", linestyle="--")     # 固定时刻的标准差 √t
+plt.plot(xs, [-(x ** 0.5) for x in xs], color="red", linestyle="--")    # 下侧 −√t
 plt.xlabel("time")
 plt.ylabel("position")
 plt.show()
 ```
 
-你会看到绝大多数路径挤在红色喇叭口里，偶尔越界又很快被"吸"回来。
+你会看到在任意给定时刻，大多数路径都在红色曲线之内（$c=1$ 时约 $68\%$），但每条路径都会反复越界，并不会被"吸"回来。
 
 ## 6. 常见误区
 

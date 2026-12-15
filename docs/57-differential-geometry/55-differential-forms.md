@@ -66,11 +66,12 @@ $$dx\wedge dy = -\,dy\wedge dx, \qquad dx\wedge dx = 0$$
 
 这个符号翻转编码的是**定向**——交换两条边，面元朝向翻转。
 
-**外微分** $d$：把 $k$-形式变成 $(k+1)$-形式，三条性质定死它：
+**外微分** $d$：把 $k$-形式变成 $(k+1)$-形式，下面几条性质共同刻画它：
 
-1. **线性**：$d(\omega_1 + \omega_2) = d\omega_1 + d\omega_2$；
-2. **对函数满足 Leibniz 律**：$d(f\omega) = df\wedge\omega + f\,d\omega$；
-3. **$d^2 = 0$**：对任何形式，$d(d\omega) = 0$。
+1. **在函数上就是普通微分**：$df = \frac{\partial f}{\partial x}dx + \frac{\partial f}{\partial y}dy + \frac{\partial f}{\partial z}dz$；
+2. **线性**：$d(\omega_1 + \omega_2) = d\omega_1 + d\omega_2$；
+3. **分次 Leibniz 律**：$d(\alpha\wedge\beta) = d\alpha\wedge\beta + (-1)^{k}\,\alpha\wedge d\beta$（$\alpha$ 是 $k$-形式；对函数即 $d(f\omega) = df\wedge\omega + f\,d\omega$）；
+4. **$d^2 = 0$**：对任何形式，$d(d\omega) = 0$。
 
 **$d$ 的三个化身**（这就是它"统一"的地方）：
 
@@ -172,13 +173,16 @@ print("注意第三个分量 = ∂Q/∂x - ∂P/∂y = 2x - 2x = 0 —— 这正
 def wedge(a, b):
     """两个 1-形式 (系数, 基向量下标) 的楔积 → (系数, 有序基对)"""
     (ca, ia), (cb, ib) = a, b
+    if ia == ib:                        # 同一个基向量：dx∧dx = 0
+        return (0, (ia, ib))
     sign = 1 if ia < ib else -1          # 基向量顺序被交换，就要付一个负号
     return (ca * cb * sign, tuple(sorted((ia, ib))))
 
 dx, dy = (1, 0), (1, 1)                  # dx 是 0 号基，dy 是 1 号基
 print("dx∧dy =", wedge(dx, dy))         # 系数 1，基对 (0,1)
 print("dy∧dx =", wedge(dy, dx))         # 系数 −1，基对还是 (0,1)
-print("结论：dx∧dy = -dy∧dx —— 交换两条边，面元定向翻转")
+print("dx∧dx =", wedge(dx, dx))         # 系数 0：同一个方向张不出面积
+print("结论：dx∧dy = -dy∧dx、dx∧dx = 0 —— 交换两条边定向翻转，重合则面积为零")
 ```
 
 最后用一个真实计算把 Green 定理的"两边"算出来，看它们确实相等：
@@ -287,7 +291,7 @@ $d^2 = 0$ 意味着两件事：
 
 由 $d^2=0$，恰当形式一定闭。**但反过来对不对？闭形式是否一定恰当？**
 
-在**单连通区域**上，可以证明是对的（这是 Poincaré 引理的结论）：$\mathbb{R}^3$ 上旋度为零的场必是梯度场，散度为零的场必是旋度场。
+在**可缩区域**（例如星形区域）上，可以证明所有正阶闭形式都恰当（这是 Poincaré 引理的结论）：$\mathbb{R}^3$ 上旋度为零的场必是梯度场，散度为零的场必是旋度场。如果只假设**单连通**，结论就要打折：它只保证闭 1-形式恰当（梯度场那一半），闭 2-形式未必恰当。
 
 但在**有洞的区域**上不行。经典例子是挖掉原点的小平面：
 

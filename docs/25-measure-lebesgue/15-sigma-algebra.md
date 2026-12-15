@@ -94,7 +94,7 @@ exits:
 }
 ```
 
-上半屏三个点就是 $X=\lbrace 0,1,2\rbrace$，按"落在同一块原子"染色；下半屏八张卡片是幂集的全部成员，亮着的才在 $\sigma(\mathcal{G})$ 里。默认生成元是 $\lbrace 0\rbrace$：$\lbrace 0\rbrace$ 把点 1 从 $\lbrace 0,2\rbrace$ 里切出来，得到两个原子、$|\mathcal{F}|=4$（读数第二行写的就是 `{0} | {1,2}`）。按「清空生成元（最粗）」退回最粗的 $\lbrace \emptyset, X\rbrace$，$|\mathcal{F}|$ 掉到 2；再按「再加 {1}」把点 1 单独切出来，$|\mathcal{F}|$ 又回到 4；按「全幂集（最细）」切到底，$2^3=8$。**关键读数**：$|\mathcal{F}|$ 永远是 $2^{\#\text{原子}}$——切一刀翻一倍，因为每个原子都可以独立地"要或不要"。再切到「并集反例」：$\sigma(\lbrace 0\rbrace)\cup\sigma(\lbrace 1\rbrace)$ 有 6 个成员，$\lbrace 0,1\rbrace$ 却不在里面，6 不是 2 的幂——两个 σ-代数并起来居然不是 σ-代数，这是本课最容易被跳过的一句。
+上半屏三个点就是 $X=\lbrace 0,1,2\rbrace$，按"落在同一块原子"染色；下半屏八张卡片是幂集的全部成员，亮着的才在 $\sigma(\mathcal{G})$ 里。默认生成元是 $\lbrace 0\rbrace$：$\lbrace 0\rbrace$ 把点 0 单独切出来、余下 $\lbrace 1,2\rbrace$，得到两个原子、$|\mathcal{F}|=4$（读数第二行写的就是 `{0} | {1,2}`）。按「清空生成元（最粗）」退回最粗的 $\lbrace \emptyset, X\rbrace$，$|\mathcal{F}|$ 掉到 2；再按「再加 {1}」把点 1 单独切出来，$|\mathcal{F}|$ 又回到 4；按「全幂集（最细）」切到底，$2^3=8$。**关键读数**：$|\mathcal{F}|$ 永远是 $2^{\#\text{原子}}$——切一刀翻一倍，因为每个原子都可以独立地"要或不要"。再切到「并集反例」：$\sigma(\lbrace 0\rbrace)\cup\sigma(\lbrace 1\rbrace)$ 有 6 个成员，$\lbrace 0,1\rbrace$ 却不在里面，6 不是 2 的幂——两个 σ-代数并起来居然不是 σ-代数，这是本课最容易被跳过的一句。
 
 ### 实验 2：有限集上的 σ-代数
 

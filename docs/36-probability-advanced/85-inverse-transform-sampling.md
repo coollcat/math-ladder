@@ -111,11 +111,11 @@ $$Y=-\frac{\ln U}{\lambda}$$
 
 ```python title="numpy.random.uniform 反演指数分布 λ=0.5：直方图 vs 理论密度"
 import numpy as np                      # numpy 已在第 18 章登场；np 是约定短名
-import matplotlib.pyplot as plt         # 绑图库短名 plt（此前课程已引入）
+import matplotlib.pyplot as plt         # 绘图库短名 plt（此前课程已引入）
 
 rng = np.random.default_rng(seed=2026)  # default_rng：新版随机数发生器；seed 固定保证可复现
 N = 100000                              # 样本量
-u = rng.uniform(size=N)                 # uniform：N 个 [0,1) 均匀随机数组成数组
+u = 1.0 - rng.uniform(size=N)           # uniform 给 [0,1)；取 1-u 后落在 (0,1]，避开 log(0)
 lam = 0.5                               # 指数参数
 y = -np.log(u) / lam                    # ← 本课主角一行：逆变换采样（log 逐元素自然对数）
 

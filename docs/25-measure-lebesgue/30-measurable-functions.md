@@ -66,9 +66,9 @@ $$f(x)=\sum_{i=1}^{n}a_i\,\mathbf{1}_{E_i}(x)$$
 **例**：验证 $f(x)=x^2$ 在 $[-2,2]$ 上可测，并算出几片切片的长度。
 
 1. 任取阈值 $t<0$：切片 $\lbrace x^2\le t\rbrace$ 是空集，测度 0；
-2. 取 $t\ge 0$：不等式 $x^2\le t$ 等价于 $-\sqrt{t}\le x\le\sqrt{t}$，切片是闭区间；
-3. 切片长度为 $2\sqrt{t}$——例如 $t=1$ 时长 2，$t=4$ 时恰好盖满全定义域长 4；
-4. 一切切片都是区间（可测），所以 $x^2$ 可测。顺带发现：切片长度随 $t$ 连续增长，这条"切片长度曲线"就是 $2\sqrt{t}$——记住这个视角，第 40 课算积分时它会变成主角。
+2. 取 $t\ge 0$：不等式 $x^2\le t$ 等价于 $-\sqrt{t}\le x\le\sqrt{t}$，与定义域 $[-2,2]$ 相交后仍是闭区间；
+3. 切片长度为 $\min(4,2\sqrt{t})$：$0\le t\le 4$ 时是 $2\sqrt{t}$——例如 $t=1$ 时长 2，$t=4$ 时恰好盖满全定义域长 4；$t\ge 4$ 后封顶为 4；
+4. 一切切片都是区间（可测），所以 $x^2$ 可测。顺带发现：在 $0\le t\le 4$ 上切片长度随 $t$ 连续增长，这条"切片长度曲线"就是 $2\sqrt{t}$（之后恒为 4）——记住这个视角，第 40 课算积分时它会变成主角。
 
 ## 5. 动手实验
 
@@ -181,16 +181,16 @@ for t in levels:
 
 修好后输出 2.0 与 4.0：阈值 4 的切片 $[-2,2]$ 恰好铺满定义域。切片长度关于阈值的关系 $2\sqrt{t}$，就是这条抛物线递给积分器的名片。
 
-**练习 2**：证明两个可测函数之和仍可测（思路提示：$\lbrace f+g\le t\rbrace$ 能否拆成可数个 $\lbrace f\le s\rbrace\cap\lbrace g\le t-s\rbrace$ 的并？）
+**练习 2**：证明两个可测函数之和仍可测（思路提示：先把严格不等式 $\lbrace f+g<t\rbrace$ 拆成可数个 $\lbrace f<s\rbrace\cap\lbrace g<t-s\rbrace$ 的并，再对 $\le$ 取可数交。）
 
 <details>
 <summary>点开查看逐步解答</summary>
 
-关键观察：$f(x)+g(x)\le t$ 当且仅当存在有理数 $q$ 使 $f(x)\le q$ 且 $g(x)\le t-q$（两个不足的误差总能塞进某个有理缝隙）。于是
+关键观察：$f(x)+g(x)<t$ 当且仅当存在有理数 $q$ 使 $f(x)<q$ 且 $g(x)<t-q$（$f(x)<t-g(x)$ 时，两数之间总能塞进一个有理数）。于是
 
-$$\lbrace f+g\le t\rbrace=\bigcup_{q\in\mathbb{Q}}\Bigl(\lbrace f\le q\rbrace\cap\lbrace g\le t-q\rbrace\Bigr)$$
+$$\lbrace f+g<t\rbrace=\bigcup_{q\in\mathbb{Q}}\Bigl(\lbrace f<q\rbrace\cap\lbrace g<t-q\rbrace\Bigr)$$
 
-右边是可数个可测集之交再之并，仍可测。妙处在"借用有理数当中间商"：有理数可数，保证并是可数的。这套"有理数中间商"技巧在测度论里出场率极高。
+右边是可数个可测集之交再之并，仍可测。对 $\le$ 再补一步：$\lbrace f+g\le t\rbrace=\bigcap_{m=1}^{\infty}\lbrace f+g<t+\tfrac1m\rbrace$，可数个可测集之交仍可测。妙处在"借用有理数当中间商"：有理数可数，保证并是可数的。这套"有理数中间商"技巧在测度论里出场率极高。
 </details>
 
 ## 7. 选读：可测函数的三明治定理

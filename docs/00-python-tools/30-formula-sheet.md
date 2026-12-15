@@ -44,6 +44,8 @@ introduces_import: []
 
 ## 幂、根与对数
 
+注：指数为实数时，幂运算要求底数为正（$a>0$，积的幂还要求 $a,b>0$）；指数为整数时，负底数（$a\neq0$）也可。对数式一律要求 $a>0$、$a\neq1$，真数 $>0$。
+
 | 名称 | 公式 |
 | --- | --- |
 | 同底相乘 | $a^m\cdot a^n=a^{m+n}$ |
@@ -51,8 +53,8 @@ introduces_import: []
 | 幂的幂 | $(a^m)^n=a^{m\times n}$ |
 | 积的幂 | $(ab)^n=a^n b^n$ |
 | 零次幂 | $a^0=1$（$a\neq0$） |
-| 负指数 | $a^{-n}=\dfrac{1}{a^n}$ |
-| 分数指数 | $a^{m/n}=\sqrt[n]{a^m}$ |
+| 负指数 | $a^{-n}=\dfrac{1}{a^n}$（$a\neq0$） |
+| 分数指数 | $a^{m/n}=\sqrt[n]{a^m}$（$a\ge0$） |
 | 根式的乘积 | $\sqrt{ab}=\sqrt{a}\times\sqrt{b}$（$a,b\ge0$） |
 | 根式的商 | $\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$（$a\ge0,\ b>0$） |
 | 对数的加法 | $\log_a(xy)=\log_a x+\log_a y$ |

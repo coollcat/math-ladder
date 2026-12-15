@@ -37,9 +37,9 @@ $$J(\theta)=\mathbb E_{\tau\sim\pi_\theta}[G(\tau)].$$
 
 REINFORCE 用蒙特卡洛样本估计梯度：
 
-$$\nabla J(\theta)=\mathbb E\left[\sum_t\nabla_\theta\log\pi_\theta(A_t\mid S_t)\,G_t\right].$$
+$$\nabla J(\theta)=\mathbb E\left[\sum_t\gamma^t\nabla_\theta\log\pi_\theta(A_t\mid S_t)\,G_t\right].$$
 
-正回报放大这条对数概率路径，负回报缩小它。
+正回报放大这条对数概率路径，负回报缩小它。其中 $G_t$ 是从第 $t$ 步起的折扣回报，$\gamma^t$ 把第 $t$ 步的梯度折回起点。
 
 ## 3. 正式定义
 
@@ -121,10 +121,10 @@ for ep in range(MAX_EPISODES):
         else:
             score_vectors.append([-p[0], 1 - p[1]])
 
-    for g, score in zip(returns, score_vectors):   # zip 配对遍历两个列表
-        theta[0] += alpha * g * score[0]
-        theta[1] += alpha * g * score[1]
-        break                       # 教学版只取第一个时间步，控制方差和规模
+    for t, (g, score) in enumerate(zip(returns, score_vectors)):   # enumerate 取时间步 t；zip 配对遍历两个列表
+        weight = gamma ** t          # 第 t 步的梯度乘折扣 γ^t
+        theta[0] += alpha * weight * g * score[0]
+        theta[1] += alpha * weight * g * score[1]
 
     if ep in [0, 99, MAX_EPISODES - 1]:
         print("episode", ep + 1,

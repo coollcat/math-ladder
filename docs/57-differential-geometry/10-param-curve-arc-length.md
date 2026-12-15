@@ -216,9 +216,9 @@ print(round(total, 3))
 
 设新参数 $u$ 与旧参数 $t$ 满足 $t=t(u)$（单调即可）。链式法则给出新速度向量 $\dfrac{d\vec r}{du}=\dfrac{d\vec r}{dt}\cdot\dfrac{dt}{du}$，于是新速率 $=\|$旧速率$\|\cdot\bigl|\tfrac{dt}{du}\bigr|$。对新参数积分并换元 $t=t(u)$：
 
-$$\int_{u_0}^{u_1} \left\| \vec r\,'(t(u)) \right\| \left| \frac{dt}{du} \right| du = \int_{t_0}^{t_1} \left\| \vec r\,'(t) \right\| dt$$
+$$\int_{u_0}^{u_1} \left\| \vec r\,'(t(u)) \right\| \left| \frac{dt}{du} \right| du = \int_{\min(t_0,\,t_1)}^{\max(t_0,\,t_1)} \left\| \vec r\,'(t) \right\| dt$$
 
-右边正是原参数下的弧长。绝对值保证倒着走（$dt/du<0$）也只是换个方向数同一长度。**弧长属于曲线，不属于走法**——这个不变性是下一课"切空间"能安全讨论"方向"的前提。
+右边正是原参数下的弧长。绝对值把 $dt/du$ 的符号翻正，端点再按大小排好：倒着走（$dt/du<0$，此时 $t_0>t_1$）也只是换个方向数同一长度。**弧长属于曲线，不属于走法**——这个不变性是下一课"切空间"能安全讨论"方向"的前提。
 
 </details>
 

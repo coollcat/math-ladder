@@ -63,7 +63,7 @@ $$\cos c=\cos a\,\cos b+\sin a\,\sin b\,\cos C$$
 
 **半正矢（haversine）变体**——数值计算实际用的版本，专治小距离时浮点精度的咳嗽：
 
-$$\operatorname{hav}(\theta)=\sin^2\frac{\theta}{2},\qquad \operatorname{hav}(c/R)=\operatorname{hav}(\Delta\varphi)+\cos\varphi_1\,\cos\varphi_2\,\operatorname{hav}(\Delta\lambda)$$
+$$\operatorname{hav}(\theta)=\sin^2\frac{\theta}{2},\qquad \operatorname{hav}(c)=\operatorname{hav}(\Delta\varphi)+\cos\varphi_1\,\cos\varphi_2\,\operatorname{hav}(\Delta\lambda)$$
 
 其中 $\varphi_1,\varphi_2$ 是两点的纬度、$\Delta\lambda$ 是经度差。求距再走倒动作：$s=2R\arcsin\sqrt{\operatorname{hav}(\cdot)}$。
 

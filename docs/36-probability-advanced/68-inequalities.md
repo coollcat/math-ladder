@@ -51,7 +51,7 @@ $$P(X\ge a)\le\frac{E[X]}{a}$$
 
 只需知道 $E[X]$，无需分布信息。
 
-**Chebyshev 不等式**：对任意随机变量 $X$ 和 $k>0$，
+**Chebyshev 不等式**：对 $0<\text{Var}(X)<\infty$ 的随机变量 $X$ 和 $k>0$，
 
 $$P(|X-\mu|\ge k\sigma)\le\frac{1}{k^2}$$
 
@@ -63,7 +63,7 @@ $$P(S_n\ge(1+\delta)\mu)\le\left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\
 
 利用矩母函数的指数衰减，尾部比 Chebyshev 紧得多。
 
-**Hoeffding 不等式**：若 $X_1,\ldots,X_n$ 独立且 $a_i\le X_i\le b_i$，则
+**Hoeffding 不等式**：若 $X_1,\ldots,X_n$ 独立且 $a_i\le X_i\le b_i$，则对 $t>0$，
 
 $$P\left(\bar{X}-E[\bar{X}]\ge t\right)\le\exp\left(-\frac{2n^2t^2}{\sum(b_i-a_i)^2}\right)$$
 
@@ -226,7 +226,7 @@ Hoeffding 不等式的尾部衰减是什么类型？
 
 机器学习的核心问题是：训练误差低，真实误差也低吗？这需要泛化界，而泛化界的推导直接依赖集中不等式。
 
-假设训练集大小为 $n$，假设空间大小为 $|\mathcal{H}|$，则对任意假设 $h$，Hoeffding 给出
+设训练样本独立同分布、损失取值在 $[0,1]$ 内，训练集大小为 $n$，假设空间大小为 $|\mathcal{H}|$。则对任意固定的假设 $h$ 与 $t>0$，Hoeffding 给出
 
 $$P(|\text{训练误差}-\text{真实误差}|\ge t)\le2\exp(-2nt^2).$$
 

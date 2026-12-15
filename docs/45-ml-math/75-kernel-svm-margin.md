@@ -54,9 +54,9 @@ $$\max_{w,b}\ \frac{2}{\lVert w\rVert}\quad\Leftrightarrow\quad\min_{w,b}\ \frac
 
 它的对偶形式（第 43 章 80 号课的手艺）才是主角：
 
-$$\max_{\alpha}\ \sum_i \alpha_i-\frac12\sum_i\sum_j \alpha_i\alpha_j y_i y_j\,\langle x_i,x_j\rangle$$
+$$\max_{\alpha}\ \sum_i \alpha_i-\frac12\sum_i\sum_j \alpha_i\alpha_j y_i y_j\,\langle x_i,x_j\rangle\quad\text{s.t.}\ \alpha_i\ge0,\ \sum_i \alpha_i y_i=0$$
 
-盯住最后一项：整个对偶问题里数据**只以内积 $\langle x_i,x_j\rangle$ 的身份出现**。既然如此，想在高维特征空间里玩同样的游戏，只需给出那里的内积——根本不必真把点搬过去。定义核函数 $K(u,v)=\langle\phi(u),\phi(v)\rangle$（$\phi$ 是升维映射），用 $K$ 替换全部内积即可。多项式核 $K(u,v)=(\langle u,v\rangle+c)^d$ 一言不合就把二维平面抬进百万维；只要 $K$ 满足合法性条件（Mercer 定理，见选读），隐含的高维空间真实存在。
+（乘子非负，且按标签加权的乘子和为零；软间隔再补上界 $\alpha_i\le C$。）盯住最后一项：整个对偶问题里数据**只以内积 $\langle x_i,x_j\rangle$ 的身份出现**。既然如此，想在高维特征空间里玩同样的游戏，只需给出那里的内积——根本不必真把点搬过去。定义核函数 $K(u,v)=\langle\phi(u),\phi(v)\rangle$（$\phi$ 是升维映射），用 $K$ 替换全部内积即可。多项式核 $K(u,v)=(\langle u,v\rangle+c)^d$ 一言不合就把二维平面抬进百万维；只要 $K$ 满足合法性条件（Mercer 定理，见选读），隐含的高维空间真实存在。
 
 ## 4. 分步例题
 
@@ -155,7 +155,7 @@ plt.grid(True)
 <details>
 <summary>点开查看逐步解答</summary>
 
-远处的住户不影响街道宽度——走廊仍由原来那几个贴边样本顶住，二次规划的解不变；反过来，支持向量是走廊的承重墙，挪走它，最优化立刻重新选址、整条边界搬家。"数据未必都有发言权"正是 SVM 区别于平均主义损失（如平方误差）的身份标识。</details>
+远处的住户不影响街道宽度——走廊仍由原来那几个贴边样本顶住，二次规划的解不变；反过来，支持向量是走廊的承重墙，挪走一个，约束就少一根梁，最优解往往要重新选址、边界随之搬家。"数据未必都有发言权"正是 SVM 区别于平均主义损失（如平方误差）的身份标识。</details>
 
 **练习 2**（判题）：核函数宣称自己等价于一个六维特征映射。初始代码把多项式核漏了常数项、映射又缺了三行。请修好这两处，用数值对质：
 

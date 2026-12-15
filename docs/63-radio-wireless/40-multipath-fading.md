@@ -59,6 +59,8 @@ $$|H(f)| = \left|1 + e^{-j2\pi f \Delta\tau}\right| = 2\left|\cos(\pi f \Delta\t
 
 $$B_c \approx \frac{1}{5\sigma_\tau}$$
 
+注意 $\sigma_\tau$ 是**均方根（RMS）时延扩展**，不是两径模型里的路径差 $\Delta\tau$：等功率两径时 $\sigma_\tau = \Delta\tau/2$。两者混用会让同一个信道算出两套相干带宽。
+
 信号带宽 $B_s > B_c$ 时发生**频率选择性衰落**；$B_s < B_c$ 时整个信道一起涨落，称**平坦衰落**。
 
 **Doppler 频移**：收发相对速度 $v$、波长 $\lambda$、夹角 $\theta$ 时，
@@ -67,12 +69,13 @@ $$f_d = \frac{v}{\lambda}\cos\theta$$
 
 ## 4. 分步例题
 
-**例 1**：室内实测时延扩展 $\sigma_\tau = 50$ ns，Wi-Fi 单信道带宽 20 MHz。判断衰落类型并求首个零点位置（按 $\Delta\tau = 50$ ns 估算）。
+**例 1**：室内实测两径路径差 $\Delta\tau = 50$ ns（两路等功率），Wi-Fi 单信道带宽 20 MHz。判断衰落类型并求首个零点位置。
 
-1. 相干带宽：$B_c = \dfrac{1}{5\times 50\times10^{-9}} = 4$ MHz；
-2. 比较：$B_s = 20$ MHz 远大于 $B_c = 4$ MHz → **频率选择性衰落**；
-3. 两径首个零点：$f_0 = \dfrac{1}{2\Delta\tau} = \dfrac{1}{10^{-7}} = 10$ MHz；
-4. 结论：20 MHz 信道内横着一条 10 MHz 处的深谷——这正是 OFDM 把宽带拆成许多窄子载波的动机预告。
+1. RMS 时延扩展：$\sigma_\tau = \Delta\tau/2 = 25$ ns；
+2. 相干带宽：$B_c = \dfrac{1}{5\times 25\times10^{-9}} = 8$ MHz；
+3. 比较：$B_s = 20$ MHz 大于 $B_c = 8$ MHz → **频率选择性衰落**；
+4. 两径首个零点：$f_0 = \dfrac{1}{2\Delta\tau} = \dfrac{1}{10^{-7}} = 10$ MHz；
+5. 结论：20 MHz 信道内横着一条 10 MHz 处的深谷——这正是 OFDM 把宽带拆成许多窄子载波的动机预告。
 
 检查量级：室内时延扩展几十纳秒 → 相干带宽几 MHz，与教科书典型值一致。
 
@@ -106,7 +109,8 @@ import matplotlib.pyplot as plt
 
 # sliders: tau_ns=50 [5:200:5]
 
-tau = tau_ns * 1e-9               # 纳秒换算成秒：乘 10^(-9)
+tau = tau_ns * 1e-9               # 两径时延差 Δτ（秒）：纳秒乘 10^(-9)
+sigma_tau = tau / 2              # 等功率两径的 RMS 时延扩展：σ = Δτ/2
 fs = []
 hs = []
 for k in range(401):
@@ -115,7 +119,7 @@ for k in range(401):
     fs.append(f_mhz)
     hs.append(h)
 
-bc_mhz = round(1 / (5 * tau) / 1e6, 1)   # 相干带宽（MHz）
+bc_mhz = round(1 / (5 * sigma_tau) / 1e6, 1)   # 相干带宽（MHz）：分母用 σ，不是 Δτ
 
 plt.plot(fs, hs)
 plt.axvline(bc_mhz, color="tomato", linestyle="--")   # 相干带宽参考线
@@ -126,7 +130,7 @@ plt.grid(True)
 print(f"Bc = {bc_mhz} MHz")
 ```
 
-怎么玩：默认 50 ns 时，深谷正落在 10 MHz（练习 1 的答案可视化版），相干带宽 4 MHz 的红线把"平坦区"圈了出来。把 τ 拧小到 5 ns：谷跑到 100 MHz 开外，20 MHz 的 Wi-Fi 信道整体躺在平坦区——**时延扩展越小，信道越"宽容"**。
+怎么玩：默认 Δτ = 50 ns 时，深谷正落在 10 MHz（练习 1 的答案可视化版），此时 RMS 时延扩展 σ = 25 ns，8 MHz 的红线标出相干带宽这条相关尺度。把 τ 拧小到 5 ns：谷跑到 100 MHz 开外，σ 只剩 2.5 ns、相干带宽升到 80 MHz，20 MHz 的 Wi-Fi 信道整体躺在平坦区——**时延扩展越小，信道越"宽容"**。
 
 ### 实验 3（python）：随机相位的合谋——Rayleigh 衰落雏形
 

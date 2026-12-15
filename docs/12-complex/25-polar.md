@@ -36,7 +36,7 @@ $$z = r\,(\cos\theta + i\sin\theta)$$
 
 设 $z=a+bi$ 非零，则存在唯一的 $r>0$ 和（在约定范围内的）$\theta$ 使
 
-$$z = r(\cos\theta + i\sin\theta), \qquad r = \sqrt{a^2+b^2}, \qquad \tan\theta = \frac{b}{a}$$
+$$z = r(\cos\theta + i\sin\theta), \qquad r = \sqrt{a^2+b^2}, \qquad \cos\theta = \frac{a}{r},\quad \sin\theta = \frac{b}{r}$$
 
 | 符号 | 名字 | 含义 |
 | --- | --- | --- |
@@ -110,8 +110,8 @@ back = r * math.cos(rad) + (r * math.sin(rad)) * 1j
 
 print(back)                                        # 极形式还原出的复数
 print(round(back.real, 3), round(back.imag, 3))    # 直角坐标读数：a 和 b
-check_deg = round(math.degrees(math.atan2(back.imag, back.real)), 1) % 360
-print(check_deg)     # 用 atan2 反查辐角再换回度：取 [0,360) 主值，180° 以上显示成 θ−360°，360° 显示成 0°
+check_deg = round(math.degrees(math.atan2(back.imag, back.real)), 1)
+print(check_deg)     # 用 atan2 反查辐角再换回度：主值取 (−180°, 180°]，180° 以上显示成 θ−360°
 ```
 
 怎么玩：默认 $r=2$、$\theta=30°$ 正是例题——直角坐标读出 $(1.732,\ 1.0)$，即 $\sqrt3+i$。把 $\theta$ 拖过 $180°$：最后一行突然不再等于 $\theta$，而是差了整整 $360°$——atan2 只报主值，选读讲的"跳变"现场直播。再把 $r$ 拧到 $1$：你站上了单位圆，那是下一课的主角。

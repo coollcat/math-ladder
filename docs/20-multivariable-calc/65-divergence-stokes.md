@@ -52,11 +52,11 @@ exits:
 | $\operatorname{div}\vec F$ | $\dfrac{\partial P}{\partial x}+\dfrac{\partial Q}{\partial y}+\dfrac{\partial R}{\partial z}$：这点的"净流出率" |
 | $\operatorname{curl}\vec F$ | 三个偏导拼成的旋涡探针，见下方公式 |
 
-**散度定理**：设 $E$ 是由分片光滑闭曲面 $S$ 围成的立体，则
+**散度定理**：设 $E$ 是由分片光滑闭曲面 $S$（取外法向）围成的立体，$\vec F$ 在包含 $E$ 的开区域上有连续偏导数，则
 
 $$\iint_S \vec F\cdot\vec n\,dS=\iiint_E \operatorname{div}\vec F\,dV.$$
 
-**Stokes 定理**：设光滑曲面 $S$ 以分段光滑闭曲线 $\partial S$ 为边界，绕向与 $\vec n$ 符合右手法则（四指沿边界绕向、拇指即 $\vec n$），则
+**Stokes 定理**：设光滑曲面 $S$ 以分段光滑闭曲线 $\partial S$ 为边界，绕向与 $\vec n$ 符合右手法则（四指沿边界绕向、拇指即 $\vec n$），$\vec F$ 在包含 $S$ 的开区域上有连续偏导数，则
 
 $$\oint_{\partial S} \vec F\cdot d\vec r=\iint_S (\operatorname{curl}\vec F)\cdot\vec n\,dS,$$
 
@@ -119,7 +119,7 @@ print("六面净通量 =", sum(fluxes))       # sum 把列表所有元素相加
 print("散度账本 =", 3 * 1)               # div=3 乘体积 1
 ```
 
-输出 `六面净通量 = 3`、`散度账本 = 3`：三个正侧面各流出 1，三个背面恰好无处可出——放射状的水流只在"顺风面"离场。把场换成 $(-y,x,0)$ 再跑一遍，六笔账会两两抵消：x=1 与 y=0 两面各进 $\tfrac12$、x=0 与 y=1 两面各出 $\tfrac12$，净通量归零。这种纯打旋的场在每个面上都半进半出、抵消得干干净净，"转圈做功"的本领碰不到净通量账本，只能走 Stokes 那条路用环流量计费。
+输出 `六面净通量 = 3`、`散度账本 = 3`：三个正侧面各流出 1，三个背面恰好无处可出——放射状的水流只在"顺风面"离场。把场换成 $(-y,x,0)$ 再跑一遍，六笔账会两两抵消：x=1 与 y=0 两面各进 $\tfrac12$、x=0 与 y=1 两面各出 $\tfrac12$，净通量归零。这种纯打旋的场在成对的面上一进一出、六面相消得干干净净，"转圈做功"的本领碰不到净通量账本，只能走 Stokes 那条路用环流量计费。
 
 ## 6. 常见误区
 

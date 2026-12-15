@@ -53,7 +53,7 @@ exits:
 
 $$L(x,\lambda)=f(x)+\sum_i \lambda_i g_i(x),\qquad q(\lambda)=\min_x L(x,\lambda)$$
 
-最优点 $(x^\ast,\lambda^\ast)$ 必须同时通过 **KKT 四条件**：
+在可微且约束满足适当**约束资格条件**（凸问题里例如 Slater 条件）时，最优点 $(x^\ast,\lambda^\ast)$ 必须同时通过 **KKT 四条件**；反过来，凸问题中满足四条件的点就是最优点。四条件如下：
 
 | 条件 | 内容 | 白话 |
 | --- | --- | --- |

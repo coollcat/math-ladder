@@ -85,7 +85,7 @@ $$2^h \ge n! \quad\Longrightarrow\quad h \ge \lceil \log_2 (n!) \rceil$$
 }
 ```
 
-两条边界的差只有约一半的线性项，而主项 $n\log n$ 完全一致——这就是 $\log_2 n! = \Theta(n\log n)$ 的图像版。
+两条边界相差 $\Theta(n\log n)$（下界约是上界的一半，比值趋于 2），主项同阶——这就是 $\log_2 n! = \Theta(n\log n)$ 的图像版。
 
 ### 实验 2：亲手数叶子和树高
 
@@ -191,7 +191,7 @@ print(height_bound)
 <details>
 <summary>选读 · 斯特林近似速览</summary>
 
-对 $n!$ 取对数：$\log_2 n! = \sum_{k=1}^{n} \log_2 k$。每一项 $\log_2 k \le \log_2 n$ 给出上界 $n \log_2 n$；另一方面一半的项 $\ge \log_2 (n/2) = \log_2 n - 1$，给出下界约 $\frac{n}{2}(\log_2 n - 1)$——上下界同阶，故 $\log_2 n! = \Theta(n \log n)$。更精细的斯特林公式 $n! \approx \sqrt{2\pi n}\,(n/e)^n$ 还能算出差常数项：$\log_2 n! \approx n\log_2 n - n\log_2 e \approx n\log_2 n - 1.44n$。归并排序最坏只用 $n\log_2 n - n + 1$ 次比较——比 $n\log_2 n$ 少约 $n$，但仍高于 $\log_2 n!$ 这条下界。
+对 $n!$ 取对数：$\log_2 n! = \sum_{k=1}^{n} \log_2 k$。每一项 $\log_2 k \le \log_2 n$ 给出上界 $n \log_2 n$；另一方面一半的项 $\ge \log_2 (n/2) = \log_2 n - 1$，给出下界约 $\frac{n}{2}(\log_2 n - 1)$——上下界同阶，故 $\log_2 n! = \Theta(n \log n)$。更精细的斯特林公式 $n! \approx \sqrt{2\pi n}\,(n/e)^n$ 还能算出差常数项：$\log_2 n! \approx n\log_2 n - n\log_2 e \approx n\log_2 n - 1.44n$。当 $n=2^k$ 时，归并排序最坏只用 $n\log_2 n - n + 1$ 次比较（一般 $n$ 为 $n\lceil\log_2 n\rceil - 2^{\lceil\log_2 n\rceil} + 1$）——比 $n\log_2 n$ 少约 $n$，但仍高于 $\log_2 n!$ 这条下界。
 
 </details>
 

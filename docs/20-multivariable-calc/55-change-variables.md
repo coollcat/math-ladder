@@ -188,7 +188,7 @@ $$\int_0^{2\pi}\!\!\int_0^2 r^2 \cdot r\,dr\,d\theta = 2\pi \int_0^2 r^3\,dr = 2
 <details>
 <summary>点开查看逐步解答</summary>
 
-$J = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$，$\det J = 6$：单位正方形地砖被拉成 $2 \times 3$ 的长方形，面积放大 6 倍。所以 $\iint_R f(2u, 3v)\,du\,dv$ 这类账，换回 $xy$ 语言时要乘 $\lvert \det J \rvert = 6$。线性换元的放大率是常数，弯曲换元（如极坐标）的放大率逐点变化——这正是要带 Jacobian 逐点记账的原因。
+$J = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$，$\det J = 6$：单位正方形地砖被拉成 $2 \times 3$ 的长方形，面积放大 6 倍。所以 $\iint_D f(2u, 3v)\,du\,dv = \frac16 \iint_R f(x, y)\,dx\,dy$：从 $uv$ 换回 $xy$ 要除以 $\lvert \det J \rvert = 6$，反方向从 $xy$ 换到 $uv$ 才乘 6。线性换元的放大率是常数，弯曲换元（如极坐标）的放大率逐点变化——这正是要带 Jacobian 逐点记账的原因。
 </details>
 
 ## 7. 常见误区

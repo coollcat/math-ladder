@@ -56,9 +56,9 @@ $$e^{-i\omega t}=\underbrace{\cos(\omega t)}_{\text{余弦账本}}-i\underbrace{
 
 ## 3. 正式定义
 
-先分清两种情形。若 $f(t)$ 绝对可积，下面的积分按普通函数理解；纯余弦、纯正弦这类永不衰减的周期信号不属于这种情形，它们的频谱要用冲激（广义函数）描述。工程与物理里通常先用一个足够长的窗口观测，再取极限。
+先分清两种情形。若 $f(t)$ 绝对可积，正变换的积分按普通函数理解，$F(\omega)$ 有界且连续；逆变换还要求 $F(\omega)$ 也可积，这时等式在 $f$ 的连续点逐点成立、在其余点几乎处处成立。纯余弦、纯正弦这类永不衰减的周期信号不属于这种情形，它们的频谱要用冲激（广义函数）描述。工程与物理里通常先用一个足够长的窗口观测，再取极限。
 
-对绝对可积的信号 $f(t)$：
+对绝对可积的信号 $f(t)$（逆变换另要求 $F$ 可积）：
 
 $$\text{正变换：}\quad F(\omega)=\int_{-\infty}^{+\infty} f(t)\,e^{-i\omega t}\,dt$$
 
@@ -198,15 +198,15 @@ print(round(1 / d_b, 1))
 
 $$\Delta t^2=\frac{\int t^2|f(t)|^2dt}{\int|f(t)|^2dt},\qquad \Delta\omega^2=\frac{\int \omega^2|F(\omega)|^2d\omega}{\int|F(\omega)|^2d\omega},$$
 
-即“能量在时间轴上摊多开”“能量在频率轴上摊多开”的方差。则恒有
+即“能量在时间轴上摊多开”“能量在频率轴上摊多开”的二阶矩（信号均值为零时就是方差）。则恒有
 
 $$\Delta t\cdot\Delta\omega\ge \frac12.$$
 
-**证明只有两步**。第一步是分部积分：归一化 $\int|f|^2=1$ 后，$\int t\,\frac{d}{dt}|f|^2\,dt=\big[t|f|^2\big]_{-\infty}^{\infty}-\int|f|^2dt=-1$，而左边正是 $2\,\mathrm{Re}\int t\,f\,\overline{f'}\,dt$，于是
+**证明只有两步**。第一步是分部积分：归一化 $\int|f|^2=1$ 后，$\int t\,\frac{d}{dt}|f|^2\,dt=\big[t|f|^2\big]_{-\infty}^{\infty}-\int|f|^2dt=-1$，而左边正是 $2\,\mathrm{Re}\int t\,f\,\overline{f'}\,dt$，于是复积分的实部确定为 $-\frac12$：
 
-$$\Big|\int t\,f\,\overline{f'}\,dt\Big|=\frac12.$$
+$$\Big|\int t\,f\,\overline{f'}\,dt\Big|\ge\Big|\mathrm{Re}\int t\,f\,\overline{f'}\,dt\Big|=\frac12.$$
 
-第二步是柯西–施瓦茨（第 26 章内积那一套）：把 $tf$ 与 $f'$ 看成两个向量，内积被两者长度之积压住，而这两个长度分别是 $\Delta t$ 与 $\sqrt{\int|f'|^2}$。再由导数的傅里叶变换是乘 $i\omega$，$\int|f'|^2$ 恰好等于 $\int\omega^2|F|^2=\Delta\omega^2$。代入即得 $\frac14\le\Delta t^2\Delta\omega^2$。
+第二步是柯西–施瓦茨（第 26 章内积那一套）：把 $tf$ 与 $f'$ 看成两个向量，内积被两者长度之积压住，而这两个长度分别是 $\Delta t$ 与 $\sqrt{\int|f'|^2}$。再由导数的傅里叶变换是乘 $i\omega$，本课的正变换约定下 $\int|f'|^2=\frac{1}{2\pi}\int\omega^2|F|^2$；又归一化给出 $\int|F|^2=2\pi$，所以它恰好等于 $\Delta\omega^2$。代入 $\frac12\le\Delta t\sqrt{\int|f'|^2}$ 即得 $\frac14\le\Delta t^2\Delta\omega^2$。
 
 **等号只在高斯脉冲上取到**：$f(t)=e^{-t^2/2}$ 的傅里叶变换还是高斯，时宽与带宽的乘积恰好 $1/2$。这解释了 65 号课里那条绕不开的规矩：想让谱峰分辨 440 与 441 Hz（窄带宽），就必须录得更久（宽时宽）——不是仪器不够好，是这条不等式不允许。
 

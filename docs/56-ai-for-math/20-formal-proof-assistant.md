@@ -92,7 +92,7 @@ $$\text{从 } A \to B \text{ 与 } A, \quad \text{推出 } B$$
 }
 ```
 
-先点「检查」，确认每一步都能追到前提；再删掉中间一条边，看检查器如何指出“缺少桥梁”。
+先点「检查」，确认整条依赖链成立；再点「清空」凭理解重连一遍。注意检查器只抓循环论证：漏接一段桥它照样报“依赖链成立”，所以每张卡是否真能追到前提，还要自己逐张核对。
 
 ### 实验 1：亲手当一回证明检查器
 
@@ -199,16 +199,28 @@ print(check())
 <details>
 <summary>点开查看逐步解答</summary>
 
-在 `check()` 里加分支：
+在 `check()` 里把 for 循环体换成按规则分派（其余部分不动）：
 
 ```py
-if rule == "and":
-    if prem_row < 1 or arrow_row < 1 or prem_row > len(lines) or arrow_row > len(lines):
-        return "引用越界"
-    lines.append(lines[prem_row - 1] + "&" + lines[arrow_row - 1])
+for step in range(len(proof)):
+    concl, rule, row_a, row_b = proof[step]   # 两个行号参数按规则各自解释
+    if row_a < 1 or row_b < 1 or row_a > len(lines) or row_b > len(lines):
+        return f"第{step + len(known) + 1}步: 引用了不存在的行"
+    if rule == "mp":                          # 分离规则：从 A->B 与 A 得 B
+        arrow, premise = lines[row_a - 1], lines[row_b - 1]
+        if "->" not in arrow or arrow.split("->")[0] != premise:
+            return f"第{step + len(known) + 1}步: 类型不匹配"
+        derived = arrow.split("->")[1]         # 箭头式的后件才是合法结论
+    elif rule == "and":                       # elif：上一分支不成立时再试这一支
+        derived = lines[row_a - 1] + "&" + lines[row_b - 1]   # 合取引入：A 与 B 拼成 A&B
+    else:
+        return f"第{step + len(known) + 1}步: 未知规则"
+    if concl != derived:                      # 结论必须等于规则实际推出的东西
+        return f"第{step + len(known) + 1}步: 结论与规则推出的不符"
+    lines.append(concl)
 ```
 
-然后证明条目写 `("P&Q", "and", 1, 4)`（P 是第 1 行，Q 是第 4 行——上一课的分离规则先推出 Q）。真实证明助手里这就是 `constructor`/`And.intro` 一类策略的雏形。
+然后证明条目写 `("P&Q", "and", 1, 4)`（P 是第 1 行，Q 是第一步分离规则推出的第 4 行），并把 `target` 改成 `"P&Q"`。真实证明助手里这就是 `constructor`/`And.intro` 一类策略的雏形。
 </details>
 
 **练习 2**：构造一个"每步都合法、但结论毫无用处"的形式证明，体会"正确 ≠ 有价值"。

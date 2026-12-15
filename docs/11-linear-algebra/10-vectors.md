@@ -184,9 +184,9 @@ print(result[0], result[1])
 
 前面我们用分量 $(x, y)$ 描述箭头；其实也可以用"长度 $\times$ 角度"描述它，两套证件可以互办签证。设箭头长 $r$、与 $x$ 轴夹角为 $\theta$（逆时针为正）。把它放到单位圆的语言里（第 7 章）：斜边为 $r$ 的直角三角形中，
 
-$$x = r\cos\theta, \qquad y = r\sin\theta, \qquad r=\sqrt{x^2+y^2}, \qquad \tan\theta = y/x$$
+$$x = r\cos\theta, \qquad y = r\sin\theta, \qquad r=\sqrt{x^2+y^2}, \qquad \tan\theta = y/x\ (x\neq 0)$$
 
-验证一组：$r=2$、$\theta = 60° = \pi/3$ rad 时，$x = 2\times\tfrac12 = 1$，$y = 2\times\tfrac{\sqrt3}{2} = \sqrt3 \approx 1.73$。反过来用勾股定理收回长度：$\sqrt{1^2+(\sqrt3)^2} = 2$ ✓。这套"角度身份证"在第 12 章复数、第 16 章傅里叶变换里都会反复出场——先混个脸熟即可。
+验证一组：$r=2$、$\theta = 60° = \pi/3$ rad 时，$x = 2\times\tfrac12 = 1$，$y = 2\times\tfrac{\sqrt3}{2} = \sqrt3 \approx 1.73$。反过来用勾股定理收回长度：$\sqrt{1^2+(\sqrt3)^2} = 2$ ✓。这套"角度身份证"在第 12 章复数、第 16 章傅里叶变换里都会反复出场——先混个脸熟即可。注意当 $x=0$（箭头竖直）时 $\tan\theta = y/x$ 无定义，这时改用 $\operatorname{atan2}(y, x)$ 求角度；零向量则没有唯一方向。
 
 </details>
 

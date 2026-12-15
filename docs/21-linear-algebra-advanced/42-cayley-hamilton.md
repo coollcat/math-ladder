@@ -85,7 +85,7 @@ $$A^{-1} = -\frac{1}{c_0}\left[(-1)^n A^{n-1} + c_{n-1}A^{n-2} + \cdots + c_1 I\
 }
 ```
 
-所以定理的"神"不在 $A$ 上，而在**它作用的那组方向**上：每个特征方向被 $A$ 缩放 $\lambda_i$ 倍，于是被 $p(A)$ 缩放 $p(\lambda_i)=0$ 倍。所有方向都被压成 0，$p(A)$ 只能是零矩阵。
+所以定理的"神"不在 $A$ 上，而在**它作用的那组方向**上：每个特征方向被 $A$ 缩放 $\lambda_i$ 倍，于是被 $p(A)$ 缩放 $p(\lambda_i)=0$ 倍。当 $A$ 的特征方向足够多（可对角化）时，所有方向都被压成 0，$p(A)$ 只能是零矩阵；没有特征基的矩阵（如 Jordan 块）不能这样论证，要靠第 8 节的伴随矩阵证明。
 
 ### 实验 2：数值验证 Cayley-Hamilton
 
@@ -242,7 +242,7 @@ $$A^5 = 31\begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix} + 30\begin{pmatrix} 1 &
 <details>
 <summary>选读 · 伴随矩阵法</summary>
 
-对可逆矩阵，利用 $\text{adj}(A)(A - \lambda I) = \det(A - \lambda I) \cdot I = p(\lambda) I$。
+对可逆矩阵，利用 $\text{adj}(A - \lambda I)(A - \lambda I) = \det(A - \lambda I) \cdot I = p(\lambda) I$。
 
 $\text{adj}(A - \lambda I)$ 的每个元素是 $\lambda$ 的多项式，写成 $B_0 + B_1 \lambda + \cdots + B_{n-1} \lambda^{n-1}$。
 

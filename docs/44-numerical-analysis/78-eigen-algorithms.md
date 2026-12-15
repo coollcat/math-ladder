@@ -55,8 +55,8 @@ $$A^k v = a_1\lambda_1^k\,x_1 + a_2\lambda_2^k\,x_2 = \lambda_1^k\left(a_1 x_1 +
 | 名词 | 记号 | 含义 |
 | --- | --- | --- |
 | 幂法 | $u=A v_k,\ \mu_k=\max_i|u_i|,\ v_{k+1}=u/\mu_k$ | 反复乘 $A$ 再归一化 |
-| 收敛结果 | $\mu_k\to\lambda_1,\ v_k\to x_1$ | 尺度因子吐出特征值，向量吐出方向 |
-| 收敛速率 | $\lvert\lambda_2/\lambda_1\rvert$ | 主次特征值差得越开越快 |
+| 收敛结果 | $\mu_k\to\lvert\lambda_1\rvert,\ v_k\to x_1$（$\lambda_1<0$ 时符号交替） | 尺度因子吐出 $\lvert\lambda_1\rvert$，向量吐出方向 |
+| 收敛速率 | $\lvert\lambda_2/\lambda_1\rvert$ | 主次特征值差得越开越快；初始向量在主方向上的分量须非零 |
 | Rayleigh 商 | $R(v)=\dfrac{v^{\mathsf T}Av}{v^{\mathsf T}v}$ | 用当前向量给出的 $\lambda$ 估计，对称阵收敛快一倍幂次 |
 | 反幂法 | 对 $(A-\sigma I)^{-1}$ 用幂法 | 拿到最靠近 $\sigma$ 的特征值；$\sigma=0$ 时即最小特征值 |
 | QR 迭代 | $A_k=Q_kR_k,\ A_{k+1}=R_kQ_k$ | 每轮做一次 QR 分解，$A_k$ 逐步上三角化 |
@@ -191,7 +191,7 @@ print(round(v[0] / v[1], 4))
 <details>
 <summary>点开查看逐步解答</summary>
 
-$(A-\sigma I)^{-1}$ 的特征值是 $\dfrac{1}{\lambda_i-\sigma}$。当 $\sigma$ 贴住某个 $\lambda_j$ 时，$|\lambda_j-\sigma|$ 极小，于是 $\dfrac{1}{|\lambda_j-\sigma|}$ 极大——它成了新矩阵的**主特征值**，幂法立刻朝它收敛。$\sigma$ 贴得越紧，主次比值越大，收敛越快；$\sigma$ 恰好等于特征值时理论上一步到位（实际用位移时通常取上一步的估计，称为 Rayleigh 商迭代）。这也解释了 $\sigma=0$ 的特例：此时最大的是 $1/|\lambda_{\min}|$，幂法交出的就是模最小的特征值。
+$(A-\sigma I)^{-1}$ 的特征值是 $\dfrac{1}{\lambda_i-\sigma}$。当 $\sigma$ 贴住某个 $\lambda_j$ 时，$|\lambda_j-\sigma|$ 极小，于是 $\dfrac{1}{|\lambda_j-\sigma|}$ 极大——它成了新矩阵的**主特征值**，幂法立刻朝它收敛。$\sigma$ 贴得越紧，主次比值越大，收敛越快；但要注意 $\sigma$ 恰好等于特征值时 $A-\sigma I$ 奇异，反幂迭代根本不存在（实际用上一步的估计作位移，即 Rayleigh 商迭代，一旦命中就停止）。这也解释了 $\sigma=0$ 的特例：此时最大的是 $1/|\lambda_{\min}|$，幂法交出的就是模最小的特征值。
 </details>
 
 **趁热打铁**：
@@ -209,7 +209,7 @@ $(A-\sigma I)^{-1}$ 的特征值是 $\dfrac{1}{\lambda_i-\sigma}$。当 $\sigma$
 <details>
 <summary>选读 · 为什么磨三角和追方向是同一件事</summary>
 
-对 $A$ 做一次 QR 迭代，等价于对**全部的坐标轴**同时推进一步幂法，再把它们正交化。这就是子空间迭代的观点：记 $V_k=Q_1Q_2\cdots Q_k$，可以证明 $V_k$ 的列张成的空间正是 Krylov 子空间 $\operatorname{span}\lbrace v,Av,\dots,A^{k}v\rbrace$ 的规范正交基。
+对 $A$ 做一次 QR 迭代，等价于对**全部的坐标轴**同时推进一步幂法，再把它们正交化。这就是子空间迭代的观点：记 $V_k=Q_1Q_2\cdots Q_k$，可以证明 $A^k=V_kR_k\cdots R_1$，即 $V_k$ 正是 $A^k$ 的 QR 分解里的正交因子：它的前 $j$ 列张成 $A^k\operatorname{span}\lbrace e_1,\dots,e_j\rbrace$，相当于对前 $j$ 个坐标方向同时跑幂法再正交化；特别地第一列就是归一化的 $A^ke_1$。单看一个初始向量 $v$，对应的 Krylov 子空间是 $\operatorname{span}\lbrace v,Av,\dots,A^{k-1}v\rbrace$，维数最多为 $k$，与 $V_k$ 的全部 $n$ 列并不是一回事。
 
 于是收敛的判据完全一样，只是从"两个特征值之比"升级为"第 $j$ 个与第 $k$ 个特征值之比"：对角元按 $|\lambda_{i}/\lambda_{j}|^{k}$ 的速度分批就位，通常从模最大的那头开始。这带来两条实用推论：
 

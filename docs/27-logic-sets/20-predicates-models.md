@@ -82,7 +82,7 @@ $$\lnot \forall x\, P(x) \;\equiv\; \exists x\, \lnot P(x), \qquad \lnot \exists
 }
 ```
 
-绿色格是关系 $R(\text{人}, \text{运动})$。当前状态下 $\forall a\,\exists b\, R(a,b)$ 为真（每行至少一个绿格）。点掉小刚那行的绿格，看反例如何当场揪出；再切换成 $\exists a\,\forall b$，观察结论瞬间翻转——"有人样样精通"比"人人有一手"苛刻得多。
+绿色格是关系 $R(\text{人}, \text{运动})$。当前状态下 $\forall a\,\exists b\, R(a,b)$ 为真（每行至少一个绿格）。点掉小刚那行的绿格，看反例如何当场揪出；再切换成 $\exists a\,\forall b$，同一模型里结论立刻翻成假（没人两样都会）。这两个公式互不蕴含："有人样样精通"推不出"人人有一手"，"人人有一手"也推不出"有人样样精通"——前者只对一个人提出全项要求，后者只要求每人各有一项。
 
 ### 实验 2（python）：把模型装进程序里体检
 
@@ -171,7 +171,7 @@ for x in numbers:
 <details>
 <summary>点开查看逐步解答</summary>
 
-设论域为全部订单，$D(x)$ 表示"x 已完成"。查询语义是 $\lbrace x : \lnot D(x)\rbrace$，等价于先对 $\forall x\, D(x)$ 取否定再用存在量词表述："并非所有订单都已完成"。SQL 里写成 `NOT EXISTS` 或直接筛 `status != 'done'`——量词否定律每天都在生产线上打工。
+设论域为全部订单，$D(x)$ 表示"x 已完成"。要**列出**未完成订单，取的就是集合 $\lbrace x : \lnot D(x)\rbrace$，SQL 直接写 `SELECT * FROM orders WHERE status != 'done'`。若问"有没有未完成的订单"，那是命题 $\exists x\, \lnot D(x)$，即对 $\forall x\, D(x)$ 取否定后的"并非所有订单都已完成"，SQL 写成 `EXISTS (SELECT 1 FROM orders WHERE status != 'done')`；而 `NOT EXISTS (...)` 恰好相反，它说的是"没有未完成订单"，也就是全部订单都已完成。集合与命题真假不是一回事，但量词否定律每天都在生产线上打工。
 </details>
 
 ## 7. 选读：同一个句子，一千个世界
