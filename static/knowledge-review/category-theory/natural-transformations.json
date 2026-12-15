@@ -2,40 +2,20 @@
   "schema_version": 1,
   "lesson_id": "category-theory/natural-transformations",
   "file": "docs/67-category-theory/40-natural-transformations.md",
-  "status": "needs_correction",
-  "reviewed_at": "2026-12-11T18:45:32.206958+00:00",
-  "summary": "已全文读取；自然性方形与分量方向正确；练习把x1误列成未被来路经过，实际Fa(p1)=x1，改x1即可破坏自然性。",
-  "checked_claims": [
-    "αA:FA→GA，Gf∘αA=αB∘Ff，分量逐一可逆才自然同构。",
-    "本有限源图只有一生成箭头及恒等，逐个p1/p2核查足以证明此模型的自然性。",
-    "Set中Id到常值单点有唯一自然变换；反向在全Set中不存在（含空集/交换自映射约束）。"
-  ],
   "sources": [
     {
       "title": "Emily Riehl, Category Theory in Context",
       "url": "https://emilyriehl.github.io/files/context-v1.pdf",
-      "supports": "已下载1471006字节PDF并pdftotext；实际读取定义1.1.1、1.3.1、1.4.1、定理2.2.4、定义3.1.2/3.1.5/3.1.6及5.1.1，核对范畴/函子/自然变换、Yoneda、极限余极限和Monad。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑自然性例题与练习",
-      "result": "True；修复x3后[True,True]/True。"
-    },
-    {
-      "kind": "counterexample",
-      "description": "将aQ[x1]从y1改y2、保留其他值",
-      "result": "p1路径右边y1、左边y2，方形立即失败；只有x2不在Ff像内。"
+      "supports": "自然变换的定义（分量 α_A:F(A)→G(A)）与自然性方形；该来源沿用原核验记录，本会话 web_fetch 被权限拒绝，未能重新下载原文。"
     }
   ],
   "issues": [
     {
-      "severity": "error",
-      "line": 172,
-      "claim": "修好后两行依次为 `[True, True]` 与 `True`：x3 改回对照 y1，与全体\"殊途同归于 y1\"的大势保持一致。初始版本在第二个源点上裂开——右路经 α_P 与 G(f) 送到 y1，左路却按被篡改的对照表落到 y2，两侧对不上账所以函数当场返回 False。这个练习的真正考点：方形不是慢查表，而是**任何一处私自改道都会全局否决**——而未被任何来路经过的条目（比如这里的 x1、x2 对照）写错与否反而无关痛痒，这正是自然性审计的目光焦点所在。",
-      "reason": "Fa字典明确p1→x1，所以x1受方形约束，不是未被任何来路经过的条目；把x1改y2会否定自然性。",
-      "suggestion": "把括号改成“比如这里的x2”，x1与x3均须对读。"
+      "severity": "warning",
+      "line": 174,
+      "claim": "**练习 2**（口头推理）：取最普通的恒等函子 $Id$ 和上一课那位常值塌缩函子 $K$（所有对象送同一目标 $T$、所有箭头送 $id_T$）。$T$ 与各 $C(A)$ 相同的假设下，从 $Id$ 到 $K$ 可能存在自然变换吗？反过来呢？",
+      "reason": "本课只定义了常值函子 K（所有对象送 T），并未定义函子 C；解答也从 K(A)=K(B)=T 展开。把假设写成“T 与各 C(A) 相同”，字面上等于要求 T 与每个对象相同，与解答讨论的情形不一致，读者无法确定假设含义。",
+      "suggestion": "把 C(A) 改为 K(A)（或改写成“在 K 恒取 T 的设定下”），使假设与下文解答使用同一记号；若另有意图，请补充说明。"
     }
   ]
 }

@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "numerical-analysis/spectral-radius-iterative",
   "file": "docs/44-numerical-analysis/75-spectral-radius-iterative.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
-  "summary": "已读全文；Jacobi/GS拆分、对所有初值收敛的谱半径判据和给定系统迭代均已核对并实跑。SOR选读用δ作精度指数却给1/δ轮数，与前文对数精度关系矛盾，待原始SOR界进一步核实。",
-  "checked_claims": [
-    "MJ=-D^-1(L+U)、MG=-(D+L)^-1U",
-    "收敛到真解对任意初始误差成立当且仅当ρ(M)<1",
-    "例题ρJ=1/sqrt6、ρG=1/6；本机GS达到1e-10需要14轮"
-  ],
   "sources": [
     {
       "title": "Netlib Templates, Convergence of Jacobi",
@@ -20,28 +12,6 @@
       "title": "Fundamentals of Numerical Computation, Conditioning of linear systems",
       "url": "https://fncbook.com/condition-number/",
       "supports": "条件数定义、右端扰动上界及残差/前向误差区别"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "calculation",
-      "description": "手推二阶特征多项式与误差循环。",
-      "result": "MJ特征值±1/sqrt6，MG为0、1/6；五轮数值与原文一致。"
-    },
-    {
-      "kind": "code",
-      "description": "受限运行原文 Python 示例第1块（原文第103行；单块限7秒），滑块按默认值。",
-      "result": "Jacobi:\n  1.6667 2.5\n  0.8333 1.6667\n  1.1111 2.0833\n  0.9722 1.9444\n  1.0185 2.0139\nGauss-Seidel:\n  1.6667 1.6667\n  1.1111 1.9444\n  1.0185 1.9907\n  1.0031 1.9985\n  1.0005 1.9997\n0.408248 | 0.166667"
-    },
-    {
-      "kind": "code",
-      "description": "受限运行原文 Python 示例第2块（原文第135行；单块限7秒），滑块按默认值。",
-      "result": "14"
-    },
-    {
-      "kind": "code",
-      "description": "受限运行原文 Python 示例第3块（原文第211行；单块限7秒），滑块按默认值。",
-      "result": "1 8.0\n2 12.0\n3 16.0\n4 24.0\n5 32.0\n6 48.0\n7 64.0\n8 96.0\n9 128.0\n10 192.0"
     }
   ],
   "issues": [

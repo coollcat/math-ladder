@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "graph-theory/euler-hamilton",
   "file": "docs/29-graph-theory/90-euler-hamilton.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:15:33.529874+00:00",
-  "summary": "全文已读；Euler偶度/连通前提、正方形加弦、Hamilton计数与程序核对；尚未抓取支持Hamilton判定NP完全及“大图近似算法”表述的直接权威论证，保留待核。",
-  "checked_claims": [
-    "连通非平凡无向图Euler回路等价所有度偶数",
-    "正方形加AC有2奇点，有Euler路无Euler回路；仍有Hamilton回路",
-    "K4无向Hamilton回路3；C4只有1"
-  ],
   "sources": [
     {
       "title": "Oscar Levin, Discrete Mathematics §4.1 Definitions",
@@ -20,13 +12,6 @@
       "title": "Sedgewick & Wayne, Algorithms 4e §4.3 Minimum Spanning Trees",
       "url": "https://algs4.cs.princeton.edu/43mst/",
       "supports": "生成树、MST割性质、Kruskal/Prim、唯一性"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "运行Euler诊断",
-      "result": "度A/C=3、B/D=2，euler-circuit False；故障odd筛偶得[B,D]，按提示应[A,C]"
     }
   ],
   "issues": [

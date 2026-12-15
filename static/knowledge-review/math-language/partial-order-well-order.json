@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "math-language/partial-order-well-order",
   "file": "docs/18-math-language/37-partial-order-well-order.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:34:26.771771+00:00",
-  "summary": "已读全文；偏序/全序/良序定义、整除覆盖边、极大极小、良序强归纳等价证明核对，修复练习正确。Q+上的整除未说明商须取整数还是有理数，且“补不上全序”的说法需区分保持整除语义和偏序线性扩张，保留待核验。",
-  "checked_claims": [
-    "偏序自反反对称传递；全序再要求任意两点可比",
-    "良序要求每个非空子集有最小元，Z通常序不良序",
-    "指定正整数集的极小元{2,3}、极大元{8,12}"
-  ],
   "sources": [
     {
       "title": "Oscar Levin — Discrete Mathematics 4e §2.6 Relations and Graphs",
@@ -20,18 +12,6 @@
       "title": "Richard Hammack — Book of Proof 3e",
       "url": "https://richardhammack.github.io/BookOfProof/Main.pdf",
       "supports": "已下载1841432字节PDF并提取正文；读§5.3数学写作、§14.2可数性及良序原理"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑覆盖关系与最值练习改方向",
-      "result": "覆盖层级1/质数/4,6,9,10/8,12；修复极小{2,3}、极大{8,12}"
-    },
-    {
-      "kind": "source",
-      "description": "对照Levin偏序三公理与Hammack良序说明",
-      "result": "定义与自然数良序事实一致；未找到本课Q+整除的明确约定"
     }
   ],
   "issues": [

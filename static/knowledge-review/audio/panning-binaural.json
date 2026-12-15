@@ -2,31 +2,11 @@
   "schema_version": 1,
   "lesson_id": "audio/panning-binaural",
   "file": "docs/73-audio-acoustics/140-panning-binaural.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:08:10.966980+00:00",
-  "summary": "全文已读；等功率声像恒等式、Woodworth式例题和Python/练习算术均已复核；ITD/ILD频带边界、经验ILD公式及所有高频ITD线索失效的泛化尚缺适当原始资料。",
-  "checked_claims": [
-    "L=cosθ,R=sinθ保证L²+R²=1",
-    "所给球头公式90°=.656ms，30°=.261ms",
-    "相关同相信号合并时中心和幅度sqrt(2)，不等于恒定单点声功率"
-  ],
   "sources": [
     {
       "title": "MDN: StereoPannerNode",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode",
       "supports": "pan范围[-1,1]、等功率声像算法；它是简单左右立体声定位节点"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑ITD表与修正练习",
-      "result": "0/.261/.488/.656ms；练习.656"
-    },
-    {
-      "kind": "calculation",
-      "description": "复核声像及所给ILD模型（仅算术，不代表模型已验证）",
-      "result": "cos²+sin²=1；5kHz、60°→17.32dB；1kHz→4.33dB"
     }
   ],
   "issues": [

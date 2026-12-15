@@ -25,17 +25,12 @@ function fixture(t) {
     fs.writeFileSync(target, text);
   };
   write(FILE, TEXT);
-  const record = (changes = {}) => ({
-    file: FILE,
-    lesson_id: ID,
-    sha256: createHash('sha256').update(fs.readFileSync(path.join(root, FILE))).digest('hex'),
-    reviewed_at: '2026-12-11T10:30:00+08:00',
-    status: 'verified',
-    summary: '已读全文，核对加法定义；未验证页面交互。',
-    checked_claims: ['1 + 1 = 2'],
+  const record = ({ file = FILE, lesson_id = ID, ...changes } = {}) => ({
+    file,
+    lesson_id,
+    sha256: createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex'),
     sources: [{ title: '大学教材', url: 'https://example.edu/math#addition', supports: '加法定义' }],
-    checks: [{ kind: 'calculation', description: '计算两个单位之和', result: '1 + 1 = 2' }],
-    issues: [],
+    issues: [problem()],
     ...changes,
   });
   const review = (records = [record()], top = {}) => {
@@ -47,10 +42,10 @@ function fixture(t) {
 }
 
 function problem(changes = {}) {
-  return { severity: 'error', line: 7, claim: '1 + 1 = 2', reason: '用于测试错误状态的依据。', suggestion: '重新核对。', ...changes };
+  return { severity: 'error', line: 7, claim: '1 + 1 = 2', reason: '用于测试错误的依据。', suggestion: '重新核对。', ...changes };
 }
 
-test('all lessons get deterministic artifacts and coverage includes unreviewed lessons', (t) => {
+test('only lessons with problem records get artifacts', (t) => {
   const f = fixture(t);
   f.write('docs/01-test/20-unreviewed.md', TEXT.replace(ID, 'test/unreviewed'));
   for (const file of ['docs/intro.md', 'docs/01-test/index.md', 'docs/01-test/999-references.md', 'docs/01-test/COMPONENT_SPEC.md', 'docs/17-what-next/10-guide.md']) {
@@ -60,90 +55,54 @@ test('all lessons get deterministic artifacts and coverage includes unreviewed l
   f.review();
   const { summary } = f.run();
   assert.equal(summary.total_lessons, 2);
-  assert.equal(summary.reviewed_lessons, 1);
-  assert.equal(summary.current_reviews, 1);
-  assert.equal(summary.counts.verified, 1);
-  assert.equal(summary.counts.unreviewed, 1);
-  assert.deepEqual(summary.coverage, { reviewed_ratio: 0.5, current_ratio: 0.5, verified_ratio: 0.5 });
-  assert.equal(f.read().status, 'verified');
-  assert.equal(f.read('test/unreviewed.json').status, 'unreviewed');
-  assert.deepEqual(Object.keys(f.read()), ['schema_version', 'lesson_id', 'file', 'status', 'reviewed_at', 'summary', 'checked_claims', 'sources', 'checks', 'issues']);
+  assert.equal(summary.lessons_with_issues, 1);
+  assert.equal(summary.issues.length, 1);
+  assert.equal(summary.issues[0].lesson_id, ID);
+  assert.equal(summary.issues[0].severity, 'error');
+  assert.deepEqual(Object.keys(f.read()), ['schema_version', 'lesson_id', 'file', 'sources', 'issues']);
+  assert.equal(fs.existsSync(path.join(f.root, OUT, 'test/unreviewed.json')), false);
   assert.equal(f.run().written, 0);
   assert.equal(f.run({ check: true }).written, 0);
 });
 
-test('a missing reviews directory is valid and does not invent evidence', (t) => {
+test('a missing reviews directory is valid and does not invent records', (t) => {
   const f = fixture(t);
-  assert.equal(f.run().summary.current_reviews, 0);
-  assert.deepEqual(f.read(), {
-    schema_version: 1, lesson_id: ID, file: FILE, status: 'unreviewed', reviewed_at: null,
-    summary: '尚无本课审查记录。', checked_claims: [], sources: [], checks: [], issues: [],
+  const result = f.run();
+  assert.equal(result.summary.lessons_with_issues, 0);
+  assert.deepEqual(result.summary.issues, []);
+  assert.equal(fs.existsSync(path.join(f.root, OUT, `${ID}.json`)), false);
+  assert.deepEqual(f.read('summary.json'), {
+    schema_version: 1, total_lessons: 1, lessons_with_issues: 0, issues: [],
   });
 });
 
-test('raw-byte hash changes invalidate green status, including BOM and CRLF', (t) => {
+test('raw-byte hash changes drop outdated records, including BOM and CRLF', (t) => {
   const f = fixture(t);
   f.write(FILE, `\uFEFF${TEXT.replace(/\n/g, '\r\n')}`);
   f.review();
   f.run();
-  assert.equal(f.read().status, 'verified');
+  assert.equal(f.read().issues.length, 1);
   f.write(FILE, `\uFEFF${TEXT.replace(/\n/g, '\r\n')}\r\n`);
   assert.throws(() => f.run({ check: true }), /out of sync/);
-  const { summary } = f.run();
-  assert.equal(f.read().status, 'stale');
-  assert.equal(summary.counts.verified, 0);
-  assert.equal(summary.counts.stale, 1);
-  assert.equal(summary.recorded_counts.verified, 1);
-  assert.equal(summary.current_reviews, 0);
-  assert.equal(summary.reviewed_lessons, 1);
-  assert.equal(summary.coverage.verified_ratio, 0);
-  assert.equal(summary.coverage.current_ratio, 0);
-});
-
-test('current issues are listed with provenance; stale issues retain historical evidence', (t) => {
-  const f = fixture(t);
-  f.review([f.record({ status: 'needs_correction', issues: [problem()] })]);
-  let { summary } = f.run();
-  assert.equal(summary.counts.needs_correction, 1);
-  assert.equal(summary.issues[0].lesson_id, ID);
-  assert.equal(summary.issues[0].review_file, REVIEW);
-  assert.equal(summary.issues[0].status, 'needs_correction');
-  f.write(FILE, TEXT.replace('1 + 1 = 2', '2 + 2 = 4'));
-  ({ summary } = f.run());
-  assert.equal(summary.issues[0].status, 'stale');
-  assert.equal(summary.issues[0].review_status, 'needs_correction');
-  assert.equal(f.read().issues[0].claim, '1 + 1 = 2');
-});
-
-test('needs_verification preserves its specific limits', (t) => {
-  const f = fixture(t);
-  f.review([f.record({ status: 'needs_verification', summary: '定义已核对；仍待核实测验答案。', issues: [problem({ severity: 'warning' })] })]);
-  assert.equal(f.run().summary.counts.needs_verification, 1);
-  assert.match(f.read().summary, /仍待核实测验答案/);
+  const result = f.run();
+  assert.equal(fs.existsSync(path.join(f.root, OUT, `${ID}.json`)), false);
+  assert.equal(result.summary.lessons_with_issues, 0);
+  assert.equal(result.skippedOutdated, 1);
 });
 
 const invalidRecords = [
-  ['unknown field', (r) => { r.checked_claim = r.checked_claims; }, /unknown field/],
-  ['missing evidence field', (r) => { delete r.checks; }, /missing checks/],
-  ['empty checked claims', (r) => { r.checked_claims = []; }, /checked_claims/],
+  ['status field', (r) => { r.status = 'verified'; }, /unknown field status/],
+  ['summary field', (r) => { r.summary = '已读全文。'; }, /unknown field summary/],
+  ['empty issue list', (r) => { r.issues = []; }, /at least one problem/],
   ['empty sources', (r) => { r.sources = []; }, /sources/],
-  ['empty checks', (r) => { r.checks = []; }, /checks/],
-  ['blank check result', (r) => { r.checks[0].result = ' '; }, /result/],
-  ['unknown check kind', (r) => { r.checks[0].kind = 'passed'; }, /check kind/],
   ['source missing support', (r) => { delete r.sources[0].supports; }, /supports/],
   ['unsafe source protocol', (r) => { r.sources[0].url = 'javascript:alert(1)'; }, /HTTP/],
   ['relative source URL', (r) => { r.sources[0].url = '/source'; }, /invalid URL/],
   ['URL credentials', (r) => { r.sources[0].url = 'https://user:secret@example.edu/'; }, /credentials/],
   ['invalid SHA256', (r) => { r.sha256 = 'ABC'; }, /sha256/],
-  ['invalid timestamp', (r) => { r.reviewed_at = '2026-02-30T00:00:00Z'; }, /calendar/],
-  ['timestamp without timezone', (r) => { r.reviewed_at = '2026-12-11T00:00:00'; }, /ISO8601/],
-  ['generated-only status', (r) => { r.status = 'stale'; }, /status/],
-  ['verified with unresolved issue', (r) => { r.issues = [problem({ severity: 'warning' })]; }, /no unresolved issues/],
-  ['correction without error', (r) => { r.status = 'needs_correction'; }, /requires an error/],
-  ['error mislabeled as pending', (r) => { r.status = 'needs_verification'; r.issues = [problem()]; }, /error issues require/],
-  ['invalid issue severity', (r) => { r.status = 'needs_correction'; r.issues = [problem({ severity: 'critical' })]; }, /severity/],
-  ['noninteger issue line', (r) => { r.status = 'needs_correction'; r.issues = [problem({ line: 7.5 })]; }, /line number/],
-  ['wrong quote or line', (r) => { r.status = 'needs_correction'; r.issues = [problem({ line: 6 })]; }, /claim does not match/],
+  ['invalid issue severity', (r) => { r.issues = [problem({ severity: 'critical' })]; }, /severity/],
+  ['noninteger issue line', (r) => { r.issues = [problem({ line: 7.5 })]; }, /line number/],
+  ['wrong quote or line', (r) => { r.issues = [problem({ line: 6 })]; }, /claim does not match/],
   ['wrong lesson identity', (r) => { r.lesson_id = 'test/other'; }, /does not match/],
   ['case-mismatched lesson identity', (r) => { r.lesson_id = 'test/Lesson'; }, /does not match/],
   ['case-mismatched lesson file', (r) => { r.file = 'docs/01-test/10-Lesson.md'; }, /not an actual lesson/],
@@ -199,6 +158,7 @@ test('output names encode each lesson ID segment', (t) => {
   const f = fixture(t);
   const id = '数学/边界 + 单位';
   f.write(FILE, TEXT.replace(ID, `"${id}" # a YAML comment`));
+  f.review([f.record({ lesson_id: id })]);
   f.run();
   assert.equal(f.read(`${id.split('/').map(encodeURIComponent).join('/')}.json`).lesson_id, id);
 });
@@ -207,6 +167,7 @@ for (const id of ['../escape', 'test/../escape', 'test//escape', '/absolute', 't
   test(`unsafe or reserved lesson ID is rejected: ${id}`, (t) => {
     const f = fixture(t);
     f.write(FILE, TEXT.replace(ID, `'${id}'`));
+    f.review([f.record({ lesson_id: id })]);
     assert.throws(() => f.run(), /unsafe lesson_id|Output path collision/);
     assert.equal(fs.existsSync(path.join(f.root, OUT)), false);
   });
@@ -215,7 +176,9 @@ for (const id of ['../escape', 'test/../escape', 'test//escape', '/absolute', 't
 test('file/directory output collisions are rejected before writing', (t) => {
   const f = fixture(t);
   f.write(FILE, TEXT.replace(ID, 'test'));
-  f.write('docs/01-test/20-other.md', TEXT.replace(ID, 'test.json/other'));
+  const other = 'docs/01-test/20-other.md';
+  f.write(other, TEXT.replace(ID, 'test.json/other'));
+  f.review([f.record({ lesson_id: 'test' }), f.record({ file: other, lesson_id: 'test.json/other' })]);
   assert.throws(() => f.run(), /file\/directory collision/);
 });
 
@@ -238,7 +201,7 @@ test('--check detects missing, changed and orphan artifacts without writing', (t
   assert.equal(fs.existsSync(path.join(f.root, OUT)), false);
   f.review();
   f.run();
-  f.write(`${OUT}/${ID}.json`, '{"status":"verified"}\n');
+  f.write(`${OUT}/${ID}.json`, '{"issues":[]}\n');
   f.write(`${OUT}/orphan.json`, '{}\n');
   const summaryPath = path.join(f.root, OUT, 'summary.json');
   fs.unlinkSync(summaryPath);

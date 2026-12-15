@@ -2,37 +2,11 @@
   "schema_version": 1,
   "lesson_id": "stochastic-analysis/fokker-planck",
   "file": "docs/66-stochastic-analysis/80-fokker-planck.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-12T02:41:36.868325+00:00",
-  "summary": "已全文读取；一维Itô前向方程、OU零通量稳态与练习宽度公式均有原文依据。未运行本机缺matplotlib的粒子/组件，且一般密度存在及边界条件未充分交代，保留待核验。 已回读最新全文及git diff：仅新增分部积分先修；先修ID与正文导数转移用途一致，原待核范围保持。",
-  "checked_claims": [
-    "FP为∂tp=−∂x(bp)+1/2∂xx(σ²p)。",
-    "OU θ>0常σ下零通量稳态N(μ,σ²/(2θ))。",
-    "稳态标准差σ/√(2θ)，参数(2,1)/(8,4)/(.5,1)得.5/1/1。",
-    "新增先修integrals/partial-integration已回读对应课全文，公式∫u dv=uv−∫v du支持FP弱形式中导数转移；正文202行已有该链接。"
-  ],
   "sources": [
     {
       "title": "John K. Hunter / UC Davis, Stochastic Processes, Chapter 5",
       "url": "https://www.math.ucdavis.edu/~hunter/m280_09/ch5.pdf",
       "supports": "已下载并阅读§5–7，OU瞬态/平稳均值协方差、平稳方差、FP方程及σ²/2系数。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑完整练习最小修复",
-      "result": "0.5、1.0、1.0，全部@check一致。"
-    },
-    {
-      "kind": "calculation",
-      "description": "复核粒子示例早期边际",
-      "result": "EM θ2、μ3、σ1、x0−2、dt.04，第10步均值.82806、方差.21128；未跑绘图，图与文字“挤在出发点附近”需现场核验。"
-    },
-    {
-      "kind": "source",
-      "description": "并发前置变更复核：git diff只新增1行prereqs，回读212行课文及分部积分课248行全文。",
-      "result": "核心FP公式/例题/代码未变；新增先修与正文推导相符，原一般密度存在/边界条件待核项移至第50行，精确引文重取。"
     }
   ],
   "issues": [

@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "generative/maximum-likelihood",
   "file": "docs/49-generative-models/30-maximum-likelihood.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T17:57:09.607014+00:00",
-  "summary": "已全文核对伯努利MLE、对数损失与例题/判题实跑；七正三反究竟表示计数还是有序样本未交代，且“取对数后处处可微”缺少模型正性与可微前提，需澄清后复核。",
-  "checked_claims": [
-    "有序独立伯努利样本似然∝p^k(1-p)^{n-k}，MLE=k/n",
-    "负对数似然的样本平均是经验交叉熵",
-    "两组扫描输出0.7/0.0022与0.75/0.1055"
-  ],
   "sources": [
     {
       "title": "Goodfellow et al., Deep Learning, Ch.3 Probability and Information Theory",
@@ -20,28 +12,6 @@
       "title": "Papamakarios et al., Normalizing Flows for Probabilistic Modeling and Inference, §2.1–2.3",
       "url": "https://arxiv.org/html/1912.02762v2",
       "supports": "可逆变换的密度公式、条件链分解及负对数似然与正向KL的关系"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "source",
-      "description": "对照伯努利独立乘积和正向KL/交叉熵恒等式",
-      "result": "中心MLE结论一致；若数据仅为成功次数，其概率需乘C(n,k)，当前文本未区分计数与序列。"
-    },
-    {
-      "kind": "code",
-      "description": "已读代码块（起始行94）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
-      "result": "original: 最有嫌疑的硬币: 正面率 = 0.7\n它的似然 = 0.0022\np = 0.5: L = 0.00098\np = 0.7: L = 0.00222\np = 0.95: L = 9e-05"
-    },
-    {
-      "kind": "code",
-      "description": "已读代码块（起始行138）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
-      "result": "original: 0.0\n0.0 | hint_corrected: 0.7\n0.0022"
-    },
-    {
-      "kind": "code",
-      "description": "已读代码块（起始行164）在独立进程限时8秒运行；hint_corrected仅用于核验题目提示修法。",
-      "result": "original: 0.75\n0.1055"
     }
   ],
   "issues": [

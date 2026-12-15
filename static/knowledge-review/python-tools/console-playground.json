@@ -2,26 +2,11 @@
   "schema_version": 1,
   "lesson_id": "python-tools/console-playground",
   "file": "docs/00-python-tools/05-console-playground.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:34:27.007020+00:00",
-  "summary": "已读全文，核对赋值、range 累加及 1 至 330 的和；源码支持滑块 260ms 防抖与代码变量回填。尚未在浏览器实测快捷键、变量持久化、重置与判题保存，交互说明仍待核验。",
-  "checked_claims": [
-    "range(1, top + 1) 包含 top",
-    "1+…+330=54615",
-    "enhancer.js 的滑块 input 事件在 260ms 后触发重跑，requestSyncFromCode 先运行再回填变量"
-  ],
   "sources": [
     {
       "title": "Python 官方教程：控制流与 range",
       "url": "https://docs.python.org/3/tutorial/controlflow.html",
       "supports": "range 右端不包含；for 累加与函数定义"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "逐段执行本课三个 Python 块，按注释注入默认滑块值；另核对当前 enhancer.js 620—759 行。",
-      "result": "默认累加输出 5050；覆盖 top=200 输出 20100；源码存在 260ms 防抖与同步回填。未运行浏览器端交互。"
     }
   ],
   "issues": [

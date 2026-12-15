@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "tdg/vietoris-rips",
   "file": "docs/58-topology-data-geometry/70-vietoris-rips.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:41:15.454812+00:00",
-  "summary": "全文已读；Rips团定义、≤边界、三点过滤表、Čech⊂VR2ε及所有Python/解答核对一致。选读关于放大后Čech同伦与NSW采样恢复的笼统陈述尚缺精确版本/前提，本轮未充分核验，保留待核验。",
-  "checked_claims": [
-    "VRε单形 iff所有点对距离≤ε",
-    "随ε增大复形嵌套",
-    "任意度量中Čechε⊂VR2ε由三角不等式得出"
-  ],
   "sources": [
     {
       "title": "GUDHI 官方：Rips complex user manual",
@@ -25,18 +17,6 @@
       "title": "Otter等：A roadmap for the computation of persistent homology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6979512/",
       "supports": "原论文全文：单纯复形闭包、Hk、nerve条件、过滤半开区间、复杂度与统计解释限制"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "运行三点团程序与完整阈值扫描解答",
-      "result": "三边与χ=1；阈值2.5/1.5/1.1边数3/2/1"
-    },
-    {
-      "kind": "source",
-      "description": "比较GUDHI与原论文尺度约定",
-      "result": "GUDHI以直径α过滤，论文另一约定2ε；本课≤ε边阈值自身一致"
     }
   ],
   "issues": [

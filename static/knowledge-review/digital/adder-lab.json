@@ -2,31 +2,11 @@
   "schema_version": 1,
   "lesson_id": "digital/adder-lab",
   "file": "docs/69-digital-systems/40-adder-lab.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T19:19:00.358237+00:00",
-  "summary": "已全文读取；半/全加器与G/P递推成立，穷举全部512组正确，练习8 0；具体传播时间以教学上界为主，未核实际组件门延迟，保持待核验。",
-  "checked_claims": [
-    "S=A xor B xor Cin，Cout=AB+(A xor B)Cin。",
-    "G/P只依赖A/B可预计算，波纹最坏进位延迟随N线性。",
-    "超前进位展开C1/C2/C3与递推一致。"
-  ],
   "sources": [
     {
       "title": "MIT 6.111, Combinational Logic",
       "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
       "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "穷举A/B0..15、Cin0/1",
-      "result": "512组结果与整数加法完全一致，符号进位异或也与有符号范围判定一致。"
-    },
-    {
-      "kind": "code",
-      "description": "实跑普通例题与提示修复",
-      "result": "7+1=8/0，15+15位串11110；练习8 0。"
     }
   ],
   "issues": [

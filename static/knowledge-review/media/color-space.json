@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "media/color-space",
   "file": "docs/75-image-video/30-color-space.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:38:28.165674+00:00",
-  "summary": "全文已读；给定RGB到YUV矩阵、白/橙/蓝例题、可逆性与4:2:0数据减半已核对并实跑。亮度/色度术语、数字BT.601与模拟YUV比例及视锥密度解释未取得足够一手依据，暂不判正确。",
-  "checked_claims": [
-    "给定权重和1，中性灰U=V=0",
-    "橙色Y151.381,U-74.479452,V90.873863",
-    "4:2:0每4个Y配1U1V，6样本代替12，等位深总量1/2"
-  ],
   "sources": [
     {
       "title": "OpenCV source: color.simd_helpers.hpp",
@@ -20,18 +12,6 @@
       "title": "libjpeg-turbo original source: jcparam.c",
       "url": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/main/src/jcparam.c",
       "supports": "实际抓源码：质量缩放是optional default/recommended curve，不是JPEG规范强制；Annex K亮度示例表Q00=16,Q77=99；默认YCbCr色度2×2降采样"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑3种颜色及修正练习",
-      "result": "白255/0/0，橙151.38/-74.48/90.87，蓝29.07/111.16/-25.49；练习151.38"
-    },
-    {
-      "kind": "source",
-      "description": "核对OpenCV系数与libjpeg抽样设置",
-      "result": "R/G/B系数和2×2色度降采样有依据；没有成功取得支持视锥密度导致亮色分辨差的原始视觉资料"
     }
   ],
   "issues": [

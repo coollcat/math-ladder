@@ -2,81 +2,24 @@
   "schema_version": 1,
   "lesson_id": "electronics/transmission-line",
   "file": "docs/68-electronics/195-transmission-line.md",
-  "status": "needs_correction",
-  "reviewed_at": "2026-12-11T18:41:42.061260Z",
-  "summary": "全文已读；无耗线方程、反射/VSWR、回波损耗、λ/4匹配和测验/练习已核；S11 dB与回波损耗符号冲突，匹配测验有第二个同样正确选项。绘图数值已剥离缺包后另跑。",
-  "checked_claims": [
-    "无耗均匀线Z0=√(L/C)、vp=1/√LC；例题Z0=50Ω、vp2e8m/s，100MHz波长2m。",
-    "Γ=(ZL-Z0)/(ZL+Z0)，实正Z0且无源负载时|Γ|≤1；Γ=1/3给VSWR2、反射功率1/9。",
-    "RL=-20log10|Γ|，Γ=1/3时RL+9.5424dB，S11对数幅度-9.5424dB。",
-    "无耗λ/4线Zin=Zt²/ZL，50到100Ω匹配需70.7107Ω线，设计频率与线内波速必须确定。"
-  ],
   "sources": [
     {
       "title": "Analog Devices: Driving Video Lines",
       "url": "https://www.analog.com/en/resources/technical-articles/driving-video-lines.html",
-      "supports": "成功抓取ADI线长、传播延迟、终端匹配与回流讨论。"
+      "supports": "线长、传播延迟、终端匹配与回流讨论；原审查时已读取，本次会话 web_fetch 被拒绝，未能重读。"
     },
     {
       "title": "Michael Steer, NC State: Return Loss, Substitution Loss, and Insertion Loss",
       "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Fundamentals_of_Microwave_and_RF_Design_(Steer)/07%3A_Microwave_Network_Analysis/7.04%3A_Return_Loss_Substitution_Loss_and_Insertion_Loss",
-      "supports": "NC State作者教材正文明确RL是反射系数对数幅值的负号，RL=-20log|Γ|。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "calculation",
-      "description": "Γ=1/3复算S11对数幅度和RL。",
-      "result": "S11dB=-9.542425，RL=+9.542425，二者不能同号。"
-    },
-    {
-      "kind": "counterexample",
-      "description": "无耗50Ω线配50Ω电阻，代入Γ公式。",
-      "result": "Γ0、VSWR1，无反射，负载吸收入射功率：测验第1与第3选项都正确。"
-    },
-    {
-      "kind": "code",
-      "description": "剥离matplotlib import和绘图调用，实跑驻波数值部分。",
-      "result": "ZL = 50.0 Γ = 0.0 VSWR = 1.0 RL = inf dB\nZL = 100.0 Γ = 0.333 VSWR = 2.0 RL = 9.54 dB\nZL = 25.0 Γ = -0.333 VSWR = 2.0 RL = 9.54 dB\nZL = 0.0 Γ = -1.0 VSWR = inf RL = -0.0 dB"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第117行围栏（original，每段7秒限时）。",
-      "result": "exit=1; stdout=; stderr=Traceback (most recent call last):\n  File \"/home/ubuntu/Work/math-ladder/_ai-workspace/knowledge-review/63-69/68-195-transmission-line-0-original.py\", line 2, in <module>\n    import matplotlib.pyplot as plt  # 画图库\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第183行围栏（hint_corrected，每段7秒限时）。",
-      "result": "exit=0; stdout=2.0"
+      "supports": "教材正文明确 RL 是反射系数对数幅值的负号，即 RL=−20log|Γ|；原审查时已读取，本次未能重读。"
     }
   ],
   "issues": [
     {
-      "severity": "error",
-      "line": 77,
-      "claim": "| $S_{11}$ | 输入反射系数 | — | 数值上就是 $\\Gamma$，$20\\log_{10}\\lvert\\Gamma\\rvert$ 即回波损耗 |",
-      "reason": "20log|Γ|为S11对数幅度；正值回波损耗应为-20log|Γ|，与第79行矛盾。",
-      "suggestion": "表中改写“S11的dB值为20log|Γ|，回波损耗为其相反数”。"
-    },
-    {
-      "severity": "error",
-      "line": 160,
-      "claim": "- 负载吸收了全部入射功率并且没有反射",
-      "reason": "在本课无耗匹配线模型中此选项也成立，和已标正确的50Ω条件等价；单选题答案不唯一。",
-      "suggestion": "改此选项为明确错误的说法，或允许多选并标第1、第3都正确。"
-    },
-    {
-      "severity": "warning",
-      "line": 169,
-      "claim": "你以为 $Z_0$ 是导线的直流电阻——其实它和线的长短、铜的粗细几乎无关，而由**单位长度的电感和电容之比** $L/C$ 决定。一根很长的理想 50 Ω 线的**直流电阻**可能只有几欧姆，**特征阻抗**却是稳稳的 50 Ω。它不是能量损耗，而是行波在路上\"电压与电流的比值\"。",
-      "reason": "理想无耗线直流电阻应为0，“很长的理想50Ω线电阻几欧”混入实际线损耗。",
-      "suggestion": "改称实际50Ω同轴电缆，或将理想电阻明确为0。"
-    },
-    {
       "severity": "warning",
       "line": 117,
       "claim": "```python title=\"失配线上的电压驻波：峰与谷\"",
-      "reason": "原绘图段本机缺matplotlib，数值段已独立通过；未核浏览器Pyodide绘图。",
+      "reason": "原绘图段本机缺 matplotlib，数值段已独立通过；未核浏览器 Pyodide 绘图。本次确认站点 enhancer 会按 import 自动装 matplotlib 并设 AGG 后端，但尚未实际渲染验收。",
       "suggestion": "在目标页面补绘图验收，不把本机缺包当知识错误。"
     }
   ]

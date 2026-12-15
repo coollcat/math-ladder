@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "digital/twos-complement",
   "file": "docs/69-digital-systems/110-twos-complement.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T19:19:00.363033+00:00",
-  "summary": "已全文读取；补码模表示、范围、进位溢出判定和定点算例均复算一致。YouTube历史叙述“实际变负”未取到原始公告，保留待核验。",
-  "checked_claims": [
-    "n位补码U≥2^(n−1)时U−2^n，范围−2^(n−1)..2^(n−1)−1。",
-    "8位−73→183/10110111，100+100→U200/−56并有符号溢出。",
-    "本课明确无符号4.4定点U/16，214→13.375、最大15.9375；补码同串−2.625。"
-  ],
   "sources": [
     {
       "title": "RISC-V International, RV32I Base Integer Instruction Set",
@@ -20,18 +12,6 @@
       "title": "MIT 6.111, Combinational Logic",
       "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/340fab3bd54502c96ef177100c99b0f8_l2_combi_logic.pdf",
       "supports": "已下载并提取全文，实际核对布尔门、全加器、Karnaugh单变量相邻与幂次方分组。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑两种读法、定点与exercise",
-      "result": "5/−5/100/200读法正确；.1截断.0625；exercise251。"
-    },
-    {
-      "kind": "code",
-      "description": "穷举4位有符号进位规则",
-      "result": "512组A/B/Cin中carry进符号位xor carry出符号位与实际范围溢出一致。"
     }
   ],
   "issues": [

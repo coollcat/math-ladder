@@ -2,36 +2,11 @@
   "schema_version": 1,
   "lesson_id": "rl/action-value",
   "file": "docs/50-reinforcement-learning/80-action-value.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:34:50.590652+00:00",
-  "summary": "全文核对Qπ定义、V=策略加权Q及例题；公式和数值正确。网页把π变化时Q柱固定，尚未说明后续策略是否固定，可能混淆单步混合与全策略改变。",
-  "checked_claims": [
-    "Qπ先固定当前动作，之后按π",
-    "Vπ=.25×3+.75×5=4.5",
-    "代码中表数实际作为即时奖励，已明确rollout值不等于初值"
-  ],
   "sources": [
     {
       "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
       "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
       "supports": "状态/观察、轨迹、回报、V/Q及Bellman期望/最优方程"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "source",
-      "description": "实跑并对照全期望公式",
-      "result": "rollout Q(low,boost)=14.086；练习V=4.25；一般改变整个π会同时改变Qπ和Vπ。"
-    },
-    {
-      "kind": "code",
-      "description": "全文已读代码块（起始行77）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
-      "result": "original: table [[1.0, 0.0], [0.0, 3.0]]\nsampled Q(low, boost) 14.086"
-    },
-    {
-      "kind": "code",
-      "description": "全文已读代码块（起始行124）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
-      "result": "original: 2.0 | hint_corrected: 4.25"
     }
   ],
   "issues": [

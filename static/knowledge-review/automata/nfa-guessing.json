@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "automata/nfa-guessing",
   "file": "docs/31-automata/40-nfa-guessing.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:51:45.900733+00:00",
-  "summary": "全文已读；NFA存在语义、ε空步、与DFA等价、倒数第二位a例和Python均核对。lab声称截断26条具体路径绝不影响判定，尚未核对组件是否保留必要状态，不能判已核实。",
-  "checked_claims": [
-    "至少一条路径耗尽输入且落F即接受",
-    "bab接受、abb拒绝；状态集合合并保留识别语义",
-    "有限状态不限制具体路径数量"
-  ],
   "sources": [
     {
       "title": "ODU CS390, Nondeterministic Finite Automata",
@@ -20,13 +12,6 @@
       "title": "Cornell CS4120, Automating Lexical Analysis",
       "url": "https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/leximpl/",
       "supports": "正则到NFA/DFA、全定义死状态、可达状态等价合并与Myhill–Nerode"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "运行平行路径及去重",
-      "result": "bab依次[S]→[S,A]→[S,F]；abba终[S,A]且False；故障练习漏A与提示一致"
     }
   ],
   "issues": [

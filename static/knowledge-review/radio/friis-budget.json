@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "radio/friis-budget",
   "file": "docs/63-radio-wireless/30-friis-budget.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:09:33.684604+00:00",
-  "summary": "已全文读取；Friis、dBm、32.44常数、链路余量和390m阈值均复算一致。仍缺极化/匹配前提的明确限定，标待核验而非保证普适。",
-  "checked_claims": [
-    "自由空间远场Pr=PtGtGr(λ/4πd)²。",
-    "2450MHz/10m FSPL60.223dB、Pr−38.223dBm、余量31.777dB。",
-    "距离倍增损耗6.0206dB；八倍18.0618dB；本参数阈值约388m。"
-  ],
   "sources": [
     {
       "title": "Ellingson / Virginia Tech, Friis Transmission Equation",
@@ -20,18 +12,6 @@
       "title": "工信部无〔2021〕129号，2400MHz、5100MHz和5800MHz频段无线电管理通知",
       "url": "https://www.miit.gov.cn/jgsj/wgj/wjfb/art/2021/art_58b24430cb93476fb18a51fe7a350b61.html",
       "supports": "已抓取官方通知全文；第五条要求同时满足室外部署与2400MHz EIRP>20dBm等条件才申请台站执照，不是无条件20dBm门槛。附件PDF未成功提取，不据其判定。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑预算、卫星预算、八倍距示例",
-      "result": "输出60.2/−38.2/31.8、−116、18.1，与课文一致。"
-    },
-    {
-      "kind": "source",
-      "description": "对照Friis原文边界",
-      "result": "原文还假设同极化与接收共轭匹配，课程边界仅明确远场视距。"
     }
   ],
   "issues": [

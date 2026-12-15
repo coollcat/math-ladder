@@ -2,37 +2,11 @@
   "schema_version": 1,
   "lesson_id": "ode-dynamics/laplace-transform",
   "file": "docs/22-ode-dynamics/25-laplace-transform.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:51:35.416804+00:00",
-  "summary": "Laplace定义、常用变换、初值导数项、te^(−t)例题与练习核对正确；Bromwich积分的γ与跳点条件、δ约定，以及本机未跑的sympy块仍待核验。",
-  "checked_claims": [
-    "L(y′)=sY−y(0)",
-    "L(y′′)=s²Y−sy(0)−y′(0)",
-    "Y=1/(s+1)²对应te^(−t)",
-    "修正练习y=2−e^(−2t)实跑1.00/1.86/2.00"
-  ],
   "sources": [
     {
       "title": "Jiří Lebl, Notes on Diffy Qs §6.1–6.2 Laplace transform and transforms of derivatives",
       "url": "https://jirka.org/diffyqs/html/transformsofders_section.html",
       "supports": "sY−y(0)、s²Y−sy(0)−y′(0)、常系数系统及RC传递函数；同时已抓取§6.1的定义/收敛表"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "source",
-      "description": "逐课读全文，对照成功抓取的教材/讲义原文；未将仅搜索结果当来源",
-      "result": "L(y′)=sY−y(0)；L(y′′)=s²Y−sy(0)−y′(0)；Y=1/(s+1)²对应te^(−t)；修正练习y=2−e^(−2t)实跑1.00/1.86/2.00"
-    },
-    {
-      "kind": "code",
-      "description": "CPython+NumPy2.3.5，单块限时5秒；绘图块仅去掉绘图语句并注入声明的slider默认值；修正练习按题意改后实跑，局部替换片段不单独判错",
-      "result": "L96 example: s=3: 数值=1.000008, 精确=1.000000, 误差=8.33e-06\ns=4: 数值=0.500017, 精确=0.500000, 误差=1.67e-05\ns=5: 数值=0.333358, 精确=0.333333, 误差=2.50e-05；L201 corrected_exercise: y(0) = 1.00\ny(1) = 1.86\ny(5) = 2.00"
-    },
-    {
-      "kind": "code",
-      "description": "环境限制记录",
-      "result": "L119: 当前环境缺scipy/sympy；不记课程错误"
     }
   ],
   "issues": [

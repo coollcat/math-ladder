@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "fourier/spherical-harmonics",
   "file": "docs/16-fourier/68-spherical-harmonics.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:28:42.244059+00:00",
-  "summary": "已读全文；用NIST原文核对球谐形式、|m|≤l、面积权重及各带2l+1维，环上练习修复0.5/1.0。实数版负m的Φ约定、P_l^m与普通勒让德多项式的区分、低阶环境光近似应用尚未充分核实，保留待核验。",
-  "checked_claims": [
-    "第l带m=−l..l，共2l+1个；l≤3共16个",
-    "复球谐为归一化P_l^m(cosθ)e^(imφ)",
-    "球面积元sinθdθdφ使球谐正交归一；P₂(0)=−1/2、P₂(1)=1"
-  ],
   "sources": [
     {
       "title": "NIST DLMF §14.30 Spherical and Spheroidal Harmonics",
@@ -20,18 +12,6 @@
       "title": "SciPy User Guide — Discrete Fourier Transforms",
       "url": "https://docs.scipy.org/doc/scipy/tutorial/fft.html",
       "supports": "DFT定义、1/N归一化、正交矩阵、实信号共轭对称及Nyquist桶；已抓取官方全文"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "source",
-      "description": "对照NIST14.30.1、14.30.8",
-      "result": "复数公式、m范围及正交权重一致；实数版Φ的m=0和负m分支未给全"
-    },
-    {
-      "kind": "code",
-      "description": "运行环上练习改range(N)；原图表缺包另跑数值部分",
-      "result": "修复0.5/1.0；c0=1、b2=0.4、a5=0.6"
     }
   ],
   "issues": [

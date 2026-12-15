@@ -2,15 +2,6 @@
   "schema_version": 1,
   "lesson_id": "calculus/ln-derivative",
   "file": "docs/13-derivatives/41-ln-derivative.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T19:25:59.717044+00:00",
-  "summary": "全文核对ln的x>0前提、反函数推导、乘积链式、换底和ln|x|；数值与修正2.0正确。切线长廊因本机缺matplotlib未绘制，图中曲线与切线的实际呈现待浏览器复核。",
-  "checked_claims": [
-    "(lnx)′=1/x，实域x>0；(ln|x|)′=1/x，x≠0",
-    "e^y=x经链式给e^y*y′=1",
-    "x²lnx导2xlnx+x；ln(x²+1)导2x/(x²+1)",
-    "log2 x导1/(x ln2)；xlnx在e导2"
-  ],
   "sources": [
     {
       "title": "OpenStax Calculus 1 第3章核心公式",
@@ -21,18 +12,6 @@
       "title": "OpenStax Calculus 1 第3章核心概念",
       "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-concepts",
       "supports": "对数与反函数微分"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "calculation",
-      "description": "13-checks.json修正题",
-      "result": "round(log(2.718281828)+1,4)=2.0；数值ln在x2坡度.5"
-    },
-    {
-      "kind": "code",
-      "description": "当前课文原始Python/练习块限时实跑；初始练习故意含错，非修正答案。独立输出 _ai-workspace/knowledge-review/07-13/13-derivatives-code.json",
-      "result": "L80: x = 2.0: 数值坡度 0.5 | 公式 1/x 0.5；L146: 0.3679；L95: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n    import matplotlib.pyplot as plt   # 画图工具箱（00 章 20 课登场过）\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'matplotlib'\n"
     }
   ],
   "issues": [

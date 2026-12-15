@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "linalg-advanced/condition-number",
   "file": "docs/21-linear-algebra-advanced/110-condition-number.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:12:15.825321+00:00",
-  "summary": "κ₂与相对扰动界、100倍例、行列式非敏感度指标已核对；可视化误差到底作用A还是A⁻¹、阈值20的教学约定仍待核实。",
-  "checked_claims": [
-    "κ₂=σmax/σmin≥1",
-    "固定A下右端相对误差放大不超过κ",
-    "diag(10,0.1)行列式1而κ=100"
-  ],
   "sources": [
     {
       "title": "SDSU Computational Methods for Scientists, 19 Matrix condition number and SVD",
@@ -20,18 +12,6 @@
       "title": "SDSU Computational Methods for Scientists, 21 Low Rank",
       "url": "https://sdsu-comp526.github.io/fall24/slides/module4-9_low_rank.html",
       "supports": "截断SVD给出最佳rank-k近似；条件数为最大/最小奇异值"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "source",
-      "description": "全文逐课阅读，并与已成功抓取的权威原文核对核心知识和适用范围",
-      "result": "κ₂=σmax/σmin≥1; 固定A下右端相对误差放大不超过κ; diag(10,0.1)行列式1而κ=100"
-    },
-    {
-      "kind": "code",
-      "description": "本机Python/NumPy 2.3.5，单块5秒，已运行课中完整示例/解答；局部替换片段不作为独立程序判错",
-      "result": "L98: 100.0\npathological；L129: 100.0\npathological"
     }
   ],
   "issues": [

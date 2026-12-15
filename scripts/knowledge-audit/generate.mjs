@@ -9,26 +9,25 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const PROJECT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const REVIEWS_DIR = 'scripts/knowledge-audit/reviews';
 const OUTPUT_DIR = 'static/knowledge-review';
-const REVIEW_STATUSES = ['verified', 'needs_correction', 'needs_verification'];
-const ALL_STATUSES = [...REVIEW_STATUSES, 'stale', 'unreviewed'];
-const CHECK_KINDS = ['calculation', 'code', 'source', 'counterexample'];
-const RECORD_KEYS = [
-  'file', 'lesson_id', 'sha256', 'reviewed_at', 'status', 'summary',
-  'checked_claims', 'sources', 'checks', 'issues',
-];
+const RECORD_REQUIRED = ['file', 'lesson_id', 'sha256', 'issues'];
+const RECORD_OPTIONAL = ['sources'];
 
 function requireThat(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function objectWithKeys(value, keys, label) {
+function objectWithAllowedKeys(value, required, optional, label) {
   requireThat(value !== null && typeof value === 'object' && !Array.isArray(value), `${label}: expected an object`);
-  for (const key of keys) {
+  for (const key of required) {
     requireThat(Object.hasOwn(value, key), `${label}: missing ${key}`);
   }
   for (const key of Object.keys(value)) {
-    requireThat(keys.includes(key), `${label}: unknown field ${key}`);
+    requireThat(required.includes(key) || optional.includes(key), `${label}: unknown field ${key}`);
   }
+}
+
+function objectWithKeys(value, keys, label) {
+  objectWithAllowedKeys(value, keys, [], label);
 }
 
 function nonemptyText(value, label) {
@@ -165,20 +164,6 @@ function collectLessons(root) {
   return { byFile, byId };
 }
 
-function isoDate(value, label) {
-  nonemptyText(value, label);
-  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,9})?(Z|[+-]\d{2}:\d{2})$/u);
-  requireThat(match, `${label}: expected an ISO8601 timestamp with timezone`);
-  const [, y, m, d, hh, mm, ss, zone] = match;
-  const year = Number(y);
-  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  requireThat(Number(m) >= 1 && Number(m) <= 12 && Number(d) >= 1 && Number(d) <= days[Number(m) - 1]
-    && Number(hh) < 24 && Number(mm) < 60 && Number(ss) < 60
-    && (zone === 'Z' || (Number(zone.slice(1, 3)) < 24 && Number(zone.slice(4)) < 60))
-    && Number.isFinite(Date.parse(value)), `${label}: invalid calendar date or time`);
-}
-
 function source(value, label) {
   objectWithKeys(value, ['title', 'url', 'supports'], label);
   for (const key of ['title', 'url', 'supports']) nonemptyText(value[key], `${label}.${key}`);
@@ -187,13 +172,6 @@ function source(value, label) {
   try { url = new URL(value.url); } catch { throw new Error(`${label}.url: invalid URL`); }
   requireThat(/^https?:\/\//u.test(value.url) && ['http:', 'https:'].includes(url.protocol)
     && url.hostname && !url.username && !url.password, `${label}.url: only absolute HTTP(S) URLs without credentials are allowed`);
-}
-
-function check(value, label) {
-  objectWithKeys(value, ['kind', 'description', 'result'], label);
-  requireThat(CHECK_KINDS.includes(value.kind), `${label}.kind: invalid check kind`);
-  nonemptyText(value.description, `${label}.description`);
-  nonemptyText(value.result, `${label}.result`);
 }
 
 function issue(value, label, lesson, current) {
@@ -224,7 +202,7 @@ function collectReviews(root, lessons) {
     nonemptyText(document.reviewer, `${file}.reviewer`);
     nonemptyText(document.scope, `${file}.scope`);
     arrayOf(document.reviews, `${file}.reviews`, (record, label) => {
-      objectWithKeys(record, RECORD_KEYS, label);
+      objectWithAllowedKeys(record, RECORD_REQUIRED, RECORD_OPTIONAL, label);
       nonemptyText(record.file, `${label}.file`);
       requireThat(record.file.startsWith('docs/') && record.file.endsWith('.md')
         && !/[\\\u0000-\u001f\u007f]/u.test(record.file)
@@ -237,17 +215,9 @@ function collectReviews(root, lessons) {
       requireThat(record.lesson_id === lesson.lesson_id, `${label}: lesson_id does not match ${record.file}`);
       requireThat(!records.has(record.lesson_id) && !seenFiles.has(record.file), `${label}: duplicate review for ${record.lesson_id} (previous: ${seenFiles.get(record.file)})`);
       requireThat(typeof record.sha256 === 'string' && /^[a-f0-9]{64}$/u.test(record.sha256), `${label}.sha256: expected 64 lowercase hexadecimal digits`);
-      isoDate(record.reviewed_at, `${label}.reviewed_at`);
-      requireThat(REVIEW_STATUSES.includes(record.status), `${label}.status: invalid review status`);
-      nonemptyText(record.summary, `${label}.summary`);
-      arrayOf(record.checked_claims, `${label}.checked_claims`, nonemptyText, 1);
-      arrayOf(record.sources, `${label}.sources`, source, 1);
-      arrayOf(record.checks, `${label}.checks`, check, 1);
       arrayOf(record.issues, `${label}.issues`, (item, itemLabel) => issue(item, itemLabel, lesson, record.sha256 === lesson.sha256));
-      const errors = record.issues.filter((item) => item.severity === 'error');
-      requireThat(record.status !== 'verified' || record.issues.length === 0, `${label}: verified must have no unresolved issues`);
-      requireThat(record.status !== 'needs_correction' || errors.length > 0, `${label}: needs_correction requires an error issue`);
-      requireThat(errors.length === 0 || record.status === 'needs_correction', `${label}: error issues require needs_correction`);
+      requireThat(record.issues.length > 0, `${label}.issues: record at least one problem instead of an empty record`);
+      if (record.sources !== undefined) arrayOf(record.sources, `${label}.sources`, source, 1);
       records.set(record.lesson_id, { record, reviewer: document.reviewer, review_file: file });
       seenFiles.set(record.file, file);
     });
@@ -255,73 +225,42 @@ function collectReviews(root, lessons) {
   return { records, reviewFiles };
 }
 
-function emptyCounts(statuses) {
-  return Object.fromEntries(statuses.map((status) => [status, 0]));
-}
-
 function buildOutputs(lessons, reviews) {
   const outputs = new Map();
-  const counts = emptyCounts(ALL_STATUSES);
-  const recordedCounts = emptyCounts(REVIEW_STATUSES);
   const lessonSummaries = [];
   const issues = [];
+  let skippedOutdated = 0;
   const encodeJson = (value) => `${JSON.stringify(value, null, 2)}\n`;
   for (const lesson of lessons.byFile.values()) {
     const reviewed = reviews.records.get(lesson.lesson_id);
     const record = reviewed?.record;
-    const status = !record ? 'unreviewed' : record.sha256 === lesson.sha256 ? record.status : 'stale';
+    if (!record) continue;
+    // A record written against older bytes cannot vouch for today's quotes.
+    if (record.sha256 !== lesson.sha256) {
+      skippedOutdated += 1;
+      continue;
+    }
     const output = {
       schema_version: 1,
       lesson_id: lesson.lesson_id,
       file: lesson.file,
-      status,
-      reviewed_at: record?.reviewed_at ?? null,
-      summary: record?.summary ?? '尚无本课审查记录。',
-      checked_claims: record?.checked_claims ?? [],
-      sources: record?.sources ?? [],
-      checks: record?.checks ?? [],
-      issues: record?.issues ?? [],
+      sources: record.sources ?? [],
+      issues: record.issues,
     };
     requireThat(lesson.output !== 'summary.json' && !outputs.has(lesson.output), `Output path collision for ${lesson.lesson_id}`);
     outputs.set(lesson.output, encodeJson(output));
-    counts[status]++;
-    if (record) recordedCounts[record.status]++;
-    const provenance = {
+    lessonSummaries.push({
       lesson_id: lesson.lesson_id,
       file: lesson.file,
-      status,
-      review_status: record?.status ?? null,
-      reviewer: reviewed?.reviewer ?? null,
-      review_file: reviewed?.review_file ?? null,
-    };
-    lessonSummaries.push({
-      ...provenance,
-      sha256: lesson.sha256,
-      reviewed_sha256: record?.sha256 ?? null,
-      reviewed_at: output.reviewed_at,
-      summary: output.summary,
       issue_count: output.issues.length,
     });
-    issues.push(...output.issues.map((item) => ({ ...provenance, ...item })));
+    issues.push(...output.issues.map((item) => ({ lesson_id: lesson.lesson_id, file: lesson.file, ...item })));
   }
-  const total = lessons.byFile.size;
-  const reviewed = reviews.records.size;
-  const current = reviewed - counts.stale;
   const summary = {
     schema_version: 1,
-    total_lessons: total,
-    reviewed_lessons: reviewed,
-    current_reviews: current,
-    counts,
-    recorded_counts: recordedCounts,
-    coverage: {
-      reviewed_ratio: reviewed / total,
-      current_ratio: current / total,
-      verified_ratio: counts.verified / total,
-    },
-    review_files: reviews.reviewFiles,
+    total_lessons: lessons.byFile.size,
+    lessons_with_issues: lessonSummaries.length,
     issues,
-    lessons: lessonSummaries,
   };
   outputs.set('summary.json', encodeJson(summary));
   // A lesson ID ending in .json can otherwise make a file also be a parent
@@ -332,14 +271,14 @@ function buildOutputs(lessons, reviews) {
       requireThat(!outputs.has(parts.slice(0, length).join('/')), `Output file/directory collision: ${name}`);
     }
   }
-  return { outputs, summary };
+  return { outputs, summary, skippedOutdated };
 }
 
 export function generateKnowledgeReviews({ rootDir = PROJECT_ROOT, check: checkOnly = false } = {}) {
   const root = fs.realpathSync(rootDir);
   const lessons = collectLessons(root);
   const reviews = collectReviews(root, lessons);
-  const { outputs, summary } = buildOutputs(lessons, reviews);
+  const { outputs, summary, skippedOutdated } = buildOutputs(lessons, reviews);
   const previous = walk(root, OUTPUT_DIR, { optional: true });
   for (const file of previous.files) {
     requireThat(file.endsWith('.json'), `Unexpected non-JSON file in generated directory: ${file}`);
@@ -358,7 +297,7 @@ export function generateKnowledgeReviews({ rootDir = PROJECT_ROOT, check: checkO
     const details = Object.entries(differences).filter(([, names]) => names.length)
       .map(([kind, names]) => `${kind} (${names.length}): ${names.slice(0, 8).join(', ')}${names.length > 8 ? ', …' : ''}`);
     requireThat(details.length === 0, `Knowledge review output is out of sync; run npm run gen:knowledge-review\n${details.join('\n')}`);
-    return { summary, differences, written: 0 };
+    return { summary, differences, written: 0, skippedOutdated };
   }
 
   // Validation and path inspection above finish before touching any artifacts.
@@ -378,17 +317,17 @@ export function generateKnowledgeReviews({ rootDir = PROJECT_ROOT, check: checkO
       if (statIfPresent(temporary)) fs.unlinkSync(safePath(root, path.relative(root, temporary)));
     }
   }
-  return { summary, differences, written: missing.length + changed.length };
+  return { summary, differences, written: missing.length + changed.length, skippedOutdated };
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   try {
     const args = process.argv.slice(2);
     requireThat(args.length <= 1 && args.every((arg) => arg === '--check'), 'Usage: node scripts/knowledge-audit/generate.mjs [--check]');
-    const { summary } = generateKnowledgeReviews({ check: args.includes('--check') });
-    console.log(`${args.includes('--check') ? 'Checked' : 'Generated'} knowledge reviews: ${summary.total_lessons} lessons; `
-      + `${summary.current_reviews} current / ${summary.reviewed_lessons} recorded; `
-      + ALL_STATUSES.map((status) => `${status}=${summary.counts[status]}`).join(', '));
+    const { summary, skippedOutdated } = generateKnowledgeReviews({ check: args.includes('--check') });
+    console.log(`${args.includes('--check') ? 'Checked' : 'Generated'} knowledge issues: `
+      + `${summary.total_lessons} lessons, ${summary.lessons_with_issues} with issues, ${summary.issues.length} issue(s)`
+      + `${skippedOutdated ? `, ${skippedOutdated} outdated record(s) skipped` : ''}`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

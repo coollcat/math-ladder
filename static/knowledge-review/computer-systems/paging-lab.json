@@ -2,36 +2,11 @@
   "schema_version": 1,
   "lesson_id": "computer-systems/paging-lab",
   "file": "docs/70-computer-systems/50-paging-lab.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:09:22.508484+00:00",
-  "summary": "全文已读；页号拆分、EAT=105ns、FIFO/LRU/OPT数字与Belady例题已复核；工作集/颠簸的充分性及Linux缺页路径概括尚未取得足够直接依据，保留待核验。",
-  "checked_claims": [
-    "VPN=floor(v/P)，偏移=v mod P",
-    "0.99×101+0.01×501=105ns",
-    "3帧FIFO/LRU/OPT=9/10/7，4帧=10/8/6"
-  ],
   "sources": [
     {
       "title": "Linux Kernel: 5-level paging",
       "url": "https://docs.kernel.org/arch/x86/x86_64/5level-paging.html",
       "supports": "四级与五级页表、47位默认窗口及56位用户虚拟地址的区别"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "calculation",
-      "description": "重算缺页混合平均时间",
-      "result": "(999×101+10^7)/1000=10100.899ns，约为101ns的100.009倍。"
-    },
-    {
-      "kind": "code",
-      "description": "逐字实跑当前正文的python块0，每块3秒限制；exercise为待修的原始代码",
-      "result": "exit=0; stdout=帧数  FIFO  LRU  OPT\n  3      9    10     7\n  4     10     8     6\n; stderr="
-    },
-    {
-      "kind": "code",
-      "description": "逐字实跑当前正文的exercise块1，每块3秒限制；exercise为待修的原始代码",
-      "result": "exit=0; stdout=9\n; stderr="
     }
   ],
   "issues": [

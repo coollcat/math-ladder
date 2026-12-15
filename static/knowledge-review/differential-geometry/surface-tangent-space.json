@@ -2,47 +2,20 @@
   "schema_version": 1,
   "lesson_id": "differential-geometry/surface-tangent-space",
   "file": "docs/57-differential-geometry/20-surface-tangent-space.md",
-  "status": "needs_correction",
-  "reviewed_at": "2026-12-11T18:29:43.919458+00:00",
-  "summary": "全文已读；核对正则参数化、切向量张成空间与法向点积，修正判题0.0/1.0。练习把向量空间z=0与过点切平面z=3混同。绘图未直接运行（本机缺matplotlib）。",
-  "checked_claims": [
-    "ru、rv独立时张成二维切空间",
-    "圆柱法向(cos u,sin u,0)",
-    "仿射切平面是p+TpS，TpS本身是向量空间"
-  ],
   "sources": [
     {
-      "title": "N. Hitchin（Oxford）：Geometry of Surfaces §§4.2–4.8",
+      "title": "N. Hitchin（Oxford）：Geometry of Surfaces",
       "url": "https://people.maths.ox.ac.uk/hitchin/files/LectureNotes/geometry_of_surfaces2013.pdf",
-      "supports": "已下载原PDF并提取阅读；基本形式、长度面积、Gauss曲率、测地线、局部等距、双曲上半平面度量"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "实跑柱面向量示例及修正exercise",
-      "result": "默认u0=45°给ru=[-1.414,1.414,0]；修正exercise输出0.0、1.0"
-    },
-    {
-      "kind": "counterexample",
-      "description": "平面z=3与其切向量集比较",
-      "result": "所有(a,b,0)属于z=0，位置点(u,v,3)不在该向量子空间；平移后才与原平面重合"
+      "supports": "曲面参数化、切空间/切平面、第一基本形式的标准处理；沿用上一轮已下载并阅读的记录，本轮 web_fetch 被权限拒绝，未能重新抓取"
     }
   ],
   "issues": [
     {
-      "severity": "error",
-      "line": 200,
-      "claim": "切空间是所有 $(a,b,0)$——恰是过点 $(u,v,3)$ 的水平面",
-      "reason": "(a,b,0)集合过原点而非(u,v,3)，混同TpS与p+TpS。",
-      "suggestion": "说明切空间是与原平面平行的向量空间，过p的仿射切平面才与z=3重合。"
-    },
-    {
-      "severity": "error",
-      "line": 208,
-      "claim": "多元微积分的可微性条件保证：微小位移的主部恰好是线性组合 $\\Delta u\\,\\vec r_u+\\Delta v\\,\\vec r_v$，误差是二阶小量",
-      "reason": "仅可微保证o(||Δ||)，不能保证二阶量级；需至少有相应二阶正则性。",
-      "suggestion": "改为比一阶更小的o(||Δ||)，若坚持O(||Δ||²)补C²条件。"
+      "severity": "warning",
+      "line": 94,
+      "claim": "```python title=\"画出球面网格 + 北纬30°某点的切平面三角形\"",
+      "reason": "该代码块只画球面网格和红点，三角形只计算了顶点并用 print 输出，从未绘制；正文“三角形是从该点铺开的切平面一小角”因此没有对应的图。",
+      "suggestion": "在 tri 算好后补三边绘制（对 k 取 tri[k] 与 tri[(k+1)%3]，调 ax.plot([x1,x2],[y1,y2],[z1,z2], color=\"tab:orange\")），或在能运行 matplotlib 的环境里确认后改写标题与正文；本轮无执行权限，未改代码。"
     }
   ]
 }

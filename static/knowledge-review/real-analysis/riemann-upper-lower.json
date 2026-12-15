@@ -2,31 +2,11 @@
   "schema_version": 1,
   "lesson_id": "real-analysis/riemann-upper-lower",
   "file": "docs/19-real-analysis/50-riemann-upper-lower.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:41:24.177748+00:00",
-  "summary": "已读全文；上下和公式、x²例题、Dirichlet反例和判题均核对正确；严格定义段未先声明f有界及共同值有限，需明确排除扩展实值相等；前后“差小说明可积”也须保持任意epsilon量词。",
-  "checked_claims": [
-    "L=∑inf f·Δx，U=∑sup f·Δx",
-    "有界函数任意epsilon存在U−L<epsilon的分割当且仅当可积",
-    "Dirichlet函数在[0,1]每格inf0/sup1，任何分割U−L=1"
-  ],
   "sources": [
     {
       "title": "Jiří Lebl — Basic Analysis §5.1 The Riemann integral",
       "url": "https://jirka.org/ra/html/sec_rint.html",
       "supports": "定义5.1.9明确有界和Darboux上下积分相等；命题5.1.13为任意epsilon存在分割；已实际抓取教材正文"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "source",
-      "description": "对照Lebl定义5.1.9和命题5.1.13",
-      "result": "教材明确限定有界、实数积分；本课主定义的这一前提需补齐"
-    },
-    {
-      "kind": "code",
-      "description": "实跑上下和及修复端点",
-      "result": "2.28/3.08/0.8；原练习上下反写给3.08/2.28/−0.8"
     }
   ],
   "issues": [

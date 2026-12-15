@@ -2,37 +2,11 @@
   "schema_version": 1,
   "lesson_id": "electronics/ac-power",
   "file": "docs/68-electronics/100-ac-power.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:41:42.034963Z",
-  "summary": "全文已读；正弦RMS功率公式、瞬时功率符号、补偿50.8µF与2.63A、两练习和Python均核；国内计费政策与“只工业用户”适用范围尚未取得对应政策正文，不能整课标绿。",
-  "checked_claims": [
-    "v=√2Vsinωt、i=√2Isin(ωt-φ)时P=VIcosφ，Q=VIsinφ，S=VI。",
-    "正弦情形S²=P²+Q²；非正弦时P/S仍是总功率因数而不一般等于cosφ。",
-    "220V/5A/60°得S1100VA、P550W、Q952.628var；补偿至.95需50.762µF，线路电流2.63158A。",
-    "同电压下理想并联电容只改变无功与线路电流，不改变原负载有功。"
-  ],
   "sources": [
     {
       "title": "OpenStax University Physics 2 §15.4 Power in an AC Circuit",
       "url": "https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit",
       "supports": "正弦RMS功率、有功与负瞬时功率物理含义。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "calculation",
-      "description": "独立复算功率三角形及补偿。",
-      "result": "{\"S\": 1100, \"P\": 550, \"Q\": 952.6279441628825, \"C_uF\": 50.7619881036235, \"I_after\": 2.6315789473684212}"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第130行围栏（original，每段7秒限时）。",
-      "result": "exit=0; stdout=pf=0.80  需补  540.1 var  C= 35.5 µF  电流 5.00→3.13 A\npf=0.90  需补  686.3 var  C= 45.1 µF  电流 5.00→2.78 A\npf=0.95  需补  771.9 var  C= 50.8 µF  电流 5.00→2.63 A\npf=0.99  需补  874.3 var  C= 57.5 µF  电流 5.00→2.53 A"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第178行围栏（hint_corrected，每段7秒限时）。",
-      "result": "exit=0; stdout=50.8"
     }
   ],
   "issues": [

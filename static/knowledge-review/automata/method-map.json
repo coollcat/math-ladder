@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "automata/method-map",
   "file": "docs/31-automata/90-method-map.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:51:45.901602+00:00",
-  "summary": "全文已读；有限记忆/单栈选择、anbncn非CFL、有限长度语言正则及示例程序核对。表中扩展到可判定/可枚举的严格层级及任意顺序三字符等数非CFL尚需下一章直接资料补齐；17计数态也须另计拒绝陷阱。",
-  "checked_claims": [
-    "固定最大长度语言有限，故正则",
-    "单种括号任意嵌套可用无界单栈/计数器",
-    "{w:#a=#b=#c}若CFL，则交a*b*c*得anbncn，矛盾"
-  ],
   "sources": [
     {
       "title": "ODU CS390, Finite State Automata",
@@ -25,18 +17,6 @@
       "title": "ODU CS390, Properties of Context-Free Languages",
       "url": "https://cs.odu.edu/~zeil/cs390/latest/Public/cfreeLang/",
       "supports": "CFL泵引理、去ε规则保留L去空串、CNF、CYK三次时间、封闭性"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "code",
-      "description": "运行方法标签",
-      "result": "even-a dfa、brackets pda、three-counts stronger model；故障unknown/dfa/dfa"
-    },
-    {
-      "kind": "calculation",
-      "description": "检查长度≤16的DFA状态预算",
-      "result": "长度0..16为17个计数态，另需长度>16的非接受吸收态以满足全δ；不是17态完整DFA"
     }
   ],
   "issues": [

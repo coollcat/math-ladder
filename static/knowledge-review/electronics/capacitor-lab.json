@@ -2,58 +2,25 @@
   "schema_version": 1,
   "lesson_id": "electronics/capacitor-lab",
   "file": "docs/68-electronics/50-capacitor-lab.md",
-  "status": "needs_correction",
-  "reviewed_at": "2026-12-11T18:41:42.024159Z",
-  "summary": "全文已读；理想线性电容关系、储能、单位、有限电流下电压连续、0.2A例题及50mV去耦计算已核；方波换相电流的前后数值错误，去耦实器件频段仍需选型依据。",
-  "checked_claims": [
-    "理想恒定C时Q=Cv，i=Cdv/dt，W=Cv²/2，有限电流使v连续。",
-    "100µF×2V/ms=0.2 A；3V储能450µJ，功率0.6 W。",
-    "0.1µF在50mA/100ns供流下下降50mV。",
-    "0到5V方波经1kΩ串联电容时，下降沿电流跳变量为-5mA，前值通常不为+5mA。"
-  ],
   "sources": [
     {
       "title": "OpenStax University Physics 2 §8.1 Capacitors and Capacitance",
       "url": "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance",
-      "supports": "电容与平行板几何定义。"
+      "supports": "电容定义、平行板几何关系（原记录来源，仍适用）。"
     },
     {
       "title": "OpenStax University Physics 2 §10.5 RC Circuits",
       "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
-      "supports": "充电电流指数衰减、放电反向。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "counterexample",
-      "description": "组件capacitior-lab实际方波半周期4τ，按默认R=1kΩ与V=5V复算首次下降沿。",
-      "result": "换相前i=5e^-4=+0.09158 mA，换相后i=-4.90842 mA；不是+5跳到-5（那将是10mA的跳变量）。"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第122行围栏（original，每段7秒限时）。",
-      "result": "exit=0; stdout=t=  0.1 ms  v=0.005 V  i=  4.998 mA\nt=  0.2 ms  v=0.010 V  i=  4.993 mA\nt=  1.0 ms  v=0.050 V  i=  4.953 mA\nt= 10.0 ms  v=0.476 V  i=  4.526 mA\nt= 30.0 ms  v=1.296 V  i=  3.706 mA"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第170行围栏（hint_corrected，每段7秒限时）。",
-      "result": "exit=0; stdout=0.2"
+      "supports": "RC 充电电流指数衰减、换相后放电反向（原记录来源，仍适用）。"
     }
   ],
   "issues": [
     {
-      "severity": "error",
-      "line": 116,
-      "claim": "- **橙线（电流）在换相瞬间直接跳变**——上一刻还是 +5 mA，下一刻立刻变成 −5 mA。",
-      "reason": "默认0/5V方波在4τ后换相；电流已经衰减至约+0.09mA，下降沿才跳至约-4.91mA，而非+5mA立即反转成-5mA。",
-      "suggestion": "改为电流瞬变∆i=∆Vin/R，并注明换相前接近0、换相后接近-V/R。"
-    },
-    {
       "severity": "warning",
       "line": 162,
       "claim": "你以为 100 µF 一定比 0.1 µF 顶用——**恰恰相反**。大容量电解电容有较大的等效串联电感（ESL），在几十 MHz 以上它已经变成了电感，完全起不了去耦作用。所以真实设计是\"大小搭配\"：0.1 µF 瓷片管 10~100 MHz，10 µF 管中频，100 µF 以上电解管低频纹波。**频率不同，主角不同。**",
-      "reason": "去耦频段和SRF取决于封装、ESL、ESR及布局；“完全不起作用”和固定容量对应10~100MHz没有具体器件依据。",
-      "suggestion": "给具体电容阻抗曲线并将频段描述改为示例。"
+      "reason": "去耦频段和自谐振频率取决于封装、ESL、ESR 及布局；“完全不起作用”和固定容量对应 10~100 MHz 没有具体器件依据。",
+      "suggestion": "给具体电容的阻抗曲线，并把频段描述改为示例。"
     }
   ]
 }

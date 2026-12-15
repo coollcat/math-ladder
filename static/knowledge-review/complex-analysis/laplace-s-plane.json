@@ -2,37 +2,11 @@
   "schema_version": 1,
   "lesson_id": "complex-analysis/laplace-s-plane",
   "file": "docs/24-complex-analysis/100-laplace-s-plane.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:15:54.690719+00:00",
-  "summary": "全文审读，单边Laplace、四个变换表项、指数模式及频率增益0.2已核实并实跑；收敛域定义的量词有歧义，导数/Bromwich公式的正则性前提尚待补核。",
-  "checked_claims": [
-    "L{1}=1/s、L{e^{at}}=1/(s-a)，实a下右半平面收敛",
-    "实b的sin/cos变换为b/(s²+b²)、s/(s²+b²)",
-    "左半平面模式e^{-3t}衰减，|1/(3+4i)|=0.2",
-    "某指数权下绝对可积给出充分右半平面，但未必确定最大收敛域"
-  ],
   "sources": [
     {
       "title": "MIT 18.031 The Laplace Transform — Miller & Orloff §§2、5、7–10",
       "url": "https://math.mit.edu/~hrm/18.031/laplace-notes.pdf",
       "supports": "单边定义、表项、收敛域、分段连续/指数阶条件、变换作用于系统的解释"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "source",
-      "description": "核对变换表与分段连续/指数阶的充分存在定理",
-      "result": "表项与例题一致；课程未明确实参数/导数正则性及逆变换逐点或跳跃点的取值条件"
-    },
-    {
-      "kind": "code",
-      "description": "执行复指数、截断Laplace与修复极点/频率练习",
-      "result": "Laplace数值0.2 -0.4；练习-3.0、0.2均匹配"
-    },
-    {
-      "kind": "counterexample",
-      "description": "检查由某sigma0得到的半平面是否一定为完整收敛域",
-      "result": "f≡1在sigma0=1时加权可积，但s=0.5仍收敛为2；因此Re(s)>sigma0仅是充分区域，不能据此确定完整ROC"
     }
   ],
   "issues": [

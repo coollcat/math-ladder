@@ -2,15 +2,6 @@
   "schema_version": 1,
   "lesson_id": "electronics/power-regulator",
   "file": "docs/68-electronics/160-power-regulator.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:41:42.047780Z",
-  "summary": "全文已读；压差按波谷、全波小纹波近似、功耗效率与热阻预算、两练习和Python已复核；各实器件/封装热阻、压差随负载温度及大纹波失稳判断未完全核到手册工况。",
-  "checked_claims": [
-    "线性稳压忽略静态电流时P≈(Vin-Vout)I，η≈Vout/Vin；静态电流使实际效率略低。",
-    "12V平均、300mA、全波50Hz、1000µF给Vr≈3V、谷值10.5V、按2V压差得余量3.5V，耗散2.1W。",
-    "40℃环境/125℃结温预算，24V到5V/.5A耗散9.5W，对应总热阻≤8.947℃/W。",
-    "TI LM340/7805官方支持约2V典型压差、热保护与需要充分散热；不保证任意封装裸板都是50℃/W。"
-  ],
   "sources": [
     {
       "title": "Texas Instruments LM340 and LM7805 family product specifications",
@@ -21,23 +12,6 @@
       "title": "OpenStax University Physics 2 §8.1 Capacitors and Capacitance",
       "url": "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance",
       "supports": "电容供流与储能概念。"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "calculation",
-      "description": "复算输出功耗、波谷以及电容667µF练习。",
-      "result": "2.1W；41.6667%；10.5V；余量3.5V；0.2/(100×3)=666.667µF；9V输入/.2A耗散.8W。"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第132行围栏（original，每段7秒限时）。",
-      "result": "exit=0; stdout=Vin   I(A)   P(W)   需要的总热阻(℃/W)\n  7   0.1    0.20     425.0\n  7   0.3    0.60     141.7\n  7   0.5    1.00      85.0\n  9   0.1    0.40     212.5\n  9   0.3    1.20      70.8\n  9   0.5    2.00      42.5\n 12   0.1    0.70     121.4\n 12   0.3    2.10      40.5\n 12   0.5    3.50      24.3\n 24   0.1    1.90      44.7\n 24   0.3    5.70      14.9\n 24   0.5    9.50       8.9"
-    },
-    {
-      "kind": "code",
-      "description": "CPython 3.14.4 实跑第176行围栏（hint_corrected，每段7秒限时）。",
-      "result": "exit=0; stdout=2.1"
     }
   ],
   "issues": [

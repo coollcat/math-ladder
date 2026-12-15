@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "rl/return-discount",
   "file": "docs/50-reinforcement-learning/60-return-discount.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:34:50.585370+00:00",
-  "summary": "全文核对折扣回报、几何级数上界和两组有限求和；数值正确。无限和只给奖励上界，未限制负尾以确保回报有定义/有限，需补清适用范围。",
-  "checked_claims": [
-    "G_t=Σγ^k R_{t+k+1}，即时奖励指数0",
-    "[4,0,8]、γ=.5给6；[4,2,6]给6.5",
-    "若|R|≤M，则绝对值回报≤M/(1-γ)"
-  ],
   "sources": [
     {
       "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
@@ -20,23 +12,6 @@
       "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
       "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
       "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "counterexample",
-      "description": "检查仅上界是否保证收敛",
-      "result": "若γ=.5且R_k=-4^k，每步奖励≤0但折扣和向-∞；上界公式不提供绝对可积性。"
-    },
-    {
-      "kind": "code",
-      "description": "全文已读代码块（起始行81）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
-      "result": "original: gamma 0.2 late 0.4 steady 3.75\ngamma 0.7 late 4.9 steady 9.992\ngamma 0.99 late 9.801 steady 54.628"
-    },
-    {
-      "kind": "code",
-      "description": "全文已读代码块（起始行108）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
-      "result": "original: 12 | hint_corrected: 6.5"
     }
   ],
   "issues": [

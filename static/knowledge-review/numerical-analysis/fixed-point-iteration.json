@@ -2,31 +2,11 @@
   "schema_version": 1,
   "lesson_id": "numerical-analysis/fixed-point-iteration",
   "file": "docs/44-numerical-analysis/30-fixed-point-iteration.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:41:33.603754+00:00",
-  "summary": "已读全文；局部压缩定理、巴比伦法与余弦迭代因子已核对，开方四轮输出一致。排斥不动点的全局“除初值命中外必不收敛”存在有限步落点例外，RK血统描述未充分核实。",
-  "checked_claims": [
-    "邻域|g′|≤q<1配足够近初值得到几何误差界",
-    "巴比伦g′(sqrt5)=0，误差e_new=e²/(2x)给二次收敛",
-    "重写g=(x+10/x)/3在sqrt5的导数-1/3，退回线性震荡"
-  ],
   "sources": [
     {
       "title": "Fundamentals of Numerical Computation, Fixed-point iteration",
       "url": "https://fncbook.com/fixed-point/",
       "supports": "局部收敛、导数判据与误差展开"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "calculation",
-      "description": "导出巴比伦误差恒等式并复算替代映射。",
-      "result": "x_new-r=(x-r)²/(2x)；4轮本机误差0.01393、4.313e-5、4.160e-10、0（相对同一个浮点sqrt裁判）。"
-    },
-    {
-      "kind": "code",
-      "description": "受限运行原文 Python 示例第1块（原文第99行；单块限7秒），滑块按默认值。",
-      "result": "1 2.25 误差 0.013932022500210195\n2 2.236111 误差 4.31336113213554e-05\n3 2.236068 误差 4.1601389000334166e-10\n4 2.236068 误差 0.0"
     }
   ],
   "issues": [

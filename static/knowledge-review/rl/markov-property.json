@@ -2,14 +2,6 @@
   "schema_version": 1,
   "lesson_id": "rl/markov-property",
   "file": "docs/50-reinforcement-learning/40-markov-property.md",
-  "status": "needs_verification",
-  "reviewed_at": "2026-12-11T18:34:50.581390+00:00",
-  "summary": "全文核对Markov条件独立公式和钥匙反例；网页按状态桶混合动作后的熵不能证明Markov性，Python预测函数也未对实际转移评分，因此所称实验结论待重新设计。",
-  "checked_claims": [
-    "给定s_t,a_t后额外历史不改变下一状态分布",
-    "位置漏钥匙会合并不同的门转移规律",
-    "增加真正充分的状态变量可以恢复Markov性"
-  ],
   "sources": [
     {
       "title": "OpenAI Spinning Up, Part1 Key Concepts in RL",
@@ -20,23 +12,6 @@
       "title": "Dive into Deep Learning, §14.3 Temporal-Difference Learning",
       "url": "https://d2l.ai/chapter_reinforcement-learning/qlearning.html",
       "supports": "TD/Q-learning更新、覆盖与Robbins-Monro前提、terminal/truncated区分"
-    }
-  ],
-  "checks": [
-    {
-      "kind": "counterexample",
-      "description": "检查实验实际比较对象",
-      "result": "Python仅调用next_cell/next_full打印0/1，没有观测下一状态来比较预测；网页文本统计未条件于相同动作，熵下降只能提供表示信息量线索。"
-    },
-    {
-      "kind": "code",
-      "description": "全文已读代码块（起始行75）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
-      "result": "original: partial prediction 0\nfull prediction 1"
-    },
-    {
-      "kind": "code",
-      "description": "全文已读代码块（起始行113）独立进程限时8秒实跑；hint_corrected仅核验题目提示修法。",
-      "result": "original: ['浏览历史'] | hint_corrected: ['浏览历史', '最近购买间隔']"
     }
   ],
   "issues": [
